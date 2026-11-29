@@ -29,7 +29,7 @@
       <span class="w-2.5 h-2.5 rounded-sm bg-yellow-400"></span>ストーリー<span class="ml-auto text-xs text-gray-400">33</span>
     </a>
     <a href="ubiquitous.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-pink-50 text-pink-900 font-medium">
-      <span class="w-2.5 h-2.5 rounded-sm bg-pink-400"></span>ユビキタス言語<span class="ml-auto text-xs text-gray-400">16</span>
+      <span class="w-2.5 h-2.5 rounded-sm bg-pink-400"></span>ユビキタス言語<span class="ml-auto text-xs text-gray-400">3</span>
     </a>
     
     <a href="tasks.html" class="flex items-center gap-2.5 px-3 py-2 mt-3 rounded-lg text-gray-600 hover:bg-gray-50">
@@ -42,9 +42,9 @@
       <div class="flex items-baseline gap-2">
         <span class="text-xs font-medium text-gray-600">livt</span>
         
-        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.0.0-20261129072126-d0556b4fbf78">v0.0.0-20261129072126-d0556b4fbf78</span>
+        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.0.0-20261129075900-50f9a2fafcca">v0.0.0-20261129075900-50f9a2fafcca</span>
       </div>
-      <div class="text-[11px] text-gray-400 font-mono mt-0.5">d0556b4 · 2026-11-29 07:21</div>
+      <div class="text-[11px] text-gray-400 font-mono mt-0.5">50f9a2f · 2026-11-29 07:59</div>
     </a>
   </div>
 </aside>
@@ -70,6 +70,9 @@
   <button type="button" data-filter-value="bdd" aria-pressed="false"
     class="filter-chip text-xs text-pink-700 bg-pink-50 border border-pink-200 hover:bg-pink-100 rounded-full px-3 py-1 transition">bdd</button>
   
+  <button type="button" data-filter-value="usm" aria-pressed="false"
+    class="filter-chip text-xs text-pink-700 bg-pink-50 border border-pink-200 hover:bg-pink-100 rounded-full px-3 py-1 transition">usm</button>
+  
 </div>
 
 
@@ -86,233 +89,18 @@
     </thead>
     <tbody>
     
-      <tr id="automation" data-filter-values="[]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
+      <tr id="story-card" data-filter-values="[]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
         <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
-          <div class="flex flex-wrap items-baseline gap-2">自動化</div>
+          <div class="flex flex-wrap items-baseline gap-2">ストーリーカード</div>
         </td>
         <td class="px-5 py-3">
           <div class="flex flex-col items-start gap-1">
-            <span class="text-xs font-mono text-pink-600">automation</span>
+            <span class="text-xs font-mono text-pink-600">story-card</span>
             
           </div>
         </td>
-        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>実装リポジトリのテストがルールや具体例をlivt URIで引用し、その振る舞いを実行できる仕様として確かめること。テストのコメントに <code>livt:automates</code> とlivt URIを並べて書く。<br>
-BDD の Automation にあたる。livtが知るのは引用があるかどうかで、テストが通ったかではない。ルールと具体例はそれぞれ自分への引用で自動化され、一方が他方を兼ねない。</p>
-</td>
-      </tr>
-    
-      <tr id="context" data-filter-values="[]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
-        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
-          <div class="flex flex-wrap items-baseline gap-2">文脈</div>
-        </td>
-        <td class="px-5 py-3">
-          <div class="flex flex-col items-start gap-1">
-            <span class="text-xs font-mono text-pink-600">context</span>
-            
-          </div>
-        </td>
-        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>その用語の意味が通じる範囲。DDDの境界づけられたコンテキストにあたる。<br>
-livt では <code>ubiquitous/{ctx}/</code> のディレクトリとして切り、同じ言葉が範囲ごとに違う意味を持つことを表す。<br>
-文脈を切らない用語は、範囲を跨いで共通の意味を指す。</p>
-</td>
-      </tr>
-    
-      <tr id="discovery" data-filter-values="[]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
-        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
-          <div class="flex flex-wrap items-baseline gap-2">ディスカバリー</div>
-        </td>
-        <td class="px-5 py-3">
-          <div class="flex flex-col items-start gap-1">
-            <span class="text-xs font-mono text-pink-600">discovery</span>
-            
-          </div>
-        </td>
-        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>何を作るべきかをチームで探索する協働活動。<br>
-livt はその結果を living text として残し、開発成果物との橋渡しをする。</p>
-</td>
-      </tr>
-    
-      <tr id="example-mapping" data-filter-values="[]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
-        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
-          <div class="flex flex-wrap items-baseline gap-2">実例マッピング</div>
-        </td>
-        <td class="px-5 py-3">
-          <div class="flex flex-col items-start gap-1">
-            <span class="text-xs font-mono text-pink-600">example-mapping</span>
-            
-          </div>
-        </td>
-        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>1つのストーリーについて、ルール・具体例・疑問点を色分け付箋で整理する手法。<br>
-詳細ディスカバリーで仕様を具体化するために使う。</p>
-</td>
-      </tr>
-    
-      <tr id="formulation" data-filter-values="[]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
-        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
-          <div class="flex flex-wrap items-baseline gap-2">定式化</div>
-        </td>
-        <td class="px-5 py-3">
-          <div class="flex flex-col items-start gap-1">
-            <span class="text-xs font-mono text-pink-600">formulation</span>
-            
-          </div>
-        </td>
-        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>記録した素のマッピングを、ルールは言い切りに、具体例はその名前だけで何の話か分かる形にして、チームの誰が読んでも同じ振る舞いを思い浮かべられる文書に整える工程。実装は見ず、変えてよいのは表現と構造だけで、その差分がレビューの対象になる。<br>
-BDD の Formulation にあたり、Gherkin を書く行為に相当するのが実例マッピングの書き換え。Gherkin はそこから起こす生成物で、正となるのはマッピングのほう。</p>
-</td>
-      </tr>
-    
-      <tr id="implementation-repository" data-filter-values="[]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
-        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
-          <div class="flex flex-wrap items-baseline gap-2">実装リポジトリ</div>
-        </td>
-        <td class="px-5 py-3">
-          <div class="flex flex-col items-start gap-1">
-            <span class="text-xs font-mono text-pink-600">implementation-repository</span>
-            
-          </div>
-        </td>
-        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>livtリポジトリのルールを、自プロダクトのテストとして自動化する側のリポジトリ。ストーリーの <code>repos:</code> で宣言する。<br>
-外へ渡るのはIssueとlivt URIというポインタだけで、戻るのはテストが何を自動化しているかの引用。コードを読むのは実装リポジトリの中で走る走査であって、livtリポジトリのビルドはその結果しか読まない。<br>
-livtリポジトリと同一のリポジトリでも成立するが、それは両者が別々であるという一般形の特殊ケース。本リポジトリ自身がその特殊ケースにあたるため、同一である前提が暗黙に紛れ込みやすい。</p>
-</td>
-      </tr>
-    
-      <tr id="livt-repository" data-filter-values="[]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
-        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
-          <div class="flex flex-wrap items-baseline gap-2">livtリポジトリ</div>
-        </td>
-        <td class="px-5 py-3">
-          <div class="flex flex-col items-start gap-1">
-            <span class="text-xs font-mono text-pink-600">livt-repository</span>
-            
-          </div>
-        </td>
-        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>ディスカバリーで合意し記録した成果物（ストーリー・ユーザーストーリーマップ・実例マッピング・ユビキタス言語）を収める置き場で、全ての機能開発の起点。<br>
-サイト・CLI・MCPの出力はすべてここからの導出物。livt URIはこの中の一点を指し、ルート（<code>--root</code> / <code>LIVT_ROOT</code>）は各環境における所在を指す。</p>
-</td>
-      </tr>
-    
-      <tr id="livt-uri" data-filter-values="[]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
-        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
-          <div class="flex flex-wrap items-baseline gap-2">livt URI</div>
-        </td>
-        <td class="px-5 py-3">
-          <div class="flex flex-col items-start gap-1">
-            <span class="text-xs font-mono text-pink-600">livt-uri</span>
-            
-          </div>
-        </td>
-        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>livtリポジトリの一点（オポチュニティ・オポチュニティキャンバス・ユーザーストーリーマップ・ストーリー・実例マッピング・ルール・具体例・疑問点・用語）を指す安定した名前。<br>
-<code>livt://</code> で始まり、MCP・CLI・SSGが同じ形を使う。デプロイ先のURLには依存しない。</p>
-</td>
-      </tr>
-    
-      <tr id="opportunity-canvas" data-filter-values="[]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
-        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
-          <div class="flex flex-wrap items-baseline gap-2">オポチュニティキャンバス</div>
-        </td>
-        <td class="px-5 py-3">
-          <div class="flex flex-col items-start gap-1">
-            <span class="text-xs font-mono text-pink-600">opportunity-canvas</span>
-            
-          </div>
-        </td>
-        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>オポチュニティを1枚で記述するキャンバス。検証できる事実・解決策・価値についての仮定を10個のボックスに分けて並べる。<br>
-「作るか」を決める前に埋めるもので、埋まっていないボックスはそのまま未回答の問いとして残る。</p>
-</td>
-      </tr>
-    
-      <tr id="opportunity" data-filter-values="[]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
-        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
-          <div class="flex flex-wrap items-baseline gap-2">オポチュニティ</div>
-        </td>
-        <td class="px-5 py-3">
-          <div class="flex flex-col items-start gap-1">
-            <span class="text-xs font-mono text-pink-600">opportunity</span>
-            
-          </div>
-        </td>
-        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>プロダクトで取り組みうる機会。あるユーザーの課題と、それを解決したときに生まれる事業上の便益を、ひとつの検討単位として捉えたもの。<br>
-<code>opportunities/{key}.md</code> に1文で書き、同じkeyのユーザーストーリーマップがそのオポチュニティに引いたジャーニーになる。各一覧の絞り込み軸になる。<br>
-オポチュニティのストーリーは、そのユーザーストーリーマップに載るストーリーと、ストーリーカードの <code>opportunity:</code> にそのkeyを書いたストーリー。マップを描かないオポチュニティも、後者でストーリーを持てる。</p>
-</td>
-      </tr>
-    
-      <tr id="record" data-filter-values="[]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
-        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
-          <div class="flex flex-wrap items-baseline gap-2">記録</div>
-        </td>
-        <td class="px-5 py-3">
-          <div class="flex flex-col items-start gap-1">
-            <span class="text-xs font-mono text-pink-600">record</span>
-            
-          </div>
-        </td>
-        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>会話で決めたことを、解釈も改善も加えず、ボードのままテキストへ残す工程。<br>
-Patton の「話して記録」にあたり、ここで残した素のマッピングが定式化のベースラインになる。</p>
-</td>
-      </tr>
-    
-      <tr id="release-slice" data-filter-values="[]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
-        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
-          <div class="flex flex-wrap items-baseline gap-2">リリーススライス</div>
-        </td>
-        <td class="px-5 py-3">
-          <div class="flex flex-col items-start gap-1">
-            <span class="text-xs font-mono text-pink-600">release-slice</span>
-            
-          </div>
-        </td>
-        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>ユーザーストーリーマップを横方向に区切り、どのストーリーをどの順序でリリースするかを示すまとまり。<br>
-リリース未指定のストーリーは未スコープ行にまとまる。</p>
-</td>
-      </tr>
-    
-      <tr id="story-map" data-filter-values="[]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
-        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
-          <div class="flex flex-wrap items-baseline gap-2">ユーザーストーリーマップ</div>
-        </td>
-        <td class="px-5 py-3">
-          <div class="flex flex-col items-start gap-1">
-            <span class="text-xs font-mono text-pink-600">story-map</span>
-            
-          </div>
-        </td>
-        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>アクティビティ・ユーザータスク・ストーリーをリリーススライスと共に俯瞰するボード。<br>
-全体のストーリーを組み立て、ブラッシュアップするために使う。<br>
-livt ではオポチュニティ1つにつき1枚で、そのオポチュニティと同じキーのファイル（<code>discoveries/usm/{key}.yaml</code>）に置く。</p>
-</td>
-      </tr>
-    
-      <tr id="story" data-filter-values="[]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
-        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
-          <div class="flex flex-wrap items-baseline gap-2">ストーリー</div>
-        </td>
-        <td class="px-5 py-3">
-          <div class="flex flex-col items-start gap-1">
-            <span class="text-xs font-mono text-pink-600">story</span>
-            
-          </div>
-        </td>
-        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>ユーザーにとって価値のある振る舞いの単位。<br>
-3つのC のカードとして <code>stories/{story-key}.md</code> に書かれ、ユーザーストーリーマップや実例マッピングから参照される。<br>
-カードは <code>opportunity:</code> で取り組むオポチュニティを名指せる。マップに載るストーリーは、そのマップのオポチュニティを名指さずとも持つ。</p>
-</td>
-      </tr>
-    
-      <tr id="ubiquitous-language" data-filter-values="[]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
-        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
-          <div class="flex flex-wrap items-baseline gap-2">ユビキタス言語</div>
-        </td>
-        <td class="px-5 py-3">
-          <div class="flex flex-col items-start gap-1">
-            <span class="text-xs font-mono text-pink-600">ubiquitous-language</span>
-            
-          </div>
-        </td>
-        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>チームが協働と実装で共通して使う用語。<br>
-livt では用語ごとに Markdown ファイルとして管理し、一覧をテーブルとして閲覧する。</p>
+        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>次に開発するストーリーとして選んだ候補に書くカード（<code>stories/{story-key}.md</code>）。書くとキーが決まり、続けて<a href="ubiquitous.html#bdd/discovery">発見</a>を行う。選ぶまでは、マップ上の名前だけの候補にしておく。<br>
+<a href="https://ronjeffries.com/xprog/articles/expcardconversationconfirmation/">3つのC</a>のカードにあたり、要求ではなく、これから行う会話の覚え書き。</p>
 </td>
       </tr>
     
@@ -326,8 +114,23 @@ livt では用語ごとに Markdown ファイルとして管理し、一覧を�
             <span class="text-[11px] text-purple-700 bg-purple-50 border border-purple-200 rounded-full px-2 py-0.5">bdd</span>
           </div>
         </td>
-        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>具体例を出しながらストーリーの振る舞いを洗い出し、ルールを立て、決めきれないものを疑問点として残す協働。実例マッピングがその手法。<br>
-BDD の Discovery にあたり、探索全体の傘であるディスカバリーとは別に、ストーリー1つ分のセッションを指す。部屋に誰がいるか——人間だけか、AIを招くか——は定義に入らない。</p>
+        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>ストーリー1つの望ましい振る舞いを探り、できるかぎり合意する会話。開発を始める前のできるだけ遅い時点、livt では<a href="ubiquitous.html#story-card">ストーリーカード</a>を書いた直後に行う。<br>
+具体例からルールを立て、その場の誰も答えられないものは疑問点に残す。手法は実例マッピング。BDD の Discovery にあたり、<a href="ubiquitous.html#usm/discovery">ディスカバリー</a>とは別のもの。</p>
+</td>
+      </tr>
+    
+      <tr id="usm/discovery" data-filter-values="[&#34;usm&#34;]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
+        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
+          <div class="flex flex-wrap items-baseline gap-2">ディスカバリー</div>
+        </td>
+        <td class="px-5 py-3">
+          <div class="flex flex-col items-start gap-1">
+            <span class="text-xs font-mono text-pink-600">discovery</span>
+            <span class="text-[11px] text-purple-700 bg-purple-50 border border-purple-200 rounded-full px-2 py-0.5">usm</span>
+          </div>
+        </td>
+        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>何を作るべきかについて、チームが共通理解を築く活動。ソフトウェアを作ることではない。<br>
+オポチュニティキャンバスとユーザーストーリーマップに残し、リリーススライスを切るところまでを指す。実例マッピングは含まない。</p>
 </td>
       </tr>
     
