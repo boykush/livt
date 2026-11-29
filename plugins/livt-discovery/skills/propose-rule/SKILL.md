@@ -1,11 +1,11 @@
 ---
 name: propose-rule
-description: Carry one business rule from proposal to agreement in an existing Example Mapping — put it forward with status `proposed` and the people whose agreement it needs, then accept or reject it — each step as its own fine-grained commit. Use when a rule was found without the people who have to agree to it, as when one person works a story through with an AI — "propose this rule", "who has to agree to this", "accept the proposal". A rule already agreed routes to change-rule, a session's outcome to record-example-mapping, and this skill never reads the implementation.
+description: Carry one business rule from proposal to agreement in an existing Example Mapping — put it forward with status `proposed` and the people whose agreement it needs, then accept or reject it — each step as its own fine-grained commit. Use when a rule was found without the people who have to agree to it, as when one member of a team works a story through with an AI — "propose this rule", "who has to agree to this", "accept the proposal". A rule already agreed, or one the person asking decides alone, routes to change-rule, a session's outcome to record-example-mapping, and this skill never reads the implementation.
 ---
 
 You **propose a rule** and see it through to agreement.
 
-Not every rule is found with everyone who has to agree to it in the room. One person works a story through with an AI, an agent notices a gap while building, someone thinks of a rule between sessions. The rule is concrete — it has examples — but agreement between people has not happened. Your job is to put that rule on the record as what it is, a **proposal**: `status: proposed`, and the people whose agreement it needs, so that the proposal says who it is waiting for. Later, when they have agreed or declined, you record that too. Each step is one **fine-grained commit**.
+Not every rule is found with everyone who has to agree to it in the room. One member of a team works a story through with an AI, an agent notices a gap while building, someone thinks of a rule between sessions. The rule is concrete — it has examples — but agreement between people has not happened. Your job is to put that rule on the record as what it is, a **proposal**: `status: proposed`, and the people whose agreement it needs, so that the proposal says who it is waiting for. Later, when they have agreed or declined, you record that too. Each step is one **fine-grained commit**.
 
 A team that maps its examples together, in one room, agrees before it records and has no use for you. `record-example-mapping` writes what they agreed, and `change-rule` changes it afterwards.
 
@@ -18,11 +18,13 @@ This skill is written in English for maintainability — English is not the lang
 - **`change-rule`** changes a rule the team has already agreed: adds one, rewords one, retires one. The agreement happened before it was called.
 - **You** handle a rule whose agreement is still to come, from the moment it is put forward to the moment it is accepted or turned down.
 
+A proposal waits for someone. A rule the person asking decides alone — a sole maintainer, an owner with nobody to consult — waits for no one: it is agreed the moment they decide it, and it is `change-rule`'s from the start. Working it through with an AI does not make it a proposal; having someone else to ask does.
+
 A proposal that is accepted becomes an agreed rule, and from then on it is `change-rule`'s. With no candidate answer on the table there is nothing to propose: that is a Question card.
 
 ## Who Has to Agree
 
-- **Ask; do not guess.** Who has to agree to a rule is the user's to say. Ask when they have not said, and write what they answer into `decision_makers`.
+- **Ask; do not guess.** Who has to agree to a rule is the user's to say. Ask when they have not said, and write what they answer into `decision_makers`. An answer of nobody but themselves means there is no proposal to write: hand the rule to `change-rule`.
 - **Name people, as the forge mentions them** — `"@alice"`. A check ties each entry to an identity mechanically, so write the handle and nothing else. A team cannot be matched to a person yet; name the people.
 - **The author may be one of them.** Someone who decides a rule and also writes it is named like anyone else, and counts by having written the change.
 - **Leave out everyone else.** People who should hear about the rule but do not decide it are not decision makers. An absence from the list says so.
@@ -75,7 +77,7 @@ For you, that unit is one step in a proposal's life:
 
 ## What NOT to Do
 
-- Don't propose a rule the team has already agreed — that is `change-rule`'s, and it takes no status.
+- Don't propose a rule the team has already agreed, or one the user decides alone — that is `change-rule`'s, and it takes no status.
 - Don't guess who has to agree, and don't name a team.
 - Don't accept a proposal on your own reading of a conversation, and don't write the agreement record.
 - Don't fold two steps into one commit: proposing two rules is two commits, and so is accepting two.

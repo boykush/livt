@@ -39,11 +39,19 @@ This skill is written in English for maintainability — English is not the lang
 | Yellow | Story    | The story being discussed, placed at the top            |
 | Blue   | Rule     | Business rules / acceptance criteria                    |
 | Green  | Example  | Concrete examples illustrating a Rule                   |
-| Red    | Question | Unresolved questions (Discovery only, never in features)|
+| Red    | Question | A question nobody in the room can answer (Discovery only, never in features)|
+
+### Running the session
+- Start from what is known: the story on a yellow card, the rules the group already knows on blue cards beneath it, then examples on green cards under the rule each one illustrates
+- That order is a starting point, not a gate — a rule that summarises several examples can come out of talking them through, and a rule obvious to everyone needs no example
+- A question goes on a red card when nobody in the room can answer it, and the group moves on. An example whose outcome nobody can state is a question, not an example
+- Going round in circles means information is missing — a person, some research, a spike. Capture the question rather than trading opinions about the answer
+- A facilitator, where the group has one, has one job: making sure everything said ends up on a card
 
 ### Visual feedback from the map
 - Too many blue cards → story is too large, consider slicing
 - Too many red cards → too many unknowns, not ready for development
+- Many examples under one rule → the rule may be several rules at play; tease them apart
 - No red cards → story is well understood
 
 ### Key rules
@@ -113,7 +121,7 @@ This skill is written in English for maintainability — English is not the lang
 What this skill knows, the BDD community wrote down. Some of it that community gives away; some of it — the Discovery workshop's shape, BRIEF, the Illustrative/Journey distinction — it sells, and those sales are part of how it stays alive. So treat this section as one of the skill's outputs: when the user wants more than a summary, hand them the source instead of elaborating from here.
 
 - **BDD** — Dan North, [Introducing BDD](https://dannorth.net/introducing-bdd/) (2006), where the idea and the name start. The three phases are the community's own framing: [Cucumber's BDD docs](https://cucumber.io/docs/bdd/).
-- **Example Mapping** — Matt Wynne, [Introducing Example Mapping](https://cucumber.io/blog/bdd/example-mapping-introduction/) (2015). The four cards, the timebox, and reading the colours back are Wynne's.
+- **Example Mapping** — Matt Wynne, [Introducing Example Mapping](https://cucumber.io/blog/bdd/example-mapping-introduction/) (2015). The four cards, the timebox, the facilitator's one job, and reading the colours back are Wynne's.
 - **BRIEF** — Seb Rose, [Keep your scenarios BRIEF](https://cucumber.io/blog/bdd/keep-your-scenarios-brief/).
 - **Discovery and Formulation in depth** — Gáspár Nagy and Seb Rose, [The BDD Books](https://bddbooks.com/) (*Discovery*, *Formulation*; Japanese editions on Leanpub), and [Cucumber School](https://school.cucumber.io/). Paid. Most of what the sections above compress into a bullet is a chapter there, and the compression drops the worked examples that make it teachable.
 - **Gherkin** — the [Gherkin Reference](https://cucumber.io/docs/gherkin/reference/) is the syntax's definition; the section above is a digest of it and will go stale.
