@@ -12,6 +12,8 @@ rules:
         name: 同期で実例マッピングをするチームは、propose-ruleを使わずに済む
       - id: EX-05
         name: 合意されたルールは、そこからchange-ruleが扱う
+      - id: EX-06
+        name: ルールを決めるのが頼んだ本人1人で、ほかに合意が要る人がいなければ、提案にせずchange-ruleに回す
   - id: R-02
     name: 提案の一生の1歩が、1つのコミットになる
     examples:
