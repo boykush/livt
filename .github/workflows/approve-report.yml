@@ -50,7 +50,7 @@ jobs:
 
       - name: Generate the pr-approver App token
         id: approver
-        uses: boykush/workflows/.github/actions/github-app-token@53a2811bef16e4c4c2962ab9745a4f5c2550fc34
+        uses: boykush/workflows/.github/actions/github-app-token@195b3738ed8a709a277128e424f8cc3bfdf83cb2
         with:
           app: pr-approver
           permission-pull-requests: write
@@ -70,7 +70,7 @@ jobs:
       # workflow, so the board would go on showing the automation it had.
       - name: Generate the repo-writer App token
         id: writer
-        uses: boykush/workflows/.github/actions/github-app-token@53a2811bef16e4c4c2962ab9745a4f5c2550fc34
+        uses: boykush/workflows/.github/actions/github-app-token@195b3738ed8a709a277128e424f8cc3bfdf83cb2
         with:
           app: repo-writer
           permission-contents: write
