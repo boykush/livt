@@ -193,7 +193,7 @@ h4 { margin: 0 0 10px; font-size: 1.02rem; font-weight: 600; line-height: 1.45; 
 .practices { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .practices li { display: grid; grid-template-columns: 10px minmax(0, 15em) minmax(0, 16em) minmax(0, 1fr); align-items: center; gap: 4px 20px; padding-block: 16px; border-bottom: 1px solid var(--line); }
 .practices .name { font-weight: 600; color: var(--ink); text-decoration: none; }
-.practices .name:hover { text-decoration: underline; }
+.practices a.name:hover { text-decoration: underline; }
 .practices .role { color: var(--ink-2); }
 .practices .who { color: var(--ink-3); font-size: .88rem; }
 
