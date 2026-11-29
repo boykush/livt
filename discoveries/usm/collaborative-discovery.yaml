@@ -6,7 +6,7 @@ ubiquitous:
   - usm/discovery
   - bdd/discovery
   - record
-  - formulation
+  - bdd/formulation
   - ubiquitous-language
   - context
   - livt-repository
