@@ -1,6 +1,6 @@
 name: 律速する意思決定
 ubiquitous:
-  - discovery
+  - usm/discovery
   - bdd/discovery
   - example-mapping
   - story

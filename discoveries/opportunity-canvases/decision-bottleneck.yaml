@@ -15,6 +15,6 @@ canvas:
     - AIなしでMiro等で意思決定するより早く決められる
 
 ubiquitous:
-  - discovery
+  - usm/discovery
   - example-mapping
   - record

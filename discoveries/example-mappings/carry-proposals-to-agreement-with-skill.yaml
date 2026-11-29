@@ -54,5 +54,5 @@ rules:
 
 ubiquitous:
   - example-mapping
-  - discovery
+  - bdd/discovery
   - livt-repository

@@ -77,4 +77,4 @@ ubiquitous:
   - story
   - example-mapping
   - story-map
-  - discovery
+  - bdd/discovery

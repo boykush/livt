@@ -3,7 +3,7 @@ ubiquitous:
   - story-map
   - example-mapping
   - story
-  - discovery
+  - usm/discovery
   - bdd/discovery
   - record
   - formulation

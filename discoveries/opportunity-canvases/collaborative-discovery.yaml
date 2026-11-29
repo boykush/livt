@@ -36,7 +36,7 @@ canvas:
     - OSSとして個人の余暇で開発、外部コストは持たない
 
 ubiquitous:
-  - discovery
+  - usm/discovery
   - record
   - story-map
   - example-mapping
