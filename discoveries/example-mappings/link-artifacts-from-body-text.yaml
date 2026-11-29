@@ -19,7 +19,7 @@ rules:
       - id: EX-01
         name: "[オポチュニティ](/design/ubiquitous/opportunity.md) は、livt://ubiquitous/opportunity と同じ行へ辿れる"
       - id: EX-02
-        name: ポリシーの本文に書いた相対パス ../ubiquitous/opportunity.md も、同じ行へ辿れる
+        name: ストーリーの本文に書いた相対パス ../ubiquitous/opportunity.md も、同じ行へ辿れる
   - id: R-04
     name: 辿れない参照はリンクにせず、文字だけを残す
     examples:
