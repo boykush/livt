@@ -41,7 +41,7 @@ When there is no fresh session and the ask is "this rule changed / a new rule wa
    - **Added rule** — append it with the next rule ID, with the examples agreed alongside it.
    - **Changed rule** — a rule keeps its ID while it means the same thing said better; a rule that comes to mean something else is a different rule, so retire it and add the successor under a new ID, the way an example is replaced rather than rewritten. Only you can tell the two apart and the boundary is yours: livt reads neither wording nor intent, and asking it to would make every rewording read as a change of mind. Where the ID stays, update its `name` and bring its examples in line in the same commit (an example illustrating the old wording is now wrong). Retire the ones that no longer illustrate it and add the replacements as new examples, pointing each retired one at its replacement with `superseded_by:`; don't rewrite an example into a different one under the same ID. Tests that cite the rule go on citing it — a citation names the rule, not its wording — and for a rewording that is right: the livt URI is what binds a test to the rule, and a test's own name need not follow the rule's.
    - **Retired rule** — set `status: retired`, and mark every one of its examples `retired: true`: the status does not cascade, so an unflagged example under a retired rule still resolves as live. Nothing is deleted. Where another rule took over, add `superseded_by:`; where the business simply stopped asking, leave it off.
-   - New open questions raised by the change take the next question ID; a question this change settles is retired, with the settled meaning landing as a rule — not as an answer scribbled onto the Question. Point the retired question at that rule with `superseded_by:`: the rule is where its answer lives.
+   - A question the user raises with the change — something nobody deciding it could answer — takes the next question ID. None comes from your own reading: put a doubt of yours to the user, and it becomes a card only if they cannot answer it either. A question this change settles is retired, with the settled meaning landing as a rule — not as an answer scribbled onto the Question. Point the retired question at that rule with `superseded_by:`: the rule is where its answer lives.
 5. Re-read the diff: it must contain exactly the one change, nothing structural elsewhere.
 6. Commit it on its own (see Commit Contract).
 7. More than one rule changed? Repeat the flow — one commit each.
@@ -73,7 +73,7 @@ For you, that unit is one rule-level change:
 ## What NOT to Do
 
 - Don't restructure, rename, or re-file anything outside the agreed change — that is `formulate-example-mapping`'s, on its own diff.
-- Don't add rules or examples beyond what was agreed, and don't answer open Questions in passing.
+- Don't add rules or examples beyond what was agreed, and don't answer open Questions in passing. Don't mint a Question of your own either; the red cards are the people's who decide.
 - Don't touch a rule that is still `proposed`, and don't write one: a rule waiting for agreement is `propose-rule`'s.
 - Don't check the change against the implementation — discovery never reads code; the gap closes on the delivery side, after the change lands.
 - Don't fold two rule-level changes into one commit, even if they arrived together.
