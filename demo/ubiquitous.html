@@ -29,7 +29,7 @@
       <span class="w-2.5 h-2.5 rounded-sm bg-yellow-400"></span>ストーリー<span class="ml-auto text-xs text-gray-400">33</span>
     </a>
     <a href="ubiquitous.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-pink-50 text-pink-900 font-medium">
-      <span class="w-2.5 h-2.5 rounded-sm bg-pink-400"></span>ユビキタス言語<span class="ml-auto text-xs text-gray-400">3</span>
+      <span class="w-2.5 h-2.5 rounded-sm bg-pink-400"></span>ユビキタス言語<span class="ml-auto text-xs text-gray-400">4</span>
     </a>
     
     <a href="tasks.html" class="flex items-center gap-2.5 px-3 py-2 mt-3 rounded-lg text-gray-600 hover:bg-gray-50">
@@ -42,9 +42,9 @@
       <div class="flex items-baseline gap-2">
         <span class="text-xs font-medium text-gray-600">livt</span>
         
-        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.0.0-20261129102606-6fc063828d0a">v0.0.0-20261129102606-6fc063828d0a</span>
+        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.0.0-20261129151938-7ec591d469bf">v0.0.0-20261129151938-7ec591d469bf</span>
       </div>
-      <div class="text-[11px] text-gray-400 font-mono mt-0.5">6fc0638 · 2026-11-29 10:26</div>
+      <div class="text-[11px] text-gray-400 font-mono mt-0.5">7ec591d · 2026-11-29 15:20</div>
     </a>
   </div>
 </aside>
@@ -99,7 +99,7 @@
             
           </div>
         </td>
-        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>次に開発するストーリーとして選んだ候補に書くカード（<code>stories/{story-key}.md</code>）。書くとキーが決まり、続けて<a href="ubiquitous.html#bdd/discovery">発見</a>を行う。選ぶまでは、マップ上の名前だけの候補にしておく。<br>
+        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>次に開発するストーリーとして選んだ候補に書くカード。書いたら、続けて<a href="ubiquitous.html#bdd/discovery">発見</a>を行う。選ぶまでは、マップ上の名前だけの候補にしておく。<br>
 <a href="https://ronjeffries.com/xprog/articles/expcardconversationconfirmation/">3つのC</a>のカードにあたり、要求ではなく、これから行う会話の覚え書き。</p>
 </td>
       </tr>
@@ -114,8 +114,23 @@
             <span class="text-[11px] text-purple-700 bg-purple-50 border border-purple-200 rounded-full px-2 py-0.5">bdd</span>
           </div>
         </td>
-        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>ストーリー1つの望ましい振る舞いを探り、できるかぎり合意する会話。開発を始める前のできるだけ遅い時点、livt では<a href="ubiquitous.html#story-card">ストーリーカード</a>を書いた直後に行う。<br>
+        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>ストーリー1つの望ましい振る舞いを探り、できるかぎり合意する会話。扱うのはルール。オーナーはプロダクトオーナーで、ほかの職能は具体例や抜けを出して加わる。<a href="ubiquitous.html#story-card">ストーリーカード</a>を書いたら始め、疑問点にすべて答え、提案中のルールをすべて合意か却下で閉じたら終える。<br>
 具体例からルールを立て、その場の誰も答えられないものは疑問点に残す。手法は実例マッピング。BDD の Discovery にあたり、<a href="ubiquitous.html#usm/discovery">ディスカバリー</a>とは別のもの。</p>
+</td>
+      </tr>
+    
+      <tr id="bdd/formulation" data-filter-values="[&#34;bdd&#34;]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
+        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
+          <div class="flex flex-wrap items-baseline gap-2">定式化</div>
+        </td>
+        <td class="px-5 py-3">
+          <div class="flex flex-col items-start gap-1">
+            <span class="text-xs font-mono text-pink-600">formulation</span>
+            <span class="text-[11px] text-purple-700 bg-purple-50 border border-purple-200 rounded-full px-2 py-0.5">bdd</span>
+          </div>
+        </td>
+        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p><a href="ubiquitous.html#bdd/discovery">発見</a>で見つけた具体例を、誰が読んでも同じ振る舞いに読める文書にすること。扱うのは具体例。オーナーは開発者とテスターで、プロダクトオーナーとほかの職能はレビュワーに回る。提案中のステータスは使わない。開発のあいだ続き、ルールを足すときや、意味が変わるときは発見に戻す。<br>
+具体例には、ルールの振る舞いを示すのに要ることだけを残し、画面の文言は入れない。BDD の Formulation にあたる。livt では Gherkin を書かず、実例マッピングそのものを書き直す。</p>
 </td>
       </tr>
     
