@@ -1,8 +1,6 @@
 rules:
   - id: R-01
     name: 本文のリンク先にlivt URIを書くと、サイトではそのURIが着地するページへのリンクになる
-    policies:
-      - livt://policy/body-references-link-to-pages
     examples:
       - id: EX-01
         name: 用語の定義に [オポチュニティ](livt://ubiquitous/opportunity) と書くと、用語集のオポチュニティの行へ辿れる
@@ -17,8 +15,6 @@ rules:
         name: ルールを指す空のリンクには、そのルールの name が入る
   - id: R-03
     name: リンク先にlivtリポジトリ内のファイルパスを書いても、同じページへ辿れる
-    policies:
-      - livt://policy/body-references-link-to-pages
     examples:
       - id: EX-01
         name: "[オポチュニティ](/design/ubiquitous/opportunity.md) は、livt://ubiquitous/opportunity と同じ行へ辿れる"
