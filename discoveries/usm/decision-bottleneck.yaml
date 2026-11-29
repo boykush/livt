@@ -4,7 +4,7 @@ ubiquitous:
   - bdd/discovery
   - example-mapping
   - story
-  - formulation
+  - bdd/formulation
   - livt-repository
 activities:
   - key: prepare-the-session
