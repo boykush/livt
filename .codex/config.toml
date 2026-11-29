@@ -6,3 +6,6 @@ args = ["@playwright/mcp@0.0.70"]
 
 [mcp_servers.adr]
 url = "https://adr-mcp.boykush.com/mcp"
+
+[mcp_servers.catalog]
+url = "https://catalog-mcp.boykush.com/mcp"
