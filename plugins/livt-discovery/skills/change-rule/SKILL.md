@@ -23,7 +23,7 @@ When there is no fresh session and the ask is "this rule changed / a new rule wa
 ## Agreed Rules Only
 
 - **The agreement came first.** You are called once the business has decided: a rule was added, changed, or dropped, and what is left is to record it. A rule you write carries no `status` — one written without it is agreed.
-- **A rule still waiting for agreement is not yours.** Putting a rule forward, naming who has to agree to it, and accepting or turning down a proposal are `propose-rule`'s. Asked to change a rule whose `status` is `proposed`, hand it there.
+- **A rule still waiting for agreement is not yours.** Putting a rule forward, naming who has to agree to it, and accepting or turning down a proposal are `propose-rule`'s. Asked to change a rule whose `status` is `proposed`, hand it there. A rule the person asking decides alone is not waiting: it is agreed when they decide it, however it was found, and it is yours.
 
 ## Change Philosophy
 
