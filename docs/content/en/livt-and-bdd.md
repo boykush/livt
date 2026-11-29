@@ -8,7 +8,7 @@ title: livt and BDD - livt
 
 ### Formulation: the Example Mapping is the source
 
-In mainstream BDD, developers and testers write the rules and examples up as a feature file (Gherkin), and that file becomes the source of the specification. In livt, a YAML file in Example Mapping's own format is the source, and [formulation](https://boykush.github.io/livt/demo/ubiquitous.html#formulation) is rewriting that file. A feature file, where a team wants one, would be generated from it, which livt does not do yet.
+In mainstream BDD, developers and testers write the rules and examples up as a feature file (Gherkin), and that file becomes the source of the specification. In livt, a YAML file in Example Mapping's own format is the source, and [formulation](https://boykush.github.io/livt/demo/ubiquitous.html#bdd/formulation) is rewriting that file. A feature file, where a team wants one, would be generated from it, which livt does not do yet.
 
 Product managers and designers can go on answering its questions and changing its rules in the Example Mapping they already know, so there is little new to learn.
 
@@ -16,7 +16,7 @@ Product managers and designers can go on answering its questions and changing it
 
 ### Automation: coding agents take it on
 
-Coding agents can now take on automating what a team agreed. Following the test pyramid, one Example Mapping's rules and examples end up automated at different layers and in different languages. livt gives the agent a shape to follow and the tools to follow it, as a CLI and plugins. Tests cite rules and examples by their [livt URI](https://boykush.github.io/livt/demo/ubiquitous.html#livt-uri), and livt collects those citations into an automation report.
+Coding agents can now take on automating what a team agreed. Following the test pyramid, one Example Mapping's rules and examples end up automated at different layers and in different languages. livt gives the agent a shape to follow and the tools to follow it, as a CLI and plugins. Tests cite rules and examples by their livt URI, and livt collects those citations into an automation report.
 
 <!-- figure: One Example Mapping's rules and examples, cited by livt URI with `livt:automates` by a backend test (Go), a frontend test (TypeScript) and an end-to-end test; livt (`livt automations`) collects the citations and writes them out as the automation report. The tests are made up for the example. -->
 

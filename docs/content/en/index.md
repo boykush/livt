@@ -21,12 +21,12 @@ An excerpt of livt's own example mapping, translated from Japanese. The test bel
 
 The ideas behind livt come from BDD, as Gáspár Nagy and Seb Rose set it out in [The BDD Books](https://bddbooks.com/), and from Jeff Patton's User Story Mapping. [livt and BDD](livt-and-bdd.html) covers how livt relates to BDD.
 
-<!-- The glossary owns what each practice is, so this gives only its part in the flow and where it comes from, linking the name to the glossary. -->
+<!-- Each practice's source owns what it is, so this gives only its part in the flow and where it comes from. -->
 
-- [Opportunity Canvas](https://boykush.github.io/livt/demo/ubiquitous.html#opportunity-canvas) — why to build. Jeff Patton, [Opportunity Canvas](https://jpattonassociates.com/opportunity-canvas/)
-- [User Story Mapping](https://boykush.github.io/livt/demo/ubiquitous.html#story-map) — what to build. Jeff Patton, User Story Mapping
-- [Example Mapping](https://boykush.github.io/livt/demo/ubiquitous.html#example-mapping) — how it should behave. Matt Wynne, [Introducing Example Mapping](https://cucumber.io/blog/bdd/example-mapping-introduction/) (2015)
-- [Ubiquitous Language](https://boykush.github.io/livt/demo/ubiquitous.html#ubiquitous-language) — which words to use. Eric Evans, Domain-Driven Design
+- Opportunity Canvas — why to build. Jeff Patton, [Opportunity Canvas](https://jpattonassociates.com/opportunity-canvas/)
+- User Story Mapping — what to build. Jeff Patton, User Story Mapping
+- Example Mapping — how it should behave. Matt Wynne, [Introducing Example Mapping](https://cucumber.io/blog/bdd/example-mapping-introduction/) (2015)
+- Ubiquitous Language — which words to use. Eric Evans, Domain-Driven Design
 
 ## Why livt
 
