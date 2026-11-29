@@ -8,7 +8,7 @@ title: livt と BDD - livt
 
 ### 定式化：実例マッピングを正にする
 
-主流の BDD では、開発者とテスターがルールと具体例を feature file（Gherkin）に書き起こし、それが仕様の正になります。livt では実例マッピング形式の YAML ファイルが正で、[定式化](https://boykush.github.io/livt/demo/ubiquitous.html#formulation)はそのファイルを書き換えることです。feature file は要るならそこから生成するもので、今の livt はまだ生成しません。
+主流の BDD では、開発者とテスターがルールと具体例を feature file（Gherkin）に書き起こし、それが仕様の正になります。livt では実例マッピング形式の YAML ファイルが正で、[定式化](https://boykush.github.io/livt/demo/ubiquitous.html#bdd/formulation)はそのファイルを書き換えることです。feature file は要るならそこから生成するもので、今の livt はまだ生成しません。
 
 PdM やデザイナーも、その後の疑問点の解消やルールの変更に実例マッピングとして加われるので、学習コストが下がります。
 
@@ -16,7 +16,7 @@ PdM やデザイナーも、その後の疑問点の解消やルールの変更�
 
 ### 自動化：AI エージェントに任せる
 
-AI エージェントの進化で、合意したルールの自動化はエージェントに任せられるようになりました。テストピラミッドに沿うと、1つの実例マッピングのルールや具体例が、別々のレイヤや言語のテストで自動化されます。livt はそのための型とツールを CLI と AI プラグインとして渡します。テストはルールや具体例を [livt URI](https://boykush.github.io/livt/demo/ubiquitous.html#livt-uri) で引用し、livt がその引用を集めて自動化レポートに出力します。
+AI エージェントの進化で、合意したルールの自動化はエージェントに任せられるようになりました。テストピラミッドに沿うと、1つの実例マッピングのルールや具体例が、別々のレイヤや言語のテストで自動化されます。livt はそのための型とツールを CLI と AI プラグインとして渡します。テストはルールや具体例を livt URI で引用し、livt がその引用を集めて自動化レポートに出力します。
 
 <!-- figure: 1つの実例マッピングのルールと具体例を、バックエンド（Go）・フロントエンド（TypeScript）・E2E のテストが livt URI を `livt:automates` で引用し、livt（`livt automations`）がその引用を集めて自動化レポートに出力する。テストはこの例のための架空のもの。 -->
 

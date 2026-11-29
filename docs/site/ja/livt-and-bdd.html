@@ -38,7 +38,7 @@
         <article class="phase">
           <div class="phase-text">
             <h3>定式化：実例マッピングを正にする</h3>
-            <p>主流の BDD では、開発者とテスターがルールと具体例を feature file（Gherkin）に書き起こし、それが仕様の正になります。livt では実例マッピング形式の YAML ファイルが正で、<a href="https://boykush.github.io/livt/demo/ubiquitous.html#formulation">定式化</a>はそのファイルを書き換えることです。feature file は要るならそこから生成するもので、今の livt はまだ生成しません。</p>
+            <p>主流の BDD では、開発者とテスターがルールと具体例を feature file（Gherkin）に書き起こし、それが仕様の正になります。livt では実例マッピング形式の YAML ファイルが正で、<a href="https://boykush.github.io/livt/demo/ubiquitous.html#bdd/formulation">定式化</a>はそのファイルを書き換えることです。feature file は要るならそこから生成するもので、今の livt はまだ生成しません。</p>
             <p>PdM やデザイナーも、その後の疑問点の解消やルールの変更に実例マッピングとして加われるので、学習コストが下がります。</p>
           </div>
           <figure class="fig flow">
@@ -49,7 +49,7 @@
         <article class="phase">
           <div class="phase-text">
             <h3>自動化：AI エージェントに任せる</h3>
-            <p>AI エージェントの進化で、合意したルールの自動化はエージェントに任せられるようになりました。テストピラミッドに沿うと、1つの実例マッピングのルールや具体例が、別々のレイヤや言語のテストで自動化されます。livt はそのための型とツールを CLI と AI プラグインとして渡します。テストはルールや具体例を <a href="https://boykush.github.io/livt/demo/ubiquitous.html#livt-uri">livt URI</a> で引用し、livt がその引用を集めて自動化レポートに出力します。</p>
+            <p>AI エージェントの進化で、合意したルールの自動化はエージェントに任せられるようになりました。テストピラミッドに沿うと、1つの実例マッピングのルールや具体例が、別々のレイヤや言語のテストで自動化されます。livt はそのための型とツールを CLI と AI プラグインとして渡します。テストはルールや具体例を livt URI で引用し、livt がその引用を集めて自動化レポートに出力します。</p>
           </div>
           <figure class="fig fan">
             <div class="fan-end"><span class="node map">実例マッピング</span><span class="fan-ids">R-01 · R-02 · EX-02</span></div>
