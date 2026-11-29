@@ -1,6 +1,6 @@
 name: ディスカバリーと開発のギャップ
 ubiquitous:
-  - discovery
+  - usm/discovery
   - example-mapping
   - story
   - livt-uri

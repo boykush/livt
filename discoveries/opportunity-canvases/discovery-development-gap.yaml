@@ -44,7 +44,7 @@ canvas:
     - OSSとして個人の余暇で開発、外部コストは持たない
 
 ubiquitous:
-  - discovery
+  - usm/discovery
   - example-mapping
   - livt-uri
   - livt-repository

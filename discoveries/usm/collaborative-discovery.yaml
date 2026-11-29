@@ -3,7 +3,7 @@ ubiquitous:
   - story-map
   - example-mapping
   - story
-  - discovery
+  - usm/discovery
   - bdd/discovery
   - record
   - formulation
@@ -36,9 +36,9 @@ activities:
           - name: USMエキスパートに相談して構造を整えるコミットを重ねる
             key: refine-story-map-with-usm-expert
       - key: prepare-stories-for-detailed-discovery
-        name: 詳細ディスカバリーに向けてストーリーを準備する
+        name: 発見に向けてストーリーを準備する
         stories:
-          - name: 詳細ディスカバリー用にストーリー候補のカードを書く
+          - name: 発見に進めるストーリー候補にカードを書く
             key: commit-story-candidates-for-detailed-discovery
   - key: discovery
     name: 発見
