@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ユビキタス言語 - livt</title>
+<script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+<div class="flex min-h-screen">
+
+<aside class="w-60 shrink-0 bg-white border-r border-gray-200 flex flex-col sticky top-0 h-screen">
+  <div class="px-5 py-4 border-b border-gray-100">
+    <a href="index.html" class="text-xl font-bold text-gray-900 tracking-tight">livt</a>
+    
+    <p class="text-[11px] text-gray-400 mt-0.5 leading-snug">Your team's product decisions,<br>living in text — context for AI.</p>
+  </div>
+  <nav class="flex-1 px-3 py-4 space-y-1 text-sm">
+    <a href="index.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
+      <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>実例マッピング<span class="ml-auto text-xs text-gray-400">25</span>
+    </a>
+    <a href="opportunities.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
+      <span class="w-2.5 h-2.5 rounded-sm bg-orange-400"></span>オポチュニティ<span class="ml-auto text-xs text-gray-400">3</span>
+    </a>
+    <a href="story-maps.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
+      <span class="w-2.5 h-2.5 rounded-sm bg-purple-400"></span>ユーザーストーリーマップ<span class="ml-auto text-xs text-gray-400">3</span>
+    </a>
+    <a href="stories.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
+      <span class="w-2.5 h-2.5 rounded-sm bg-yellow-400"></span>ストーリー<span class="ml-auto text-xs text-gray-400">33</span>
+    </a>
+    <a href="ubiquitous.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-pink-50 text-pink-900 font-medium">
+      <span class="w-2.5 h-2.5 rounded-sm bg-pink-400"></span>ユビキタス言語<span class="ml-auto text-xs text-gray-400">4</span>
+    </a>
+    
+    <a href="tasks.html" class="flex items-center gap-2.5 px-3 py-2 mt-3 rounded-lg text-gray-600 hover:bg-gray-50">
+      <span class="w-2.5 h-2.5 rounded-sm border border-gray-300"></span>タスク<span class="ml-auto text-xs text-gray-400">86</span>
+    </a>
+  </nav>
+  
+  <div class="px-3 py-3 border-t border-gray-100">
+    <a href="build.html" class="block rounded-lg px-2 py-1.5 hover:bg-gray-50">
+      <div class="flex items-baseline gap-2">
+        <span class="text-xs font-medium text-gray-600">livt</span>
+        
+        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.24.3-0.20261204230401-271538b91882">v0.24.3-0.20261204230401-271538b91882</span>
+      </div>
+      <div class="text-[11px] text-gray-400 font-mono mt-0.5">271538b · 2026-12-04 23:04</div>
+    </a>
+  </div>
+</aside>
+
+<div class="flex-1 min-w-0">
+  <header class="bg-white border-b border-gray-200 px-8 py-4">
+    <h2 class="text-lg font-semibold text-gray-800">ユビキタス言語</h2>
+  </header>
+  <main class="px-8 py-8">
+  
+  
+
+
+<style>
+  .filter-chip { cursor: pointer; }
+  [data-filter-bar] .filter-chip[aria-pressed="true"] { background-color: #db2777; border-color: #db2777; color: #fff; }
+</style>
+<div class="mb-6 flex items-center gap-2 flex-wrap" data-filter-bar data-filter-param="context">
+  <span class="text-xs font-semibold uppercase tracking-wide text-gray-400 mr-1">文脈</span>
+  <button type="button" data-filter-value="" aria-pressed="true"
+    class="filter-chip text-xs text-pink-700 bg-pink-50 border border-pink-200 hover:bg-pink-100 rounded-full px-3 py-1 transition">すべて</button>
+  
+  <button type="button" data-filter-value="bdd" aria-pressed="false"
+    class="filter-chip text-xs text-pink-700 bg-pink-50 border border-pink-200 hover:bg-pink-100 rounded-full px-3 py-1 transition">bdd</button>
+  
+  <button type="button" data-filter-value="usm" aria-pressed="false"
+    class="filter-chip text-xs text-pink-700 bg-pink-50 border border-pink-200 hover:bg-pink-100 rounded-full px-3 py-1 transition">usm</button>
+  
+</div>
+
+
+  
+  
+  <div class="overflow-x-auto bg-white rounded-lg border border-gray-200">
+  <table class="w-full text-left border-collapse">
+    <thead>
+      <tr class="border-b border-gray-200 bg-gray-50 text-xs font-semibold uppercase tracking-wide text-gray-500">
+        <th class="px-5 py-3 w-1/5">用語</th>
+        <th class="px-5 py-3 w-1/5">キー</th>
+        <th class="px-5 py-3">定義</th>
+      </tr>
+    </thead>
+    <tbody>
+    
+      <tr id="story-card" data-filter-values="[]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
+        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
+          <div class="flex flex-wrap items-baseline gap-2">ストーリーカード</div>
+        </td>
+        <td class="px-5 py-3">
+          <div class="flex flex-col items-start gap-1">
+            <span class="text-xs font-mono text-pink-600">story-card</span>
+            
+          </div>
+        </td>
+        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>次に開発するストーリーとして選んだ候補に書くカード。書いたら、続けて<a href="ubiquitous.html#bdd/discovery">発見</a>を行う。選ぶまでは、マップ上の名前だけの候補にしておく。<br>
+<a href="https://ronjeffries.com/xprog/articles/expcardconversationconfirmation/">3つのC</a>のカードにあたり、要求ではなく、これから行う会話の覚え書き。</p>
+</td>
+      </tr>
+    
+      <tr id="bdd/discovery" data-filter-values="[&#34;bdd&#34;]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
+        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
+          <div class="flex flex-wrap items-baseline gap-2">発見</div>
+        </td>
+        <td class="px-5 py-3">
+          <div class="flex flex-col items-start gap-1">
+            <span class="text-xs font-mono text-pink-600">discovery</span>
+            <span class="text-[11px] text-purple-700 bg-purple-50 border border-purple-200 rounded-full px-2 py-0.5">bdd</span>
+          </div>
+        </td>
+        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>ストーリー1つの望ましい振る舞いを探り、できるかぎり合意する会話。扱うのはルール。オーナーはプロダクトオーナーで、ほかの職能は具体例や抜けを出して加わる。<a href="ubiquitous.html#story-card">ストーリーカード</a>を書いたら始め、疑問点にすべて答え、提案中のルールをすべて合意か却下で閉じたら終える。<br>
+具体例からルールを立て、その場の誰も答えられないものは疑問点に残す。手法は実例マッピング。BDD の Discovery にあたり、<a href="ubiquitous.html#usm/discovery">ディスカバリー</a>とは別のもの。</p>
+</td>
+      </tr>
+    
+      <tr id="bdd/formulation" data-filter-values="[&#34;bdd&#34;]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
+        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
+          <div class="flex flex-wrap items-baseline gap-2">定式化</div>
+        </td>
+        <td class="px-5 py-3">
+          <div class="flex flex-col items-start gap-1">
+            <span class="text-xs font-mono text-pink-600">formulation</span>
+            <span class="text-[11px] text-purple-700 bg-purple-50 border border-purple-200 rounded-full px-2 py-0.5">bdd</span>
+          </div>
+        </td>
+        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p><a href="ubiquitous.html#bdd/discovery">発見</a>で見つけた具体例を、誰が読んでも同じ振る舞いに読める文書にすること。扱うのは具体例。オーナーは開発者とテスターで、プロダクトオーナーとほかの職能はレビュワーに回る。提案中のステータスは使わない。開発のあいだ続き、ルールを足すときや、意味が変わるときは発見に戻す。<br>
+具体例には、ルールの振る舞いを示すのに要ることだけを残し、画面の文言は入れない。BDD の Formulation にあたる。livt では Gherkin を書かず、実例マッピングそのものを書き直す。</p>
+</td>
+      </tr>
+    
+      <tr id="usm/discovery" data-filter-values="[&#34;usm&#34;]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
+        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
+          <div class="flex flex-wrap items-baseline gap-2">ディスカバリー</div>
+        </td>
+        <td class="px-5 py-3">
+          <div class="flex flex-col items-start gap-1">
+            <span class="text-xs font-mono text-pink-600">discovery</span>
+            <span class="text-[11px] text-purple-700 bg-purple-50 border border-purple-200 rounded-full px-2 py-0.5">usm</span>
+          </div>
+        </td>
+        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>何を作るべきかについて、チームが共通理解を築く活動。ソフトウェアを作ることではない。<br>
+オポチュニティキャンバスとユーザーストーリーマップに残し、リリーススライスを切るところまでを指す。実例マッピングは含まない。</p>
+</td>
+      </tr>
+    
+    </tbody>
+  </table>
+  </div>
+  
+  </main>
+</div>
+</div>
+
+
+<script>
+(function () {
+  var bar = document.querySelector('[data-filter-bar]');
+  if (!bar) return;
+  var cards = document.querySelectorAll('[data-filter-values]');
+  var chips = bar.querySelectorAll('[data-filter-value]');
+  var PARAM = bar.getAttribute('data-filter-param') || 'filter';
+
+  function valuesOf(card) {
+    try { return JSON.parse(card.getAttribute('data-filter-values') || '[]'); }
+    catch (e) { return []; }
+  }
+
+  function apply(selected) {
+    cards.forEach(function (card) {
+      var show = !selected || valuesOf(card).indexOf(selected) !== -1;
+      card.style.display = show ? '' : 'none';
+    });
+    chips.forEach(function (chip) {
+      var on = (chip.getAttribute('data-filter-value') || '') === selected;
+      chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    
+    
+    
+    
+    
+    document.querySelectorAll('[data-filter-scope]').forEach(function (scope) {
+      var scoped = scope.querySelectorAll('[data-filter-values]');
+      var shown = 0;
+      scoped.forEach(function (card) { if (card.style.display !== 'none') shown++; });
+      var count = scope.querySelector('[data-filter-count]');
+      if (count) count.textContent = shown;
+      var empty = scope.querySelector('[data-filter-empty]');
+      if (empty) empty.style.display = (shown === 0 && scoped.length > 0) ? '' : 'none';
+    });
+  }
+
+  function fromURL() {
+    return new URLSearchParams(location.search).get(PARAM) || '';
+  }
+
+  function toURL(selected) {
+    var params = new URLSearchParams(location.search);
+    if (selected) params.set(PARAM, selected);
+    else params.delete(PARAM);
+    var qs = params.toString();
+    history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var value = chip.getAttribute('data-filter-value') || '';
+      apply(value);
+      toURL(value);
+    });
+  });
+
+  apply(fromURL());
+})();
+</script>
+
+</body>
+</html>
