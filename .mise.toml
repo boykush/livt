@@ -6,7 +6,7 @@ go = "1.27.5"
 node = "26.15.0"
 hk = "latest"
 pkl = "latest"
-golangci-lint = "2.15.0"
+golangci-lint = "2.16.0"
 goreleaser = "2.20.5"
 
 # Check commands shared by CI (.github/workflows/ci.yml) and the hk pre-commit
