@@ -8,7 +8,7 @@ targets:
 dependencies:
   apm:
     - boykush/adr/plugins/adr-remote-mcp#0ace14215204963afc46838a03502819e705c4c4 # adr-remote-mcp--v0.1.0
-    - boykush/backstage-app/agent-plugins/catalog-remote-mcp#c48cf80dbdf9fba7df82089c076a826bcb344815 # catalog-remote-mcp--v0.2.0
+    - boykush/backstage-app/agent-plugins/catalog-remote-mcp#1adbb05ff4a4eb493c89ba473bf2399f16bd3673 # catalog-remote-mcp--v0.3.0
     - ./plugins/livt-discovery/skills/preview-changes
   mcp:
     - name: playwright
