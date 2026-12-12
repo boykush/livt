@@ -2,7 +2,7 @@
 experimental = true
 
 [tools]
-go = "1.27.4"
+go = "1.27.5"
 node = "26.14.0"
 hk = "latest"
 pkl = "latest"
