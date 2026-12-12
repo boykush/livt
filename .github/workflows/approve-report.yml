@@ -1,7 +1,7 @@
 name: approve-report
 
 # The one approval the default branch's ruleset asks for, given to a collected
-# report as the pr-approver App: repo-writer opened the pull request and cannot
+# report as the boykush-pr-approver App: boykush-repo-writer opened the pull request and cannot
 # approve its own, and ai-review reads only the owner's. Called from automations
 # rather than woken by the pull request, so the copy of this file that decides
 # what gets approved is always main's, never one a branch has rewritten.
@@ -28,7 +28,7 @@ jobs:
       id-token: write # assume the signing roles, see the token steps
     steps:
       # Checked here rather than taken on the caller's word: the approval goes
-      # only to a pull request repo-writer opened from this repository, still at
+      # only to a pull request boykush-repo-writer opened from this repository, still at
       # the commit collect pushed, and changing nothing but reports.
       - name: Check it is a report's pull request
         env:
@@ -48,11 +48,11 @@ jobs:
             --jq '.[].filename | select(startswith("automations/") | not)')
           [ -z "$outside" ] || fail "it also changes $(tr '\n' ' ' <<<"$outside")"
 
-      - name: Generate the pr-approver App token
+      - name: Generate the boykush-pr-approver App token
         id: approver
-        uses: boykush/workflows/.github/actions/github-app-token@deacd0b7e59cf43c0c90e2909f1422cf4d81db38 # v1.0.0
+        uses: boykush/workflows/.github/actions/github-app-token@0e5aa6398d01faefeca7a74736c4facc68bf90c2 # v1.3.0
         with:
-          app: pr-approver
+          app: boykush-pr-approver
           permission-pull-requests: write
 
       # Pinned to the commit checked above, so the approval cannot land on
@@ -68,11 +68,11 @@ jobs:
 
       # Not GITHUB_TOKEN: a merge it enabled lands on main without starting a
       # workflow, so the board would go on showing the automation it had.
-      - name: Generate the repo-writer App token
+      - name: Generate the boykush-repo-writer App token
         id: writer
-        uses: boykush/workflows/.github/actions/github-app-token@deacd0b7e59cf43c0c90e2909f1422cf4d81db38 # v1.0.0
+        uses: boykush/workflows/.github/actions/github-app-token@0e5aa6398d01faefeca7a74736c4facc68bf90c2 # v1.3.0
         with:
-          app: repo-writer
+          app: boykush-repo-writer
           permission-contents: write
           permission-pull-requests: write
 

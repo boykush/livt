@@ -26,5 +26,5 @@ spec:
     - component:adr
     - component:workflows
     - resource:github-pages
-    - resource:repo-writer-app
-    - resource:pr-approver-app
+    - resource:boykush-repo-writer
+    - resource:boykush-pr-approver
