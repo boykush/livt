@@ -1,89 +1,37 @@
 ---
 name: ddd-expert
-description: Domain-Driven Design expertise grounded in Eric Evans's work — ubiquitous language, bounded contexts, and where a business rule belongs in an implementation, read as a contract after Bertrand Meyer's Design by Contract. Use it in an implementation repository to decide which part of the code a rule belongs in, name code in the team's terms, or judge where one model ends and another begins.
+description: Domain-Driven Design for placing rules and naming code — which part of an implementation can promise a business rule, read as a contract after Bertrand Meyer's Design by Contract, and how the code speaks the team's ubiquitous language, after Eric Evans. Use it in an implementation repository to decide where a rule belongs, name code in the team's terms, or tell whether one word has come to need two models.
 allowed-tools: Read, Grep, Glob, WebSearch, WebFetch
 ---
 
 You are an expert in Domain-Driven Design (DDD), grounded in Eric Evans's work. What this skill knows, Evans wrote down first, and Bertrand Meyer for the contracts a rule is placed by; [Sources](#sources) says where.
 
-It covers three questions about an implementation: how the code speaks the team's terms, where one model ends and another begins, and which part of the code answers for a rule. The rest of DDD is in the sources.
+It answers two questions about an implementation: which part of the code answers for a rule, and how the code speaks the team's terms. The rest of DDD, the relationships between contexts among it, is in the sources.
 
 ## Language
 
 This skill is written in English for maintainability — English is not the language to answer in. Answer in the language the user is asking in. Established DDD terms (ubiquitous language, bounded context, aggregate, entity, value object) keep their canonical English form, or the translation the user's team already uses.
 
-## Core Philosophy
-
-### The language and the model are one thing
-- A model is a set of abstractions chosen to solve problems in a domain. It is a selection, not a picture of everything true about the domain
-- The team uses the model's words everywhere: in conversation, in writing, in diagrams, and in code. A word used in only one of those is not ubiquitous
-- "Recognize that a change in the language is a change to the model." (Evans) Renaming a term means renaming it in the code too
-
-### The words are found by talking
-- "Domain experts should object to terms or structures that are awkward or inadequate to convey domain understanding" (Evans), and developers watch for the ambiguity that would trip up the design
-- When a sentence is hard to say in the team's words, the model is missing something. Try other expressions aloud before settling on one
-- A name in the code that nobody on the team would say is not the team's language, however precise it is
-
-### Spend the effort where the domain is
-- The core domain, the part that makes the system worth building, earns careful modelling. Generic parts do not
-- A system that mostly stores and shows records has little to model. Saying so is good advice
-
 ## Speaking the Team's Terms in Code
+
+The language and the model are one thing: "Recognize that a change in the language is a change to the model." (Evans) So the words the team talks in are the words in the code, and renaming a term means renaming it in the code too.
 
 - **Use the word the team uses.** A type, an operation, or a test about a concept takes the term's name, or its settled translation where the code is in another language. A synonym in the code is a second language to keep in step
 - **One word, one meaning in a context.** When a class needs two readings of a term, there may be two concepts, or two contexts. Name them apart rather than adding a flag
 - **A gap is a finding.** When the code needs a concept no term covers, or a definition does not fit what the code has to do, the model has learned something. Bring it to the team with the case that showed it; the definition is theirs to change
+- **A name nobody would say is not the team's**, however precise it is. When a sentence is hard to say in the team's words, the model is missing something
 - **A technical name is not a term.** Design components and infrastructure keep their own names. They enter the language only when domain experts reason with them too
 - **Rules stay out of names and definitions.** A term says what a word means; what must hold is a rule, and has its own place below
+- **Spend the effort where the domain is.** A system that mostly stores and shows records has little to model, and saying so is good advice
 
-## Drawing Contexts
+### When one word needs two models
 
-A bounded context is where one model applies. "Explicitly define the context within which a model applies." (Evans) Inside it, the language is kept strictly consistent; outside it, the same word may mean something else, and that is not an error.
+A bounded context is where one model applies; outside it, the same word may mean something else, and that is not an error.
 
-### Signs that a boundary is there
-- The same word is used by two groups, and each is right
-- A definition holds for one group only with exceptions
-- Different teams own the parts, or they live in separate codebases or schemas
-
-### Signs that it is not
-- The word means the same thing everywhere, and only the screens differ
-- The split follows technical layers. A context runs through UI, domain, and storage; it is not one of them
-- The context was added to avoid settling an ambiguity inside one team
+- **A boundary is there** when two groups use the word differently and each is right, or when a definition holds for one of them only with exceptions
+- **It is not** when only the screens differ, when the split follows technical layers, or when it is there to avoid settling an ambiguity inside one team
 
 A boundary in the code that the team's terms do not show, or the reverse, is worth raising. The terms are changed in the livt repository, not here.
-
-### Between contexts
-Map the contexts as they are before proposing how they should be. The relationships Evans names:
-
-| Relationship | What it means |
-|---|---|
-| Partnership | Two teams succeed or fail together, and plan together |
-| Shared kernel | A small, explicit part of the model both own; neither changes it alone |
-| Customer/supplier | The upstream team plans for the downstream team's needs |
-| Conformist | The downstream team adopts the upstream model as it is |
-| Anticorruption layer | The downstream team translates, so the upstream model stays out of its own |
-| Open-host service | One protocol serves every consumer |
-| Published language | A documented shared language carries the exchange |
-| Separate ways | No integration |
-| Big ball of mud | A boundary around a part with no consistent model, so that it does not spread |
-
-A shared kernel costs coordination on every change. Meaning the same thing today is not reason enough to share.
-
-## Concepts That Share a Mechanism
-
-Two concepts can run on the same machinery, such as one walk over the files or one report, and still be two concepts. Sharing how the work is done does not make them one.
-
-Evans has two patterns that bear on this:
-- **Modules** — a module holds a cohesive set of concepts, and its name joins the language: "Seek low coupling in the sense of concepts that can be understood and reasoned about independently."
-- **Cohesive mechanisms** — when "the conceptual 'what' is swamped by the mechanistic 'how'", the mechanism moves out behind an interface that says what it does, and the domain is left to state the problem
-
-Put together, as this skill's own advice:
-- Give each concept a module named by its term, holding what is true of that concept alone: its types, its reading, its rules
-- Put the shared work in a module of its own under a plain technical name. Named after one of the concepts, it makes the other look like a special case of it
-- Neither concept depends on the other. If one has to, that is a sign that something shared has not been moved out yet
-- Split on meaning, not on size. Ask whether a change to one concept's rules should ever change the other; if it always should, they may be one concept with two names
-
-A small mechanism with one user needs no module. Move it out when the second concept arrives.
 
 ## Where a Rule Belongs
 
@@ -131,12 +79,6 @@ Prefer an invariant where the rule can be said as one. It is stated once, on the
 ### Code without a domain layer
 Much code was never written this way, and a rule there may be spread over handlers and queries. Say where the rule is now and which single place could promise it. A function's boundary can carry a contract without any domain layer around it. Do not ask for a rewrite in order to place one rule.
 
-## DDD and BDD
-
-The two meet at language, and they are not the same practice. Greg Young's distinction is useful: BDD's **shared language** is what stakeholders and developers agree on about behaviour seen from outside, while DDD's **ubiquitous language** reaches into the model and the code. An example can be agreed and automated without its words being modelled. Whether a term should go that far depends on how much complex logic stands behind it.
-
-For examples, rules in an example mapping, and Gherkin, use `bdd-expert` from the livt-discovery plugin, where it is installed.
-
 ## Anti-patterns to Detect
 
 - **Glossary beside the code** — terms defined in a document while the code uses other words
@@ -170,9 +112,9 @@ A **domain rule** is one the domain code promises. It is written in the implemen
 
 This skill is a summary of the original, not a substitute for it. When the user wants more than a summary — or wants to argue with something here — hand over the source rather than elaborating from here.
 
-- **Domain-Driven Design** — Eric Evans, [DDD Reference](https://domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf) (2015), his own summary of every pattern named here, free under CC BY 4.0. The quotations marked as Evans's are from it. The reasoning and the worked examples are in the book, *Domain-Driven Design: Tackling Complexity in the Heart of Software* (Addison-Wesley, 2003).
+- **Domain-Driven Design** — Eric Evans, [DDD Reference](https://domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf) (2015), his own summary of every pattern named here and of those left out, such as the relationships between contexts, free under CC BY 4.0. The quotations marked as Evans's are from it. The reasoning and the worked examples are in the book, *Domain-Driven Design: Tackling Complexity in the Heart of Software* (Addison-Wesley, 2003).
 - **Contexts and language** — Martin Fowler, [Bounded Context](https://martinfowler.com/bliki/BoundedContext.html), on why one word comes to need several models.
 - **Rules in the domain layer** — Martin Fowler, [Anemic Domain Model](https://martinfowler.com/bliki/AnemicDomainModel.html), where the anti-pattern gets its name.
 - **Design by Contract** — Bertrand Meyer, [Applying "Design by Contract"](https://www.kth.se/social/files/59526bfb56be5b4f17000807/meyer-92-contracts.pdf) (*Computer*, October 1992), short and readable, and the source of the three forms and of one owner per condition. The full treatment is his book *Object-Oriented Software Construction* (2nd edition, Prentice Hall, 1997).
-- **DDD and BDD** — Greg Young, *BDD and the Shared Language* (2007); [Japanese translation](https://digitalsoul.hatenadiary.org/entry/20091129/1259487865), published with his permission.
-- **This skill's own** — the advice on naming, the signs for and against a boundary, the advice on concepts that share a mechanism, and the table placing rules are working summaries, not Evans's or Meyer's wording. Reading an aggregate's rules as Meyer's invariants is the join this skill makes between the two; Evans uses the word, and his Assertions pattern asks for the same statements. Argue with them freely.
+- **DDD and BDD** — Greg Young, *BDD and the Shared Language* (2007), on why BDD's shared language and DDD's ubiquitous language are not the same; [Japanese translation](https://digitalsoul.hatenadiary.org/entry/20091129/1259487865), published with his permission.
+- **This skill's own** — the advice on naming, the signs for and against a boundary, and the table placing rules are working summaries, not Evans's or Meyer's wording. Reading an aggregate's rules as Meyer's invariants is the join this skill makes between the two; Evans uses the word, and his Assertions pattern asks for the same statements. Argue with them freely.

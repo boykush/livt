@@ -17,7 +17,7 @@ The terms are defined in the livt repository, and nothing here writes them.
 
 ## Skills
 
-- **`/ddd-expert`** — consult on naming code in the team's terms, on where one model ends and another begins, and on which part of the code can promise a rule. `mark-domain-rules` consults it, and it can be asked directly.
+- **`/ddd-expert`** — consult on which part of the code can promise a rule, on naming code in the team's terms, and on whether one word has come to need two models. `mark-domain-rules` consults it, and it can be asked directly.
 - **`/mark-domain-rules`** — mark, in an implementation repository, the rules the domain code promises: the name once, on the code that keeps the rule, with the term it is about, and the key alone wherever else it is held. Needs a livt that collects the mark.
 
 ## Install
