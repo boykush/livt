@@ -33,8 +33,8 @@ func TestDesignRulesPageListsThemByInterface(t *testing.T) {
 		"色の見分けがつかなくても読めるようにする",
 		"livt://design-rule/gui/no-color-alone",
 		// The list narrows by interface with the filter the other lists use.
-		// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-10
-		// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-10/example/EX-01
+		// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-09
+		// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-09/example/EX-01
 		`data-filter-param="interface"`,
 		`data-filter-value="gui"`,
 		`data-filter-value="mcp"`,
@@ -49,9 +49,7 @@ func TestDesignRulesPageListsThemByInterface(t *testing.T) {
 	if gui, mcp := strings.Index(html, `id="gui/no-color-alone"`), strings.Index(html, `id="mcp/reading`); gui > mcp {
 		t.Error("gui's rule comes after mcp's, want interface order")
 	}
-	// The interface is said in words on each rule, not by colour alone.
-	// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-09
-	// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-09/example/EX-01
+	// The interface is said in words on each rule.
 	if !strings.Contains(html, `design-rule-interface text-[11px] text-teal-700 bg-teal-50 border border-teal-200 rounded-full px-2 py-0.5">gui</span>`) {
 		t.Error("a rule does not say its interface in words")
 	}

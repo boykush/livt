@@ -82,11 +82,6 @@ rules:
       - id: EX-03
         name: 引用のないデザインルールは、未自動化として数えない（画面ごとに確かめる決まりは、置いたストーリーのルールが引用を持つ）
   - id: R-09
-    design_rule: gui/no-color-alone
-    examples:
-      - id: EX-01
-        name: デザインルールの一覧は、ルールごとのインターフェースを、色に加えて文字で示す
-  - id: R-10
     design_rule: gui/filter-keeps-its-state-in-the-url
     examples:
       - id: EX-01
