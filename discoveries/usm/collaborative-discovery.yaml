@@ -1,13 +1,10 @@
 name: 協働ディスカバリー
 ubiquitous:
-  - story-map
   - example-mapping
-  - story
   - usm/discovery
   - bdd/discovery
   - record
   - bdd/formulation
-  - ubiquitous-language
   - context
   - livt-repository
 activities:

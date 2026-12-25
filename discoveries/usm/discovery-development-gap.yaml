@@ -2,7 +2,6 @@ name: ディスカバリーと開発のギャップ
 ubiquitous:
   - usm/discovery
   - example-mapping
-  - story
   - livt-uri
   - livt-repository
   - automation

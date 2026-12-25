@@ -3,7 +3,6 @@ ubiquitous:
   - usm/discovery
   - bdd/discovery
   - example-mapping
-  - story
   - bdd/formulation
   - livt-repository
 activities:

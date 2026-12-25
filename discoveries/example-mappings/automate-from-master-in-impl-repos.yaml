@@ -207,10 +207,6 @@ questions:
 
 ubiquitous:
   - example-mapping
-  - story
-  - story-map
-  - ubiquitous-language
-  - opportunity
   - livt-uri
   - livt-repository
   - automation

@@ -47,5 +47,4 @@ questions: []
 ubiquitous:
   - livt-repository
   - example-mapping
-  - story
   - automation

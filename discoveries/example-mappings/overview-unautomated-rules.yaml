@@ -56,7 +56,4 @@ questions:
 ubiquitous:
   - livt-repository
   - example-mapping
-  - story
-  - opportunity
-  - release-slice
   - automation
