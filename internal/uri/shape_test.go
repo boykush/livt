@@ -7,7 +7,6 @@ import (
 	"github.com/boykush/livt/internal/uri/uritest"
 )
 
-// livt:ubiquitous-rule livt-uri-readable-and-has-a-page
 func TestEveryShapeReadsItsOwnURIsAndLandsThemOnAPage(t *testing.T) {
 	for _, shape := range uri.Shapes {
 		raw := uritest.Fill(t, shape.Template)

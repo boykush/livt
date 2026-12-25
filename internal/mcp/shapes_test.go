@@ -10,7 +10,6 @@ import (
 	mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
-// livt:ubiquitous-rule livt-uri-readable-and-has-a-page
 func TestEveryShapeOfALivtURIIsReadOverMCP(t *testing.T) {
 	ctx := context.Background()
 	root := t.TempDir()

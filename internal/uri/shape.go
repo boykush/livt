@@ -27,10 +27,10 @@ func (s Shape) Page(p Parsed) string {
 }
 
 // Shapes is every form a livt URI can take. The MCP server registers a
-// resource for each, and the site gives each a landing place, so a livt URI
-// handed to anyone can be read and can be opened.
-//
-// livt:ubiquitous-rule livt-uri-readable-and-has-a-page "livt URI は、どれも MCP で読め、静的サイトに行き先を持つ" livt://ubiquitous/livt-uri
+// resource for each from this list, and the site's landing places are derived
+// here, so neither keeps a list of its own. That a URI is in fact read over
+// MCP and has its place on a built site is for each of those to keep: their
+// tests walk this list.
 var Shapes = []Shape{
 	{
 		Template: OpportunityTemplate, Kind: KindOpportunity,

@@ -10,7 +10,6 @@ import (
 	"github.com/boykush/livt/internal/uri/uritest"
 )
 
-// livt:ubiquitous-rule livt-uri-readable-and-has-a-page
 func TestEveryShapeOfALivtURIHasItsPlaceOnTheSite(t *testing.T) {
 	root := t.TempDir()
 	uritest.Write(t, root)
