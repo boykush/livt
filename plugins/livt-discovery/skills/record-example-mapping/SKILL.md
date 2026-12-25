@@ -156,7 +156,7 @@ Writing a new design rule is a decision of its own, and the room's, not a way of
 name: {the rule, as one sentence that can be answered as kept or not}
 ---
 
-{why the rule is there — a line or two}
+{why the rule is there, and what is out of scope when that is unclear — one or two sentences}
 ```
 
 - The interface is the folder, exactly one. A rule that holds at two interfaces is written under each, even in the same words, because what keeps it differs.
