@@ -1,7 +1,7 @@
 {
   "name": "livt-discovery",
   "version": "7.3.0",
-  "description": "The discovery ring of a livt repository: record a story-mapping or example-mapping session as text (the board verbatim), formulate the recorded mapping as a structural edit the review reads, write a story's card, change an agreed rule, and carry a proposed one to agreement — with expert skills for the Opportunity Canvas, User Story Mapping, and BDD Example Mapping",
+  "description": "The discovery ring of a livt repository: record a story-mapping or example-mapping session as text (the board verbatim), formulate the recorded mapping as a structural edit the review reads, write a story's card, change an agreed rule, carry a proposed one to agreement, and define a term of the ubiquitous language — with expert skills for the Opportunity Canvas, User Story Mapping, and BDD Example Mapping",
   "author": {
     "name": "boykush",
     "email": "boykush315@gmail.com"
@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "livt Discovery",
     "shortDescription": "Record and formulate discovery conversations as livt text",
-    "longDescription": "The discovery ring of a livt repository: record a story-mapping or example-mapping session as text (the board verbatim), formulate the recorded mapping as a structural edit the review reads, write a story's card, change an agreed rule, and carry a proposed one to agreement — with expert skills for the Opportunity Canvas, User Story Mapping, and BDD Example Mapping",
+    "longDescription": "The discovery ring of a livt repository: record a story-mapping or example-mapping session as text (the board verbatim), formulate the recorded mapping as a structural edit the review reads, write a story's card, change an agreed rule, carry a proposed one to agreement, and define a term of the ubiquitous language — with expert skills for the Opportunity Canvas, User Story Mapping, and BDD Example Mapping",
     "developerName": "boykush",
     "category": "Engineering",
     "capabilities": [
