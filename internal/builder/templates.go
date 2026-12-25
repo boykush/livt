@@ -724,6 +724,10 @@ type mappingView struct {
 	Fade bool
 	// AutomationKnown says whether the automation axis is drawn at all.
 	AutomationKnown bool
+	// DomainRuleHrefs leads from a domain rule a rule names to where it is
+	// written up, keyed by the rule's key. A key with no entry has no page to
+	// go to and is shown without a link.
+	DomainRuleHrefs map[string]string
 }
 
 func renderTasks(w io.Writer, lang i18n.Lang, view tasksView) error {
@@ -781,7 +785,7 @@ func renderMapping(w io.Writer, lang i18n.Lang, bd board, name, storyPath string
 	return templates(lang).ExecuteTemplate(w, "mapping.html", mappingView{
 		Name: name, StoryPath: storyPath, Mapping: bd.Mapping,
 		Ubiquitous: ubiquitous, Diff: diff, Ghosts: bd.Ghosts, DiffMarks: marks, Fade: bd.Fade,
-		AutomationKnown: bd.AutomationKnown,
+		AutomationKnown: bd.AutomationKnown, DomainRuleHrefs: bd.DomainRuleHrefs,
 	})
 }
 

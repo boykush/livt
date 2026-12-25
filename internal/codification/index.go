@@ -80,6 +80,19 @@ func (i *Index) Rules() []domain.DomainRule {
 	return i.rules
 }
 
+// Rule returns the rule with this key, when some report holds it.
+func (i *Index) Rule(key string) (domain.DomainRule, bool) {
+	if i == nil {
+		return domain.DomainRule{}, false
+	}
+	for _, rule := range i.rules {
+		if rule.Key == key {
+			return rule, true
+		}
+	}
+	return domain.DomainRule{}, false
+}
+
 // Attach gives each domain rule a mapping's rules name the names the reports
 // hold for it. A key no report holds keeps no name: the reference is shown as
 // written, since nothing here can tell a rule not yet reported from a

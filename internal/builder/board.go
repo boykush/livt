@@ -30,6 +30,9 @@ type board struct {
 	// a board nothing has spoken about, where the ✓ legend would promise a mark
 	// no sticky can carry.
 	AutomationKnown bool
+	// DomainRuleHrefs leads from a domain rule the board's rules name to its
+	// place on its term's page, keyed by the rule's key.
+	DomainRuleHrefs map[string]string
 }
 
 // boardFor builds the board for one mapping. With no diff it is the active view

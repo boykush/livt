@@ -32,18 +32,20 @@ var en = Catalog{
 
 	// Sticky kinds, shared by the board legends, the filter bars and the
 	// chips — one word each, so the same key serves wherever it appears.
-	"label.story":           "Story",
-	"label.rule":            "Rule",
-	"label.rules":           "Rules",
-	"label.example":         "Example",
-	"label.examples":        "Examples",
-	"label.question":        "Question",
-	"label.questions":       "Questions",
-	"label.opportunity":     "Opportunity",
-	"label.activity":        "Activity",
-	"label.step":            "User Task",
-	"label.context":         "Context",
-	"label.example-mapping": "Example Mapping",
+	"label.story":                 "Story",
+	"label.rule":                  "Rule",
+	"label.rules":                 "Rules",
+	"label.example":               "Example",
+	"label.examples":              "Examples",
+	"mapping.domain-rules":        "Domain rules this rule stands on",
+	"mapping.domain-rule.unknown": "No report holds this domain rule yet",
+	"label.question":              "Question",
+	"label.questions":             "Questions",
+	"label.opportunity":           "Opportunity",
+	"label.activity":              "Activity",
+	"label.step":                  "User Task",
+	"label.context":               "Context",
+	"label.example-mapping":       "Example Mapping",
 
 	"filter.all": "All",
 
