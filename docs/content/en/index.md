@@ -37,6 +37,7 @@ The ideas behind livt come from BDD, as Gáspár Nagy and Seb Rose set it out in
 - Decisions made in discovery keep changing during development, yet stay on the board and go stale.
 - Opportunities, stories and rules sit on separate boards, with no way to follow one to the next.
 - What was decided goes unread from the implementation side, and how much of it is implemented and automated is hard to tell.
+- Definitions in the ubiquitous language start to explain behaviour, swell, and become a document nobody can maintain.
 
 ### Customers & Users
 
@@ -54,6 +55,7 @@ The ideas behind livt come from BDD, as Gáspár Nagy and Seb Rose set it out in
 - Record each practice's board in the repository in its own format, and layer changes on it as diffs
 - Link opportunities to their story maps and Example Mappings with URIs
 - Leave automation to coding agents, gather the rules their tests cite, and show where each opportunity stands
+- Keep a term's definition to [explaining the concept](https://github.com/boykush/livt/blob/main/plugins/livt-discovery/skills/define-term/SKILL.md). Write its behaviour in the domain code as [domain rules](https://github.com/boykush/livt/blob/main/plugins/livt-codification/skills/mark-domain-rules/SKILL.md) kept by tests, which livt reads from the code and lists on the term's page
 
 ### What Will Users Do To Get Value?
 
