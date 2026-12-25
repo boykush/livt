@@ -95,6 +95,9 @@ rules:
         name: design-rules/gui.yaml の lists-narrow-by-opportunity は livt://design-rule/gui/lists-narrow-by-opportunity で指せる
   - id: R-08
     name: テストはデザインルールそのものを引用でき、引用はデザインルールのページに出る
+    status: retired
+    superseded_by:
+      - livt://mapping/write-design-rules-by-interface/rule/R-09
     examples:
       - id: EX-01
         name: 一覧が共有する絞り込みの部品のテストは、livt://design-rule/gui/filter-keeps-its-state-in-the-url を引用する
@@ -102,6 +105,19 @@ rules:
         name: デザインルールのページは、それを引用しているテストを示す
       - id: EX-03
         name: 引用のないデザインルールは、未自動化として数えない（画面ごとに確かめる決まりは、置いたストーリーのルールが引用を持つ）
+  - id: R-09
+    name: 実装からデザインルールを指す印は、自動化ではなく参照として集める
+    examples:
+      - id: EX-01
+        name: Storybookのストーリー、部品のコード、テストのどこにでも、デザインルール専用の印（livt:design-rule）に続けてそのlivt URIを書いて指せる
+      - id: EX-02
+        name: 参照は自動化の引用と同じ仕組みで集まり、デザインルールのページに「参照している場所」として並ぶ
+      - id: EX-03
+        name: 参照は、ルールが守られているとは主張しない。デザインルールに自動化済みや未自動化の状態は付かない
+      - id: EX-04
+        name: 自動化の印（livt:automates）にデザインルールのlivt URIを書くと、集められずに警告が出る
+      - id: EX-05
+        name: MCPでデザインルールを読むと、参照している場所も返る
 questions:
   - id: Q-01
     text: 新しい画面がデザインルールを置かなかったとき、どう気づくか（全ページを通すテストを1つ持つ手がある）

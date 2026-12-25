@@ -13,6 +13,7 @@ import (
 
 	"github.com/boykush/livt/internal/automation"
 	"github.com/boykush/livt/internal/codification"
+	"github.com/boykush/livt/internal/designref"
 )
 
 // skipDirs are trees that hold other people's code. Hidden directories are
@@ -80,13 +81,14 @@ func Scan(root string, opts Options) (Report, []Warning, error) {
 		if err != nil {
 			return err
 		}
-		found, rules, warned, err := scanFile(path, filepath.ToSlash(rel), opts, report.Rev)
+		found, err := scanFile(path, filepath.ToSlash(rel), opts, report.Rev)
 		if err != nil {
 			return err
 		}
-		report.Citations = append(report.Citations, found...)
-		report.DomainRules = append(report.DomainRules, rules...)
-		warnings = append(warnings, warned...)
+		report.Citations = append(report.Citations, found.citations...)
+		report.DomainRules = append(report.DomainRules, found.marks...)
+		report.DesignRuleReferences = append(report.DesignRuleReferences, found.references...)
+		warnings = append(warnings, found.warnings...)
 		return nil
 	})
 	if err != nil {
@@ -95,32 +97,43 @@ func Scan(root string, opts Options) (Report, []Warning, error) {
 	return report, warnings, nil
 }
 
-func scanFile(path, rel string, opts Options, rev string) ([]automation.Citation, []codification.Mark, []Warning, error) {
+// lines is what one file's marked lines came to.
+type lines struct {
+	citations  []automation.Citation
+	marks      []codification.Mark
+	references []designref.Reference
+	warnings   []Warning
+}
+
+func scanFile(path, rel string, opts Options, rev string) (lines, error) {
 	f, err := os.Open(path) // #nosec G304 -- the path comes from walking the root the caller named
 	if err != nil {
-		return nil, nil, nil, err
+		return lines{}, err
 	}
 	defer f.Close() //nolint:errcheck // read-only
 
 	head := make([]byte, 8000)
 	n, _ := f.Read(head)
 	if bytes.IndexByte(head[:n], 0) >= 0 {
-		return nil, nil, nil, nil
+		return lines{}, nil
 	}
 	if _, err := f.Seek(0, 0); err != nil {
-		return nil, nil, nil, err
+		return lines{}, err
 	}
 	// Read whole, so the walk's size cap is the only limit: a minified bundle
 	// is one line as long as its file, and a line too long to read would stop
 	// the scan of every other file with it.
 	data, err := io.ReadAll(f)
 	if err != nil {
-		return nil, nil, nil, fmt.Errorf("%s: %w", rel, err)
+		return lines{}, fmt.Errorf("%s: %w", rel, err)
 	}
 
-	var found []automation.Citation
-	var marks []codification.Mark
-	var warnings []Warning
+	var found lines
+	warn := func(line int, warning string, leftOut bool) {
+		if warning != "" {
+			found.warnings = append(found.warnings, Warning{Text: fmt.Sprintf("%s:%d: %s", rel, line, warning), LeftOut: leftOut})
+		}
+	}
 	line := 0
 	for text := range strings.Lines(string(data)) {
 		line++
@@ -129,24 +142,26 @@ func scanFile(path, rel string, opts Options, rev string) ([]automation.Citation
 		switch {
 		case codification.Marked(text):
 			mark, warning, ok := codification.Read(text)
-			if warning != "" {
-				warnings = append(warnings, Warning{Text: fmt.Sprintf("%s:%d: %s", rel, line, warning), LeftOut: !ok})
-			}
+			warn(line, warning, !ok)
 			if ok {
 				mark.File, mark.Line, mark.URL = rel, line, lineURL(opts, rev, rel, line)
-				marks = append(marks, mark)
+				found.marks = append(found.marks, mark)
+			}
+		case designref.Marked(text):
+			pointed, warning := designref.Read(text)
+			warn(line, warning, pointed == "")
+			if pointed != "" {
+				found.references = append(found.references, designref.Reference{URI: pointed, File: rel, Line: line, URL: lineURL(opts, rev, rel, line)})
 			}
 		case automation.Marked(text):
 			claimed, warning := automation.Read(text)
-			if warning != "" {
-				warnings = append(warnings, Warning{Text: fmt.Sprintf("%s:%d: %s", rel, line, warning), LeftOut: claimed == ""})
-			}
+			warn(line, warning, claimed == "")
 			if claimed != "" {
-				found = append(found, automation.Citation{URI: claimed, File: rel, Line: line, URL: lineURL(opts, rev, rel, line)})
+				found.citations = append(found.citations, automation.Citation{URI: claimed, File: rel, Line: line, URL: lineURL(opts, rev, rel, line)})
 			}
 		}
 	}
-	return found, marks, warnings, nil
+	return found, nil
 }
 
 func lineURL(opts Options, rev, rel string, line int) string {

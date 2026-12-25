@@ -10,6 +10,7 @@ import (
 	"github.com/boykush/livt/internal/automation"
 	"github.com/boykush/livt/internal/codification"
 	"github.com/boykush/livt/internal/collect"
+	"github.com/boykush/livt/internal/designref"
 	"github.com/spf13/cobra"
 )
 
@@ -59,6 +60,15 @@ Any other line points at it with the key alone, and the same key in another
 repository is the same rule. A rule is about one term: a line that names a
 rule and points at none, or at more than one, is collected with a warning. A rule of an example mapping is never written this
 way: it is decided in the livt repository and claimed with ` + automation.Marker + `.
+
+The walk also collects the lines that point at a design rule, in a component,
+a story of a component catalogue or a test:
+
+    // ` + designref.Marker + ` livt://design-rule/{interface}/{design_rule_key}
+
+Such a line is a reference and no claim: it says the place has to do with the
+rule, and nothing about the rule being kept. ` + automation.Marker + ` does not
+take a design rule.
 
 Warnings go to stderr. The command exits non-zero when a marked line could not
 be read, since the report was then written without it; a warning about a line

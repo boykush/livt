@@ -1,8 +1,8 @@
 // Package collect reads an implementation repository and carries what it
-// found to the livt repository. One walk gathers two different things: the
-// citations a repository's tests make, which are automation's, and the marks
-// that name its domain rules, which are codification's. Collecting is all
-// the two share. What a line means belongs to the package that owns its
+// found to the livt repository. One walk gathers three different things: the
+// citations a repository's tests make, which are automation's, the marks
+// that name its domain rules, which are codification's, and the lines that
+// point at a design rule. Collecting is all they share. What a line means belongs to the package that owns its
 // marker, and this one only walks, reports and loads.
 package collect
 
@@ -18,6 +18,7 @@ import (
 
 	"github.com/boykush/livt/internal/automation"
 	"github.com/boykush/livt/internal/codification"
+	"github.com/boykush/livt/internal/designref"
 )
 
 // Report is one implementation repository's answer, covering the whole of it.
@@ -32,6 +33,9 @@ type Report struct {
 	// DomainRules is left out of a report that found none, so a report
 	// written before the field existed and one written after read the same.
 	DomainRules []codification.Mark `json:"domain_rules,omitempty"`
+	// DesignRuleReferences is left out when there are none, for the same
+	// reason.
+	DesignRuleReferences []designref.Reference `json:"design_rule_references,omitempty"`
 }
 
 // Reports are every repository's report, as the livt repository keeps them.
@@ -42,6 +46,7 @@ type Reports struct {
 	reports      []Report
 	automations  *automation.Index
 	codification *codification.Index
+	designRefs   *designref.Index
 }
 
 // Load reads every report under dir. A missing directory is not an error: a
@@ -77,6 +82,11 @@ func Load(dir string) (*Reports, error) {
 		marked = append(marked, codification.Reported{Repo: r.Repo, Rev: r.Rev, Marks: r.DomainRules})
 	}
 	rs.codification = codification.NewIndex(marked)
+	pointed := make([]designref.Reported, 0, len(rs.reports))
+	for _, r := range rs.reports {
+		pointed = append(pointed, designref.Reported{Repo: r.Repo, Rev: r.Rev, References: r.DesignRuleReferences})
+	}
+	rs.designRefs = designref.NewIndex(pointed)
 	return rs, nil
 }
 
@@ -128,4 +138,13 @@ func (r *Reports) Codification() *codification.Index {
 		return nil
 	}
 	return r.codification
+}
+
+// DesignRuleReferences holds the places the repositories reported as pointing
+// at a design rule.
+func (r *Reports) DesignRuleReferences() *designref.Index {
+	if r == nil {
+		return nil
+	}
+	return r.designRefs
 }
