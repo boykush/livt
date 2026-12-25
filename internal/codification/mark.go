@@ -1,7 +1,8 @@
-// Package codification carries the ubiquitous rules an implementation
-// repository holds: rules that belong to no story and appear everywhere. Such
-// a rule lives in the implementation, where one marked line names it; livt
-// reads the lines and keeps the rule as text, and never decides one.
+// Package codification carries the domain rules an implementation
+// repository holds: rules the domain code itself promises, so that every
+// place using the model gets them without keeping them again. Such a rule
+// lives in the implementation, where one marked line names it; livt reads the
+// lines and keeps the rule as text, and never decides one.
 package codification
 
 import (
@@ -14,11 +15,11 @@ import (
 	"github.com/boykush/livt/internal/uri"
 )
 
-// Marker opens a line that names a ubiquitous rule or points at one by its
+// Marker opens a line that names a domain rule or points at one by its
 // key. The word is still the maintainer's working name, so it is spelled here
 // and nowhere else: every reader and every message takes it from this
 // constant.
-const Marker = "livt:ubiquitous-rule"
+const Marker = "livt:domain-rule"
 
 // Mark is one line of an implementation repository carrying a ubiquitous
 // rule's key. The rule lives in the implementation and livt only reads it, so
@@ -88,6 +89,13 @@ func Read(text string) (Mark, string, bool) {
 			return Mark{}, fmt.Sprintf("%q is not the livt URI of a term; a rule of an example mapping is claimed with %s", term, automation.Marker), false
 		}
 		read.Terms = append(read.Terms, term)
+	}
+	if read.Name != "" && len(read.Terms) == 0 {
+		// A domain rule is about something the model names, so the line that
+		// names the rule says which term. The line is still collected: a
+		// rule left out would be the failure nobody sees, and the warning is
+		// what gets the term added.
+		return read, fmt.Sprintf("the line naming %q points at no term: end it with the livt URI of the term the rule is about", k), true
 	}
 	return read, "", true
 }

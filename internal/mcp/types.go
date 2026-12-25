@@ -141,20 +141,20 @@ type termSummaryJSON struct {
 	URI string `json:"uri"`
 }
 
-// --- list_ubiquitous_rules tool ---
+// --- list_domain_rules tool ---
 
-type listUbiquitousRulesInput struct{}
+type listDomainRulesInput struct{}
 
-type listUbiquitousRulesOutput struct {
+type listDomainRulesOutput struct {
 	versioned
-	UbiquitousRules []ubiquitousRuleJSON `json:"ubiquitous_rules"`
+	DomainRules []domainRuleJSON `json:"domain_rules"`
 }
 
-// ubiquitousRuleJSON is one rule the implementation repositories hold, joined
+// domainRuleJSON is one rule the implementation repositories hold, joined
 // by key across them. It is read from their reports and never decided in the
 // livt repository, so it carries no uri: the key is what another line writes
 // to point at it, and the places are where to read it.
-type ubiquitousRuleJSON struct {
+type domainRuleJSON struct {
 	Key string `json:"key"`
 	// Names are the names its naming lines give it. One is the ordinary
 	// case. None means every line only points at the rule, and more than one
@@ -162,14 +162,14 @@ type ubiquitousRuleJSON struct {
 	Names []string `json:"names"`
 	// Terms are the uris of the terms the rule points at, each readable as a
 	// term resource. Omitted for a rule that belongs to no term.
-	Terms  []string                  `json:"terms,omitempty"`
-	Places []ubiquitousRulePlaceJSON `json:"places"`
+	Terms  []string              `json:"terms,omitempty"`
+	Places []domainRulePlaceJSON `json:"places"`
 }
 
-// ubiquitousRulePlaceJSON is one line carrying the rule's key. Named marks the
+// domainRulePlaceJSON is one line carrying the rule's key. Named marks the
 // line that gives the rule its name: the source to read, and the one place to
 // change it.
-type ubiquitousRulePlaceJSON struct {
+type domainRulePlaceJSON struct {
 	automationJSON
 	Named bool `json:"named"`
 }

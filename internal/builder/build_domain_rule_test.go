@@ -22,7 +22,7 @@ func glossaryWithRules(t *testing.T, terms []string, rules ...codification.Mark)
 	}
 	b := Builder{UbiquitousDir: ubiquitousDir, AutomationsDir: t.TempDir(), OutDir: t.TempDir()}
 	data, err := json.Marshal(collect.Report{
-		Repo: "acme/app", Rev: "abc123", Citations: []automation.Citation{}, UbiquitousRules: rules,
+		Repo: "acme/app", Rev: "abc123", Citations: []automation.Citation{}, DomainRules: rules,
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -38,19 +38,19 @@ func glossaryWithRules(t *testing.T, terms []string, rules ...codification.Mark)
 	return string(out)
 }
 
-// livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-05/example/EX-01
-func TestBuildGlossaryListsAUbiquitousRuleThatPointsAtNoTerm(t *testing.T) {
+// livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-08/example/EX-02
+func TestBuildGlossaryListsADomainRuleThatPointsAtNoTerm(t *testing.T) {
 	html := glossaryWithRules(t, nil, codification.Mark{
-		Key: "no-color-alone", Name: "色だけに頼らない",
-		File: "internal/builder/sticky_test.go", Line: 12, URL: "https://github.com/acme/app/blob/abc123/internal/builder/sticky_test.go#L12",
+		Key: "price-includes-tax", Name: "価格は税込みで持つ",
+		File: "internal/builder/price_test.go", Line: 12, URL: "https://github.com/acme/app/blob/abc123/internal/builder/price_test.go#L12",
 	})
 
 	for _, want := range []string{
-		`id="ubiquitous-rule-no-color-alone"`,
-		"色だけに頼らない",
-		"no-color-alone",
-		`href="https://github.com/acme/app/blob/abc123/internal/builder/sticky_test.go#L12"`,
-		"app: sticky_test.go:12",
+		`id="domain-rule-price-includes-tax"`,
+		"価格は税込みで持つ",
+		"price-includes-tax",
+		`href="https://github.com/acme/app/blob/abc123/internal/builder/price_test.go#L12"`,
+		"app: price_test.go:12",
 	} {
 		if !strings.Contains(html, want) {
 			t.Errorf("expected the rule's row to hold %q", want)
@@ -58,35 +58,35 @@ func TestBuildGlossaryListsAUbiquitousRuleThatPointsAtNoTerm(t *testing.T) {
 	}
 }
 
-// livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-05/example/EX-02
-func TestBuildGlossaryNamesAUbiquitousRuleBesideTheTermItPointsAt(t *testing.T) {
+// livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-08/example/EX-03
+func TestBuildGlossaryNamesADomainRuleBesideTheTermItPointsAt(t *testing.T) {
 	html := glossaryWithRules(t, []string{"retirement", "story-card"}, codification.Mark{
 		Key: "closed-is-not-unfinished", Name: "閉じたものは未完了に数えない",
 		Terms: []string{"livt://ubiquitous/retirement"}, File: "progress_test.go", Line: 3,
 	})
 
 	retirement := rowOf(t, html, `id="retirement"`)
-	if !strings.Contains(retirement, `href="#ubiquitous-rule-closed-is-not-unfinished"`) || !strings.Contains(retirement, "閉じたものは未完了に数えない") {
+	if !strings.Contains(retirement, `href="#domain-rule-closed-is-not-unfinished"`) || !strings.Contains(retirement, "閉じたものは未完了に数えない") {
 		t.Errorf("expected the term's row to name the rule and link to it, got:\n%s", retirement)
 	}
-	if other := rowOf(t, html, `id="story-card"`); strings.Contains(other, "ubiquitous-rule-link") {
+	if other := rowOf(t, html, `id="story-card"`); strings.Contains(other, "domain-rule-link") {
 		t.Errorf("a term no rule points at names one:\n%s", other)
 	}
-	rule := rowOf(t, html, `id="ubiquitous-rule-closed-is-not-unfinished"`)
+	rule := rowOf(t, html, `id="domain-rule-closed-is-not-unfinished"`)
 	if !strings.Contains(rule, `href="#retirement"`) {
 		t.Errorf("expected the rule's row to link back to the term, got:\n%s", rule)
 	}
 }
 
-// livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-04/example/EX-01
-func TestBuildGlossaryMarksTheLineThatNamesAUbiquitousRule(t *testing.T) {
+// livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-04/example/EX-03
+func TestBuildGlossaryMarksTheLineThatNamesADomainRule(t *testing.T) {
 	html := glossaryWithRules(t, nil,
-		codification.Mark{Key: "no-color-alone", File: "internal/board.go", Line: 40},
-		codification.Mark{Key: "no-color-alone", Name: "色だけに頼らない", File: "src/Sticky.stories.tsx", Line: 4},
+		codification.Mark{Key: "price-includes-tax", File: "internal/cart.go", Line: 40},
+		codification.Mark{Key: "price-includes-tax", Name: "価格は税込みで持つ", File: "domain/price.ts", Line: 4},
 	)
 
-	row := rowOf(t, html, `id="ubiquitous-rule-no-color-alone"`)
-	named, pointing := strings.Index(row, "Sticky.stories.tsx:4"), strings.Index(row, "board.go:40")
+	row := rowOf(t, html, `id="domain-rule-price-includes-tax"`)
+	named, pointing := strings.Index(row, "price.ts:4"), strings.Index(row, "cart.go:40")
 	if named < 0 || pointing < 0 || named > pointing {
 		t.Fatalf("expected both lines, the naming one first, got:\n%s", row)
 	}
@@ -96,31 +96,31 @@ func TestBuildGlossaryMarksTheLineThatNamesAUbiquitousRule(t *testing.T) {
 }
 
 // livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-01/example/EX-03
-func TestBuildGlossaryShowsNoUbiquitousRulesWithoutAReport(t *testing.T) {
+func TestBuildGlossaryShowsNoDomainRulesWithoutAReport(t *testing.T) {
 	ubiquitousDir := t.TempDir()
 	writeGlossaryTerm(t, ubiquitousDir, "", "story-card", "Story Card")
 
 	html := buildGlossaryHTML(t, ubiquitousDir)
 
-	if strings.Contains(html, `id="ubiquitous-rules"`) {
-		t.Error("a livt repository holds no ubiquitous rules of its own, so with no report the page should show none")
+	if strings.Contains(html, `id="domain-rules"`) {
+		t.Error("a livt repository holds no domain rules of its own, so with no report the page should show none")
 	}
 }
 
 // How a rule nobody named, or one named two ways, should be treated is still
 // an open question; until it is answered the page shows what the lines say.
-func TestBuildGlossaryShowsAnUnnamedOrTwiceNamedUbiquitousRuleAsItIs(t *testing.T) {
+func TestBuildGlossaryShowsAnUnnamedOrTwiceNamedDomainRuleAsItIs(t *testing.T) {
 	html := glossaryWithRules(t, nil,
 		codification.Mark{Key: "pointed-at-only", File: "a.go", Line: 1},
-		codification.Mark{Key: "named-twice", Name: "色だけに頼らない", File: "a.go", Line: 2},
-		codification.Mark{Key: "named-twice", Name: "色だけで見分けさせない", File: "b.go", Line: 3},
+		codification.Mark{Key: "named-twice", Name: "価格は税込みで持つ", File: "a.go", Line: 2},
+		codification.Mark{Key: "named-twice", Name: "価格は税を含めて持つ", File: "b.go", Line: 3},
 	)
 
-	if unnamed := rowOf(t, html, `id="ubiquitous-rule-pointed-at-only"`); !strings.Contains(unnamed, "No line names this rule yet") {
+	if unnamed := rowOf(t, html, `id="domain-rule-pointed-at-only"`); !strings.Contains(unnamed, "No line names this rule yet") {
 		t.Errorf("expected the unnamed rule to say so, got:\n%s", unnamed)
 	}
-	twice := rowOf(t, html, `id="ubiquitous-rule-named-twice"`)
-	if !strings.Contains(twice, "色だけに頼らない") || !strings.Contains(twice, "色だけで見分けさせない") {
+	twice := rowOf(t, html, `id="domain-rule-named-twice"`)
+	if !strings.Contains(twice, "価格は税込みで持つ") || !strings.Contains(twice, "価格は税を含めて持つ") {
 		t.Errorf("expected both names, got:\n%s", twice)
 	}
 }

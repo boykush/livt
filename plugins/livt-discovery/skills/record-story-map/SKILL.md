@@ -113,7 +113,7 @@ Pink stickies are the words the room agreed on, and the record is their only pat
 
 - Capture every pink sticky as an `ubiquitous:` entry. The list holds **term references**, not display names: kebab-case English, `{ctx}/{term-key}` when the board scopes the word to a context. Mint the key from the term, and ask the user when the wording gives no obvious one.
 - When the board carries the term's agreed **definition**, write `ubiquitous/{term-key}.md` with the board's word as `name:` and the definition as the body.
-- When it carries only the word, capture the reference and tell the user which terms are still undefined. An unknown key renders as a plain pink card, so a reference without a file is a safe and visible state — inventing a definition is not.
+- When it carries only the word, capture the reference and tell the user which terms are still undefined; `define-term` is where one gets its definition. An unknown key renders as a plain pink card, so a reference without a file is a safe and visible state — inventing a definition is not.
 - A term already in `ubiquitous/` keeps its definition. The board naming a word does not license rewriting what the glossary already says about it.
 
 ## Commit Contract

@@ -17,6 +17,7 @@ Live facilitation happens with people on a board (Miro, sticky notes). These ski
 - **Card** — the Card of Ron Jeffries' three Cs. A story candidate picked from the map gets `stories/{story-key}.md` and a stable key, so its own conversation — an Example Mapping — can be held and recorded against it. A story taken straight to its examples, such as a bug fix, can go without one: its mapping carries the name instead.
 - **Change** — a rule the team agreed, then changed. An added, reworded, or retired rule lands in the mapping as its own fine-grained commit.
 - **Propose** — a rule found without the people who have to agree to it, as when one member of a team works a story through with an AI. It goes on the record with `status: proposed` and the people whose agreement it needs, and is accepted or turned down later, each step its own commit. A team that maps its examples together in one room agrees before it records, and has no use for this station; neither has someone who decides their rules alone, since a proposal waits for somebody.
+- **Define** — a word the team uses, given its meaning. Boards leave behind more words than definitions, so this station has no session of its own: it runs whenever a term turns out to be undefined or unclear.
 
 No skill here reads the implementation. The first read of the code is where the [delivery ring](../livt-delivery/README.md) begins.
 
@@ -97,6 +98,10 @@ What stays yours is the trigger, the ruleset, and the token. An action can ship 
 ### Propose
 
 - **`/propose-rule`** — carry one rule from proposal to agreement — put it forward with the people whose agreement it needs, then accept or reject it — each step as its own fine-grained commit. It writes the request and never the agreement: where `livt agreements check` runs, that is what holds the acceptance to the people named.
+
+### Define
+
+- **`/define-term`** — define a term of the ubiquitous language in the team's own words, or decide that it needs no definition. No two definitions set out to explain the same thing: one does, and the other links to it; the text is the team's to agree to.
 
 ### Preview
 

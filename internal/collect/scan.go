@@ -76,7 +76,7 @@ func Scan(root string, opts Options) (Report, []string, error) {
 			return err
 		}
 		report.Citations = append(report.Citations, found...)
-		report.UbiquitousRules = append(report.UbiquitousRules, rules...)
+		report.DomainRules = append(report.DomainRules, rules...)
 		warnings = append(warnings, warned...)
 		return nil
 	})
