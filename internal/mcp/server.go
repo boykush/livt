@@ -36,6 +36,11 @@ A test that automates a rule or an example claims it, and a claim carries the ma
     claim:     // ` + automation.Marker + ` livt://mapping/place-order-with-saved-card/rule/R-13/example/EX-01
     reference: // livt://mapping/place-order-with-saved-card/rule/R-13
 
+A ubiquitous rule is the other thing a comment can hold: a rule that appears everywhere rather than in one story. It is not decided in the livt repository. It lives in the implementation, named on one line by a key and a name, and any other line that follows it carries the key alone; ` + listUbiquitousRulesTool + ` returns the ones every repository has reported. A rule of an example mapping is never written this way.
+
+    names it:   // ` + automation.UbiquitousRuleMarker + ` prices-include-tax "A price is shown with tax"
+    follows it: // ` + automation.UbiquitousRuleMarker + ` prices-include-tax
+
 A published living-document URL is a convenience link for humans, not the citation form: it depends on where the site is deployed, and the livt URI does not.`
 
 // Config locates the livt repository. Root points at the repository's root; the
