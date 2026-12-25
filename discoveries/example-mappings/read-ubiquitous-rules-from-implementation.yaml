@@ -4,11 +4,16 @@ rules:
     examples:
       - id: EX-01
         name: 実装のコメントに印とキーと名前「色だけに頼らない」を1行で書くと、ドメインルールとして読まれる
+        retired: true
+        superseded_by:
+          - livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-01/example/EX-04
       - id: EX-02
         name: Storybookのファイルも実装に含み、同じ書き方で置ける
         retired: true
       - id: EX-03
         name: livtリポジトリにドメインルールのファイルは置かない
+      - id: EX-04
+        name: 実装のコメントに印とIDと名前と用語を1行で書くと、ドメインルールとして読まれる
   - id: R-02
     name: ドメインルールのアノテーションは、実例マッピングのルールのものと分ける
     examples:
@@ -37,13 +42,21 @@ rules:
         name: ドメインのモデルに名前を書いたドメインルールを、ほかの場所からIDだけで指す
   - id: R-05
     name: ドメインルールは用語を指してもよい
+    status: retired
+    superseded_by:
+      - livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-08
     examples:
       - id: EX-01
         name: 「色だけに頼らない」は用語を指さない
+        retired: true
       - id: EX-02
         name: 用語を指すと、その用語のそばにも並ぶ
+        retired: true
+        superseded_by:
+          - livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-08/example/EX-03
       - id: EX-03
         name: 文脈を持たない用語があるのと同じく、用語を持たないドメインルールがある
+        retired: true
   - id: R-06
     name: ドメインルールは、自動化と同じ仕組みで集める
     examples:
@@ -59,6 +72,17 @@ rules:
           - livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-07/example/EX-02
       - id: EX-02
         name: 別のリポジトリに書かれたドメインルールを、MCPでIDと名前と場所から引く
+  - id: R-08
+    name: ドメインルールは、ユビキタス言語の用語を指す
+    examples:
+      - id: EX-01
+        name: 名前を書く行に、そのルールが扱う用語のlivt URIを添える
+      - id: EX-02
+        name: 用語を添えずに名前を書いた行は、警告つきで読まれ、落とされない
+      - id: EX-03
+        name: 指した用語のそばに、そのドメインルールが並ぶ
+      - id: EX-04
+        name: IDだけを書く行には、用語を添えなくてよい
 
 questions:
   - id: Q-01
@@ -74,6 +98,9 @@ questions:
     text: 実例マッピングのルールからドメインルールを指せるようにするか（今回は入れない）
   - id: Q-05
     text: 用語を指さないドメインルールをどこに並べるか
+    retired: true
+    superseded_by:
+      - livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-08
   - id: Q-06
     text: livtで合意したルールと、実装から読んだドメインルールの見た目をどう分けるか（オポチュニティの進み具合や未自動化の一覧に数えるかを含む）
   - id: Q-07
