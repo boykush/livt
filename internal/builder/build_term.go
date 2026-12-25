@@ -29,16 +29,20 @@ func (b *Builder) buildTerms() error {
 	if err != nil {
 		return err
 	}
+	standing, err := b.rulesByDomainRule()
+	if err != nil {
+		return err
+	}
 	for _, t := range terms {
 		termURI := uri.Term(t.Ctx, t.Key)
-		if err := b.buildTerm(t, rules.For(termURI), boards[termURI]); err != nil {
+		if err := b.buildTerm(t, rules.For(termURI), standing, boards[termURI]); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
-func (b *Builder) buildTerm(t *domain.Term, rules []domain.DomainRule, boards []uri.Parsed) error {
+func (b *Builder) buildTerm(t *domain.Term, rules []domain.DomainRule, standing map[string][]standingRule, boards []uri.Parsed) error {
 	page := uri.TermPage(t.Ctx, t.Key)
 	prefix := strings.Repeat("../", strings.Count(page, "/"))
 	termURI := uri.Term(t.Ctx, t.Key)
@@ -59,7 +63,7 @@ func (b *Builder) buildTerm(t *domain.Term, rules []domain.DomainRule, boards []
 		Name:       orKey(t.Name, t.Key),
 		Definition: b.markdown(t.Body, filepath.Join(b.UbiquitousDir, t.Ctx), prefix),
 		Diff:       b.diffMark(prefix, termURI),
-		Rules:      domainRuleRows(rules),
+		Rules:      domainRuleRows(rules, standing, prefix),
 		Boards:     b.termBoardGroups(boards, prefix),
 	}); err != nil {
 		return err
@@ -112,6 +116,36 @@ func (b *Builder) boardsByTerm() (map[string][]uri.Parsed, error) {
 	return boards, nil
 }
 
+// rulesByDomainRule reads which rules of the example mappings name each domain
+// rule, keyed by its key. It is read off the mappings as the boards show them, so
+// a rule that closed, whose sticky a link could not land on, is not among them.
+func (b *Builder) rulesByDomainRule() (map[string][]standingRule, error) {
+	mappings, err := parser.ParseAllExampleMappings(b.MappingsDir)
+	if err != nil {
+		return nil, err
+	}
+	standing := make(map[string][]standingRule)
+	for _, em := range mappings {
+		key := em.StoryKey.Value
+		for _, r := range em.Active().Rules {
+			page := uri.MappingPage(key)
+			if r.ID != "" {
+				page = uri.RulePage(key, r.ID)
+			}
+			row := standingRule{Name: r.Name, Page: page, Proposed: r.Proposed()}
+			row.Mapping, _ = b.linkName(uri.Parsed{Kind: uri.KindMapping, StoryKey: key})
+			listed := make(map[string]bool, len(r.DomainRules))
+			for _, ref := range r.DomainRules {
+				if !listed[ref.Key] {
+					listed[ref.Key] = true
+					standing[ref.Key] = append(standing[ref.Key], row)
+				}
+			}
+		}
+	}
+	return standing, nil
+}
+
 // termBoardKinds is every kind of board that lists terms, in the order the
 // page shows them, each in the colour its links wear on the other pages.
 var termBoardKinds = []struct {
@@ -148,11 +182,12 @@ func domainRuleAnchor(key string) string {
 	return "domain-rule-" + key
 }
 
-// domainRuleRows lays out the rules that point at a term.
-func domainRuleRows(rules []domain.DomainRule) []domainRuleRow {
+// domainRuleRows lays out the rules that point at a term, each with the rules of
+// the example mappings that stand on it.
+func domainRuleRows(rules []domain.DomainRule, standing map[string][]standingRule, prefix string) []domainRuleRow {
 	var rows []domainRuleRow
 	for _, r := range rules {
-		row := domainRuleRow{Anchor: domainRuleAnchor(r.Key), Key: r.Key, Names: r.Names}
+		row := domainRuleRow{Anchor: domainRuleAnchor(r.Key), Key: r.Key, Names: r.Names, Prefix: prefix, Standing: standing[r.Key]}
 		for _, p := range r.Places {
 			row.Places = append(row.Places, domainRulePlaceView{Label: p.Label(), Line: p.Line, URL: p.URL, Named: p.Named})
 		}
