@@ -34,7 +34,11 @@ func scan(t *testing.T, root string, opts Options) (Report, []string) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return report, warnings
+	var texts []string
+	for _, w := range warnings {
+		texts = append(texts, w.Text)
+	}
+	return report, texts
 }
 
 func uris(r Report) []string {
