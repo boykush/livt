@@ -26,24 +26,20 @@ This skill is written in English for maintainability — English is not the lang
 
 The idea is the functional pattern of Alla Kholmatova's "Design Systems": a pattern is named for what it lets a user do, it has a purpose, and what it enables stays the same while its looks change. Names of UI parts are the component catalogue's, not livt's.
 
-## The Usual Order
+## When to Add One, and How Carefully
 
-A design rule is found, not invented. The usual way in is one of two:
+The measure comes from the book, as its summaries give it; it is not quoted here.
 
-- the same decision about an interface has been written in several stories' example mappings, or
-- someone made the decision again while building a new screen, tool or command, and noticed it was not new.
-
-A rule that would be nice to have, with nothing yet that follows it, is not a candidate. Say so and leave it.
+- **Add once it is reused.** The book sets out two approaches: add every new element to the system, or add one only once it is reused. The second is this skill's default. So the usual way in is a decision about an interface that several stories' example mappings already state, or one somebody made again while building a new screen, tool or command. A rule that would be nice to have, with nothing yet that follows it, waits.
+- **Ask three things first.** What is it, what is it for, and how does it achieve that? They become the rule's `name`, `purpose` and `behaviors`. Then check whether a similar rule can be unified with it: call `list_design_rules` on the livt MCP server, or read `design-rules/`, and reword the one that is there instead of doubling it.
+- **Settle it piece by piece.** A shared language grows gradually. A rule may start with just a name and a purpose, and grow or be reworded later.
+- **How strict is the team's to set.** Some teams add a pattern rarely and through a strict process; others keep a loose system held together by shared purpose. This skill ships the default above. A line in the repository's `AGENTS.md` makes it stricter or looser, and wins.
 
 ## Before Writing: Ask
 
-Show the person the wording before you write it, and ask.
+Show the person the wording before you write it, and ask: the sentence you would write, its interface, where it recurs (rules and examples of example mappings by their livt URIs, or screens and tools that already behave this way), and what it leaves out. Wording the person changes is theirs: write it as they said it. Ask again when you add to a rule later.
 
-1. **Show where it recurs.** List the places: rules and examples of example mappings by their livt URIs, or screens and tools that already behave this way. Check that the examples say the same thing, not just the names.
-2. **Check it is not already there.** Call `list_design_rules` on the livt MCP server, or read `design-rules/`. A rule that says the same thing is reworded, not doubled.
-3. **Show the wording and ask.** Give the sentence you would write, its interface, and what it leaves out. Wording the person changes is theirs: write it as they said it.
-
-A rule, its purpose and its behaviors are settled a little at a time. A rule may start with just a name and a purpose, and grow or be reworded later; ask again when you add to it. Do not add a rule or a behavior nobody asked about because it seemed to follow.
+Do not add a rule or a behavior nobody asked about because it seemed to follow.
 
 ## The File
 
