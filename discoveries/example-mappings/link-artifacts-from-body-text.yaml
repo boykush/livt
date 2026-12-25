@@ -54,7 +54,4 @@ questions:
     retired: true
 
 ubiquitous:
-  - ubiquitous-language
   - livt-uri
-  - story
-  - opportunity

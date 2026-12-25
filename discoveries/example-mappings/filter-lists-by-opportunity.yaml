@@ -60,7 +60,4 @@ rules:
 questions: []
 
 ubiquitous:
-  - opportunity
-  - story-map
-  - story
   - example-mapping

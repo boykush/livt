@@ -46,7 +46,5 @@ questions:
 
 ubiquitous:
   - context
-  - ubiquitous-language
   - livt-uri
-  - story-map
   - example-mapping

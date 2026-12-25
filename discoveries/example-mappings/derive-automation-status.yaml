@@ -140,6 +140,4 @@ ubiquitous:
   - livt-repository
   - implementation-repository
   - example-mapping
-  - story
-  - opportunity
-  - automation
+  - bdd/automation
