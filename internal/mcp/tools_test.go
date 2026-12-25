@@ -378,6 +378,32 @@ func TestListTermsEnumeratesGlossaryWithResourceURIs(t *testing.T) {
 	}
 }
 
+// livt:automates livt://mapping/automate-from-master-in-impl-repos/rule/R-16/example/EX-05
+// The definition arrives with the listing, as its own resource gives it: a
+// listing of names leaves a familiar word looking already understood.
+func TestListTermsCarriesEachDefinition(t *testing.T) {
+	s := newTestServer(t)
+	writeFile(t, filepath.Join(s.cfg.Root, "ubiquitous", "billing", "story.md"), "---\nname: ストーリー（請求）\n---\n\n[ストーリー](livt://ubiquitous/story)とは別の、請求文脈の定義\n")
+
+	_, out, err := s.listTerms(context.Background(), nil, listTermsInput{})
+	if err != nil {
+		t.Fatalf("listTerms: %v", err)
+	}
+
+	want := map[string]string{
+		"livt://ubiquitous/story":         "ストーリーの定義",
+		"livt://ubiquitous/billing/story": "[ストーリー](livt://ubiquitous/story)とは別の、請求文脈の定義",
+	}
+	if len(out.Terms) != len(want) {
+		t.Fatalf("terms = %+v, want %d", out.Terms, len(want))
+	}
+	for _, term := range out.Terms {
+		if term.Body != want[term.URI] {
+			t.Errorf("body of %s = %q, want %q", term.URI, term.Body, want[term.URI])
+		}
+	}
+}
+
 func TestListTermsOnMissingUbiquitousDirIsEmpty(t *testing.T) {
 	s := NewServer(Config{Root: t.TempDir()}, "test")
 
