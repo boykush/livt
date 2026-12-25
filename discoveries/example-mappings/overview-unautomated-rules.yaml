@@ -15,7 +15,7 @@ rules:
         name: 自動化の状況が未自動化と導かれたルールだけが、複数のマッピングを横断して1か所に集まる（導き方はderive-automation-statusのもの）
 
   - id: R-02
-    name: 各ルールはどのストーリーのものか分かり、その付箋まで辿れる
+    design_rule: gui/collected-items-lead-to-their-sticky
     examples:
       - id: EX-01
         name: ルールカードは出どころのストーリー名を持つ
