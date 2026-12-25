@@ -5,7 +5,7 @@ rules:
       - id: EX-01
         name: design-rules/gui/no-color-alone.md に、名前「違いを色だけに頼って示さない」と説明を書く
       - id: EX-02
-        name: このリポジトリのインターフェースは gui、mcp、cli で、mcp/unknown-key-is-not-found「存在しないキーは not found を返す」や cli/warn-and-keep-reading「直せる問題は警告して読み進める」のように書く
+        name: このリポジトリのインターフェースは gui、mcp、cli で、mcp/reading-an-unknown-key-is-not-found「キーやURIで1つを読むとき、存在しなければ not found を返す」のように書く
       - id: EX-03
         name: インターフェースはちょうど1つ要り、design-rules/ の直下には書けない
       - id: EX-04
@@ -22,7 +22,9 @@ rules:
       - id: EX-01
         name: gui/filter-keeps-its-state-in-the-url「絞り込みはURLに残り、解除すると全件に戻る」と mcp/lists-filter-by-opportunity-key「一覧はオポチュニティのキーで絞り込める」は、別のルールである
       - id: EX-02
-        name: 文面がまったく同じになるなら、デザインルールではなく、UXの原則かドメインルールかを疑う
+        name: 同じ文面になってもよく、「違いを色だけに頼って示さない」は gui にも cli にも書ける
+      - id: EX-03
+        name: 「サイトでもMCPでも、同じオポチュニティは同じストーリーを返す」のようにインターフェース同士を比べる決まりは、デザインルールではなく、ドメインか共有のコードが持つ
   - id: R-03
     name: デザインルールは、守られているかいないかを答えられる文で書く
     examples:
@@ -68,6 +70,8 @@ questions:
     text: design-rules/ と design_rule という名前でよいか
   - id: Q-04
     text: このストーリーは「揮発するディスカバリー」のものとしてよいか（同じ議論をやり直さずに済む、に当たる）
+  - id: Q-05
+    text: cli の警告は、どこに出し、終了コードをどうするか（livt lint は標準出力に出して成功で終わり、livt automations は標準エラーに出して失敗で終わる。揃えると決めれば、cli の最初のデザインルールになる）
 ubiquitous:
   - design-rule
   - domain-rule
