@@ -1,23 +1,23 @@
 # livt-ubiquitous
 
-Skills for a product's **ubiquitous language**: what its words mean, where each meaning holds, and where in the code a rule belongs.
+Skills for the **ubiquitous language** in an implementation repository: how the code speaks the team's terms, where in the code a rule belongs, and how livt gets to read the rules that appear everywhere.
 
 ## Where it sits
 
-The other three plugins follow the flow of BDD: [livt-discovery](../livt-discovery/README.md) records what the conversations decide, [livt-delivery](../livt-delivery/README.md) carries it to the implementation, and [livt-automation](../livt-automation/README.md) ties the tests back to it. The ubiquitous language belongs to no step of that flow. A term is defined in the livt repository and used in the code, and it outlives the story that first needed it.
+This plugin is installed in an implementation repository, as [livt-automation](../livt-automation/README.md) is. The two answer different questions. livt-automation follows the flow of BDD and ties tests to the rules a story decided; this one is about the language and the rules that belong to no story. livt-automation also connects the livt MCP server the terms are read from, so install both.
 
-So this plugin is for both sides. Install it in the livt repository to review a glossary, and in an implementation repository to name code in the team's terms, decide where a rule goes, and mark the rules that appear everywhere. There, livt-automation connects the livt MCP server the terms are read from.
+The terms are defined in the livt repository, and nothing here writes them.
 
 ## What it teaches, and what it leaves to you
 
 - **The practice's** — Evans on Domain-Driven Design and Meyer on Design by Contract. It is advice to consult, nothing livt checks, and it names its sources so the summary can be traded for the original.
 - **livt's** — what a ubiquitous rule's mark is: the marker `livt:ubiquitous-rule`, a key, a name on the one line that names the rule, and the terms it points at. Lines with one key are one rule, across repositories.
 - **`mark-ubiquitous-rules`', as a default** — which rules are marked and where the lines go. Your own `AGENTS.md` or skill overrides it.
-- **Yours** — the words and what they mean. The skill reviews a definition and asks questions; the team decides it.
+- **Yours** — the words and what they mean. A name or a definition that does not fit is raised with the team, which decides it.
 
 ## Skills
 
-- **`/ddd-expert`** — consult on a term's definition, on whether a word needs a context of its own, and on which part of an implementation can promise a rule. `mark-ubiquitous-rules` consults it, and it can be asked directly.
+- **`/ddd-expert`** — consult on naming code in the team's terms, on where one model ends and another begins, and on which part of the code can promise a rule. `mark-ubiquitous-rules` consults it, and it can be asked directly.
 - **`/mark-ubiquitous-rules`** — mark, in an implementation repository, the rules that belong to no story and appear everywhere: the name once, where the rule is promised, and the key alone wherever else it is held. Needs a livt that collects the mark.
 
 ## Install
