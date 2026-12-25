@@ -73,8 +73,5 @@ questions:
     retired: true
 
 ubiquitous:
-  - opportunity
-  - story
   - example-mapping
-  - story-map
   - bdd/discovery
