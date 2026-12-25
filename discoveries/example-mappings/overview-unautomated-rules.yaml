@@ -16,14 +16,11 @@ rules:
 
   - id: R-02
     name: 各ルールはどのストーリーのものか分かり、その付箋まで辿れる
-    status: retired
     examples:
       - id: EX-01
         name: ルールカードは出どころのストーリー名を持つ
-        retired: true
       - id: EX-02
         name: ルールカードから実例マッピングボードの当該のルール付箋へ直接ジャンプできる
-        retired: true
 
   - id: R-03
     name: 一覧はオポチュニティで絞り込める
@@ -65,6 +62,4 @@ ubiquitous:
   - example-mapping
   - bdd/automation
 design_rules:
-  - gui/collected-items-lead-to-their-sticky
   - gui/lists-narrow-by-opportunity
-  - gui/filter-keeps-its-state-in-the-url
