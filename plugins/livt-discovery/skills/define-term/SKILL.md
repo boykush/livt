@@ -87,3 +87,9 @@ One term, one commit: the definition with the references and links that had to m
 - No sentence is there to explain what another definition already explains
 - No sentence is a rule
 - Every link in it resolves to a file, or to a term you have told the user is still undefined
+
+## Sources
+
+- **What counts as an overlap** — David Thomas and Andrew Hunt, *The Pragmatic Programmer* (20th anniversary edition, 2019), [the DRY section](https://media.pragprog.com/titles/tpp20/dry.pdf), free from the publisher: "DRY is about the duplication of knowledge, of intent." It gives the case of two pieces of code that are the same while the knowledge they represent is not, which is the case of one fact in two definitions.
+- **What to do about one** — the general idea of a single source of truth: write it in one place and refer to it from the others.
+- **This skill's own** — applying either to a glossary, and the rest of the advice here. Argue with it freely.
