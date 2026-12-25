@@ -1,6 +1,0 @@
-- key: read-by-livt-uri
-  name: livt URI で1つを読む
-  purpose: 引用された livt URI から、その中身を確かめられるようにする。
-  promises:
-    - livtリソースは、どれも livt URI で読める
-    - 存在しないものを読むと、not found を返す
