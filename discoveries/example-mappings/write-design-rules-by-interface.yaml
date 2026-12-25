@@ -20,7 +20,7 @@ rules:
     name: 2つのインターフェースで成り立つ決まりは、インターフェースごとに書く
     examples:
       - id: EX-01
-        name: gui/filter-keeps-its-state-in-the-url「絞り込みはURLに残り、解除すると全件に戻る」と mcp/lists-filter-by-opportunity-key「一覧はオポチュニティのキーで絞り込める」は、別のルールである
+        name: gui/filter-keeps-its-state-in-the-url「絞り込み状態をURLで共有できる」と mcp/lists-filter-by-opportunity-key「一覧はオポチュニティのキーで絞り込める」は、別のルールである
       - id: EX-02
         name: 同じ文面になってもよく、「違いを色だけに頼って示さない」は gui にも cli にも書ける
       - id: EX-03
