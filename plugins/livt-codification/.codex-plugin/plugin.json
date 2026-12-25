@@ -17,7 +17,7 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "livt Ubiquitous",
+    "displayName": "livt Codification",
     "shortDescription": "Speak the team's terms in code, and mark domain rules",
     "longDescription": "The ubiquitous language in an implementation repository: an expert skill for Domain-Driven Design to consult on where in the code a business rule belongs and on naming code in the team's terms, and a skill for marking the rules the domain code promises so livt can read them from the code",
     "developerName": "boykush",
