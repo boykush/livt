@@ -1,10 +1,13 @@
-package automation
+package collect
 
 import (
 	"errors"
 	"fmt"
 	"os/exec"
 	"strings"
+
+	"github.com/boykush/livt/internal/automation"
+	"github.com/boykush/livt/internal/codification"
 )
 
 // Changed reports whether the diff between two revisions adds or removes a
@@ -13,7 +16,7 @@ import (
 // new name asks for a walk as a new rule would. A rename or a line that merely moved produces neither, and a deleted
 // file shows its marker lines as removals, so one question covers both.
 func Changed(root, base, head string) (bool, error) {
-	out, err := exec.Command("git", "-C", root, "diff", "--name-only", "-G", Marker+"|"+UbiquitousRuleMarker, base, head).Output()
+	out, err := exec.Command("git", "-C", root, "diff", "--name-only", "-G", automation.Marker+"|"+codification.Marker, base, head).Output()
 	if err != nil {
 		return false, fmt.Errorf("git diff %s %s: %w%s", base, head, err, gitMessage(err))
 	}

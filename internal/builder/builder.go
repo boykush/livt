@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/boykush/livt/internal/automation"
+	"github.com/boykush/livt/internal/collect"
 	"github.com/boykush/livt/internal/diff"
 	"github.com/boykush/livt/internal/i18n"
 	"github.com/boykush/livt/internal/parser"
@@ -46,9 +46,9 @@ type Builder struct {
 	// diffByURI is the same result keyed for the lookup every resource page
 	// makes: did this one change, and what became of it.
 	diffByURI map[string]diff.Became
-	// automations is the run's report index. `livt serve` rebuilds on every
-	// edit, so it is reloaded per build rather than held across them.
-	automations *automation.Index
+	// reports are the run's collected reports. `livt serve` rebuilds on every
+	// edit, so they are reloaded per build rather than held across them.
+	reports *collect.Reports
 	// LivtVersion and SpecVersion are what this build was made from: the
 	// binary's own version and the livt repository's revision. Passed in
 	// rather than read here, so the builder shells out to nothing and a test
@@ -63,18 +63,19 @@ type Builder struct {
 	automationKnown bool
 }
 
-// automationIndex loads the reports once per build. Every surface that asks
-// what a rule is automated by goes through here, so the boards and the counts
-// cannot end up reading different answers.
-func (b *Builder) automationIndex() (*automation.Index, error) {
-	if b.automations == nil {
-		idx, err := automation.Load(b.AutomationsDir)
+// collected loads the reports once per build. Every surface that asks what a
+// rule is automated by, or which ubiquitous rules the implementation holds,
+// goes through here, so the boards and the counts cannot end up reading
+// different answers.
+func (b *Builder) collected() (*collect.Reports, error) {
+	if b.reports == nil {
+		loaded, err := collect.Load(b.AutomationsDir)
 		if err != nil {
 			return nil, err
 		}
-		b.automations = idx
+		b.reports = loaded
 	}
-	return b.automations, nil
+	return b.reports, nil
 }
 
 // diffDirs is the input layout the diff reads a revision through, which is this
@@ -130,12 +131,12 @@ func (b *Builder) computeCounts() (sidebarCounts, error) {
 	if err != nil {
 		return sidebarCounts{}, err
 	}
-	automations, err := b.automationIndex()
+	reports, err := b.collected()
 	if err != nil {
 		return sidebarCounts{}, err
 	}
 	for _, em := range mappings {
-		automations.Attach(em)
+		reports.Automations().Attach(em)
 	}
 	terms, err := parser.ParseAllTerms(b.UbiquitousDir)
 	if err != nil {
@@ -147,7 +148,7 @@ func (b *Builder) computeCounts() (sidebarCounts, error) {
 	}
 	// The un-automated half is only listed where a report was collected, so the
 	// badge has to ask the same question the page does.
-	automationKnown := !automations.Empty()
+	automationKnown := !reports.Empty()
 	tasks := 0
 	for _, em := range mappings {
 		// Counted off the active view, so the badge matches what the Tasks page
@@ -221,7 +222,7 @@ func (b *Builder) Build() error {
 	if err := b.resetGeneratedDirs(); err != nil {
 		return err
 	}
-	b.automations = nil
+	b.reports = nil
 
 	// Computed before any page is written, because every hub page's sidebar
 	// carries the count — and because a revision that does not resolve should

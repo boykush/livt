@@ -1,4 +1,4 @@
-package automation
+package codification_test
 
 import (
 	"encoding/json"
@@ -6,11 +6,14 @@ import (
 	"path/filepath"
 	"slices"
 	"testing"
+
+	"github.com/boykush/livt/internal/codification"
+	"github.com/boykush/livt/internal/collect"
 )
 
 // reports writes each repository's report where the livt repository keeps
 // them, and loads the index a site or an MCP server would read.
-func reports(t *testing.T, rs ...Report) *Index {
+func reports(t *testing.T, rs ...collect.Report) *codification.Index {
 	t.Helper()
 	dir := t.TempDir()
 	for _, r := range rs {
@@ -26,25 +29,25 @@ func reports(t *testing.T, rs ...Report) *Index {
 			t.Fatal(err)
 		}
 	}
-	idx, err := Load(dir)
+	loaded, err := collect.Load(dir)
 	if err != nil {
 		t.Fatal(err)
 	}
-	return idx
+	return loaded.Codification()
 }
 
 // livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-04/example/EX-02
 func TestIndexJoinsAKeyAcrossRepositoriesIntoOneRule(t *testing.T) {
 	idx := reports(t,
-		Report{Repo: "acme/design", UbiquitousRules: []UbiquitousRule{
+		collect.Report{Repo: "acme/design", UbiquitousRules: []codification.Mark{
 			{Key: "no-color-alone", Name: "色だけに頼らない", File: "src/Sticky.stories.tsx", Line: 4},
 		}},
-		Report{Repo: "acme/app", UbiquitousRules: []UbiquitousRule{
+		collect.Report{Repo: "acme/app", UbiquitousRules: []codification.Mark{
 			{Key: "no-color-alone", File: "internal/board.go", Line: 12},
 		}},
 	)
 
-	rules := idx.UbiquitousRules()
+	rules := idx.Rules()
 	if len(rules) != 1 {
 		t.Fatalf("got %d rules, want the one key joined: %+v", len(rules), rules)
 	}
@@ -68,17 +71,17 @@ func TestIndexJoinsAKeyAcrossRepositoriesIntoOneRule(t *testing.T) {
 // livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-06/example/EX-01
 func TestIndexGathersUbiquitousRulesFromEveryReport(t *testing.T) {
 	idx := reports(t,
-		Report{Repo: "acme/app", UbiquitousRules: []UbiquitousRule{
+		collect.Report{Repo: "acme/app", UbiquitousRules: []codification.Mark{
 			{Key: "no-color-alone", Name: "色だけに頼らない", File: "a_test.go", Line: 1},
 		}},
-		Report{Repo: "acme/api", UbiquitousRules: []UbiquitousRule{
+		collect.Report{Repo: "acme/api", UbiquitousRules: []codification.Mark{
 			{Key: "closed-is-not-unfinished", Name: "閉じたものは未完了に数えない", File: "b_test.go", Line: 2},
 		}},
-		Report{Repo: "acme/docs"},
+		collect.Report{Repo: "acme/docs"},
 	)
 
 	var keys []string
-	for _, r := range idx.UbiquitousRules() {
+	for _, r := range idx.Rules() {
 		keys = append(keys, r.Key)
 	}
 	if !slices.Equal(keys, []string{"closed-is-not-unfinished", "no-color-alone"}) {
@@ -88,16 +91,16 @@ func TestIndexGathersUbiquitousRulesFromEveryReport(t *testing.T) {
 
 // livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-05/example/EX-02
 func TestIndexAnswersATermWithTheRulesThatPointAtIt(t *testing.T) {
-	idx := reports(t, Report{Repo: "acme/app", UbiquitousRules: []UbiquitousRule{
+	idx := reports(t, collect.Report{Repo: "acme/app", UbiquitousRules: []codification.Mark{
 		{Key: "closed-is-not-unfinished", Name: "閉じたものは未完了に数えない", Terms: []string{"livt://ubiquitous/retirement"}, File: "a_test.go", Line: 1},
 		{Key: "no-color-alone", Name: "色だけに頼らない", File: "a_test.go", Line: 5},
 	}})
 
-	got := idx.UbiquitousRulesFor("livt://ubiquitous/retirement")
+	got := idx.For("livt://ubiquitous/retirement")
 	if len(got) != 1 || got[0].Key != "closed-is-not-unfinished" {
 		t.Errorf("got %+v", got)
 	}
-	if other := idx.UbiquitousRulesFor("livt://ubiquitous/story-card"); len(other) != 0 {
+	if other := idx.For("livt://ubiquitous/story-card"); len(other) != 0 {
 		t.Errorf("a term no rule points at answered %+v", other)
 	}
 }
@@ -107,16 +110,16 @@ func TestIndexAnswersATermWithTheRulesThatPointAtIt(t *testing.T) {
 // settles nothing.
 func TestIndexKeepsAnUnnamedOrTwiceNamedKeyAsItIs(t *testing.T) {
 	idx := reports(t,
-		Report{Repo: "acme/app", UbiquitousRules: []UbiquitousRule{
+		collect.Report{Repo: "acme/app", UbiquitousRules: []codification.Mark{
 			{Key: "pointed-at-only", File: "a.go", Line: 1},
 			{Key: "named-twice", Name: "色だけに頼らない", File: "a.go", Line: 2},
 		}},
-		Report{Repo: "acme/web", UbiquitousRules: []UbiquitousRule{
+		collect.Report{Repo: "acme/web", UbiquitousRules: []codification.Mark{
 			{Key: "named-twice", Name: "色だけで見分けさせない", File: "b.ts", Line: 3},
 		}},
 	)
 
-	rules := idx.UbiquitousRules()
+	rules := idx.Rules()
 	if len(rules) != 2 {
 		t.Fatalf("got %+v", rules)
 	}

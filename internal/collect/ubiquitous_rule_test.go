@@ -1,16 +1,19 @@
-package automation
+package collect
 
 import (
 	"slices"
 	"strings"
 	"testing"
+
+	"github.com/boykush/livt/internal/automation"
+	"github.com/boykush/livt/internal/codification"
 )
 
 // The marker is spelled through the constant, as the citation fixtures spell
 // theirs, so a fixture is not read as a rule of livt's own when livt scans
 // itself.
 func ruleLine(rest string) string {
-	return "// " + UbiquitousRuleMarker + " " + rest + "\n"
+	return "// " + codification.Marker + " " + rest + "\n"
 }
 
 // livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-01/example/EX-01
@@ -34,7 +37,7 @@ func TestScanReadsAUbiquitousRuleFromOneLine(t *testing.T) {
 // livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-01/example/EX-02
 func TestScanReadsAUbiquitousRuleInAStorybookFile(t *testing.T) {
 	root := repo(t, map[string]string{"src/Sticky.stories.tsx": "" +
-		"/**\n * " + UbiquitousRuleMarker + ` no-color-alone "色だけに頼らない"` + "\n */\n" +
+		"/**\n * " + codification.Marker + ` no-color-alone "色だけに頼らない"` + "\n */\n" +
 		"export const Proposed = {};\n"})
 
 	report, warnings := scan(t, root, Options{})
@@ -50,7 +53,7 @@ func TestScanReadsAUbiquitousRuleInAStorybookFile(t *testing.T) {
 // livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-02/example/EX-01
 func TestScanKeepsTheTwoMarkersApart(t *testing.T) {
 	root := repo(t, map[string]string{"a_test.go": "" +
-		"// " + Marker + " livt://mapping/checkout/rule/R-01\n" +
+		"// " + automation.Marker + " livt://mapping/checkout/rule/R-01\n" +
 		ruleLine(`no-color-alone "色だけに頼らない"`) +
 		ruleLine(`no-color-alone livt://mapping/checkout/rule/R-01`)})
 
@@ -62,8 +65,8 @@ func TestScanKeepsTheTwoMarkersApart(t *testing.T) {
 	if len(report.UbiquitousRules) != 1 {
 		t.Errorf("rules: got %+v, want the one that points at no mapping rule", report.UbiquitousRules)
 	}
-	if len(warnings) != 1 || !strings.Contains(warnings[0], "a_test.go:3") || !strings.Contains(warnings[0], Marker) {
-		t.Errorf("want one warning sending the third line to %s, got %v", Marker, warnings)
+	if len(warnings) != 1 || !strings.Contains(warnings[0], "a_test.go:3") || !strings.Contains(warnings[0], automation.Marker) {
+		t.Errorf("want one warning sending the third line to %s, got %v", automation.Marker, warnings)
 	}
 }
 
@@ -173,8 +176,8 @@ func TestScanPutsUbiquitousRulesInTheRepositorysReport(t *testing.T) {
 
 func TestScanSkipsAUbiquitousRuleWrittenAsATemplate(t *testing.T) {
 	root := repo(t, map[string]string{"README.md": "" +
-		"    // " + UbiquitousRuleMarker + ` {key} "{name}"` + "\n" +
-		"`" + UbiquitousRuleMarker + "` names a rule.\n"})
+		"    // " + codification.Marker + ` {key} "{name}"` + "\n" +
+		"`" + codification.Marker + "` names a rule.\n"})
 
 	report, warnings := scan(t, root, Options{})
 
@@ -187,7 +190,7 @@ func TestScanWarnsRatherThanDroppingAMalformedUbiquitousRule(t *testing.T) {
 	root := repo(t, map[string]string{"a_test.go": "" +
 		ruleLine(`no-color-alone 色だけに頼らない`) +
 		ruleLine(`no-color-alone ""`) +
-		"// " + UbiquitousRuleMarker + "\n"})
+		"// " + codification.Marker + "\n"})
 
 	report, warnings := scan(t, root, Options{})
 

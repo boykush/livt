@@ -4,12 +4,13 @@ package builder
 
 import (
 	"encoding/json"
-
-	"github.com/boykush/livt/internal/automation"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/boykush/livt/internal/automation"
+	"github.com/boykush/livt/internal/collect"
 )
 
 // emptyDirsBuilder returns a Builder whose resource directories are all empty so
@@ -37,7 +38,7 @@ func writeAutomations(t *testing.T, b Builder, uris ...string) {
 	for i, u := range uris {
 		citations = append(citations, automation.Citation{URI: u, File: "x_test.go", Line: i + 1})
 	}
-	data, err := json.MarshalIndent(automation.Report{Repo: "acme/impl", Rev: "abc123", Citations: citations}, "", "  ")
+	data, err := json.MarshalIndent(collect.Report{Repo: "acme/impl", Rev: "abc123", Citations: citations}, "", "  ")
 	if err != nil {
 		t.Fatal(err)
 	}

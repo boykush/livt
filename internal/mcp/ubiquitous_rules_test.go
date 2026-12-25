@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/boykush/livt/internal/automation"
+	"github.com/boykush/livt/internal/codification"
 	mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
@@ -97,7 +98,7 @@ func TestListUbiquitousRulesIsEmptyWhenNoRepositoryReportedOne(t *testing.T) {
 func TestInstructionsTeachTheUbiquitousRuleMarkerApartFromTheClaim(t *testing.T) {
 	_, instructions := callListUbiquitousRules(t, newTestServer(t))
 
-	if !strings.Contains(instructions, automation.UbiquitousRuleMarker) || !strings.Contains(instructions, automation.Marker) {
+	if !strings.Contains(instructions, codification.Marker) || !strings.Contains(instructions, automation.Marker) {
 		t.Errorf("instructions = %q, want both markers", instructions)
 	}
 	if !strings.Contains(instructions, listUbiquitousRulesTool) {
