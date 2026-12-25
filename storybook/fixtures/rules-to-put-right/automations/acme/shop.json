@@ -32,23 +32,6 @@
       "file": "domain/tax.go",
       "line": 5,
       "url": "https://github.com/acme/shop/blob/0f3c1ab/domain/tax.go#L5"
-    },
-    {
-      "key": "points-at-no-term",
-      "name": "注文は1点以上の商品を持つ",
-      "file": "domain/order.go",
-      "line": 60,
-      "url": "https://github.com/acme/shop/blob/0f3c1ab/domain/order.go#L60"
-    },
-    {
-      "key": "points-at-an-undefined-term",
-      "name": "配送先は注文ごとに1つ",
-      "terms": [
-        "livt://ubiquitous/sales/shipping-address"
-      ],
-      "file": "domain/shipping.go",
-      "line": 15,
-      "url": "https://github.com/acme/shop/blob/0f3c1ab/domain/shipping.go#L15"
     }
   ]
 }

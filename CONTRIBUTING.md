@@ -42,7 +42,7 @@ It shows the site's pages state by state. Each story names a page that `livt bui
 To add a state, put a small livt repository in `storybook/fixtures/{name}/`, laid out as any other and holding only the files the state needs, then name it in `storybook/stories/*.stories.js`:
 
 ```js
-export const NoRules = { args: { repository: "no-rules", page: "ubiquitous.html" } };
+export const NoDomainRules = { args: { repository: "shop", page: "term/sales/discount.html" } };
 ```
 
 `page` is the path in the built site. The repository `livt` is the one at the root of this checkout. Every story can be read in both of the site's languages from the toolbar.
