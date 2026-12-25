@@ -35,6 +35,8 @@ func (s RuleStatus) Valid() bool {
 
 // OrDefault resolves the zero value to the status it means, so a surface
 // reporting a rule's status never spells that default itself.
+//
+// livt:domain-rule rule-without-status-is-agreed "状態を書いていないルールは、合意済みとして読む" livt://ubiquitous/bdd/rule
 func (s RuleStatus) OrDefault() RuleStatus {
 	if s == "" {
 		return RuleStatusDefault
@@ -46,6 +48,8 @@ func (s RuleStatus) OrDefault() RuleStatus {
 // a proposal awaiting agreement, or the agreement itself. It names the live
 // statuses rather than the closed ones, so a status added later stays off the
 // boards until it is deliberately let on.
+//
+// livt:domain-rule closed-rule-is-not-unfinished "却下や退役になったルールは、もう未完了に数えない" livt://ubiquitous/bdd/rule
 func (s RuleStatus) Active() bool {
 	switch s.OrDefault() {
 	case RuleProposed, RuleAccepted:

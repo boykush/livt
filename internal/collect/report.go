@@ -1,7 +1,7 @@
 // Package collect reads an implementation repository and carries what it
 // found to the livt repository. One walk gathers two different things: the
 // citations a repository's tests make, which are automation's, and the marks
-// that name its ubiquitous rules, which are codification's. Collecting is all
+// that name its domain rules, which are codification's. Collecting is all
 // the two share. What a line means belongs to the package that owns its
 // marker, and this one only walks, reports and loads.
 package collect
@@ -29,9 +29,9 @@ type Report struct {
 	Rev         string                `json:"rev,omitempty"`
 	GeneratedAt time.Time             `json:"generated_at"`
 	Citations   []automation.Citation `json:"citations"`
-	// UbiquitousRules is left out of a report that found none, so a report
+	// DomainRules is left out of a report that found none, so a report
 	// written before the field existed and one written after read the same.
-	UbiquitousRules []codification.Mark `json:"ubiquitous_rules,omitempty"`
+	DomainRules []codification.Mark `json:"domain_rules,omitempty"`
 }
 
 // Reports are every repository's report, as the livt repository keeps them.
@@ -74,7 +74,7 @@ func Load(dir string) (*Reports, error) {
 	sort.Slice(rs.reports, func(i, j int) bool { return rs.reports[i].Repo < rs.reports[j].Repo })
 	marked := make([]codification.Reported, 0, len(rs.reports))
 	for _, r := range rs.reports {
-		marked = append(marked, codification.Reported{Repo: r.Repo, Rev: r.Rev, Marks: r.UbiquitousRules})
+		marked = append(marked, codification.Reported{Repo: r.Repo, Rev: r.Rev, Marks: r.DomainRules})
 	}
 	rs.codification = codification.NewIndex(marked)
 	return rs, nil
@@ -122,7 +122,7 @@ func (r *Reports) Automations() *automation.Index {
 	return r.automations
 }
 
-// Codification holds the ubiquitous rules the repositories reported.
+// Codification holds the domain rules the repositories reported.
 func (r *Reports) Codification() *codification.Index {
 	if r == nil {
 		return nil

@@ -36,7 +36,7 @@ func TestReadExampleReturnsSingleExample(t *testing.T) {
 	s := newTestServer(t)
 	resURI := uri.Example("demo", "R-01", "EX-01")
 
-	got := readResource[exampleResult](t, s.readExample, resURI).Example
+	got := readResource[exampleResult](t, s.reader(uri.KindExample), resURI).Example
 	if got.ID != "EX-01" || got.Name != "実例1" {
 		t.Errorf("example = %+v, want EX-01 実例1", got)
 	}
@@ -51,7 +51,7 @@ func TestReadQuestionReturnsSingleQuestion(t *testing.T) {
 	s := newTestServer(t)
 	resURI := uri.Question("demo", "Q-01")
 
-	got := readResource[questionResult](t, s.readQuestion, resURI).Question
+	got := readResource[questionResult](t, s.reader(uri.KindQuestion), resURI).Question
 	if got.ID != "Q-01" || got.Text != "質問1" {
 		t.Errorf("question = %+v, want Q-01 質問1", got)
 	}
@@ -66,17 +66,17 @@ func TestReadQuestionReturnsSingleQuestion(t *testing.T) {
 func TestRuleAndExampleHandlersRejectEachOthersURIs(t *testing.T) {
 	s := newTestServer(t)
 
-	if _, err := s.readExample(context.Background(), readReq(uri.Rule("demo", "R-01"))); err == nil {
-		t.Error("readExample answered a rule URI")
+	if _, err := s.reader(uri.KindExample)(context.Background(), readReq(uri.Rule("demo", "R-01"))); err == nil {
+		t.Error("the example reader answered a rule URI")
 	}
-	if _, err := s.readRule(context.Background(), readReq(uri.Example("demo", "R-01", "EX-01"))); err == nil {
-		t.Error("readRule answered an example URI")
+	if _, err := s.reader(uri.KindRule)(context.Background(), readReq(uri.Example("demo", "R-01", "EX-01"))); err == nil {
+		t.Error("the rule reader answered an example URI")
 	}
-	if _, err := s.readMapping(context.Background(), readReq(uri.Example("demo", "R-01", "EX-01"))); err == nil {
-		t.Error("readMapping answered an example URI")
+	if _, err := s.reader(uri.KindMapping)(context.Background(), readReq(uri.Example("demo", "R-01", "EX-01"))); err == nil {
+		t.Error("the mapping reader answered an example URI")
 	}
-	if _, err := s.readMapping(context.Background(), readReq(uri.Question("demo", "Q-01"))); err == nil {
-		t.Error("readMapping answered a question URI")
+	if _, err := s.reader(uri.KindMapping)(context.Background(), readReq(uri.Question("demo", "Q-01"))); err == nil {
+		t.Error("the mapping reader answered a question URI")
 	}
 }
 
@@ -89,7 +89,7 @@ func TestReadExampleAndQuestionNotFound(t *testing.T) {
 		"livt://mapping/demo/rule/R-01/example/../secret",
 		"livt://mapping/demo/rule/R-01/example/",
 	} {
-		if _, err := s.readExample(context.Background(), readReq(resURI)); err == nil {
+		if _, err := s.reader(uri.KindExample)(context.Background(), readReq(resURI)); err == nil {
 			t.Errorf("expected error reading %q", resURI)
 		}
 	}
@@ -99,7 +99,7 @@ func TestReadExampleAndQuestionNotFound(t *testing.T) {
 		"livt://mapping/demo/question/../secret",
 		"livt://mapping/demo/question/",
 	} {
-		if _, err := s.readQuestion(context.Background(), readReq(resURI)); err == nil {
+		if _, err := s.reader(uri.KindQuestion)(context.Background(), readReq(resURI)); err == nil {
 			t.Errorf("expected error reading %q", resURI)
 		}
 	}
@@ -112,7 +112,7 @@ func TestReadExampleAndQuestionNotFound(t *testing.T) {
 func TestMappingLinksExamplesAndQuestions(t *testing.T) {
 	s := newTestServer(t)
 
-	em := readResource[exampleMappingResult](t, s.readMapping, uri.Mapping("demo")).Mapping
+	em := readResource[exampleMappingResult](t, s.reader(uri.KindMapping), uri.Mapping("demo")).Mapping
 	if got := em.Rules[0].Examples[0].URI; got != "livt://mapping/demo/rule/R-01/example/EX-01" {
 		t.Errorf("example uri = %q, want livt://mapping/demo/rule/R-01/example/EX-01", got)
 	}
@@ -157,20 +157,20 @@ func newRetiredTestServer(t *testing.T) *Server {
 func TestReadRetiredItemsResolveAsRetired(t *testing.T) {
 	s := newRetiredTestServer(t)
 
-	rule := readResource[ruleResult](t, s.readRule, uri.Rule("demo", "R-02")).Rule
+	rule := readResource[ruleResult](t, s.reader(uri.KindRule), uri.Rule("demo", "R-02")).Rule
 	if rule.Status != "retired" || rule.Name != "退役したルール" {
 		t.Errorf("rule = %+v, want R-02 retired with its text kept", rule)
 	}
-	example := readResource[exampleResult](t, s.readExample, uri.Example("demo", "R-01", "EX-02")).Example
+	example := readResource[exampleResult](t, s.reader(uri.KindExample), uri.Example("demo", "R-01", "EX-02")).Example
 	if !example.Retired || example.Name != "退役した実例" {
 		t.Errorf("example = %+v, want EX-02 retired with its text kept", example)
 	}
-	question := readResource[questionResult](t, s.readQuestion, uri.Question("demo", "Q-02")).Question
+	question := readResource[questionResult](t, s.reader(uri.KindQuestion), uri.Question("demo", "Q-02")).Question
 	if !question.Retired || question.Text != "退役した疑問" {
 		t.Errorf("question = %+v, want Q-02 retired with its text kept", question)
 	}
 
-	live := readResource[ruleResult](t, s.readRule, uri.Rule("demo", "R-01")).Rule
+	live := readResource[ruleResult](t, s.reader(uri.KindRule), uri.Rule("demo", "R-01")).Rule
 	if live.Status != "accepted" {
 		t.Errorf("rule = %+v, want R-01 live", live)
 	}
@@ -183,7 +183,7 @@ func TestReadRetiredItemsResolveAsRetired(t *testing.T) {
 func TestMappingKeepsRetiredEntriesFlagged(t *testing.T) {
 	s := newRetiredTestServer(t)
 
-	em := readResource[exampleMappingResult](t, s.readMapping, uri.Mapping("demo")).Mapping
+	em := readResource[exampleMappingResult](t, s.reader(uri.KindMapping), uri.Mapping("demo")).Mapping
 	if len(em.Rules) != 2 || em.Rules[1].Status != "retired" {
 		t.Fatalf("rules = %+v, want both, the second closed retired", em.Rules)
 	}
@@ -206,8 +206,8 @@ func TestLiveItemsOmitRetiredFromJSON(t *testing.T) {
 		read   func(context.Context, *mcpsdk.ReadResourceRequest) (*mcpsdk.ReadResourceResult, error)
 		resURI string
 	}{
-		{s.readExample, uri.Example("demo", "R-01", "EX-01")},
-		{s.readQuestion, uri.Question("demo", "Q-01")},
+		{s.reader(uri.KindExample), uri.Example("demo", "R-01", "EX-01")},
+		{s.reader(uri.KindQuestion), uri.Question("demo", "Q-01")},
 	}
 	for _, leaf := range leaves {
 		res, err := leaf.read(context.Background(), readReq(leaf.resURI))
@@ -227,7 +227,7 @@ func TestLiveItemsOmitRetiredFromJSON(t *testing.T) {
 func TestRulesCloseThroughStatusAlone(t *testing.T) {
 	s := newRetiredTestServer(t)
 
-	res, err := s.readRule(context.Background(), readReq(uri.Rule("demo", "R-02")))
+	res, err := s.reader(uri.KindRule)(context.Background(), readReq(uri.Rule("demo", "R-02")))
 	if err != nil {
 		t.Fatalf("read retired rule: %v", err)
 	}
@@ -263,7 +263,7 @@ func TestRulesAlwaysCarryTheirStatus(t *testing.T) {
 	s := NewServer(Config{Root: root}, "test")
 
 	for id, want := range map[string]string{"R-01": "proposed", "R-02": "accepted", "R-03": "accepted"} {
-		res, err := s.readRule(context.Background(), readReq(uri.Rule("demo", id)))
+		res, err := s.reader(uri.KindRule)(context.Background(), readReq(uri.Rule("demo", id)))
 		if err != nil {
 			t.Fatalf("read %s: %v", id, err)
 		}
@@ -314,16 +314,16 @@ func newSupersededTestServer(t *testing.T) *Server {
 func TestReadRetiredItemsCarrySuccessors(t *testing.T) {
 	s := newSupersededTestServer(t)
 
-	rule := readResource[ruleResult](t, s.readRule, uri.Rule("demo", "R-01")).Rule
+	rule := readResource[ruleResult](t, s.reader(uri.KindRule), uri.Rule("demo", "R-01")).Rule
 	want := []string{"livt://mapping/demo/rule/R-02", "livt://mapping/other/rule/R-07"}
 	if !slices.Equal(rule.SupersededBy, want) {
 		t.Errorf("rule superseded_by = %v, want %v", rule.SupersededBy, want)
 	}
-	example := readResource[exampleResult](t, s.readExample, uri.Example("demo", "R-02", "EX-01")).Example
+	example := readResource[exampleResult](t, s.reader(uri.KindExample), uri.Example("demo", "R-02", "EX-01")).Example
 	if !slices.Equal(example.SupersededBy, []string{"livt://mapping/demo/rule/R-02/example/EX-02"}) {
 		t.Errorf("example superseded_by = %v, want the example that replaced it", example.SupersededBy)
 	}
-	question := readResource[questionResult](t, s.readQuestion, uri.Question("demo", "Q-01")).Question
+	question := readResource[questionResult](t, s.reader(uri.KindQuestion), uri.Question("demo", "Q-01")).Question
 	if !slices.Equal(question.SupersededBy, []string{"livt://mapping/demo/rule/R-02"}) {
 		t.Errorf("question superseded_by = %v, want the rule that settled it", question.SupersededBy)
 	}
@@ -335,7 +335,7 @@ func TestReadRetiredItemsCarrySuccessors(t *testing.T) {
 func TestSuccessorsTravelAsURIsNotText(t *testing.T) {
 	s := newSupersededTestServer(t)
 
-	res, err := s.readRule(context.Background(), readReq(uri.Rule("demo", "R-01")))
+	res, err := s.reader(uri.KindRule)(context.Background(), readReq(uri.Rule("demo", "R-01")))
 	if err != nil {
 		t.Fatalf("read retired rule: %v", err)
 	}
@@ -350,7 +350,7 @@ func TestSuccessorsTravelAsURIsNotText(t *testing.T) {
 func TestRetiredWithoutSuccessorOmitsSupersededBy(t *testing.T) {
 	s := newRetiredTestServer(t)
 
-	res, err := s.readRule(context.Background(), readReq(uri.Rule("demo", "R-02")))
+	res, err := s.reader(uri.KindRule)(context.Background(), readReq(uri.Rule("demo", "R-02")))
 	if err != nil {
 		t.Fatalf("read retired rule: %v", err)
 	}
@@ -376,13 +376,13 @@ func TestMappingCarriesOnlyItsOwnName(t *testing.T) {
 	writeFile(t, filepath.Join(root, "stories", "checkout.md"), "---\nname: 決済する\n---\n")
 	s := NewServer(Config{Root: root}, "test")
 
-	named := readResource[exampleMappingResult](t, s.readMapping, uri.Mapping("fix-login")).Mapping
+	named := readResource[exampleMappingResult](t, s.reader(uri.KindMapping), uri.Mapping("fix-login")).Mapping
 	if named.Name != "全角スペースでログインできない" {
 		t.Errorf("name = %q, want the mapping's own", named.Name)
 	}
 	nameless := readResource[struct {
 		Mapping map[string]any `json:"mapping"`
-	}](t, s.readMapping, uri.Mapping("checkout")).Mapping
+	}](t, s.reader(uri.KindMapping), uri.Mapping("checkout")).Mapping
 	if got, ok := nameless["name"]; ok {
 		t.Errorf("a nameless mapping carries name %v, want none", got)
 	}
@@ -400,7 +400,7 @@ func TestMappingLinksItsStoryOnlyWhenTheFileExists(t *testing.T) {
 	s := NewServer(Config{Root: root}, "test")
 
 	for key, want := range map[string]string{"checkout": "livt://story/checkout", "fix-login": ""} {
-		if got := readResource[exampleMappingResult](t, s.readMapping, uri.Mapping(key)).Mapping.StoryURI; got != want {
+		if got := readResource[exampleMappingResult](t, s.reader(uri.KindMapping), uri.Mapping(key)).Mapping.StoryURI; got != want {
 			t.Errorf("%s story_uri = %q, want %q", key, got, want)
 		}
 	}
@@ -422,7 +422,7 @@ func TestRulesCarryTheirDecisionMakers(t *testing.T) {
 			"    name: 誰も書かれていないルール\n")
 	s := NewServer(Config{Root: root}, "test")
 
-	res, err := s.readRule(context.Background(), readReq(uri.Rule("demo", "R-01")))
+	res, err := s.reader(uri.KindRule)(context.Background(), readReq(uri.Rule("demo", "R-01")))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -430,7 +430,7 @@ func TestRulesCarryTheirDecisionMakers(t *testing.T) {
 		t.Errorf("payload = %s, want decision_makers in written order", body)
 	}
 
-	res, err = s.readRule(context.Background(), readReq(uri.Rule("demo", "R-02")))
+	res, err = s.reader(uri.KindRule)(context.Background(), readReq(uri.Rule("demo", "R-02")))
 	if err != nil {
 		t.Fatal(err)
 	}

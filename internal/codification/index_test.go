@@ -39,11 +39,11 @@ func reports(t *testing.T, rs ...collect.Report) *codification.Index {
 // livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-04/example/EX-02
 func TestIndexJoinsAKeyAcrossRepositoriesIntoOneRule(t *testing.T) {
 	idx := reports(t,
-		collect.Report{Repo: "acme/design", UbiquitousRules: []codification.Mark{
-			{Key: "no-color-alone", Name: "色だけに頼らない", File: "src/Sticky.stories.tsx", Line: 4},
+		collect.Report{Repo: "acme/design", DomainRules: []codification.Mark{
+			{Key: "price-includes-tax", Name: "価格は税込みで持つ", File: "domain/price.ts", Line: 4},
 		}},
-		collect.Report{Repo: "acme/app", UbiquitousRules: []codification.Mark{
-			{Key: "no-color-alone", File: "internal/board.go", Line: 12},
+		collect.Report{Repo: "acme/app", DomainRules: []codification.Mark{
+			{Key: "price-includes-tax", File: "internal/cart.go", Line: 12},
 		}},
 	)
 
@@ -52,7 +52,7 @@ func TestIndexJoinsAKeyAcrossRepositoriesIntoOneRule(t *testing.T) {
 		t.Fatalf("got %d rules, want the one key joined: %+v", len(rules), rules)
 	}
 	got := rules[0]
-	if !slices.Equal(got.Names, []string{"色だけに頼らない"}) {
+	if !slices.Equal(got.Names, []string{"価格は税込みで持つ"}) {
 		t.Errorf("got names %v", got.Names)
 	}
 	if len(got.Places) != 2 {
@@ -69,12 +69,12 @@ func TestIndexJoinsAKeyAcrossRepositoriesIntoOneRule(t *testing.T) {
 }
 
 // livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-06/example/EX-01
-func TestIndexGathersUbiquitousRulesFromEveryReport(t *testing.T) {
+func TestIndexGathersDomainRulesFromEveryReport(t *testing.T) {
 	idx := reports(t,
-		collect.Report{Repo: "acme/app", UbiquitousRules: []codification.Mark{
-			{Key: "no-color-alone", Name: "色だけに頼らない", File: "a_test.go", Line: 1},
+		collect.Report{Repo: "acme/app", DomainRules: []codification.Mark{
+			{Key: "price-includes-tax", Name: "価格は税込みで持つ", File: "a_test.go", Line: 1},
 		}},
-		collect.Report{Repo: "acme/api", UbiquitousRules: []codification.Mark{
+		collect.Report{Repo: "acme/api", DomainRules: []codification.Mark{
 			{Key: "closed-is-not-unfinished", Name: "閉じたものは未完了に数えない", File: "b_test.go", Line: 2},
 		}},
 		collect.Report{Repo: "acme/docs"},
@@ -84,16 +84,16 @@ func TestIndexGathersUbiquitousRulesFromEveryReport(t *testing.T) {
 	for _, r := range idx.Rules() {
 		keys = append(keys, r.Key)
 	}
-	if !slices.Equal(keys, []string{"closed-is-not-unfinished", "no-color-alone"}) {
+	if !slices.Equal(keys, []string{"closed-is-not-unfinished", "price-includes-tax"}) {
 		t.Errorf("got %v, want every repository's rules in key order", keys)
 	}
 }
 
-// livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-05/example/EX-02
+// livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-08/example/EX-03
 func TestIndexAnswersATermWithTheRulesThatPointAtIt(t *testing.T) {
-	idx := reports(t, collect.Report{Repo: "acme/app", UbiquitousRules: []codification.Mark{
+	idx := reports(t, collect.Report{Repo: "acme/app", DomainRules: []codification.Mark{
 		{Key: "closed-is-not-unfinished", Name: "閉じたものは未完了に数えない", Terms: []string{"livt://ubiquitous/retirement"}, File: "a_test.go", Line: 1},
-		{Key: "no-color-alone", Name: "色だけに頼らない", File: "a_test.go", Line: 5},
+		{Key: "price-includes-tax", Name: "価格は税込みで持つ", File: "a_test.go", Line: 5},
 	}})
 
 	got := idx.For("livt://ubiquitous/retirement")
@@ -110,12 +110,12 @@ func TestIndexAnswersATermWithTheRulesThatPointAtIt(t *testing.T) {
 // settles nothing.
 func TestIndexKeepsAnUnnamedOrTwiceNamedKeyAsItIs(t *testing.T) {
 	idx := reports(t,
-		collect.Report{Repo: "acme/app", UbiquitousRules: []codification.Mark{
+		collect.Report{Repo: "acme/app", DomainRules: []codification.Mark{
 			{Key: "pointed-at-only", File: "a.go", Line: 1},
-			{Key: "named-twice", Name: "色だけに頼らない", File: "a.go", Line: 2},
+			{Key: "named-twice", Name: "価格は税込みで持つ", File: "a.go", Line: 2},
 		}},
-		collect.Report{Repo: "acme/web", UbiquitousRules: []codification.Mark{
-			{Key: "named-twice", Name: "色だけで見分けさせない", File: "b.ts", Line: 3},
+		collect.Report{Repo: "acme/web", DomainRules: []codification.Mark{
+			{Key: "named-twice", Name: "価格は税を含めて持つ", File: "b.ts", Line: 3},
 		}},
 	)
 
@@ -123,7 +123,7 @@ func TestIndexKeepsAnUnnamedOrTwiceNamedKeyAsItIs(t *testing.T) {
 	if len(rules) != 2 {
 		t.Fatalf("got %+v", rules)
 	}
-	if twice := rules[0]; twice.Key != "named-twice" || !slices.Equal(twice.Names, []string{"色だけに頼らない", "色だけで見分けさせない"}) {
+	if twice := rules[0]; twice.Key != "named-twice" || !slices.Equal(twice.Names, []string{"価格は税込みで持つ", "価格は税を含めて持つ"}) {
 		t.Errorf("got %+v", twice)
 	}
 	if unnamed := rules[1]; unnamed.Key != "pointed-at-only" || len(unnamed.Names) != 0 {

@@ -32,7 +32,7 @@ func (b *Builder) buildGlossary() error {
 	seen := make(map[string]bool)
 	for _, t := range terms {
 		cards = append(cards, glossaryCard{
-			Rules:      ubiquitousRuleLinks(rules.For(uri.Term(t.Ctx, t.Key))),
+			Rules:      domainRuleLinks(rules.For(uri.Term(t.Ctx, t.Key))),
 			Anchor:     uri.TermAnchor(t.Ctx, t.Key),
 			Ctx:        t.Ctx,
 			Key:        t.Key,
@@ -65,7 +65,7 @@ func (b *Builder) buildGlossary() error {
 		Sidebar:  sb,
 		Terms:    cards,
 		Contexts: contexts,
-		Rules:    b.ubiquitousRuleRows(rules.Rules()),
+		Rules:    b.domainRuleRows(rules.Rules()),
 	}); err != nil {
 		return err
 	}
@@ -106,34 +106,34 @@ func (b *Builder) resolveTermCard(ref string) termCard {
 	return card
 }
 
-// ubiquitousRuleAnchor is a rule's row on the glossary page. The prefix keeps
+// domainRuleAnchor is a rule's row on the glossary page. The prefix keeps
 // it apart from a term's anchor, which is the bare term reference and could
 // otherwise be the same word.
-func ubiquitousRuleAnchor(key string) string {
-	return "ubiquitous-rule-" + key
+func domainRuleAnchor(key string) string {
+	return "domain-rule-" + key
 }
 
-// ubiquitousRuleLinks names the rules that point at a term, for the term's
+// domainRuleLinks names the rules that point at a term, for the term's
 // own row.
-func ubiquitousRuleLinks(rules []domain.UbiquitousRule) []ubiquitousRuleLink {
-	var links []ubiquitousRuleLink
+func domainRuleLinks(rules []domain.DomainRule) []domainRuleLink {
+	var links []domainRuleLink
 	for _, r := range rules {
 		name := r.Key
 		if len(r.Names) > 0 {
 			name = r.Names[0]
 		}
-		links = append(links, ubiquitousRuleLink{Name: name, Href: "#" + ubiquitousRuleAnchor(r.Key)})
+		links = append(links, domainRuleLink{Name: name, Href: "#" + domainRuleAnchor(r.Key)})
 	}
 	return links
 }
 
-// ubiquitousRuleRows lays the rules out as rows. A term a rule points at
+// domainRuleRows lays the rules out as rows. A term a rule points at
 // resolves the way a board's pink sticky does, so one the glossary does not
 // define still shows, as a plain card.
-func (b *Builder) ubiquitousRuleRows(rules []domain.UbiquitousRule) []ubiquitousRuleRow {
-	var rows []ubiquitousRuleRow
+func (b *Builder) domainRuleRows(rules []domain.DomainRule) []domainRuleRow {
+	var rows []domainRuleRow
 	for _, r := range rules {
-		row := ubiquitousRuleRow{Anchor: ubiquitousRuleAnchor(r.Key), Key: r.Key, Names: r.Names}
+		row := domainRuleRow{Anchor: domainRuleAnchor(r.Key), Key: r.Key, Names: r.Names}
 		for _, term := range r.Terms {
 			ctx, key, ok := uri.ParseTerm(term)
 			if !ok {
@@ -148,7 +148,7 @@ func (b *Builder) ubiquitousRuleRows(rules []domain.UbiquitousRule) []ubiquitous
 			row.Terms = append(row.Terms, card)
 		}
 		for _, p := range r.Places {
-			row.Places = append(row.Places, ubiquitousRulePlaceView{Label: p.Label(), Line: p.Line, URL: p.URL, Named: p.Named})
+			row.Places = append(row.Places, domainRulePlaceView{Label: p.Label(), Line: p.Line, URL: p.URL, Named: p.Named})
 		}
 		rows = append(rows, row)
 	}
