@@ -12,7 +12,7 @@
 
 ## What is livt?
 
-livt keeps your product's text in a repository: what your team decided about the opportunities it is working on, and the words it uses to say so. It shows that text as the board it came from, takes changes to it as diffs, and serves it as context to the coding agents that build the product — so it is still readable, and still quotable, when someone implements it months later. It is not a specification of everything the product already does.
+livt keeps your product's text in a repository: what your team decided about the opportunities it is working on, and its ubiquitous language. It shows what came from a board as that board, takes changes as diffs, and serves the text as context to the coding agents that build the product — so it is still readable, and still quotable, when someone implements it months later. It is not a specification of everything the product already does.
 
 ![Story Map board](docs/images/story-map.png)
 
