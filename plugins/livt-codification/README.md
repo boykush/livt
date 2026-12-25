@@ -1,6 +1,6 @@
-# livt-ubiquitous
+# livt-codification
 
-Skills for the **ubiquitous language** in an implementation repository: how the code speaks the team's terms, where in the code a rule belongs, and how livt gets to read the rules that appear everywhere.
+Skills for the **ubiquitous language** in an implementation repository: how the code speaks the team's terms, where in the code a rule belongs, and how livt gets to read the rules that appear everywhere. Codification is that last part: livt keeps those rules, written in the implementation, as living text of the product.
 
 ## Where it sits
 
@@ -24,22 +24,26 @@ The terms are defined in the livt repository, and nothing here writes them.
 
 ```
 /plugin marketplace add boykush/livt
-/plugin install livt-ubiquitous@livt-claude-code-plugins
+/plugin install livt-codification@livt-claude-code-plugins
 ```
 
 For Codex:
 
 ```bash
 codex plugin marketplace add boykush/livt
-codex plugin add livt-ubiquitous@livt-codex-plugins
+codex plugin add livt-codification@livt-codex-plugins
 ```
+
+### From livt-ubiquitous
+
+The plugin was first published as `livt-ubiquitous`. In Claude Code, update the marketplace (`/plugin marketplace update livt-claude-code-plugins`): your settings then move to the new name by themselves. If the plugin is not listed afterwards, run the install command above. In Codex, remove `livt-ubiquitous` and add `livt-codification`. An apm dependency changes both the path and the tag; the tag `livt-ubiquitous--v7.3.0` stays, so a pin on it keeps resolving to what it did.
 
 ### With apm
 
-To pin the plugin as an [apm](https://github.com/microsoft/apm) dependency instead, name a tag in your `apm.yml`. Each version of the plugin is tagged `livt-ubiquitous--v<version>` when it lands on `main`, apart from livt's own `v*` releases:
+To pin the plugin as an [apm](https://github.com/microsoft/apm) dependency instead, name a tag in your `apm.yml`. Each version of the plugin is tagged `livt-codification--v<version>` when it lands on `main`, apart from livt's own `v*` releases:
 
 ```yaml
 dependencies:
   apm:
-    - boykush/livt/plugins/livt-ubiquitous#livt-ubiquitous--v<version>
+    - boykush/livt/plugins/livt-codification#livt-codification--v<version>
 ```
