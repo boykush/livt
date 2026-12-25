@@ -1,6 +1,6 @@
 ---
 name: ddd-expert
-description: Domain-Driven Design expertise grounded in Eric Evans's work — ubiquitous language, bounded contexts, and where a business rule belongs in the layers of an implementation. Use it to review a term's definition or a glossary, decide whether a word needs a context of its own, or place a rule in the domain layer rather than a screen or an API.
+description: Domain-Driven Design expertise grounded in Eric Evans's work — ubiquitous language, bounded contexts, and where a business rule belongs in the layers of an implementation. Use it to decide which layer of the code a rule belongs in, name code in the team's terms, review a term's definition or a glossary, or judge whether a word needs a context of its own.
 allowed-tools: Read, Grep, Glob, WebSearch, WebFetch
 ---
 
@@ -103,7 +103,7 @@ Much code was never written this way, and a rule there may be spread over handle
 
 The two meet at language, and they are not the same practice. Greg Young's distinction is useful: BDD's **shared language** is what stakeholders and developers agree on about behaviour seen from outside, while DDD's **ubiquitous language** reaches into the model and the code. An example can be agreed and automated without its words being modelled. Whether a term should go that far depends on how much complex logic stands behind it.
 
-For examples, rules in an example mapping, and Gherkin, use `bdd-expert`.
+For examples, rules in an example mapping, and Gherkin, use `bdd-expert` from the livt-discovery plugin, where it is installed.
 
 ## Anti-patterns to Detect
 
@@ -124,20 +124,17 @@ When reviewing a glossary, a context, or a rule's place:
 - Say which advice is Evans's and which is your own judgment about this case
 - Prefer the smallest change: a sharper definition before a new context, a moved rule before a new layer
 
-## In a livt repository
+## In livt
 
-A term lives in `ubiquitous/`: `name:` is the word the team says, and the body is its definition. The directory is its context:
+The team's terms and rules live in the livt repository, and an implementation repository reads them over the livt MCP server. Look a word up there before naming a type, a function, or a test after it.
 
-- `ubiquitous/{term-key}.md` — no context; the meaning holds across all of them. Cited as `livt://ubiquitous/{term-key}`
-- `ubiquitous/{ctx}/{term-key}.md` — the meaning in one context. Cited as `livt://ubiquitous/{ctx}/{term-key}`
+- A term's URI says where its meaning holds: `livt://ubiquitous/{term-key}` across all contexts, `livt://ubiquitous/{ctx}/{term-key}` in one. The same key in both is two terms, so read the one whose context the code belongs to
+- A term with no definition yet is still open. Do not guess its meaning in code; ask the team
+- When the code and a term disagree, say so. Either may be the one that is wrong, and the team decides which
 
-The same `{term-key}` may exist in both places, or under several contexts, as separate terms. A context is one directory deep, and its key is part of the term's URI, so moving a term to another context breaks the references to it. Settle the boundary before filing the term, and update the references when it moves.
+A story's rules are decided in its example mapping, with their examples. The layers above are about where the code carries them out, not about what they say. Tests cite them by livt URI; `cite-automations` has where the citation goes.
 
-A board can name a term that has no file yet. That says the definition is still open; do not fill it in for the team.
-
-Business rules that belong to a story are decided in its example mapping, with their examples, not in a term's definition. The layers above are about the implementation repository, where those rules are carried out.
-
-Keys stay in **English**; `name:` and the definition follow the language the user is speaking.
+In the livt repository itself, a term is `ubiquitous/{term-key}.md`, or `ubiquitous/{ctx}/{term-key}.md` in a context: `name:` is the word the team says, and the body is its definition. The context is part of the URI, so moving a term to another one breaks the references to it. Settle the boundary before filing. Keys stay in **English**; `name:` and the definition follow the language the user is speaking.
 
 ## Sources
 
