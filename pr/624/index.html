@@ -13,59 +13,60 @@
 </style>
 </head>
 <body class="bg-gray-50 min-h-screen">
-<div class="flex min-h-screen">
+<div class="md:flex min-h-screen">
 
-<aside class="w-60 shrink-0 bg-white border-r border-gray-200 flex flex-col sticky top-0 h-screen">
-  <div class="px-5 py-4 border-b border-gray-100">
+
+<aside class="bg-white border-b md:border-b-0 md:border-r border-gray-200 md:w-60 md:shrink-0 md:flex md:flex-col md:sticky md:top-0 md:h-screen">
+  <div class="px-4 pt-3 md:px-5 md:py-4 md:border-b border-gray-100">
     <a href="index.html" class="text-xl font-bold text-gray-900 tracking-tight">livt</a>
     
-    <p class="text-[11px] text-gray-400 mt-0.5 leading-snug">Your product's living text<br>— context for AI.</p>
+    <p class="text-[11px] text-gray-400 mt-0.5 leading-snug">Your product's living text<br class="hidden md:inline"> — context for AI.</p>
   </div>
-  <nav class="flex-1 px-3 py-4 space-y-1 text-sm">
-    <a href="index.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-green-50 text-green-900 font-medium">
+  <nav class="flex flex-wrap gap-1 px-2 py-2 md:block md:flex-1 md:px-3 md:py-4 md:space-y-1 text-sm">
+    <a href="index.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg bg-green-50 text-green-900 font-medium">
       <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>実例マッピング<span class="ml-auto text-xs text-gray-400">30</span>
     </a>
-    <a href="opportunities.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
+    <a href="opportunities.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
       <span class="w-2.5 h-2.5 rounded-sm bg-orange-400"></span>オポチュニティ<span class="ml-auto text-xs text-gray-400">3</span>
     </a>
-    <a href="story-maps.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
+    <a href="story-maps.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
       <span class="w-2.5 h-2.5 rounded-sm bg-purple-400"></span>ユーザーストーリーマップ<span class="ml-auto text-xs text-gray-400">3</span>
     </a>
-    <a href="stories.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
+    <a href="stories.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
       <span class="w-2.5 h-2.5 rounded-sm bg-yellow-400"></span>ストーリー<span class="ml-auto text-xs text-gray-400">38</span>
     </a>
-    <a href="ubiquitous.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
+    <a href="ubiquitous.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
       <span class="w-2.5 h-2.5 rounded-sm bg-pink-400"></span>ユビキタス言語<span class="ml-auto text-xs text-gray-400">13</span>
     </a>
     
     
-    <a href="design-rules.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
-      <span class="w-2.5 h-2.5 rounded-sm bg-teal-400"></span>デザインルール<span class="ml-auto text-xs text-gray-400">3</span>
+    <a href="design-rules.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
+      <span class="w-2.5 h-2.5 rounded-sm bg-teal-400"></span>デザインルール<span class="ml-auto text-xs text-gray-400">2</span>
     </a>
     
     
-    <a href="tasks.html" class="flex items-center gap-2.5 px-3 py-2 mt-3 rounded-lg text-gray-600 hover:bg-gray-50">
-      <span class="w-2.5 h-2.5 rounded-sm border border-gray-300"></span>タスク<span class="ml-auto text-xs text-gray-400">133</span>
+    <a href="tasks.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 md:mt-3 rounded-lg text-gray-600 hover:bg-gray-50">
+      <span class="w-2.5 h-2.5 rounded-sm border border-gray-300"></span>タスク<span class="ml-auto text-xs text-gray-400">132</span>
     </a>
   </nav>
   
-  <div class="px-3 py-3 border-t border-gray-100">
-    <a href="build.html" class="block rounded-lg px-2 py-1.5 hover:bg-gray-50">
-      <div class="flex items-baseline gap-2">
+  <div class="px-2 py-1 md:px-3 md:py-3 border-t border-gray-100">
+    <a href="build.html" class="flex items-baseline gap-2 md:block rounded-lg px-2 py-1.5 hover:bg-gray-50">
+      <div class="flex items-baseline gap-2 min-w-0">
         <span class="text-xs font-medium text-gray-600">livt</span>
         
-        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.24.3-0.20261225083111-4875f6d162b2">v0.24.3-0.20261225083111-4875f6d162b2</span>
+        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.24.3-0.20261225150010-a713bcb0b6ee">v0.24.3-0.20261225150010-a713bcb0b6ee</span>
       </div>
-      <div class="text-[11px] text-gray-400 font-mono mt-0.5">4875f6d1 · 2026-12-25 08:31</div>
+      <div class="text-[11px] text-gray-400 font-mono md:mt-0.5 ml-auto shrink-0 whitespace-nowrap">a713bcb0 · 2026-12-25 15:01</div>
     </a>
   </div>
 </aside>
 
 <div class="flex-1 min-w-0">
-  <header class="bg-white border-b border-gray-200 px-8 py-4">
+  <header class="bg-white border-b border-gray-200 px-4 md:px-8 py-4">
     <h2 class="text-lg font-semibold text-gray-800">実例マッピング</h2>
   </header>
-  <main class="px-8 py-8">
+  <main class="px-4 md:px-8 py-6 md:py-8">
   
   
 
@@ -96,9 +97,11 @@
     
     <div data-filter-values="[&#34;ディスカバリーと開発のギャップ&#34;]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/automate-from-master-in-impl-repos.html" class="absolute inset-0 z-10 rounded-xl" aria-label="実装リポジトリがlivtリポジトリを見てテスト駆動で自動化する"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">実装リポジトリがlivtリポジトリを見てテスト駆動で自動化する</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">実装リポジトリがlivtリポジトリを見てテスト駆動で自動化する</span>
+        </span>
         <a href="opportunity/discovery-development-gap.html" class="relative z-20 text-[11px] text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">ディスカバリーと開発のギャップ</a>
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -110,9 +113,11 @@
     
     <div data-filter-values="[&#34;律速する意思決定&#34;]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/carry-proposals-to-agreement-with-skill.html" class="absolute inset-0 z-10 rounded-xl" aria-label="提案から合意までをスキルで運ぶ"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">提案から合意までをスキルで運ぶ</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">提案から合意までをスキルで運ぶ</span>
+        </span>
         <a href="opportunity/decision-bottleneck.html" class="relative z-20 text-[11px] text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">律速する意思決定</a>
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -124,9 +129,11 @@
     
     <div data-filter-values="[&#34;ディスカバリーと開発のギャップ&#34;]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/collect-automations.html" class="absolute inset-0 z-10 rounded-xl" aria-label="実装リポジトリのテストから自動化を集めてレポートにする"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">実装リポジトリのテストから自動化を集めてレポートにする</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">実装リポジトリのテストから自動化を集めてレポートにする</span>
+        </span>
         <a href="opportunity/discovery-development-gap.html" class="relative z-20 text-[11px] text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">ディスカバリーと開発のギャップ</a>
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -138,9 +145,11 @@
     
     <div data-filter-values="[&#34;ディスカバリーと開発のギャップ&#34;]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/derive-automation-status.html" class="absolute inset-0 z-10 rounded-xl" aria-label="自動化レポートからルールごとの状況を導く"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">自動化レポートからルールごとの状況を導く</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">自動化レポートからルールごとの状況を導く</span>
+        </span>
         <a href="opportunity/discovery-development-gap.html" class="relative z-20 text-[11px] text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">ディスカバリーと開発のギャップ</a>
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -152,9 +161,11 @@
     
     <div data-filter-values="[&#34;ディスカバリーと開発のギャップ&#34;]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/file-automation-issues-to-impl-repos.html" class="absolute inset-0 z-10 rounded-xl" aria-label="livt経由で各実装リポジトリに自動化Issueを起票する"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">livt経由で各実装リポジトリに自動化Issueを起票する</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">livt経由で各実装リポジトリに自動化Issueを起票する</span>
+        </span>
         <a href="opportunity/discovery-development-gap.html" class="relative z-20 text-[11px] text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">ディスカバリーと開発のギャップ</a>
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -166,9 +177,11 @@
     
     <div data-filter-values="[&#34;ディスカバリーと開発のギャップ&#34;]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/file-story-issues-to-impl-repos.html" class="absolute inset-0 z-10 rounded-xl" aria-label="livt経由でストーリー単位のIssueを起票する"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">livt経由でストーリー単位のIssueを起票する</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">livt経由でストーリー単位のIssueを起票する</span>
+        </span>
         <a href="opportunity/discovery-development-gap.html" class="relative z-20 text-[11px] text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">ディスカバリーと開発のギャップ</a>
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -180,9 +193,11 @@
     
     <div data-filter-values="[&#34;揮発するディスカバリー&#34;]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/filter-lists-by-opportunity.html" class="absolute inset-0 z-10 rounded-xl" aria-label="一覧をオポチュニティで絞り込む"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">一覧をオポチュニティで絞り込む</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">一覧をオポチュニティで絞り込む</span>
+        </span>
         <a href="opportunity/collaborative-discovery.html" class="relative z-20 text-[11px] text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">揮発するディスカバリー</a>
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -194,9 +209,11 @@
     
     <div data-filter-values="[&#34;揮発するディスカバリー&#34;]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/link-artifacts-from-body-text.html" class="absolute inset-0 z-10 rounded-xl" aria-label="本文から、用語をlivt URIでリンクする"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">本文から、用語をlivt URIでリンクする</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">本文から、用語をlivt URIでリンクする</span>
+        </span>
         <a href="opportunity/collaborative-discovery.html" class="relative z-20 text-[11px] text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">揮発するディスカバリー</a>
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -208,9 +225,11 @@
     
     <div data-filter-values="[&#34;律速する意思決定&#34;]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/name-decision-makers-per-rule.html" class="absolute inset-0 z-10 rounded-xl" aria-label="ルールごとに合意が要る人を書く"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">ルールごとに合意が要る人を書く</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">ルールごとに合意が要る人を書く</span>
+        </span>
         <a href="opportunity/decision-bottleneck.html" class="relative z-20 text-[11px] text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">律速する意思決定</a>
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -222,9 +241,11 @@
     
     <div data-filter-values="[]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/name-example-mapping-itself.html" class="absolute inset-0 z-10 rounded-xl" aria-label="実例マッピング自体に名前を付ける"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">実例マッピング自体に名前を付ける</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">実例マッピング自体に名前を付ける</span>
+        </span>
         
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -236,9 +257,11 @@
     
     <div data-filter-values="[&#34;律速する意思決定&#34;]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/open-serve-in-browser-for-livt-work.html" class="absolute inset-0 z-10 rounded-xl" aria-label="livtリポジトリの作業中は、livt serveをブラウザで開いておく"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">livtリポジトリの作業中は、livt serveをブラウザで開いておく</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">livtリポジトリの作業中は、livt serveをブラウザで開いておく</span>
+        </span>
         <a href="opportunity/decision-bottleneck.html" class="relative z-20 text-[11px] text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">律速する意思決定</a>
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -250,9 +273,11 @@
     
     <div data-filter-values="[&#34;揮発するディスカバリー&#34;]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/overview-open-questions.html" class="absolute inset-0 z-10 rounded-xl" aria-label="未解決の疑問点を横断で見渡す"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">未解決の疑問点を横断で見渡す</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">未解決の疑問点を横断で見渡す</span>
+        </span>
         <a href="opportunity/collaborative-discovery.html" class="relative z-20 text-[11px] text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">揮発するディスカバリー</a>
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -264,9 +289,11 @@
     
     <div data-filter-values="[&#34;ディスカバリーと開発のギャップ&#34;]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/overview-unautomated-rules.html" class="absolute inset-0 z-10 rounded-xl" aria-label="未自動化のルールを横断で見渡す"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">未自動化のルールを横断で見渡す</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">未自動化のルールを横断で見渡す</span>
+        </span>
         <a href="opportunity/discovery-development-gap.html" class="relative z-20 text-[11px] text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">ディスカバリーと開発のギャップ</a>
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -278,9 +305,11 @@
     
     <div data-filter-values="[]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/point-at-domain-rules-from-example-mappings.html" class="absolute inset-0 z-10 rounded-xl" aria-label="実例マッピングからドメインルールを指す"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">実例マッピングからドメインルールを指す</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">実例マッピングからドメインルールを指す</span>
+        </span>
         
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -292,9 +321,11 @@
     
     <div data-filter-values="[&#34;揮発するディスカバリー&#34;]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/preview-story-map-in-browser.html" class="absolute inset-0 z-10 rounded-xl" aria-label="ブラウザでユーザーストーリーマップをプレビューする"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">ブラウザでユーザーストーリーマップをプレビューする</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">ブラウザでユーザーストーリーマップをプレビューする</span>
+        </span>
         <a href="opportunity/collaborative-discovery.html" class="relative z-20 text-[11px] text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">揮発するディスカバリー</a>
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -306,9 +337,11 @@
     
     <div data-filter-values="[&#34;揮発するディスカバリー&#34;]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/propose-rule-before-agreement.html" class="absolute inset-0 z-10 rounded-xl" aria-label="合意前のルールを提案中として実例マッピングに載せる"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">合意前のルールを提案中として実例マッピングに載せる</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">合意前のルールを提案中として実例マッピングに載せる</span>
+        </span>
         <a href="opportunity/collaborative-discovery.html" class="relative z-20 text-[11px] text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">揮発するディスカバリー</a>
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -320,9 +353,11 @@
     
     <div data-filter-values="[&#34;揮発するディスカバリー&#34;]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/read-each-term-on-its-own-page.html" class="absolute inset-0 z-10 rounded-xl" aria-label="用語を1つずつ、詳細ページで読む"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">用語を1つずつ、詳細ページで読む</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">用語を1つずつ、詳細ページで読む</span>
+        </span>
         <a href="opportunity/collaborative-discovery.html" class="relative z-20 text-[11px] text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">揮発するディスカバリー</a>
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -334,9 +369,11 @@
     
     <div data-filter-values="[]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/read-ubiquitous-rules-from-implementation.html" class="absolute inset-0 z-10 rounded-xl" aria-label="実装にあるドメインルールをlivtで読む"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">実装にあるドメインルールをlivtで読む</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">実装にあるドメインルールをlivtで読む</span>
+        </span>
         
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -348,9 +385,11 @@
     
     <div data-filter-values="[]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/record-rule-automation.html" class="absolute inset-0 z-10 rounded-xl" aria-label="ルールの自動化をlivtリポジトリに記録する"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">ルールの自動化をlivtリポジトリに記録する</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">ルールの自動化をlivtリポジトリに記録する</span>
+        </span>
         
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -362,9 +401,11 @@
     
     <div data-filter-values="[]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/reflect-every-artifact-edit-in-preview.html" class="absolute inset-0 z-10 rounded-xl" aria-label="どの成果物の編集も即座にプレビューへ反映する"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">どの成果物の編集も即座にプレビューへ反映する</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">どの成果物の編集も即座にプレビューへ反映する</span>
+        </span>
         
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -376,9 +417,11 @@
     
     <div data-filter-values="[&#34;律速する意思決定&#34;]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/require-decision-makers-approval-to-accept.html" class="absolute inset-0 z-10 rounded-xl" aria-label="合意済みにする変更に、合意が要る人の承認を求める"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">合意済みにする変更に、合意が要る人の承認を求める</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">合意済みにする変更に、合意が要る人の承認を求める</span>
+        </span>
         <a href="opportunity/decision-bottleneck.html" class="relative z-20 text-[11px] text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">律速する意思決定</a>
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -390,9 +433,11 @@
     
     <div data-filter-values="[]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/review-diff-between-revisions.html" class="absolute inset-0 z-10 rounded-xl" aria-label="リビジョン間の差分をlivt URI単位で読む"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">リビジョン間の差分をlivt URI単位で読む</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">リビジョン間の差分をlivt URI単位で読む</span>
+        </span>
         
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -404,9 +449,11 @@
     
     <div data-filter-values="[]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/review-example-mapping-as-list.html" class="absolute inset-0 z-10 rounded-xl" aria-label="実例マッピングをリストで見返す"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">実例マッピングをリストで見返す</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">実例マッピングをリストで見返す</span>
+        </span>
         
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -418,9 +465,11 @@
     
     <div data-filter-values="[&#34;揮発するディスカバリー&#34;]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/scope-terms-by-context.html" class="absolute inset-0 z-10 rounded-xl" aria-label="用語を文脈で切り分ける"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">用語を文脈で切り分ける</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">用語を文脈で切り分ける</span>
+        </span>
         <a href="opportunity/collaborative-discovery.html" class="relative z-20 text-[11px] text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">揮発するディスカバリー</a>
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -432,9 +481,11 @@
     
     <div data-filter-values="[&#34;ディスカバリーと開発のギャップ&#34;]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/show-automation-status-per-rule.html" class="absolute inset-0 z-10 rounded-xl" aria-label="ルールが自動化されているかを一目で映す"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">ルールが自動化されているかを一目で映す</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">ルールが自動化されているかを一目で映す</span>
+        </span>
         <a href="opportunity/discovery-development-gap.html" class="relative z-20 text-[11px] text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">ディスカバリーと開発のギャップ</a>
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -446,9 +497,11 @@
     
     <div data-filter-values="[&#34;ディスカバリーと開発のギャップ&#34;]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/show-opportunity-progress.html" class="absolute inset-0 z-10 rounded-xl" aria-label="オポチュニティごとに現況を映す"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">オポチュニティごとに現況を映す</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">オポチュニティごとに現況を映す</span>
+        </span>
         <a href="opportunity/discovery-development-gap.html" class="relative z-20 text-[11px] text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">ディスカバリーと開発のギャップ</a>
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -460,9 +513,11 @@
     
     <div data-filter-values="[&#34;ディスカバリーと開発のギャップ&#34;]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/trace-rule-to-tests.html" class="absolute inset-0 z-10 rounded-xl" aria-label="ルール付箋から対応Issue・テストへ辿る"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">ルール付箋から対応Issue・テストへ辿る</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">ルール付箋から対応Issue・テストへ辿る</span>
+        </span>
         <a href="opportunity/discovery-development-gap.html" class="relative z-20 text-[11px] text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">ディスカバリーと開発のギャップ</a>
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -474,9 +529,11 @@
     
     <div data-filter-values="[&#34;ディスカバリーと開発のギャップ&#34;]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/trace-test-to-rule.html" class="absolute inset-0 z-10 rounded-xl" aria-label="テストからルール・具体例へ辿る"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">テストからルール・具体例へ辿る</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">テストからルール・具体例へ辿る</span>
+        </span>
         <a href="opportunity/discovery-development-gap.html" class="relative z-20 text-[11px] text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">ディスカバリーと開発のギャップ</a>
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -488,9 +545,11 @@
     
     <div data-filter-values="[&#34;揮発するディスカバリー&#34;]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/warn-about-long-term-definitions.html" class="absolute inset-0 z-10 rounded-xl" aria-label="長くなりすぎた用語の定義に警告で気づく"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">長くなりすぎた用語の定義に警告で気づく</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">長くなりすぎた用語の定義に警告で気づく</span>
+        </span>
         <a href="opportunity/collaborative-discovery.html" class="relative z-20 text-[11px] text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">揮発するディスカバリー</a>
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -502,9 +561,11 @@
     
     <div data-filter-values="[]" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/write-design-rules-by-interface.html" class="absolute inset-0 z-10 rounded-xl" aria-label="インターフェースごとにデザインルールを書く"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">インターフェースごとにデザインルールを書く</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">インターフェースごとにデザインルールを書く</span>
+        </span>
         
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>

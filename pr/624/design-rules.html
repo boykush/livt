@@ -7,60 +7,61 @@
 <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
 </head>
 <body class="bg-gray-50 min-h-screen">
-<div class="flex min-h-screen">
+<div class="md:flex min-h-screen">
 
-<aside class="w-60 shrink-0 bg-white border-r border-gray-200 flex flex-col sticky top-0 h-screen">
-  <div class="px-5 py-4 border-b border-gray-100">
+
+<aside class="bg-white border-b md:border-b-0 md:border-r border-gray-200 md:w-60 md:shrink-0 md:flex md:flex-col md:sticky md:top-0 md:h-screen">
+  <div class="px-4 pt-3 md:px-5 md:py-4 md:border-b border-gray-100">
     <a href="index.html" class="text-xl font-bold text-gray-900 tracking-tight">livt</a>
     
-    <p class="text-[11px] text-gray-400 mt-0.5 leading-snug">Your product's living text<br>— context for AI.</p>
+    <p class="text-[11px] text-gray-400 mt-0.5 leading-snug">Your product's living text<br class="hidden md:inline"> — context for AI.</p>
   </div>
-  <nav class="flex-1 px-3 py-4 space-y-1 text-sm">
-    <a href="index.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
+  <nav class="flex flex-wrap gap-1 px-2 py-2 md:block md:flex-1 md:px-3 md:py-4 md:space-y-1 text-sm">
+    <a href="index.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
       <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>実例マッピング<span class="ml-auto text-xs text-gray-400">30</span>
     </a>
-    <a href="opportunities.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
+    <a href="opportunities.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
       <span class="w-2.5 h-2.5 rounded-sm bg-orange-400"></span>オポチュニティ<span class="ml-auto text-xs text-gray-400">3</span>
     </a>
-    <a href="story-maps.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
+    <a href="story-maps.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
       <span class="w-2.5 h-2.5 rounded-sm bg-purple-400"></span>ユーザーストーリーマップ<span class="ml-auto text-xs text-gray-400">3</span>
     </a>
-    <a href="stories.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
+    <a href="stories.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
       <span class="w-2.5 h-2.5 rounded-sm bg-yellow-400"></span>ストーリー<span class="ml-auto text-xs text-gray-400">38</span>
     </a>
-    <a href="ubiquitous.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
+    <a href="ubiquitous.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
       <span class="w-2.5 h-2.5 rounded-sm bg-pink-400"></span>ユビキタス言語<span class="ml-auto text-xs text-gray-400">13</span>
     </a>
     
     
-    <a href="design-rules.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-teal-50 text-teal-900 font-medium">
-      <span class="w-2.5 h-2.5 rounded-sm bg-teal-400"></span>デザインルール<span class="ml-auto text-xs text-gray-400">3</span>
+    <a href="design-rules.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg bg-teal-50 text-teal-900 font-medium">
+      <span class="w-2.5 h-2.5 rounded-sm bg-teal-400"></span>デザインルール<span class="ml-auto text-xs text-gray-400">2</span>
     </a>
     
     
-    <a href="tasks.html" class="flex items-center gap-2.5 px-3 py-2 mt-3 rounded-lg text-gray-600 hover:bg-gray-50">
-      <span class="w-2.5 h-2.5 rounded-sm border border-gray-300"></span>タスク<span class="ml-auto text-xs text-gray-400">133</span>
+    <a href="tasks.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 md:mt-3 rounded-lg text-gray-600 hover:bg-gray-50">
+      <span class="w-2.5 h-2.5 rounded-sm border border-gray-300"></span>タスク<span class="ml-auto text-xs text-gray-400">132</span>
     </a>
   </nav>
   
-  <div class="px-3 py-3 border-t border-gray-100">
-    <a href="build.html" class="block rounded-lg px-2 py-1.5 hover:bg-gray-50">
-      <div class="flex items-baseline gap-2">
+  <div class="px-2 py-1 md:px-3 md:py-3 border-t border-gray-100">
+    <a href="build.html" class="flex items-baseline gap-2 md:block rounded-lg px-2 py-1.5 hover:bg-gray-50">
+      <div class="flex items-baseline gap-2 min-w-0">
         <span class="text-xs font-medium text-gray-600">livt</span>
         
-        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.24.3-0.20261225083111-4875f6d162b2">v0.24.3-0.20261225083111-4875f6d162b2</span>
+        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.24.3-0.20261225150010-a713bcb0b6ee">v0.24.3-0.20261225150010-a713bcb0b6ee</span>
       </div>
-      <div class="text-[11px] text-gray-400 font-mono mt-0.5">4875f6d1 · 2026-12-25 08:31</div>
+      <div class="text-[11px] text-gray-400 font-mono md:mt-0.5 ml-auto shrink-0 whitespace-nowrap">a713bcb0 · 2026-12-25 15:01</div>
     </a>
   </div>
 </aside>
 
 <div class="flex-1 min-w-0">
-  <header class="bg-white border-b border-gray-200 px-8 py-4">
+  <header class="bg-white border-b border-gray-200 px-4 md:px-8 py-4">
     <h2 class="text-lg font-semibold text-gray-800">デザインルール</h2>
     <p class="mt-1 text-xs text-gray-500">プロダクトをユーザーが使うインターフェースごとに守るルールです。どのルールもインターフェースを 1 つだけ持ち、どのストーリーにも属しません。</p>
   </header>
-  <main class="px-8 py-8 max-w-4xl">
+  <main class="px-4 md:px-8 py-6 md:py-8 max-w-4xl">
   
 
 
@@ -99,33 +100,12 @@
       <div class="design-rule-placed mt-3">
         <h3 class="text-xs text-gray-500 mb-1.5">このルールを置いているストーリー</h3>
         <ul class="flex flex-wrap gap-2">
-        <li><a href="mapping/write-design-rules-by-interface.html#rule-R-10" class="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg border bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100 transition">インターフェースごとにデザインルールを書く<span class="font-mono text-[11px]">R-10</span> &rarr;</a></li>
-        
-        </ul>
-      </div>
-      
-      <p class="mt-3 text-[11px] font-mono text-gray-400 break-all select-all">livt://design-rule/gui/filter-keeps-its-state-in-the-url</p>
-    </li>
-  
-    <li id="gui/no-color-alone" data-filter-values="[&#34;gui&#34;]" class="design-rule scroll-mt-4 target:ring-2 target:ring-teal-400 bg-white rounded-lg border border-gray-200 border-l-4 border-l-teal-400 px-5 py-4">
-      <p class="font-medium text-gray-900">違いを色だけに頼って示さない</p>
-      <div class="mt-1 flex flex-wrap items-center gap-2">
-        <span class="design-rule-interface text-[11px] text-teal-700 bg-teal-50 border border-teal-200 rounded-full px-2 py-0.5">gui</span>
-        <span class="text-xs font-mono text-teal-700 break-all">no-color-alone</span>
-      </div>
-      <div class="mt-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>色の見分けがつかない人にも、白黒の画面や印刷でも、同じことが読めるようにする。色に加える手がかり（文字、アイコン、形）は、画面ごとに選ぶ。</p>
-</div>
-      
-      
-      <div class="design-rule-placed mt-3">
-        <h3 class="text-xs text-gray-500 mb-1.5">このルールを置いているストーリー</h3>
-        <ul class="flex flex-wrap gap-2">
         <li><a href="mapping/write-design-rules-by-interface.html#rule-R-09" class="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg border bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100 transition">インターフェースごとにデザインルールを書く<span class="font-mono text-[11px]">R-09</span> &rarr;</a></li>
         
         </ul>
       </div>
       
-      <p class="mt-3 text-[11px] font-mono text-gray-400 break-all select-all">livt://design-rule/gui/no-color-alone</p>
+      <p class="mt-3 text-[11px] font-mono text-gray-400 break-all select-all">livt://design-rule/gui/filter-keeps-its-state-in-the-url</p>
     </li>
   
     <li id="mcp/reading-an-unknown-key-is-not-found" data-filter-values="[&#34;mcp&#34;]" class="design-rule scroll-mt-4 target:ring-2 target:ring-teal-400 bg-white rounded-lg border border-gray-200 border-l-4 border-l-teal-400 px-5 py-4">
