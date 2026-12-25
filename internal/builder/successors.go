@@ -29,6 +29,7 @@ func (b *Builder) checkSuccessors() error {
 		Stories:       b.StoriesDir,
 		USM:           b.USMDir,
 		Ubiquitous:    b.UbiquitousDir,
+		DesignRules:   b.DesignRulesDir,
 		Automations:   b.AutomationsDir,
 	}}
 	var errs []error

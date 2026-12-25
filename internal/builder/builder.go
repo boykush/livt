@@ -19,6 +19,8 @@ type Builder struct {
 	StoriesDir       string
 	USMDir           string
 	UbiquitousDir    string
+	// DesignRulesDir holds the design rules, one directory per interface.
+	DesignRulesDir string
 	// AutomationsDir holds the collected reports the implementation
 	// repositories push. Absent is the ordinary state of a livt repository no
 	// implementation points at, and the site then shows no automation at all.
@@ -114,6 +116,7 @@ type sidebarCounts struct {
 	storyMaps     int
 	stories       int
 	terms         int
+	designRules   int
 }
 
 // computeCounts tallies every resource type so the shared sidebar can show
@@ -146,6 +149,10 @@ func (b *Builder) computeCounts() (sidebarCounts, error) {
 	if err != nil {
 		return sidebarCounts{}, err
 	}
+	designRules, err := parser.ParseAllDesignRules(b.DesignRulesDir)
+	if err != nil {
+		return sidebarCounts{}, err
+	}
 	// The un-automated half is only listed where a report was collected, so the
 	// badge has to ask the same question the page does.
 	automationKnown := !reports.Empty()
@@ -169,6 +176,7 @@ func (b *Builder) computeCounts() (sidebarCounts, error) {
 		storyMaps:     len(maps),
 		stories:       len(stories),
 		terms:         len(terms),
+		designRules:   len(designRules),
 	}, nil
 }
 
@@ -191,6 +199,7 @@ func (b *Builder) sidebar(active, prefix string) (Sidebar, error) {
 		StoryMaps:     c.storyMaps,
 		Stories:       c.stories,
 		Terms:         c.terms,
+		DesignRules:   c.designRules,
 	}
 	return sb, nil
 }
@@ -323,6 +332,9 @@ func (b *Builder) Build() error {
 	if err := b.buildTerms(); err != nil {
 		return err
 	}
+	if err := b.buildDesignRules(); err != nil {
+		return err
+	}
 
 	// Hub pages share the sidebar; index.html is the Example Mappings overview
 	// and the site's landing page.
@@ -398,6 +410,7 @@ func (b *Builder) InputDirs() []string {
 		b.StoriesDir,
 		b.USMDir,
 		b.UbiquitousDir,
+		b.DesignRulesDir,
 		b.AutomationsDir,
 	}
 }

@@ -56,6 +56,7 @@ func newBuilder(outDir string) (*builder.Builder, error) {
 		StoriesDir:       "stories",
 		USMDir:           filepath.Join("discoveries", "usm"),
 		UbiquitousDir:    "ubiquitous",
+		DesignRulesDir:   "design-rules",
 		AutomationsDir:   reportsDir,
 		OutDir:           outDir,
 		Lang:             cfg.Lang,

@@ -88,6 +88,11 @@ var resourceWords = map[string]resourceWording{
 		Title:       "Ubiquitous language term",
 		Description: "A ubiquitous language term's name and definition, addressed by term key. This shape addresses a term that holds across contexts; one scoped to a single context is addressed by ubiquitous-term-in-context instead.",
 	},
+	uri.DesignRuleTemplate: {
+		Name:        "design-rule",
+		Title:       "Design rule",
+		Description: "A design rule: a rule kept at one interface the product is used through, addressed by interface and key. name is the rule's statement and body the reason written beside it. The interface is part of the address, so the same key under two interfaces names two rules.",
+	},
 	uri.ScopedTermTemplate: {
 		Name:        "ubiquitous-term-in-context",
 		Title:       "Ubiquitous language term in a context",

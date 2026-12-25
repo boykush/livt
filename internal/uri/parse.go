@@ -13,6 +13,7 @@ const (
 	KindOpportunityCanvas Kind = "opportunity canvas"
 	KindStory             Kind = "story"
 	KindTerm              Kind = "ubiquitous language term"
+	KindDesignRule        Kind = "design rule"
 )
 
 // Parsed is a livt URI taken apart. Only the fields its Kind addresses are set.
@@ -25,6 +26,8 @@ type Parsed struct {
 	OpportunityKey string // opportunity, opportunity canvas, story map
 	TermKey        string // term
 	TermCtx        string // term, empty when the term holds across contexts
+	Interface      string // design rule
+	DesignRuleKey  string // design rule
 }
 
 // Parse recognises any livt URI shape. A caller that already knows which shape
@@ -62,6 +65,8 @@ func (p Parsed) String() string {
 		return Story(p.StoryKey)
 	case KindTerm:
 		return Term(p.TermCtx, p.TermKey)
+	case KindDesignRule:
+		return DesignRule(p.Interface, p.DesignRuleKey)
 	}
 	return ""
 }

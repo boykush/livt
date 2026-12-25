@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="{{t "lang.code"}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{t "nav.design-rules"}} - livt</title>
+<script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+<div class="flex min-h-screen">
+{{template "sidebar" .Sidebar}}
+<div class="flex-1 min-w-0">
+  <header class="bg-white border-b border-gray-200 px-8 py-4">
+    <h2 class="text-lg font-semibold text-gray-800">{{t "nav.design-rules"}}</h2>
+    <p class="mt-1 text-xs text-gray-500">{{t "design-rules.lead"}}</p>
+  </header>
+  <main class="px-8 py-8 max-w-4xl">
+  {{template "filter" (filter "interface" (t "label.interface") .Interfaces)}}
+  {{if .Rules}}
+  {{/*
+  One list, in interface order, narrowed by the same filter the other lists
+  use. Each rule says its interface in words on a chip, so the list reads the
+  same with the filter off and the colour gone.
+  */}}
+  <ul class="space-y-3">
+  {{range .Rules}}
+    <li id="{{.Anchor}}" data-filter-values="{{interfaceValues .Interface}}" class="design-rule scroll-mt-4 target:ring-2 target:ring-teal-400 bg-white rounded-lg border border-gray-200 border-l-4 border-l-teal-400 px-5 py-4">
+      <p class="font-medium text-gray-900">{{.Name}}</p>
+      <div class="mt-1 flex flex-wrap items-center gap-2">
+        <span class="design-rule-interface text-[11px] text-teal-700 bg-teal-50 border border-teal-200 rounded-full px-2 py-0.5">{{.Interface}}</span>
+        <span class="text-xs font-mono text-teal-700 break-all">{{.Key}}</span>
+      </div>
+      {{if .Body}}<div class="mt-3 prose prose-sm max-w-none text-gray-700 leading-relaxed">{{.Body}}</div>{{end}}
+      <p class="mt-3 text-[11px] font-mono text-gray-400 break-all select-all">{{.URI}}</p>
+    </li>
+  {{end}}
+  </ul>
+  {{else}}
+  <p class="text-gray-400 text-sm">{{t "empty.design-rules"}}</p>
+  {{end}}
+  </main>
+</div>
+</div>
+{{template "filter-script"}}
+</body>
+</html>

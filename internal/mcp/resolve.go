@@ -94,6 +94,12 @@ func (s *Server) Resolve(p uri.Parsed) (any, error) {
 			return nil, notFound(err)
 		}
 		return termResult{versioned: s.versioned(), Term: toTermJSON(term)}, nil
+	case uri.KindDesignRule:
+		rule, err := s.cfg.designRule(p.Interface, p.DesignRuleKey)
+		if err != nil {
+			return nil, notFound(err)
+		}
+		return designRuleResult{versioned: s.versioned(), DesignRule: toDesignRuleJSON(rule)}, nil
 	}
 	return nil, fmt.Errorf("cannot resolve livt URI kind %q", p.Kind)
 }
@@ -123,6 +129,8 @@ func (c Config) Verify(p uri.Parsed) error {
 		_, err = c.story(p.StoryKey)
 	case uri.KindTerm:
 		_, err = c.term(uri.TermRef(p.TermCtx, p.TermKey))
+	case uri.KindDesignRule:
+		_, err = c.designRule(p.Interface, p.DesignRuleKey)
 	default:
 		return fmt.Errorf("cannot verify livt URI kind %q", p.Kind)
 	}

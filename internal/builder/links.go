@@ -78,6 +78,12 @@ func (b *Builder) linkName(p uri.Parsed) (string, bool) {
 			return "", false
 		}
 		return orKey(t.Name, t.Key), true
+	case uri.KindDesignRule:
+		r, err := parser.ParseDesignRule(b.DesignRulesDir, p.Interface, p.DesignRuleKey)
+		if err != nil {
+			return "", false
+		}
+		return orKey(r.Name, r.Key), true
 	case uri.KindStory:
 		s, err := parser.ParseStory(filepath.Join(b.StoriesDir, p.StoryKey+".md"))
 		if err != nil {

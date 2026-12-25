@@ -20,6 +20,7 @@ func TestEveryShapeOfALivtURIHasItsPlaceOnTheSite(t *testing.T) {
 		StoriesDir:       filepath.Join(root, "stories"),
 		USMDir:           filepath.Join(root, "discoveries", "usm"),
 		UbiquitousDir:    filepath.Join(root, "ubiquitous"),
+		DesignRulesDir:   filepath.Join(root, "design-rules"),
 		AutomationsDir:   filepath.Join(root, "automations"),
 		OutDir:           t.TempDir(),
 	}
