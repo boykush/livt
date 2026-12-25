@@ -33,6 +33,8 @@ func TestDesignRulesPageListsThemByInterface(t *testing.T) {
 		"色の見分けがつかなくても読めるようにする",
 		"livt://design-rule/gui/no-color-alone",
 		// The list narrows by interface with the filter the other lists use.
+		// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-10
+		// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-10/example/EX-01
 		`data-filter-param="interface"`,
 		`data-filter-value="gui"`,
 		`data-filter-value="mcp"`,
@@ -46,8 +48,10 @@ func TestDesignRulesPageListsThemByInterface(t *testing.T) {
 		t.Error("gui's rule comes after mcp's, want interface order")
 	}
 	// The interface is said in words on each rule, not by colour alone.
-	if !strings.Contains(html, `design-rule-interface`) {
-		t.Error("a rule does not say its interface")
+	// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-09
+	// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-09/example/EX-01
+	if !strings.Contains(html, `design-rule-interface text-[11px] text-teal-700 bg-teal-50 border border-teal-200 rounded-full px-2 py-0.5">gui</span>`) {
+		t.Error("a rule does not say its interface in words")
 	}
 }
 
@@ -140,5 +144,54 @@ func TestDesignRulePageShowsTheTestsThatCiteIt(t *testing.T) {
 	}
 	if tasks := readPage(t, b, "tasks.html"); strings.Contains(tasks, "違いを色だけに頼って示さない") {
 		t.Error("a design rule nobody cites is listed as a task")
+	}
+}
+
+// The lists share one filter, so the rule is checked on that part once: every
+// page that offers a filter carries the shared bar and the shared script, and
+// the script keeps the selection in the bar's own query parameter. No browser
+// runs it here.
+//
+// livt:automates livt://design-rule/gui/filter-keeps-its-state-in-the-url
+func TestEveryListThatNarrowsUsesTheSharedFilter(t *testing.T) {
+	b := filledBuilder(t)
+	b.DesignRulesDir = t.TempDir()
+	writeFile(t, filepath.Join(b.DesignRulesDir, "gui", "no-color-alone.md"), "---\nname: 違いを色だけに頼って示さない\n---\n")
+	if err := b.Build(); err != nil {
+		t.Fatal(err)
+	}
+
+	pages, err := filepath.Glob(filepath.Join(b.OutDir, "*.html"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	narrowing := 0
+	for _, path := range pages {
+		page := filepath.Base(path)
+		html := readPage(t, b, page)
+		if !strings.Contains(html, "data-filter-bar") {
+			continue
+		}
+		narrowing++
+		for _, hook := range []string{
+			// The selection is read from the URL when the page opens,
+			"new URLSearchParams(location.search).get(PARAM)",
+			// written back to it on every choice, and removed when cleared,
+			"params.set(PARAM, selected)",
+			"params.delete(PARAM)",
+			"history.replaceState",
+			// and the bar has the button that clears it.
+			`data-filter-value=""`,
+		} {
+			if !strings.Contains(html, hook) {
+				t.Errorf("%s offers a filter without the shared one: %s is missing", page, hook)
+			}
+		}
+		if n := strings.Count(html, "new URLSearchParams(location.search).get("); n != 1 {
+			t.Errorf("%s reads the URL in %d places, want the shared script alone", page, n)
+		}
+	}
+	if narrowing < 3 {
+		t.Errorf("%d page(s) offer a filter, want the lists that narrow among them", narrowing)
 	}
 }
