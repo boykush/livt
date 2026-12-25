@@ -36,7 +36,7 @@ The first names the rule and points at the term it is about. The second points a
 
 - The key is words of lowercase letters and digits joined by hyphens.
 - The name stands in double quotes, so it cannot contain one. A line with a curly brace anywhere is read as a template and skipped without a warning, so keep braces out of the name too.
-- The livt URIs of terms follow the name, separated by spaces, and nothing else. A line that names a rule and points at no term is collected with a warning.
+- One livt URI of a term follows the name, and nothing else. A line that names a rule and points at no term, or at more than one, is collected with a warning; with more than one, only the first is read.
 
 ## Which Rules Get a Mark
 
@@ -108,7 +108,7 @@ If the name will not come, look at the code again. A rule that is hard to name i
 
 The line that names a rule points at the term the rule is about. That is what puts the rule beside the term in livt, and it is why the rule does not have to be written into the term's definition.
 
-Quote the `uri` that `list_terms` returns. Point at the term whose behaviour the rule states, not at every term the name happens to mention.
+Quote the `uri` that `list_terms` returns. A rule is about one term: point at the one whose behaviour the rule states. Other terms the name mentions get no URI on the line.
 
 When no term fits, do not mark, and never define a term in order to have something to point at. Either the rule is not a domain rule, or the team has a word it has not defined yet. Say which you think it is, tell them where the rule is, and leave the term to them.
 
