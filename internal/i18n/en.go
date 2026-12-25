@@ -109,7 +109,7 @@ var en = Catalog{
 	"glossary.definition":      "Definition",
 	"glossary.rules":           "Domain rules",
 	"glossary.rules.lead":      "Rules the domain code itself promises. They live in the implementation and are read from it; nothing here is decided in the livt repository.",
-	"glossary.rule":            "Rule",
+	"glossary.rule":            "Domain rule",
 	"glossary.rule.places":     "Where it is written",
 	"glossary.rule.unnamed":    "No line names this rule yet",
 	"glossary.rule.named-here": "named here",

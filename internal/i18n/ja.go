@@ -101,7 +101,7 @@ var ja = Catalog{
 	"glossary.definition":      "定義",
 	"glossary.rules":           "ドメインルール",
 	"glossary.rules.lead":      "ドメインのコードが約束しているルールです。実装にあるものを読み取って並べており、livtリポジトリで決めたものではありません。",
-	"glossary.rule":            "ルール",
+	"glossary.rule":            "ドメインルール",
 	"glossary.rule.places":     "書かれている場所",
 	"glossary.rule.unnamed":    "名前を書いた行がまだありません",
 	"glossary.rule.named-here": "ここで名付けている",
