@@ -116,11 +116,11 @@ func (s *Server) versioned() versioned {
 // cannot escape the mappings directory.
 func (c Config) exampleMapping(storyKey string) (*domain.ExampleMapping, error) {
 	if !uri.ValidSegment(storyKey) {
-		return nil, fmt.Errorf("example mapping for story %q not found", storyKey)
+		return nil, notFound(fmt.Errorf("example mapping for story %q not found", storyKey))
 	}
 	path := filepath.Join(c.mappingsDir(), storyKey+".yaml")
 	if _, err := os.Stat(path); err != nil {
-		return nil, fmt.Errorf("example mapping for story %q not found", storyKey)
+		return nil, notFound(fmt.Errorf("example mapping for story %q not found", storyKey))
 	}
 	em, err := parser.ParseExampleMapping(path)
 	if err != nil {
@@ -146,7 +146,7 @@ func (c Config) rule(storyKey, ruleID string) (domain.Rule, error) {
 			return r, nil
 		}
 	}
-	return domain.Rule{}, fmt.Errorf("rule %q not found in story %q", ruleID, storyKey)
+	return domain.Rule{}, notFound(fmt.Errorf("rule %q not found in story %q", ruleID, storyKey))
 }
 
 // example returns a single example by id from a rule. The lookup is scoped by
@@ -162,7 +162,7 @@ func (c Config) example(storyKey, ruleID, exampleID string) (domain.Example, err
 			return e, nil
 		}
 	}
-	return domain.Example{}, fmt.Errorf("example %q not found in rule %q of story %q", exampleID, ruleID, storyKey)
+	return domain.Example{}, notFound(fmt.Errorf("example %q not found in rule %q of story %q", exampleID, ruleID, storyKey))
 }
 
 // question returns a single question by id from the story's example mapping,
@@ -177,7 +177,7 @@ func (c Config) question(storyKey, questionID string) (domain.Question, error) {
 			return q, nil
 		}
 	}
-	return domain.Question{}, fmt.Errorf("question %q not found in story %q", questionID, storyKey)
+	return domain.Question{}, notFound(fmt.Errorf("question %q not found in story %q", questionID, storyKey))
 }
 
 // stories lists every story, linking to its own story resource, to its example
@@ -350,11 +350,11 @@ func (c Config) hasOpportunity(opportunityKey string) bool {
 // missing file as not found rather than fabricating a placeholder.
 func (c Config) opportunity(opportunityKey string) (*domain.Opportunity, error) {
 	if !uri.ValidSegment(opportunityKey) {
-		return nil, fmt.Errorf("opportunity %q not found", opportunityKey)
+		return nil, notFound(fmt.Errorf("opportunity %q not found", opportunityKey))
 	}
 	path := filepath.Join(c.opportunitiesDir(), opportunityKey+".md")
 	if _, err := os.Stat(path); err != nil {
-		return nil, fmt.Errorf("opportunity %q not found", opportunityKey)
+		return nil, notFound(fmt.Errorf("opportunity %q not found", opportunityKey))
 	}
 	o, err := parser.ParseOpportunity(path)
 	if err != nil {
@@ -368,11 +368,11 @@ func (c Config) opportunity(opportunityKey string) (*domain.Opportunity, error) 
 // the same way a mapping resolves for an uncommitted story.
 func (c Config) opportunityCanvas(opportunityKey string) (*domain.OpportunityCanvas, error) {
 	if !uri.ValidSegment(opportunityKey) {
-		return nil, fmt.Errorf("opportunity canvas for %q not found", opportunityKey)
+		return nil, notFound(fmt.Errorf("opportunity canvas for %q not found", opportunityKey))
 	}
 	path := filepath.Join(c.canvasesDir(), opportunityKey+".yaml")
 	if _, err := os.Stat(path); err != nil {
-		return nil, fmt.Errorf("opportunity canvas for %q not found", opportunityKey)
+		return nil, notFound(fmt.Errorf("opportunity canvas for %q not found", opportunityKey))
 	}
 	canvas, err := parser.ParseOpportunityCanvas(path)
 	if err != nil {
@@ -418,11 +418,11 @@ func (c Config) terms() ([]termSummaryJSON, error) {
 // and the key is validated first so it cannot escape the usm directory.
 func (c Config) storyMap(opportunityKey string) (*domain.StoryMap, error) {
 	if !uri.ValidSegment(opportunityKey) {
-		return nil, fmt.Errorf("story map for %q not found", opportunityKey)
+		return nil, notFound(fmt.Errorf("story map for %q not found", opportunityKey))
 	}
 	path := filepath.Join(c.usmDir(), opportunityKey+".yaml")
 	if _, err := os.Stat(path); err != nil {
-		return nil, fmt.Errorf("story map for %q not found", opportunityKey)
+		return nil, notFound(fmt.Errorf("story map for %q not found", opportunityKey))
 	}
 	sm, err := parser.ParseStoryMap(path)
 	if err != nil {
@@ -435,11 +435,11 @@ func (c Config) storyMap(opportunityKey string) (*domain.StoryMap, error) {
 // missing story as not found instead of fabricating a placeholder.
 func (c Config) story(storyKey string) (*domain.Story, error) {
 	if !uri.ValidSegment(storyKey) {
-		return nil, fmt.Errorf("story %q not found", storyKey)
+		return nil, notFound(fmt.Errorf("story %q not found", storyKey))
 	}
 	path := filepath.Join(c.storiesDir(), storyKey+".md")
 	if _, err := os.Stat(path); err != nil {
-		return nil, fmt.Errorf("story %q not found", storyKey)
+		return nil, notFound(fmt.Errorf("story %q not found", storyKey))
 	}
 	story, err := parser.ParseStory(path)
 	if err != nil {
@@ -460,10 +460,10 @@ func (c Config) hasStory(storyKey string) bool {
 func (c Config) term(ref string) (*domain.Term, error) {
 	ctx, key, ok := uri.SplitTermRef(ref)
 	if !ok {
-		return nil, fmt.Errorf("term %q not found", ref)
+		return nil, notFound(fmt.Errorf("term %q not found", ref))
 	}
 	if _, err := os.Stat(filepath.Join(c.ubiquitousDir(), ctx, key+".md")); err != nil {
-		return nil, fmt.Errorf("term %q not found", ref)
+		return nil, notFound(fmt.Errorf("term %q not found", ref))
 	}
 	term, err := parser.ParseTerm(c.ubiquitousDir(), ref)
 	if err != nil {
