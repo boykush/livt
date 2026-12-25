@@ -28,10 +28,10 @@
   <header class="bg-white border-b border-gray-200 px-8 py-4 flex flex-wrap items-center gap-x-4 gap-y-2">
     <a href="index.html" class="text-xl font-bold text-gray-900 tracking-tight">livt</a>
     <h2 class="text-lg font-semibold text-gray-800">差分</h2>
-    <span class="text-sm font-mono text-gray-500">34b028d &rarr; 6ff0f03</span>
+    <span class="text-sm font-mono text-gray-500">34b028d &rarr; 8fd3c97</span>
     <div class="ml-auto flex items-center gap-2 text-xs">
-      <span class="rounded-full px-2.5 py-1 bg-green-50 text-green-700 border border-green-200">追加 1</span>
-      <span class="rounded-full px-2.5 py-1 bg-amber-50 text-amber-700 border border-amber-200">変更 0</span>
+      <span class="rounded-full px-2.5 py-1 bg-green-50 text-green-700 border border-green-200">追加 0</span>
+      <span class="rounded-full px-2.5 py-1 bg-amber-50 text-amber-700 border border-amber-200">変更 26</span>
       <span class="rounded-full px-2.5 py-1 bg-red-50 text-red-700 border border-red-200">廃止 0</span>
     </div>
   </header>
@@ -40,13 +40,325 @@
     
     <nav aria-label="変更一覧" class="md:w-80 shrink-0 bg-white border-b md:border-b-0 md:border-r border-gray-200 py-4 text-sm md:sticky md:top-0 md:self-start md:max-h-screen md:overflow-y-auto">
       
-      <div class="px-5 pt-3 pb-1 text-xs font-semibold uppercase tracking-wide text-gray-400">ユビキタス言語</div>
+      <div class="px-5 pt-3 pb-1 text-xs font-semibold uppercase tracking-wide text-gray-400">実例マッピング</div>
       
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">実装リポジトリがlivtリポジトリを見てテスト駆動で自動化する</span>
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+      </div>
       
-<a href="#ubiquitous/story" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
-  <span class="flex-1 min-w-0 truncate">ストーリー <span class="text-gray-500">ストーリー</span></span>
+<a href="#mapping/automate-from-master-in-impl-repos" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">名前・ユビキタス言語 <span class="text-gray-500"></span></span>
   
-  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">実装リポジトリのテストから自動化を集めてレポートにする</span>
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+      </div>
+      
+<a href="#mapping/collect-automations" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">名前・ユビキタス言語 <span class="text-gray-500"></span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">自動化レポートからルールごとの状況を導く</span>
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+      </div>
+      
+<a href="#mapping/derive-automation-status" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">名前・ユビキタス言語 <span class="text-gray-500"></span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">livt経由で各実装リポジトリに自動化Issueを起票する</span>
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+      </div>
+      
+<a href="#mapping/file-automation-issues-to-impl-repos" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">名前・ユビキタス言語 <span class="text-gray-500"></span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">livt経由でストーリー単位のIssueを起票する</span>
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+      </div>
+      
+<a href="#mapping/file-story-issues-to-impl-repos" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">名前・ユビキタス言語 <span class="text-gray-500"></span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">一覧をオポチュニティで絞り込む</span>
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+      </div>
+      
+<a href="#mapping/filter-lists-by-opportunity" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">名前・ユビキタス言語 <span class="text-gray-500"></span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">本文から、用語をlivt URIでリンクする</span>
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+      </div>
+      
+<a href="#mapping/link-artifacts-from-body-text" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">名前・ユビキタス言語 <span class="text-gray-500"></span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">ルールごとに合意が要る人を書く</span>
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+      </div>
+      
+<a href="#mapping/name-decision-makers-per-rule" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">名前・ユビキタス言語 <span class="text-gray-500"></span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">実例マッピング自体に名前を付ける</span>
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+      </div>
+      
+<a href="#mapping/name-example-mapping-itself" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">名前・ユビキタス言語 <span class="text-gray-500">実例マッピング自体に名前を付ける</span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">未解決の疑問点を横断で見渡す</span>
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+      </div>
+      
+<a href="#mapping/overview-open-questions" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">名前・ユビキタス言語 <span class="text-gray-500"></span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">未自動化のルールを横断で見渡す</span>
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+      </div>
+      
+<a href="#mapping/overview-unautomated-rules" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">名前・ユビキタス言語 <span class="text-gray-500"></span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">ブラウザでユーザーストーリーマップをプレビューする</span>
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+      </div>
+      
+<a href="#mapping/preview-story-map-in-browser" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">名前・ユビキタス言語 <span class="text-gray-500"></span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">合意前のルールを提案中として実例マッピングに載せる</span>
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+      </div>
+      
+<a href="#mapping/propose-rule-before-agreement" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">名前・ユビキタス言語 <span class="text-gray-500"></span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">ルールの自動化をlivtリポジトリに記録する</span>
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+      </div>
+      
+<a href="#mapping/record-rule-automation" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">名前・ユビキタス言語 <span class="text-gray-500"></span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">どの成果物の編集も即座にプレビューへ反映する</span>
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+      </div>
+      
+<a href="#mapping/reflect-every-artifact-edit-in-preview" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">名前・ユビキタス言語 <span class="text-gray-500"></span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">合意済みにする変更に、合意が要る人の承認を求める</span>
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+      </div>
+      
+<a href="#mapping/require-decision-makers-approval-to-accept" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">名前・ユビキタス言語 <span class="text-gray-500"></span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">実例マッピングをリストで見返す</span>
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+      </div>
+      
+<a href="#mapping/review-example-mapping-as-list" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">名前・ユビキタス言語 <span class="text-gray-500"></span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">用語を文脈で切り分ける</span>
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+      </div>
+      
+<a href="#mapping/scope-terms-by-context" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">名前・ユビキタス言語 <span class="text-gray-500"></span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">ルールが自動化されているかを一目で映す</span>
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+      </div>
+      
+<a href="#mapping/show-automation-status-per-rule" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">名前・ユビキタス言語 <span class="text-gray-500"></span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">オポチュニティごとに現況を映す</span>
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+      </div>
+      
+<a href="#mapping/show-opportunity-progress" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">名前・ユビキタス言語 <span class="text-gray-500"></span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">ルール付箋から対応Issue・テストへ辿る</span>
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+      </div>
+      
+<a href="#mapping/trace-rule-to-tests" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">名前・ユビキタス言語 <span class="text-gray-500"></span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">テストからルール・具体例へ辿る</span>
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+      </div>
+      
+<a href="#mapping/trace-test-to-rule" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">名前・ユビキタス言語 <span class="text-gray-500"></span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+</a>
+
+      
+      
+      
+      <div class="px-5 pt-3 pb-1 text-xs font-semibold uppercase tracking-wide text-gray-400">オポチュニティ</div>
+      
+      
+<a href="#opportunity-canvas/collaborative-discovery" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">揮発するディスカバリー <span class="text-gray-500"></span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+</a>
+
+      
+      <div class="px-5 pt-3 pb-1 text-xs font-semibold uppercase tracking-wide text-gray-400">ユーザーストーリーマップ</div>
+      
+      
+<a href="#story-map/collaborative-discovery" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">協働ディスカバリー <span class="text-gray-500">協働ディスカバリー</span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+</a>
+
+<a href="#story-map/decision-bottleneck" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">律速する意思決定 <span class="text-gray-500">律速する意思決定</span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+</a>
+
+<a href="#story-map/discovery-development-gap" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">ディスカバリーと開発のギャップ <span class="text-gray-500">ディスカバリーと開発のギャップ</span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
 </a>
 
       
@@ -59,16 +371,16 @@
         <span class="text-gray-500" data-position></span>
       </div>
       
-<section data-item="ubiquitous/story" class="mb-12">
+<section data-item="mapping/automate-from-master-in-impl-repos" class="mb-12">
   <div class="flex flex-wrap items-start gap-4 mb-4">
     <div class="flex-1 min-w-0">
       <div class="flex items-center gap-2">
-        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
-        <span class="font-semibold text-gray-900">ストーリー</span>
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+        <span class="font-semibold text-gray-900">名前・ユビキタス言語</span>
       </div>
       
       
-      <a href="ubiquitous.html#story" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://ubiquitous/story &nearr;</a>
+      <a href="mapping/automate-from-master-in-impl-repos.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/automate-from-master-in-impl-repos &nearr;</a>
       
     </div>
   </div>
@@ -77,7 +389,52 @@
       <div class="text-xs font-semibold text-gray-600">変更前</div>
       
 
-<div class="border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">ストーリー なし</div>
+<div class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story-map</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: ubiquitous-language</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: opportunity</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-uri</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: automation</span></div>
+  
+  
+  
+  
+</div>
 
 
     </div>
@@ -85,22 +442,3262 @@
       <div class="text-xs font-semibold text-gray-600">変更後</div>
       
 
-<div id="ubiquitous/story" class="diff-card bg-pink-100 border-pink-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
-  <div class="text-[11px] font-semibold text-gray-500 mb-1">ストーリー</div>
+<div id="mapping/automate-from-master-in-impl-repos" class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
   
   
   
-  <div class=""><span class="whitespace-pre-wrap break-words">ストーリー</span></div>
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
   
   
   
-  <div class="prose prose-sm max-w-none text-gray-800 font-normal"><p>ユーザーストーリーマップに並ぶ1つずつのこと。<a href="ubiquitous.html#story-card">ストーリーカード</a>はまだ書いていなくてよい。</p>
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-uri</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: automation</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/572/files#diff-429d42997aa3b9fefcfa8cd36dad9fe6167b2a7df792fa46d7fe615306607fb2R1" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
 </div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/collect-automations" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+        <span class="font-semibold text-gray-900">名前・ユビキタス言語</span>
+      </div>
+      
+      
+      <a href="mapping/collect-automations.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/collect-automations &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-uri</span></div>
   
   
   
   
-  <a href="https://github.com/boykush/livt/pull/572/files#diff-ce8bb01218209412f40cf8da6bf99d088d9b13a757527a02f9013789ffd24da3R2" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: implementation-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: automation</span></div>
+  
+  
+  
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/collect-automations" class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-uri</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: implementation-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: automation</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/572/files#diff-f6ac8322378ddc0c6460fea669ff0520733fef5dc5a00201a398255189c54b8cR1" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/derive-automation-status" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+        <span class="font-semibold text-gray-900">名前・ユビキタス言語</span>
+      </div>
+      
+      
+      <a href="mapping/derive-automation-status.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/derive-automation-status &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-uri</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: implementation-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: opportunity</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: automation</span></div>
+  
+  
+  
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/derive-automation-status" class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-uri</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: implementation-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: automation</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/572/files#diff-084e78a3accd129583769a01954f338a638678f905e0b9634b40602b5574902dR1" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/file-automation-issues-to-impl-repos" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+        <span class="font-semibold text-gray-900">名前・ユビキタス言語</span>
+      </div>
+      
+      
+      <a href="mapping/file-automation-issues-to-impl-repos.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/file-automation-issues-to-impl-repos &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-uri</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: usm/discovery</span></div>
+  
+  
+  
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/file-automation-issues-to-impl-repos" class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-uri</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: usm/discovery</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/572/files#diff-0b50039a896365f41926b1673978d0477fdc0bd23cfea78545fc4fdddbba595aR1" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/file-story-issues-to-impl-repos" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+        <span class="font-semibold text-gray-900">名前・ユビキタス言語</span>
+      </div>
+      
+      
+      <a href="mapping/file-story-issues-to-impl-repos.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/file-story-issues-to-impl-repos &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story</span></div>
+  
+  
+  
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/file-story-issues-to-impl-repos" class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/572/files#diff-24f1186489dc4ca20f4a38c12de2d08b1a8b47c82121841f15e63ad43aa4e850R1" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/filter-lists-by-opportunity" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+        <span class="font-semibold text-gray-900">名前・ユビキタス言語</span>
+      </div>
+      
+      
+      <a href="mapping/filter-lists-by-opportunity.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/filter-lists-by-opportunity &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: opportunity</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story-map</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/filter-lists-by-opportunity" class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/572/files#diff-234c0d4296a79ab4cfd81996b342ff82678e232e9b33b02133540012dcad4785R1" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/link-artifacts-from-body-text" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+        <span class="font-semibold text-gray-900">名前・ユビキタス言語</span>
+      </div>
+      
+      
+      <a href="mapping/link-artifacts-from-body-text.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/link-artifacts-from-body-text &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: ubiquitous-language</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-uri</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: opportunity</span></div>
+  
+  
+  
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/link-artifacts-from-body-text" class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-uri</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/572/files#diff-be89a94082caf9c0eecfd54550f91dd97d5a0cde0c009ba0e46238a665e766aeR1" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/name-decision-makers-per-rule" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+        <span class="font-semibold text-gray-900">名前・ユビキタス言語</span>
+      </div>
+      
+      
+      <a href="mapping/name-decision-makers-per-rule.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/name-decision-makers-per-rule &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/name-decision-makers-per-rule" class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/572/files#diff-33f1932dc73dc871e04bfb9bb96281c7627b1cd1a61766c5cb758edf9eafb476R1" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/name-example-mapping-itself" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+        <span class="font-semibold text-gray-900">名前・ユビキタス言語</span>
+      </div>
+      
+      
+      <a href="mapping/name-example-mapping-itself.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/name-example-mapping-itself &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">実例マッピング自体に名前を付ける</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story</span></div>
+  
+  
+  
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/name-example-mapping-itself" class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">実例マッピング自体に名前を付ける</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/572/files#diff-c29bf796b88364f38a5285d1cdd776c158dd9f8e489fc7109aa7b4724977e0dbR1" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/overview-open-questions" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+        <span class="font-semibold text-gray-900">名前・ユビキタス言語</span>
+      </div>
+      
+      
+      <a href="mapping/overview-open-questions.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/overview-open-questions &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: opportunity</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: bdd/discovery</span></div>
+  
+  
+  
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/overview-open-questions" class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: bdd/discovery</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/572/files#diff-06f8f3f896e632dac1ef0a67fca19438ab41d87992e0cb79cf1188aa3859d814R1" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/overview-unautomated-rules" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+        <span class="font-semibold text-gray-900">名前・ユビキタス言語</span>
+      </div>
+      
+      
+      <a href="mapping/overview-unautomated-rules.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/overview-unautomated-rules &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: opportunity</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: release-slice</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: automation</span></div>
+  
+  
+  
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/overview-unautomated-rules" class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: automation</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/572/files#diff-9614dafca015334e490845279fc059e79b585a51141c6208df0c970b82ce3594R1" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/preview-story-map-in-browser" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+        <span class="font-semibold text-gray-900">名前・ユビキタス言語</span>
+      </div>
+      
+      
+      <a href="mapping/preview-story-map-in-browser.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/preview-story-map-in-browser &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story-map</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: release-slice</span></div>
+  
+  
+  
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/preview-story-map-in-browser" class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/572/files#diff-fe3482658fc96685ecd5f51f4d17676392bf48100872f8b86541d4aa71a07268R1" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/propose-rule-before-agreement" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+        <span class="font-semibold text-gray-900">名前・ユビキタス言語</span>
+      </div>
+      
+      
+      <a href="mapping/propose-rule-before-agreement.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/propose-rule-before-agreement &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/propose-rule-before-agreement" class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/572/files#diff-fbeedafdfcf3216e382c5828ae61481261578b47be59b51cae38aafb0b8aaabaR1" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/record-rule-automation" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+        <span class="font-semibold text-gray-900">名前・ユビキタス言語</span>
+      </div>
+      
+      
+      <a href="mapping/record-rule-automation.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/record-rule-automation &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story</span></div>
+  
+  
+  
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/record-rule-automation" class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/572/files#diff-d7885f788cef17d83d9dc1b865f700e7a9dfcecd3e122422f2bd7f102b3f6803R1" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/reflect-every-artifact-edit-in-preview" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+        <span class="font-semibold text-gray-900">名前・ユビキタス言語</span>
+      </div>
+      
+      
+      <a href="mapping/reflect-every-artifact-edit-in-preview.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/reflect-every-artifact-edit-in-preview &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story-map</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: opportunity</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: opportunity-canvas</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: ubiquitous-language</span></div>
+  
+  
+  
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/reflect-every-artifact-edit-in-preview" class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/572/files#diff-12084fb8153d75bf9d140065b36da0b806bc1c2fcceca24f0ab077efada8496bR1" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/require-decision-makers-approval-to-accept" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+        <span class="font-semibold text-gray-900">名前・ユビキタス言語</span>
+      </div>
+      
+      
+      <a href="mapping/require-decision-makers-approval-to-accept.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/require-decision-makers-approval-to-accept &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/require-decision-makers-approval-to-accept" class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/572/files#diff-41aaec6f894cdc9e7804e57e0d354d5d254510b219b05667c6ed03f32e0098aeR1" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/review-example-mapping-as-list" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+        <span class="font-semibold text-gray-900">名前・ユビキタス言語</span>
+      </div>
+      
+      
+      <a href="mapping/review-example-mapping-as-list.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/review-example-mapping-as-list &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-uri</span></div>
+  
+  
+  
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/review-example-mapping-as-list" class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-uri</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/572/files#diff-3e207a35bfa315342c31086e252731b4e1c57c962c0c6163ad4f127dae8a4f6aR1" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/scope-terms-by-context" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+        <span class="font-semibold text-gray-900">名前・ユビキタス言語</span>
+      </div>
+      
+      
+      <a href="mapping/scope-terms-by-context.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/scope-terms-by-context &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: context</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: ubiquitous-language</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-uri</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story-map</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/scope-terms-by-context" class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: context</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-uri</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/572/files#diff-4b36b1ebd6cfaf382f8b18b5cd6ae06d9556f008b035b7a8df4872cba63ae4f8R1" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/show-automation-status-per-rule" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+        <span class="font-semibold text-gray-900">名前・ユビキタス言語</span>
+      </div>
+      
+      
+      <a href="mapping/show-automation-status-per-rule.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/show-automation-status-per-rule &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: automation</span></div>
+  
+  
+  
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/show-automation-status-per-rule" class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: automation</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/572/files#diff-bed9a999d4eca6444c6b065910f20ce17f1e91d8deea92aee289ac6335853b94R1" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/show-opportunity-progress" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+        <span class="font-semibold text-gray-900">名前・ユビキタス言語</span>
+      </div>
+      
+      
+      <a href="mapping/show-opportunity-progress.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/show-opportunity-progress &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: opportunity</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story-map</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: bdd/discovery</span></div>
+  
+  
+  
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/show-opportunity-progress" class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: bdd/discovery</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/572/files#diff-974dbd8f0dde6189892f15c5d1ae6decc32396d3d31f4864c19b002f288cfa72R1" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/trace-rule-to-tests" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+        <span class="font-semibold text-gray-900">名前・ユビキタス言語</span>
+      </div>
+      
+      
+      <a href="mapping/trace-rule-to-tests.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/trace-rule-to-tests &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: automation</span></div>
+  
+  
+  
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/trace-rule-to-tests" class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: automation</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/572/files#diff-fe0423b776054d5d5475db72873c60db36ff6da7e039351358edd5878c0858ecR1" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/trace-test-to-rule" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+        <span class="font-semibold text-gray-900">名前・ユビキタス言語</span>
+      </div>
+      
+      
+      <a href="mapping/trace-test-to-rule.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/trace-test-to-rule &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-uri</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: automation</span></div>
+  
+  
+  
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/trace-test-to-rule" class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-uri</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: automation</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/572/files#diff-8b2118baddc4b198bb3915d9503a81fbf8bd585668e39c16ef2df080d084dd21R1" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="opportunity-canvas/collaborative-discovery" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+        <span class="font-semibold text-gray-900">揮発するディスカバリー</span>
+      </div>
+      
+      
+      <a href="opportunity-canvas/collaborative-discovery.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://opportunity-canvas/collaborative-discovery &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-orange-100 border-orange-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">揮発するディスカバリー</div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">解決策のアイデア: ボードの成果を素のまま記録し、構造の編集をその上の差分として重ねる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">解決策のアイデア: 記録した成果を静的サイトとして付箋のまま描画する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">解決策のアイデア: ルール変更を1ルール1コミットの粒度で折り込み続ける</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">課題: 成果がMiroやFigjamに置かれたまま、バージョン管理も整合性チェックも効かない</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">課題: その場で書き留めた記録は粗く、後から読んで何をルールとしたのか辿れない</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">課題: 合意したあとにルールが変わっても、その変更が元の記録に戻ってこない</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">顧客とユーザー: ディスカバリーを回すファシリテーター</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">顧客とユーザー: セッションに参加したプロダクトオーナー・開発者</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">顧客とユーザー: セッションに居なかった、後から参加する開発者</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">現在の解決手段: Miroのボードをそのまま置き、URLをSlackに貼る</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">現在の解決手段: 議事録に書き起こすが、素のままで構造が整わない</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">現在の解決手段: ルール変更は口頭やチケットで流れ、元の記録は古いまま残る</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">事業上の課題: 同じ議論を繰り返す分だけ、ディスカバリーの時間が伸びる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">事業上の課題: 粗いままの記録が実装に渡り、合意と違うものができる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザーは価値を得るために何をするか: セッション直後にボードを記録し、構造の編集を差分としてレビューする</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザーは価値を得るために何をするか: ルールが変わったら、その1ルールだけをコミットで折り込む</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザーは価値を得るために何をするか: 次のセッションの前に、記録済みのマップとマッピングを引き直す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">指標: ベースラインの記録から構造の編集が入るまでの日数</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">指標: 記録後にルール変更コミットが出た回数</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">指標: 同じ論点が2回以上のセッションに登場した回数</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">採用の道筋: livt自身をlivtで書き、記録済みの実例として公開する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">採用の道筋: 記録・ルール変更をAIスキルとして同梱し、手作業を最小にする</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">事業へのインパクト: livtリポジトリを継続運用しているリポジトリ数</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">事業へのインパクト: 合意と実装の食い違いに由来する手戻り件数</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">予算: OSSとして個人の余暇で開発、外部コストは持たない</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: usm/discovery</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: record</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story-map</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="opportunity-canvas/collaborative-discovery" class="diff-card bg-orange-100 border-orange-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">揮発するディスカバリー</div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">解決策のアイデア: ボードの成果を素のまま記録し、構造の編集をその上の差分として重ねる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">解決策のアイデア: 記録した成果を静的サイトとして付箋のまま描画する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">解決策のアイデア: ルール変更を1ルール1コミットの粒度で折り込み続ける</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">課題: 成果がMiroやFigjamに置かれたまま、バージョン管理も整合性チェックも効かない</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">課題: その場で書き留めた記録は粗く、後から読んで何をルールとしたのか辿れない</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">課題: 合意したあとにルールが変わっても、その変更が元の記録に戻ってこない</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">顧客とユーザー: ディスカバリーを回すファシリテーター</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">顧客とユーザー: セッションに参加したプロダクトオーナー・開発者</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">顧客とユーザー: セッションに居なかった、後から参加する開発者</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">現在の解決手段: Miroのボードをそのまま置き、URLをSlackに貼る</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">現在の解決手段: 議事録に書き起こすが、素のままで構造が整わない</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">現在の解決手段: ルール変更は口頭やチケットで流れ、元の記録は古いまま残る</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">事業上の課題: 同じ議論を繰り返す分だけ、ディスカバリーの時間が伸びる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">事業上の課題: 粗いままの記録が実装に渡り、合意と違うものができる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザーは価値を得るために何をするか: セッション直後にボードを記録し、構造の編集を差分としてレビューする</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザーは価値を得るために何をするか: ルールが変わったら、その1ルールだけをコミットで折り込む</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザーは価値を得るために何をするか: 次のセッションの前に、記録済みのマップとマッピングを引き直す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">指標: ベースラインの記録から構造の編集が入るまでの日数</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">指標: 記録後にルール変更コミットが出た回数</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">指標: 同じ論点が2回以上のセッションに登場した回数</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">採用の道筋: livt自身をlivtで書き、記録済みの実例として公開する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">採用の道筋: 記録・ルール変更をAIスキルとして同梱し、手作業を最小にする</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">事業へのインパクト: livtリポジトリを継続運用しているリポジトリ数</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">事業へのインパクト: 合意と実装の食い違いに由来する手戻り件数</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">予算: OSSとして個人の余暇で開発、外部コストは持たない</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: usm/discovery</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: record</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/572/files#diff-0c259a0a147fbb1dcebea4754dd863f67cd9e51d049659a5941a9830476f0500R1" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="story-map/collaborative-discovery" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+        <span class="font-semibold text-gray-900">協働ディスカバリー</span>
+      </div>
+      
+      
+      <a href="story-map/collaborative-discovery.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://story-map/collaborative-discovery &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-purple-100 border-purple-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">協働ディスカバリー</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">協働ディスカバリー</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">アクティビティ: 全体ストーリーを組み立てる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: ユーザージャーニーを描く</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: ストーリー候補を洗い出す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: リリーススライスを切り出す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">アクティビティ: 全体ストーリーをブラッシュアップする</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: ユーザーストーリーマップを確認する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: AIエージェントでユーザーストーリーマップYAMLを起こす</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: ブラウザでユーザーストーリーマップをプレビューする</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: ユーザーストーリーマップの構造をブラッシュアップする</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: USMエキスパートに相談して構造を整えるコミットを重ねる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 発見に向けてストーリーを準備する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 発見に進めるストーリー候補にカードを書く</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">アクティビティ: 発見</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 探索するストーリーを選ぶ</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 一覧をオポチュニティで絞り込む</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: サイト内をテキストで検索する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: ルールを発見する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 具体例で示す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 決めきれないものを疑問点に残す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 言葉を揃える</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: ユビキタス言語を用語集で引く</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 用語を文脈で切り分ける</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 本文から、用語をlivt URIでリンクする</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">アクティビティ: 発見の成果を記録して定式化する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 協働結果を記録する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: ボードから実例マッピングYAMLを素のまま記録する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: ブラウザで実例マッピングをプレビューする</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 実例マッピングを定式化する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: BDDエキスパートに相談して定式化のコミットを重ねる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 協働結果の漏れを調査する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">アクティビティ: livtリポジトリを生かし続ける</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: ルールの変更・追加に合意する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 合意前のルールを提案中として実例マッピングに載せる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: livtリポジトリの実例マッピングに反映する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: ルール単位の細かいコミットで実例マッピングを更新する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 未解決の疑問点を追う</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 未解決の疑問点を横断で見渡す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story-map</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: usm/discovery</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: bdd/discovery</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: record</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: bdd/formulation</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: ubiquitous-language</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: context</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="story-map/collaborative-discovery" class="diff-card bg-purple-100 border-purple-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">協働ディスカバリー</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">協働ディスカバリー</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">アクティビティ: 全体ストーリーを組み立てる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: ユーザージャーニーを描く</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: ストーリー候補を洗い出す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: リリーススライスを切り出す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">アクティビティ: 全体ストーリーをブラッシュアップする</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: ユーザーストーリーマップを確認する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: AIエージェントでユーザーストーリーマップYAMLを起こす</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: ブラウザでユーザーストーリーマップをプレビューする</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: ユーザーストーリーマップの構造をブラッシュアップする</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: USMエキスパートに相談して構造を整えるコミットを重ねる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 発見に向けてストーリーを準備する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 発見に進めるストーリー候補にカードを書く</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">アクティビティ: 発見</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 探索するストーリーを選ぶ</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 一覧をオポチュニティで絞り込む</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: サイト内をテキストで検索する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: ルールを発見する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 具体例で示す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 決めきれないものを疑問点に残す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 言葉を揃える</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: ユビキタス言語を用語集で引く</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 用語を文脈で切り分ける</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 本文から、用語をlivt URIでリンクする</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">アクティビティ: 発見の成果を記録して定式化する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 協働結果を記録する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: ボードから実例マッピングYAMLを素のまま記録する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: ブラウザで実例マッピングをプレビューする</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 実例マッピングを定式化する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: BDDエキスパートに相談して定式化のコミットを重ねる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 協働結果の漏れを調査する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">アクティビティ: livtリポジトリを生かし続ける</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: ルールの変更・追加に合意する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 合意前のルールを提案中として実例マッピングに載せる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: livtリポジトリの実例マッピングに反映する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: ルール単位の細かいコミットで実例マッピングを更新する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 未解決の疑問点を追う</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 未解決の疑問点を横断で見渡す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: usm/discovery</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: bdd/discovery</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: record</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: bdd/formulation</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: context</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/572/files#diff-3f3d22c9654104b00789d4864f64a489650eb2f8822cac6f67009b9fd89bd7e6R1" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="story-map/decision-bottleneck" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+        <span class="font-semibold text-gray-900">律速する意思決定</span>
+      </div>
+      
+      
+      <a href="story-map/decision-bottleneck.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://story-map/decision-bottleneck &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-purple-100 border-purple-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">律速する意思決定</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">律速する意思決定</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">アクティビティ: セッションを仕込む</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 何を決めるかを絞る</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: AIに文脈を渡す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">アクティビティ: AIを招いて発見する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: その場で具体例を出す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 抜けを突く</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 確度が高いルールは決めきる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 人間同士の合意が要るルールは提案中として置く</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: ルールごとに合意が要る人を書く</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 提案から合意までをスキルで運ぶ</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 決めきれないものを疑問点に残す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">アクティビティ: セッション中に閉じる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: その場で定式化する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: その場で開いて確かめる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: livtリポジトリの作業中は、livt serveをブラウザで開いておく</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">アクティビティ: 提案を合意で閉じる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: プロトタイプで確かめてもらう</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 承認を合意として記録する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 合意済みにする変更に、合意が要る人の承認を求める</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 合意に至らない提案を閉じる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: usm/discovery</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: bdd/discovery</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: bdd/formulation</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="story-map/decision-bottleneck" class="diff-card bg-purple-100 border-purple-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">律速する意思決定</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">律速する意思決定</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">アクティビティ: セッションを仕込む</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 何を決めるかを絞る</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: AIに文脈を渡す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">アクティビティ: AIを招いて発見する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: その場で具体例を出す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 抜けを突く</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 確度が高いルールは決めきる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 人間同士の合意が要るルールは提案中として置く</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: ルールごとに合意が要る人を書く</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 提案から合意までをスキルで運ぶ</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 決めきれないものを疑問点に残す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">アクティビティ: セッション中に閉じる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: その場で定式化する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: その場で開いて確かめる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: livtリポジトリの作業中は、livt serveをブラウザで開いておく</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">アクティビティ: 提案を合意で閉じる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: プロトタイプで確かめてもらう</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 承認を合意として記録する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 合意済みにする変更に、合意が要る人の承認を求める</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 合意に至らない提案を閉じる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: usm/discovery</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: bdd/discovery</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: bdd/formulation</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/572/files#diff-0a6143f63e865b89a196b2a713a2359cb98a17c1ab29a6062d8518679869bf03R1" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="story-map/discovery-development-gap" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+        <span class="font-semibold text-gray-900">ディスカバリーと開発のギャップ</span>
+      </div>
+      
+      
+      <a href="story-map/discovery-development-gap.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://story-map/discovery-development-gap &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-purple-100 border-purple-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">ディスカバリーと開発のギャップ</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">ディスカバリーと開発のギャップ</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">リリース: 実装リポジトリが決定を読める</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">リリース: Issueで協調できる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">リリース: 自動化の状態が映る</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">リリース: テストから自動化の状態が導かれる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">アクティビティ: 実装リポジトリでギャップを埋める</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 次に埋めるギャップを選ぶ</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 未自動化のルールを横断で見渡す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: ストーリーごとにIssueを起票する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: livt経由でストーリー単位のIssueを起票する (coordinate-with-issues)</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: ルールごとに自動化Issueを起票する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: livt経由で各実装リポジトリに自動化Issueを起票する (coordinate-with-issues)</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: livtリポジトリの所在を宣言する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 実装リポジトリがlivtリポジトリの所在を宣言する (read-spec)</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 実装リポジトリ側で自動化する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 実装リポジトリがlivtリポジトリを見てテスト駆動で自動化する (read-spec)</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">アクティビティ: 自動化の状況を映す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: テストから自動化を集める</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 実装リポジトリのテストから自動化を集めてレポートにする (project-from-tests)</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: レポートからルールの状況を導く</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 自動化レポートからルールごとの状況を導く (project-from-tests)</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: ルールごとに自動化の状況を映す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: ルールが自動化されているかを一目で映す (reflect-status)</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: ルールから対応テストを辿る</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: ルール付箋から対応Issue・テストへ辿る (reflect-status)</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: テストからルールを辿る</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: テストからルール・具体例へ辿る (reflect-status)</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: ストーリー・リリース単位で自動化の状況を映す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: オポチュニティごとに現況を映す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: usm/discovery</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">ユビキタス言語: story</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-uri</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: automation</span></div>
+  
+  
+  
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="story-map/discovery-development-gap" class="diff-card bg-purple-100 border-purple-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">ディスカバリーと開発のギャップ</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">ディスカバリーと開発のギャップ</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">リリース: 実装リポジトリが決定を読める</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">リリース: Issueで協調できる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">リリース: 自動化の状態が映る</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">リリース: テストから自動化の状態が導かれる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">アクティビティ: 実装リポジトリでギャップを埋める</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 次に埋めるギャップを選ぶ</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 未自動化のルールを横断で見渡す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: ストーリーごとにIssueを起票する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: livt経由でストーリー単位のIssueを起票する (coordinate-with-issues)</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: ルールごとに自動化Issueを起票する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: livt経由で各実装リポジトリに自動化Issueを起票する (coordinate-with-issues)</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: livtリポジトリの所在を宣言する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 実装リポジトリがlivtリポジトリの所在を宣言する (read-spec)</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: 実装リポジトリ側で自動化する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 実装リポジトリがlivtリポジトリを見てテスト駆動で自動化する (read-spec)</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">アクティビティ: 自動化の状況を映す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: テストから自動化を集める</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 実装リポジトリのテストから自動化を集めてレポートにする (project-from-tests)</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: レポートからルールの状況を導く</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: 自動化レポートからルールごとの状況を導く (project-from-tests)</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: ルールごとに自動化の状況を映す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: ルールが自動化されているかを一目で映す (reflect-status)</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: ルールから対応テストを辿る</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: ルール付箋から対応Issue・テストへ辿る (reflect-status)</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: テストからルールを辿る</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: テストからルール・具体例へ辿る (reflect-status)</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユーザータスク: ストーリー・リリース単位で自動化の状況を映す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ストーリー: オポチュニティごとに現況を映す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: usm/discovery</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-uri</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: livt-repository</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: automation</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/572/files#diff-8073fa71c995e6e64814b4b7697bd451210345d08bfd54f801f3644b4a1ce873R1" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
   
   
 </div>
