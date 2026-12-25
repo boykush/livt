@@ -1,6 +1,11 @@
 {{define "sidebar"}}
-<aside class="w-60 shrink-0 bg-white border-r border-gray-200 flex flex-col sticky top-0 h-screen">
-  <div class="px-5 py-4 border-b border-gray-100">
+{{/*
+Beside the page from the md breakpoint up. Below it, a column of this width
+would leave the page a strip one or two characters wide, so the same links sit
+above the page instead: all of them in sight, with nothing to open first.
+*/}}
+<aside class="bg-white border-b md:border-b-0 md:border-r border-gray-200 md:w-60 md:shrink-0 md:flex md:flex-col md:sticky md:top-0 md:h-screen">
+  <div class="px-4 pt-3 md:px-5 md:py-4 md:border-b border-gray-100">
     <a href="{{.Prefix}}index.html" class="text-xl font-bold text-gray-900 tracking-tight">livt</a>
     {{/*
     Not translated, and deliberately not a catalog message: the tagline is the
@@ -9,22 +14,22 @@
     line reading differently here than everywhere else livt is named is worse
     than one line of English on a Japanese site.
     */}}
-    <p class="text-[11px] text-gray-400 mt-0.5 leading-snug">Your product's living text<br>— context for AI.</p>
+    <p class="text-[11px] text-gray-400 mt-0.5 leading-snug">Your product's living text<br class="hidden md:inline"> — context for AI.</p>
   </div>
-  <nav class="flex-1 px-3 py-4 space-y-1 text-sm">
-    <a href="{{.Prefix}}index.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{if eq .Active "example-mapping"}}bg-green-50 text-green-900 font-medium{{else}}text-gray-600 hover:bg-gray-50{{end}}">
+  <nav class="flex flex-wrap gap-1 px-2 py-2 md:block md:flex-1 md:px-3 md:py-4 md:space-y-1 text-sm">
+    <a href="{{.Prefix}}index.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg {{if eq .Active "example-mapping"}}bg-green-50 text-green-900 font-medium{{else}}text-gray-600 hover:bg-gray-50{{end}}">
       <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>{{t "nav.example-mappings"}}<span class="ml-auto text-xs text-gray-400">{{.Mappings}}</span>
     </a>
-    <a href="{{.Prefix}}opportunities.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{if eq .Active "opportunity"}}bg-orange-50 text-orange-900 font-medium{{else}}text-gray-600 hover:bg-gray-50{{end}}">
+    <a href="{{.Prefix}}opportunities.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg {{if eq .Active "opportunity"}}bg-orange-50 text-orange-900 font-medium{{else}}text-gray-600 hover:bg-gray-50{{end}}">
       <span class="w-2.5 h-2.5 rounded-sm bg-orange-400"></span>{{t "nav.opportunities"}}<span class="ml-auto text-xs text-gray-400">{{.Opportunities}}</span>
     </a>
-    <a href="{{.Prefix}}story-maps.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{if eq .Active "story-map"}}bg-purple-50 text-purple-900 font-medium{{else}}text-gray-600 hover:bg-gray-50{{end}}">
+    <a href="{{.Prefix}}story-maps.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg {{if eq .Active "story-map"}}bg-purple-50 text-purple-900 font-medium{{else}}text-gray-600 hover:bg-gray-50{{end}}">
       <span class="w-2.5 h-2.5 rounded-sm bg-purple-400"></span>{{t "nav.story-maps"}}<span class="ml-auto text-xs text-gray-400">{{.StoryMaps}}</span>
     </a>
-    <a href="{{.Prefix}}stories.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{if eq .Active "story"}}bg-yellow-50 text-yellow-900 font-medium{{else}}text-gray-600 hover:bg-gray-50{{end}}">
+    <a href="{{.Prefix}}stories.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg {{if eq .Active "story"}}bg-yellow-50 text-yellow-900 font-medium{{else}}text-gray-600 hover:bg-gray-50{{end}}">
       <span class="w-2.5 h-2.5 rounded-sm bg-yellow-400"></span>{{t "nav.stories"}}<span class="ml-auto text-xs text-gray-400">{{.Stories}}</span>
     </a>
-    <a href="{{.Prefix}}ubiquitous.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg {{if eq .Active "ubiquitous"}}bg-pink-50 text-pink-900 font-medium{{else}}text-gray-600 hover:bg-gray-50{{end}}">
+    <a href="{{.Prefix}}ubiquitous.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg {{if eq .Active "ubiquitous"}}bg-pink-50 text-pink-900 font-medium{{else}}text-gray-600 hover:bg-gray-50{{end}}">
       <span class="w-2.5 h-2.5 rounded-sm bg-pink-400"></span>{{t "nav.ubiquitous"}}<span class="ml-auto text-xs text-gray-400">{{.Terms}}</span>
     </a>
     {{/*
@@ -32,7 +37,7 @@
     rather than a sticky colour, because it is a view derived from the mappings
     rather than a resource the livt repository holds.
     */}}
-    <a href="{{.Prefix}}tasks.html" class="flex items-center gap-2.5 px-3 py-2 mt-3 rounded-lg {{if eq .Active "task"}}bg-gray-100 text-gray-900 font-medium{{else}}text-gray-600 hover:bg-gray-50{{end}}">
+    <a href="{{.Prefix}}tasks.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 md:mt-3 rounded-lg {{if eq .Active "task"}}bg-gray-100 text-gray-900 font-medium{{else}}text-gray-600 hover:bg-gray-50{{end}}">
       <span class="w-2.5 h-2.5 rounded-sm border border-gray-300"></span>{{t "nav.tasks"}}<span class="ml-auto text-xs text-gray-400">{{.Tasks}}</span>
     </a>
   </nav>
@@ -42,9 +47,9 @@
   looked for. The build time rides every page, so a board that nobody has
   refreshed says so wherever it is read.
   */}}
-  <div class="px-3 py-3 border-t border-gray-100">
-    <a href="{{.Prefix}}build.html" class="block rounded-lg px-2 py-1.5 {{if eq .Active "build"}}bg-gray-100{{else}}hover:bg-gray-50{{end}}">
-      <div class="flex items-baseline gap-2">
+  <div class="px-2 py-1 md:px-3 md:py-3 border-t border-gray-100">
+    <a href="{{.Prefix}}build.html" class="flex items-baseline gap-2 md:block rounded-lg px-2 py-1.5 {{if eq .Active "build"}}bg-gray-100{{else}}hover:bg-gray-50{{end}}">
+      <div class="flex items-baseline gap-2 min-w-0">
         <span class="text-xs font-medium text-gray-600">livt</span>
         {{/*
         Truncated rather than wrapped: a release name fits whole, and what a
@@ -53,7 +58,7 @@
         */}}
         <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="{{.LivtVersion}}">{{.LivtVersion}}</span>
       </div>
-      <div class="text-[11px] text-gray-400 font-mono mt-0.5">{{with .SpecVersion}}{{.}} · {{end}}{{.Built}}</div>
+      <div class="text-[11px] text-gray-400 font-mono md:mt-0.5 ml-auto shrink-0 whitespace-nowrap">{{with .SpecVersion}}{{.}} · {{end}}{{.Built}}</div>
     </a>
   </div>
 </aside>

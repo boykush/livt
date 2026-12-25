@@ -13,13 +13,13 @@
 </style>
 </head>
 <body class="bg-gray-50 min-h-screen">
-<div class="flex min-h-screen">
+<div class="md:flex min-h-screen">
 {{template "sidebar" .Sidebar}}
 <div class="flex-1 min-w-0">
-  <header class="bg-white border-b border-gray-200 px-8 py-4">
+  <header class="bg-white border-b border-gray-200 px-4 md:px-8 py-4">
     <h2 class="text-lg font-semibold text-gray-800">{{t "nav.example-mappings"}}</h2>
   </header>
-  <main class="px-8 py-8">
+  <main class="px-4 md:px-8 py-6 md:py-8">
   {{with .DiffGone}}<div class="mb-4">{{template "diff-gone" .}}</div>{{end}}
   {{template "filter" (filter "opportunity" (t "label.opportunity") .FilterOpportunities)}}
   <div class="space-y-6">
@@ -31,9 +31,11 @@
     */}}
     <div data-filter-values="{{opportunityValues .Opportunities}}" class="relative rounded-xl border border-green-200 bg-white shadow-sm overflow-hidden hover:shadow-md transition">
       <a href="mapping/{{.Key}}.html" class="absolute inset-0 z-10 rounded-xl" aria-label="{{.Name}}"></a>
-      <div class="flex items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
-        <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>
-        <span class="text-sm font-semibold text-green-900">{{.Name}}</span>
+      <div class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-green-100 bg-green-50">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
+          <span class="text-sm font-semibold text-green-900">{{.Name}}</span>
+        </span>
         {{range .Opportunities}}<a href="{{.Path}}" class="relative z-20 text-[11px] text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">{{.Name}}</a>{{end}}
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
