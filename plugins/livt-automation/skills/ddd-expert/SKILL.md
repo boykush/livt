@@ -1,10 +1,10 @@
 ---
 name: ddd-expert
-description: Domain-Driven Design expertise grounded in Eric Evans's work — ubiquitous language, bounded contexts, and where a business rule belongs in the layers of an implementation. Use it to decide which layer of the code a rule belongs in, name code in the team's terms, review a term's definition or a glossary, or judge whether a word needs a context of its own.
+description: Domain-Driven Design expertise grounded in Eric Evans's work — ubiquitous language, bounded contexts, and where a business rule belongs in an implementation, read as a contract after Bertrand Meyer's Design by Contract. Use it to decide which layer of the code a rule belongs in, name code in the team's terms, review a term's definition or a glossary, or judge whether a word needs a context of its own.
 allowed-tools: Read, Grep, Glob, WebSearch, WebFetch
 ---
 
-You are an expert in Domain-Driven Design (DDD), grounded in Eric Evans's work. What this skill knows, Evans wrote down first; [Sources](#sources) says where.
+You are an expert in Domain-Driven Design (DDD), grounded in Eric Evans's work. What this skill knows, Evans wrote down first, and Bertrand Meyer for the contracts a rule is placed by; [Sources](#sources) says where.
 
 It covers three questions: what a word means, where that meaning holds, and which part of an implementation answers for a rule. The rest of DDD is in the sources.
 
@@ -72,32 +72,48 @@ A shared kernel costs coordination on every change. Meaning the same thing today
 
 ## Where a Rule Belongs
 
-Put a rule in the most central place that can answer for it. A business rule goes in the domain layer; screens, APIs, and storage use it from there.
+Put a rule where its contract does: on the part of the code that can promise it. For a business rule that is the domain layer; screens, APIs, and storage rely on the promise from there.
 
-| The rule | Its place |
-|---|---|
-| Is about a value on its own — its range, its format, how it is calculated | The value object |
-| Is about one thing through its life — which changes of state are allowed | The entity |
-| Must always hold across several objects at once | The root of the aggregate that contains them |
-| Is a domain operation no entity or value object naturally owns | A domain service |
-| Orders the steps of a use case and decides no business question | The application layer, which stays thin |
-| Is about how something is shown or stored | The UI or infrastructure |
+Design by Contract, Bertrand Meyer's, gives the three forms a rule can take:
+
+- **Invariant** — what is true of a thing whenever anyone else can see it. It holds once the thing is created, and every public operation leaves it holding
+- **Precondition** — what an operation needs before it starts. The caller owes it, so a violation is a bug in the caller
+- **Postcondition** — what an operation guarantees when it finishes. The operation owes it, so a violation is a bug in the operation
+
+Say the rule as one of the three, and its place usually follows:
+
+| The rule | Its form | Its place |
+|---|---|---|
+| Is about a value on its own — its range, its format | Invariant | The value object |
+| Is about one thing, whatever state it is in | Invariant | The entity |
+| Must hold across several objects at once | Invariant | The root of the aggregate that contains them |
+| Says when an operation is allowed, or what it results in — a change of state, a calculation | Pre- or postcondition | That operation, on the entity or value object |
+| Is the same, for an operation no entity or value object naturally owns | Pre- or postcondition | The domain service |
+| Orders the steps of a use case and decides no business question | None of its own | The application layer, which stays thin |
+| Is about how something is shown or stored | Not a business rule | The UI or infrastructure |
+
+Prefer an invariant where the rule can be said as one. It is stated once, on the type, and everyone holding a value of that type can rely on it; a precondition has to be met again at every call.
 
 ### Telling a business rule from the rest
 - Would it still hold if the screen were replaced by a command line, or the database by another? Then it is a domain rule
 - Would a domain expert argue about it? Then it is a domain rule, even if it lives in a form's validation today
-- A screen may check a rule early for the user's sake. The domain layer still decides, and the screen's check is a convenience
+
+### Who checks
+- A condition has one owner. Meyer puts it either in the precondition or in the routine's body, "but never in both": checks repeated just in case add complexity and blur whose bug it is
+- Input from outside has promised nothing, so it is checked where it enters and turned into a domain type there. Past that point the type's invariant answers for it
+- A screen may check early for the user's sake. That is a convenience; the domain layer still decides
 
 ### Rules and aggregates
-- An aggregate's boundary is drawn by what must be consistent immediately. Inside it, rules hold when each change completes; across aggregates, they catch up later
+- An aggregate's boundary is drawn by which invariants must hold immediately. Inside it, they hold when each change completes; across aggregates, they catch up later
 - When a rule seems to need two aggregates at once, ask the domain expert whether a delay is acceptable before enlarging either one
 
-### Making the rule readable
+### Writing the contract down
 - Name it in the ubiquitous language, so the code says which rule it is
-- State it as an invariant or a post-condition. Where the language cannot enforce it, Evans's answer is an automated unit test, and a test of the domain object sits closest to the rule
+- Use the strongest means the language has. Some languages prove a contract when the program is built, some check it as the program runs, and in many a type that cannot be constructed wrongly is as close as it gets
+- Where the language cannot state it, Evans's answer is an automated unit test. Put it on the object that owns the contract, not on a screen that depends on it
 
 ### Code without a domain layer
-Much code was never written this way, and a rule there may be spread over handlers and queries. Say where the rule is now and which single place could answer for it. Do not ask for a rewrite in order to place one rule.
+Much code was never written this way, and a rule there may be spread over handlers and queries. Say where the rule is now and which single place could promise it. A function's boundary can carry a contract without any domain layer around it. Do not ask for a rewrite in order to place one rule.
 
 ## DDD and BDD
 
@@ -140,8 +156,9 @@ In the livt repository itself, a term is `ubiquitous/{term-key}.md`, or `ubiquit
 
 This skill is a summary of the original, not a substitute for it. When the user wants more than a summary — or wants to argue with something here — hand over the source rather than elaborating from here.
 
-- **Domain-Driven Design** — Eric Evans, [DDD Reference](https://domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf) (2015), his own summary of every pattern named here, free under CC BY 4.0. The quotations above are from it. The reasoning and the worked examples are in the book, *Domain-Driven Design: Tackling Complexity in the Heart of Software* (Addison-Wesley, 2003).
+- **Domain-Driven Design** — Eric Evans, [DDD Reference](https://domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf) (2015), his own summary of every pattern named here, free under CC BY 4.0. The quotations marked as Evans's are from it. The reasoning and the worked examples are in the book, *Domain-Driven Design: Tackling Complexity in the Heart of Software* (Addison-Wesley, 2003).
 - **Contexts and language** — Martin Fowler, [Bounded Context](https://martinfowler.com/bliki/BoundedContext.html), on why one word comes to need several models.
 - **Rules in the domain layer** — Martin Fowler, [Anemic Domain Model](https://martinfowler.com/bliki/AnemicDomainModel.html), where the anti-pattern gets its name.
+- **Design by Contract** — Bertrand Meyer, [Applying "Design by Contract"](https://www.kth.se/social/files/59526bfb56be5b4f17000807/meyer-92-contracts.pdf) (*Computer*, October 1992), short and readable, and the source of the three forms and of one owner per condition. The full treatment is his book *Object-Oriented Software Construction* (2nd edition, Prentice Hall, 1997).
 - **DDD and BDD** — Greg Young, *BDD and the Shared Language* (2007); [Japanese translation](https://digitalsoul.hatenadiary.org/entry/20091129/1259487865), published with his permission.
-- **This skill's own** — the tests for a definition, the signs for and against a boundary, and the table placing rules are working summaries, not Evans's wording. Argue with them freely.
+- **This skill's own** — the tests for a definition, the signs for and against a boundary, and the table placing rules are working summaries, not Evans's or Meyer's wording. Reading an aggregate's rules as Meyer's invariants is the join this skill makes between the two; Evans uses the word, and his Assertions pattern asks for the same statements. Argue with them freely.
