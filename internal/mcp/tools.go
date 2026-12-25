@@ -131,6 +131,7 @@ func (c Config) exampleMapping(storyKey string) (*domain.ExampleMapping, error) 
 		return nil, fmt.Errorf("read automations: %w", err)
 	}
 	reports.Automations().Attach(em)
+	reports.Codification().Attach(em)
 	return em, nil
 }
 

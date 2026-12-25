@@ -25,6 +25,21 @@ type Rule struct {
 	// that reasoning here would drift from it. Absent means nothing replaced
 	// it.
 	SupersededBy []string
+	// DomainRules are the domain rules this rule stands on, named by key as
+	// the mapping writes them. They are premises: the rule neither decides
+	// them nor restates them, and its own examples say only what the story
+	// adds on top.
+	DomainRules []DomainRuleRef
+}
+
+// DomainRuleRef names a domain rule from a rule of an example mapping. Key is
+// what the mapping wrote. Names are what the implementation repositories'
+// reports call that rule, filled when the reports are read: none means no
+// report holds the key yet, and the reference stays as written rather than
+// failing, since a report arrives later than the code it describes.
+type DomainRuleRef struct {
+	Key   string
+	Names []string
 }
 
 // Automated reports whether any test cites the rule itself. Examples are

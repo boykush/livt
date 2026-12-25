@@ -34,6 +34,24 @@ type ruleYAML struct {
 	// It is livt URIs rather than bare ids so a successor in another mapping is
 	// sayable, and it is a list so a rule that split into two can name both.
 	SupersededBy []string `yaml:"superseded_by"`
+	// DomainRules names, by key, the domain rules the rule stands on. Keys
+	// and never names: the name is written once, in the implementation.
+	DomainRules []string `yaml:"domain_rules"`
+}
+
+// domainRules turns the keys into references, each key once and in the
+// order written.
+func (r ruleYAML) domainRules() []domain.DomainRuleRef {
+	var refs []domain.DomainRuleRef
+	seen := map[string]bool{}
+	for _, key := range r.DomainRules {
+		if key == "" || seen[key] {
+			continue
+		}
+		seen[key] = true
+		refs = append(refs, domain.DomainRuleRef{Key: key})
+	}
+	return refs
 }
 
 // status reads the rule's status, defaulting an omitted one. An unknown
@@ -87,7 +105,7 @@ func ParseExampleMapping(path string) (*domain.ExampleMapping, error) {
 		for _, ex := range r.Examples {
 			examples = append(examples, domain.Example{ID: ex.ID, Name: ex.Name, Retired: ex.Retired, SupersededBy: ex.SupersededBy})
 		}
-		rules = append(rules, domain.Rule{ID: r.ID, Name: r.Name, Examples: examples, Status: status, DecisionMakers: r.DecisionMakers, Issues: r.Issues, SupersededBy: r.SupersededBy})
+		rules = append(rules, domain.Rule{ID: r.ID, Name: r.Name, Examples: examples, Status: status, DecisionMakers: r.DecisionMakers, Issues: r.Issues, SupersededBy: r.SupersededBy, DomainRules: r.domainRules()})
 	}
 
 	var questions []domain.Question

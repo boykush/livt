@@ -9,6 +9,7 @@ import (
 
 	"github.com/boykush/livt/internal/codification"
 	"github.com/boykush/livt/internal/collect"
+	"github.com/boykush/livt/internal/domain"
 )
 
 // reports writes each repository's report where the livt repository keeps
@@ -128,5 +129,28 @@ func TestIndexKeepsAnUnnamedOrTwiceNamedKeyAsItIs(t *testing.T) {
 	}
 	if unnamed := rules[1]; unnamed.Key != "pointed-at-only" || len(unnamed.Names) != 0 {
 		t.Errorf("got %+v", unnamed)
+	}
+}
+
+// livt:automates livt://mapping/point-at-domain-rules-from-example-mappings/rule/R-01/example/EX-02
+// livt:automates livt://mapping/point-at-domain-rules-from-example-mappings/rule/R-04/example/EX-01
+func TestAttachNamesTheDomainRulesAMappingsRulesPointAt(t *testing.T) {
+	index := reports(t, collect.Report{Repo: "acme/app", Rev: "abc1", DomainRules: []codification.Mark{
+		{Key: "closed-rule-is-not-unfinished", Name: "却下や退役になったルールは、もう未完了に数えない", File: "rule_status.go", Line: 40},
+	}})
+	em := &domain.ExampleMapping{Rules: []domain.Rule{{ID: "R-01", DomainRules: []domain.DomainRuleRef{
+		{Key: "closed-rule-is-not-unfinished"},
+		{Key: "written-before-the-code"},
+	}}}}
+
+	index.Attach(em)
+
+	refs := em.Rules[0].DomainRules
+	// The mapping wrote the key alone; the name comes from the implementation.
+	if !slices.Equal(refs[0].Names, []string{"却下や退役になったルールは、もう未完了に数えない"}) {
+		t.Errorf("names = %v, want the name the report holds", refs[0].Names)
+	}
+	if refs[1].Key != "written-before-the-code" || len(refs[1].Names) != 0 {
+		t.Errorf("ref = %+v, want the unknown key kept, with no name", refs[1])
 	}
 }

@@ -42,6 +42,8 @@ A domain rule is the other thing a comment can hold: a rule the domain code itse
     names it:   // ` + codification.Marker + ` prices-include-tax "A price is shown with tax" livt://ubiquitous/price
     follows it: // ` + codification.Marker + ` prices-include-tax
 
+A rule of an example mapping can name the domain rules it stands on; they come back with the rule as domain_rules, by key and name. A claim on such a rule says more than that the outcome is right: it says the behaviour goes through those domain rules. Claim it when the code under test reaches the domain code, or the result of an API backed by it, and the test's data makes the domain rule matter, such as one retired item among five. Add that data first when it is missing. When the judgement is copied in place, do not claim, even if the outcome is right: the rule then stays unautomated, which is true. Leave the cases the domain rule tells apart to the domain's own unit tests.
+
 A published living-document URL is a convenience link for humans, not the citation form: it depends on where the site is deployed, and the livt URI does not.`
 
 // Config locates the livt repository. Root points at the repository's root; the
