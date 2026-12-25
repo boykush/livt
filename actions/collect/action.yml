@@ -34,7 +34,7 @@ inputs:
 
 outputs:
   changed:
-    description: Whether the cited livt URIs or the ubiquitous rules differ from the committed report, as true or false
+    description: Whether the cited livt URIs or the domain rules differ from the committed report, as true or false
     value: ${{ steps.compare.outputs.changed }}
   report:
     description: Path the report was written to, relative to this repository
@@ -159,7 +159,7 @@ runs:
     # rev, generated_at and the urls built from rev move on every run, so a
     # report never matches byte for byte. The claims are what the comparison
     # is about; jq -S and unique keep citation order and duplicates out of it.
-    # A ubiquitous rule is compared by its key, name and terms: the name is
+    # A domain rule is compared by its key, name and terms: the name is
     # read from the implementation, so a rename there has to reach the report
     # or the site goes on showing the old one.
     - name: Compare the claims
@@ -172,7 +172,7 @@ runs:
         claims() {
           jq -S '{
             citations: ([.citations[].livt_uri] | unique),
-            ubiquitous_rules: ([(.ubiquitous_rules // [])[] | {key, name: (.name // ""), terms: (.terms // [])}] | unique)
+            domain_rules: ([(.domain_rules // [])[] | {key, name: (.name // ""), terms: (.terms // [])}] | unique)
           }' "$1"
         }
         if git show "HEAD:$REPORT" > "$RUNNER_TEMP/committed.json" 2>/dev/null \

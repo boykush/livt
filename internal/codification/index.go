@@ -14,10 +14,10 @@ type Reported struct {
 	Marks []Mark
 }
 
-// Index holds the ubiquitous rules the implementation repositories hold, one
+// Index holds the domain rules the implementation repositories hold, one
 // per key.
 type Index struct {
-	rules []domain.UbiquitousRule
+	rules []domain.DomainRule
 }
 
 // NewIndex joins every repository's marks by key. A scan sees one
@@ -25,13 +25,13 @@ type Index struct {
 // from another becomes one rule — and the first place a key nobody named, or
 // one named two ways, can be seen at all.
 func NewIndex(reported []Reported) *Index {
-	byKey := map[string]*domain.UbiquitousRule{}
+	byKey := map[string]*domain.DomainRule{}
 	var keys []string
 	for _, report := range reported {
 		for _, line := range report.Marks {
 			rule, ok := byKey[line.Key]
 			if !ok {
-				rule = &domain.UbiquitousRule{Key: line.Key}
+				rule = &domain.DomainRule{Key: line.Key}
 				byKey[line.Key] = rule
 				keys = append(keys, line.Key)
 			}
@@ -43,14 +43,14 @@ func NewIndex(reported []Reported) *Index {
 					rule.Terms = append(rule.Terms, term)
 				}
 			}
-			rule.Places = append(rule.Places, domain.UbiquitousRulePlace{
+			rule.Places = append(rule.Places, domain.DomainRulePlace{
 				Automation: domain.Automation{Repo: report.Repo, Rev: report.Rev, File: line.File, Line: line.Line, URL: line.URL},
 				Named:      line.Name != "",
 			})
 		}
 	}
 	sort.Strings(keys)
-	rules := make([]domain.UbiquitousRule, 0, len(keys))
+	rules := make([]domain.DomainRule, 0, len(keys))
 	for _, key := range keys {
 		rule := byKey[key]
 		sort.Strings(rule.Terms)
@@ -73,7 +73,7 @@ func contains(values []string, v string) bool {
 
 // Rules are the rules the implementation repositories hold, one per
 // key, in key order.
-func (i *Index) Rules() []domain.UbiquitousRule {
+func (i *Index) Rules() []domain.DomainRule {
 	if i == nil {
 		return nil
 	}
@@ -83,11 +83,11 @@ func (i *Index) Rules() []domain.UbiquitousRule {
 // For returns the rules that point at this term. A rule that
 // points at no term answers for none: it belongs to no concept, and is found
 // in the list of them all.
-func (i *Index) For(termURI string) []domain.UbiquitousRule {
+func (i *Index) For(termURI string) []domain.DomainRule {
 	if i == nil {
 		return nil
 	}
-	var rules []domain.UbiquitousRule
+	var rules []domain.DomainRule
 	for _, rule := range i.rules {
 		if contains(rule.Terms, termURI) {
 			rules = append(rules, rule)
