@@ -31,6 +31,22 @@ mise run eval    # every case, three runs each
 
 A run is a model call billed to your account, and its answer can differ from one run to the next, so the suites are not part of `mise run check`. A grader that checks an example cites it on a `livt:automates` line in its frontmatter, the way a Go test does in a comment. A run's shell commands are sandboxed, and on macOS the sandbox cannot run the git that Xcode ships: `proposes-two-rules` and `reproposes-a-changed-rule` need a commit to go through, fail there, and cite nothing until they have passed somewhere git runs.
 
+## Storybook
+
+```bash
+mise run storybook    # http://localhost:6006
+```
+
+It shows the site's pages state by state. Each story names a page that `livt build` wrote, so what it shows is the real template: editing one, or a fixture, builds the pages again and reloads the story.
+
+To add a state, put a small livt repository in `storybook/fixtures/{name}/`, laid out as any other and holding only the files the state needs, then name it in `storybook/stories/*.stories.js`:
+
+```js
+export const NoDomainRules = { args: { repository: "shop", page: "term/sales/discount.html" } };
+```
+
+`page` is the path in the built site. The repository `livt` is the one at the root of this checkout. Every story can be read in both of the site's languages from the toolbar.
+
 ## Docs
 
 The documentation site is plain HTML in `docs/site/`, in English and in Japanese, and Pages publishes it as it is. It says why livt exists and when it fits. Every other detail has a home of its own, beside what it describes; [Reference](docs/content/en/reference.md) says where.

@@ -526,22 +526,43 @@ type tasksView struct {
 // file is named for, so two rows sharing a key still read as the same word meant
 // two ways rather than as two unrelated ones.
 type glossaryCard struct {
-	Anchor     string
-	Ctx        string
-	Key        string
-	Name       string
+	Anchor string
+	Ctx    string
+	Key    string
+	Name   string
+	// Path leads to the term's own page.
+	Path       string
 	Definition template.HTML
 	// Diff is the note the row carries when the term changed between the
 	// revisions a diff build was given, nil otherwise.
 	Diff *diffMarkView
-	// Rules are the domain rules that point at this term, each linking
-	// down to its own row.
-	Rules []domainRuleLink
 }
 
-// domainRuleLink names a domain rule beside a term it points at. Name
-// falls back to the key when no line has named the rule.
-type domainRuleLink struct {
+// termView is one term's own page: what the livt repository says the word
+// means, what the domain code promises about it, and where the team uses it.
+// Prefix is the way back to the output root, one level deeper for a term in a
+// context than for one without.
+type termView struct {
+	Prefix     string
+	Ctx        string
+	Key        string
+	Name       string
+	Definition template.HTML
+	Diff       *diffMarkView
+	Rules      []domainRuleRow
+	Boards     []termBoardGroup
+}
+
+// termBoardGroup is the boards of one kind that list a term.
+type termBoardGroup struct {
+	// Label is the message id of the kind's name.
+	Label string
+	// Tint is the colour the kind wears wherever else the site links to it.
+	Tint   string
+	Boards []termBoardLink
+}
+
+type termBoardLink struct {
 	Name string
 	Href string
 }
@@ -553,7 +574,6 @@ type domainRuleRow struct {
 	Anchor string
 	Key    string
 	Names  []string
-	Terms  []termCard
 	Places []domainRulePlaceView
 }
 
@@ -574,9 +594,6 @@ type glossaryView struct {
 	Sidebar  Sidebar
 	Terms    []glossaryCard
 	Contexts []string
-	// Rules are the domain rules read from the implementation, shown
-	// under the terms: they are the other thing that holds across stories.
-	Rules []domainRuleRow
 }
 
 // diffView is what changed between two revisions, gathered by resource type.
@@ -677,7 +694,7 @@ type storyView struct {
 }
 
 // termCard is a referenced ubiquitous language term rendered as a pink sticky on
-// a board. Href is the link to its glossary row, or empty when the reference
+// a board. Href is the link to its page, or empty when the reference
 // resolves to no term file (then it renders as a plain card). Ctx is shown on
 // the sticky when the term has one: the display name alone would not say which
 // context's meaning a board is reaching for.
@@ -774,6 +791,10 @@ func renderStoryMap(w io.Writer, lang i18n.Lang, view storyMapView) error {
 
 func renderGlossary(w io.Writer, lang i18n.Lang, view glossaryView) error {
 	return templates(lang).ExecuteTemplate(w, "glossary.html", view)
+}
+
+func renderTerm(w io.Writer, lang i18n.Lang, view termView) error {
+	return templates(lang).ExecuteTemplate(w, "term.html", view)
 }
 
 func renderDiff(w io.Writer, lang i18n.Lang, view diffView) error {

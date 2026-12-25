@@ -4,8 +4,13 @@ rules:
     examples:
       - id: EX-01
         name: 用語の定義に [オポチュニティ](livt://ubiquitous/opportunity) と書くと、用語集のオポチュニティの行へ辿れる
+        retired: true
+        superseded_by:
+          - livt://mapping/link-artifacts-from-body-text/rule/R-01/example/EX-03
       - id: EX-02
         name: ストーリーの本文から livt://mapping/{story-key}/rule/R-01 を指すと、ボードのそのルールの付箋へ辿れる
+      - id: EX-03
+        name: 用語の定義に [オポチュニティ](livt://ubiquitous/opportunity) と書くと、オポチュニティのページへ辿れる
   - id: R-02
     name: リンクのテキストを空にすると、リンク先の名前が入る
     examples:
@@ -18,8 +23,18 @@ rules:
     examples:
       - id: EX-01
         name: "[オポチュニティ](/design/ubiquitous/opportunity.md) は、livt://ubiquitous/opportunity と同じ行へ辿れる"
+        retired: true
+        superseded_by:
+          - livt://mapping/link-artifacts-from-body-text/rule/R-03/example/EX-03
       - id: EX-02
         name: ストーリーの本文に書いた相対パス ../ubiquitous/opportunity.md も、同じ行へ辿れる
+        retired: true
+        superseded_by:
+          - livt://mapping/link-artifacts-from-body-text/rule/R-03/example/EX-04
+      - id: EX-03
+        name: "[オポチュニティ](/ubiquitous/opportunity.md) は、livt://ubiquitous/opportunity と同じページへ辿れる"
+      - id: EX-04
+        name: ストーリーの本文に書いた相対パス ../ubiquitous/opportunity.md も、同じページへ辿れる
   - id: R-04
     name: 辿れない参照はリンクにせず、文字だけを残す
     examples:

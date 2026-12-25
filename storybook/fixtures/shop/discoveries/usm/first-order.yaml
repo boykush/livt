@@ -1,0 +1,13 @@
+name: 初めての注文までの道のり
+ubiquitous:
+  - sales/price
+  - customer
+activities:
+  - key: order
+    name: 注文する
+    steps:
+      - key: check-the-cart
+        name: カートを確かめる
+        stories:
+          - key: confirm-total-before-ordering
+            name: 注文する前に合計を確かめる

@@ -32,9 +32,9 @@ type Mark struct {
 	// Name is written in one place, which is the source for it. Every other
 	// line carries the key alone and leaves this empty.
 	Name string `json:"name,omitempty"`
-	// Terms are the livt URIs of the terms the line points at. Pointing at
-	// one is optional: a rule may belong to no term, as a term may belong to
-	// no context.
+	// Terms holds the livt URI of the term the rule is about. A line points
+	// at one term: the field stays a list so that a report written before
+	// that was settled still reads.
 	Terms []string `json:"terms,omitempty"`
 	File  string   `json:"file"`
 	Line  int      `json:"line"`
@@ -43,7 +43,7 @@ type Mark struct {
 
 var (
 	// A mark holds the rule's key, then the name in quotes on the one line
-	// that names it, then any terms it points at. The name is quoted because
+	// that names it, then the term it is about. The name is quoted because
 	// it is prose with spaces in it, and the quotes are what keep a term URI
 	// after it from being read as its last word.
 	mark    = regexp.MustCompile(comment.Lead + regexp.QuoteMeta(Marker) + `\s+(\S+)(?:\s+"([^"]*)")?((?:\s+\S+)*)\s*$`)
@@ -71,7 +71,7 @@ func Read(text string) (Mark, string, bool) {
 	}
 	m := mark.FindStringSubmatch(text)
 	if m == nil {
-		return Mark{}, Marker + ` must be followed by a key, then optionally a name in double quotes and the livt URIs of terms`, false
+		return Mark{}, Marker + ` must be followed by a key, then optionally a name in double quotes and the livt URI of a term`, false
 	}
 	k, name := m[1], m[2]
 	if !key.MatchString(k) {
@@ -89,6 +89,15 @@ func Read(text string) (Mark, string, bool) {
 			return Mark{}, fmt.Sprintf("%q is not the livt URI of a term; a rule of an example mapping is claimed with %s", term, automation.Marker), false
 		}
 		read.Terms = append(read.Terms, term)
+	}
+	if len(read.Terms) > 1 {
+		// One rule, one term: the rule is listed on that term's page and
+		// nowhere else. The line is still collected with the first, since
+		// dropping it would hide the rule, and the warning names what was
+		// left out so nobody has to guess which term won.
+		dropped := strings.Join(read.Terms[1:], ", ")
+		read.Terms = read.Terms[:1]
+		return read, fmt.Sprintf("%q points at more than one term: a domain rule is about one, so %s is read and %s left out", k, read.Terms[0], dropped), true
 	}
 	if read.Name != "" && len(read.Terms) == 0 {
 		// A domain rule is about something the model names, so the line that

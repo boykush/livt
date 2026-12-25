@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="{{t "lang.code"}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{.Name}} - livt</title>
+<script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+<header class="bg-white border-b border-gray-200">
+  <div class="max-w-3xl mx-auto px-6 py-4 flex items-center gap-3">
+    <a href="{{.Prefix}}ubiquitous.html" class="text-sm text-gray-400 hover:text-gray-600">&larr; {{t "nav.ubiquitous"}}</a>
+    <span class="text-gray-300">|</span>
+    <span class="text-xl font-bold text-gray-900 tracking-tight">livt</span>
+  </div>
+</header>
+
+<main class="max-w-3xl mx-auto px-6 py-8">
+  <div class="bg-pink-100 border-l-4 border-pink-400 rounded shadow px-5 py-4">
+    <h1 class="text-2xl font-bold text-pink-900 leading-snug">{{.Name}}</h1>
+    {{with .Diff}}<div class="mt-2">{{template "diff-mark" .}}</div>{{end}}
+    <div class="mt-2 flex flex-wrap items-center gap-2">
+      <span class="font-mono text-xs text-pink-700">{{.Key}}</span>
+      {{if .Ctx}}<span class="term-context text-[11px] text-purple-700 bg-purple-50 border border-purple-200 rounded-full px-2 py-0.5">{{.Ctx}}</span>{{end}}
+    </div>
+  </div>
+
+  {{if .Definition}}
+  <section class="mt-7">
+    <h2 class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-3">{{t "glossary.definition"}}</h2>
+    <div class="bg-white rounded-lg border border-gray-200 px-6 py-5">
+      <div class="prose prose-sm max-w-none text-gray-700 leading-loose">{{.Definition}}</div>
+    </div>
+  </section>
+  {{end}}
+
+  {{if .Rules}}
+  {{/*
+  Domain rules are read from the implementation and never decided here, so
+  they are kept off the boards' sticky colours: a plain slate card, under a
+  line that says where they come from. A rule nobody named shows its key, and
+  one named two ways shows both names — the implementation is where either is
+  put right, and hiding it would hide the reason to.
+  */}}
+  <section id="domain-rules" class="mt-7">
+    <h2 class="text-xs font-semibold uppercase tracking-wide text-gray-400">{{t "term.rules"}}</h2>
+    <p class="mt-1 mb-3 text-xs text-gray-500">{{t "term.rules.lead"}}</p>
+    <ul class="space-y-3">
+    {{range .Rules}}
+      <li id="{{.Anchor}}" class="domain-rule scroll-mt-4 target:ring-2 target:ring-slate-400 bg-white rounded-lg border border-gray-200 border-l-4 border-l-slate-400 px-5 py-4">
+        {{if .Names}}{{range .Names}}<p class="font-medium text-gray-900">{{.}}</p>{{end}}{{else}}<p class="text-sm text-gray-400">{{t "term.rule.unnamed"}}</p>{{end}}
+        <p class="mt-1 text-xs font-mono text-slate-500 break-all">{{.Key}}</p>
+        <ul class="mt-3 flex flex-col items-start gap-1 text-xs font-mono">
+          {{range .Places}}
+          <li class="inline-flex flex-wrap items-baseline gap-1.5">
+            {{if .URL}}<a href="{{.URL}}" target="_blank" rel="noopener" class="break-all text-blue-600 hover:text-blue-800 hover:underline">{{.Label}}:{{.Line}}</a>{{else}}<span class="break-all text-slate-700">{{.Label}}:{{.Line}}</span>{{end}}
+            {{if .Named}}<span class="font-sans text-[11px] text-slate-600 bg-slate-100 border border-slate-300 rounded-full px-2 py-0.5">{{t "term.rule.named-here"}}</span>{{end}}
+          </li>
+          {{end}}
+        </ul>
+      </li>
+    {{end}}
+    </ul>
+  </section>
+  {{end}}
+
+  {{/*
+  Always on the page, unlike the rules: a term no board uses is worth knowing
+  when deciding whether the word is still needed.
+  */}}
+  <section id="boards" class="mt-7">
+    <h2 class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-3">{{t "term.boards"}}</h2>
+    {{if .Boards}}
+    <div class="space-y-4">
+    {{range .Boards}}
+      {{$tint := .Tint}}
+      <div>
+        <h3 class="text-xs text-gray-500 mb-2">{{t .Label}}</h3>
+        <ul class="flex flex-wrap gap-2">
+        {{range .Boards}}<li><a href="{{.Href}}" class="inline-flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-lg border transition {{$tint}}">{{.Name}} &rarr;</a></li>
+        {{end}}
+        </ul>
+      </div>
+    {{end}}
+    </div>
+    {{else}}
+    <p class="text-sm text-gray-400">{{t "term.boards-empty"}}</p>
+    {{end}}
+  </section>
+</main>
+</body>
+</html>

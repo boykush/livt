@@ -46,7 +46,7 @@ type DomainRuleRef struct {
 // asked separately: deriving one from the other would be an inference, and
 // the test author already said which they meant.
 //
-// livt:domain-rule rule-is-automated-when-a-test-cites-it "ルールが自動化済みかは、それを引用しているテストがあるかで決まる" livt://ubiquitous/bdd/automation livt://ubiquitous/bdd/rule
+// livt:domain-rule rule-is-automated-when-a-test-cites-it "ルールが自動化済みかは、それを引用しているテストがあるかで決まる" livt://ubiquitous/bdd/automation
 func (r Rule) Automated() bool { return len(r.Automations) > 0 }
 
 // Proposed reports whether the rule is still waiting to be agreed — the one

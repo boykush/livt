@@ -69,7 +69,7 @@ func (b *Builder) buildMappings() ([]mappingTile, taskSet, map[string]mappingTal
 			storyPath = "../" + uri.StoryPage(em.StoryKey.Value)
 		}
 
-		ubiquitous := b.resolveTermCards(em.Ubiquitous)
+		ubiquitous := b.resolveTermCards(em.Ubiquitous, "../")
 
 		outPath := filepath.Join(b.OutDir, "mapping", em.StoryKey.Value+".html")
 		if err := b.buildMapping(outPath, em, name, storyPath, ubiquitous, b.automationKnown); err != nil {
