@@ -1,6 +1,6 @@
 # livt-automation
 
-Connect an implementation repository's coding agent to a locally running livt MCP server, so it can read the team's decision log — story maps, stories, example mappings, rules, and the ubiquitous language — straight from the livt repository and cite it by livt URI while automating rules as tests.
+Connect an implementation repository's coding agent to a locally running livt MCP server, so it can read the product's text — story maps, stories, example mappings, rules, and the ubiquitous language — straight from the livt repository and cite it by livt URI while automating rules as tests.
 
 ## Where it sits
 
