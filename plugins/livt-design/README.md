@@ -2,7 +2,7 @@
 
 Skills for **design rules**: the rules a product keeps at one interface it is used through, such as a GUI, an MCP server or a CLI, whatever concept is on it. A design rule belongs to no story. It is written in the livt repository, and the code that has to do with it points at it.
 
-Noticing a decision that recurs, agreeing on it, writing it, and pointing at it from a component is one activity, so both ends of it are in this plugin.
+Noticing a decision that recurs, settling its wording, writing it, and pointing at it from a component is one activity, so both ends of it are in this plugin.
 
 ## Where it sits
 
@@ -20,11 +20,11 @@ It is apart from the skills of BDD. A design rule is not a rule of an example ma
 - **The practice's** — Kholmatova's "Design Systems": a functional pattern is named for what it lets a user do, has a purpose, and is added to the system only when it has earned its place. It is advice to consult, and it is named so the summary can be traded for the book.
 - **livt's** — what a design rule is on file: a `key`, a `name` that is the rule itself, a `purpose`, and optional `behaviors`, in the YAML file of its interface. And what a reference is: the marker `livt:design-rule` followed by the rule's livt URI.
 - **These skills', as a default** — when a decision is worth a design rule, and which place points at one. Your own `AGENTS.md` or skill overrides it.
-- **Yours** — every rule. A skill names a candidate and its wording; the team agrees to that rule, or it is not written.
+- **Yours** — every rule. A skill shows a candidate and its wording and asks before writing it; rules are settled a little at a time.
 
 ## Skills
 
-- **`/write-design-rule`** — add or reword a design rule in the livt repository. It looks for a decision that has really recurred, names it as a candidate, and writes nothing until the person has agreed to that rule. Needs a livt that reads `design-rules/{interface}.yaml`.
+- **`/write-design-rule`** — add or reword a design rule in the livt repository. It looks for a decision that has really recurred, shows the wording and asks before writing it. A rule may start with a name and a purpose and grow later. Needs a livt that reads `design-rules/{interface}.yaml`.
 - **`/point-at-design-rules`** — point at a design rule from the Storybook story, the component or the test that has to do with it, whichever suits the rule. Needs a livt that collects the mark.
 
 ## Install

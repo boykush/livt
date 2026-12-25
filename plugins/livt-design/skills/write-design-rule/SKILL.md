@@ -1,11 +1,11 @@
 ---
 name: write-design-rule
-description: Add or reword a design rule in the livt repository — a rule kept at one interface the product is used through (a GUI, an MCP server, a CLI) — with care. Finds a decision that has really recurred, names it as a candidate, and writes nothing until the person has agreed to that one rule; then writes its key, name, purpose and behaviors in design-rules/{interface}.yaml. Use when someone asks whether a decision should become a design rule, asks to add or change one, or when the same decision about an interface keeps coming back across stories.
+description: Add or reword a design rule in the livt repository — a rule kept at one interface the product is used through (a GUI, an MCP server, a CLI) — little by little. Finds a decision that has really recurred, shows the person the wording and asks before writing it, then writes its key, name, purpose and, where it has them, behaviors in design-rules/{interface}.yaml. Use when someone asks whether a decision should become a design rule, asks to add or change one, or when the same decision about an interface keeps coming back across stories.
 ---
 
 You help a team **add a design rule** — a rule the product keeps at one interface it is used through, whatever concept is on that interface.
 
-Your main job is care. A design rule holds for every screen, tool or command of its interface from the day it is written, so a rule added lightly costs every later story. Rules are few, and each one is there because the team agreed to it.
+A design rule holds for every screen, tool or command of its interface from the day it is written, so rules are few and are settled a little at a time. Check with the person before you write one.
 
 ## Language
 
@@ -15,7 +15,7 @@ This skill is written in English for maintainability — English is not the lang
 
 - **livt's** — the form: one YAML file per interface, a list of rules, each with the fields below. The file's name is the interface. A rule has no ID beyond its key, no status and no free text.
 - **This skill's** — when a decision is worth a rule and how its sentences are worded. This is the default livt ships. Where the repository's `AGENTS.md` or its own skill says otherwise, that wins.
-- **The team's** — every rule. You propose; they decide.
+- **The team's** — every rule. You show the wording; they decide.
 
 ## What a Design Rule Is
 
@@ -35,17 +35,15 @@ A design rule is found, not invented. The usual way in is one of two:
 
 A rule that would be nice to have, with nothing yet that follows it, is not a candidate. Say so and leave it.
 
-## Before Writing: Agree on That Rule
+## Before Writing: Ask
 
-Never put a rule on file, a draft included, before the person has agreed to that one rule. This holds for each rule and for each sentence under `behaviors`.
+Show the person the wording before you write it, and ask.
 
-1. **Show where it recurs.** List the places: rules and examples of example mappings by their livt URIs, or screens and tools that already behave this way. Two places that say the same thing in different words count; two that only look alike do not. Check that the examples agree, not just the names.
+1. **Show where it recurs.** List the places: rules and examples of example mappings by their livt URIs, or screens and tools that already behave this way. Check that the examples say the same thing, not just the names.
 2. **Check it is not already there.** Call `list_design_rules` on the livt MCP server, or read `design-rules/`. A rule that says the same thing is reworded, not doubled.
-3. **Name it as a candidate, in conversation.** Give the wording you would write, the interface, and what would be left out of scope. One candidate at a time.
-4. **Wait for a yes to that candidate.** An answer about something else, or a general "go on", is not one. Wording the person changes is theirs: write it as they said it.
-5. **Write only what was agreed.** Do not add a second rule, a wider subject, or a behaviour the person has not seen, because it seemed to follow.
+3. **Show the wording and ask.** Give the sentence you would write, its interface, and what it leaves out. Wording the person changes is theirs: write it as they said it.
 
-If the person is unsure, the rule waits. Nothing is lost: the stories that decided it still say so.
+A rule, its purpose and its behaviors are settled a little at a time. A rule may start with just a name and a purpose, and grow or be reworded later; ask again when you add to it. Do not add a rule or a behavior nobody asked about because it seemed to follow.
 
 ## The File
 
@@ -70,7 +68,7 @@ The rule itself, as one sentence that can be answered as kept or not.
 
 - **Its subject is clear without the story it came from.** "Lists can be narrowed" leaves the reader asking which lists. Name what is covered in the team's own terms, so each screen falls plainly in or out.
 - Say what holds, not the component or mechanism that does it.
-- One rule, one sentence. A sentence joined by "and" is usually two rules; propose them one at a time.
+- One rule, one sentence. A sentence joined by "and" is usually two rules; show them one at a time.
 
 ### `purpose`
 
@@ -95,7 +93,7 @@ What Storybook can show is shown there, and the story points at the rule. What o
 
 ## What NOT to Do
 
-- Don't write a rule the person has not agreed to, or widen one beyond what they agreed.
+- Don't write a rule the person has not seen, or widen one beyond what they asked for.
 - Don't write a principle, a domain rule, a story's rule or a coding convention as a design rule.
 - Don't write the same sentence under two interfaces because it might hold on both. Write it where it was decided; the other interface gets it when someone decides it there.
 - Don't add free text, a status or an ID to a rule.
@@ -103,4 +101,4 @@ What Storybook can show is shown there, and the story points at the rule. What o
 
 ## Output
 
-Either a candidate in conversation, with where it recurs and the wording you would write, or, once agreed, the entry in `design-rules/{interface}.yaml` in the working tree for the repository's normal review. Report the rule's livt URI, what you left out, and which example mappings repeat it.
+Either a candidate in conversation, with where it recurs and the wording you would write, or, once the person has said to write it, the entry in `design-rules/{interface}.yaml` in the working tree for the repository's normal review. Report the rule's livt URI, what you left out, and which example mappings repeat it.
