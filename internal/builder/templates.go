@@ -534,6 +534,36 @@ type glossaryCard struct {
 	// Diff is the note the row carries when the term changed between the
 	// revisions a diff build was given, nil otherwise.
 	Diff *diffMarkView
+	// Rules are the ubiquitous rules that point at this term, each linking
+	// down to its own row.
+	Rules []ubiquitousRuleLink
+}
+
+// ubiquitousRuleLink names a ubiquitous rule beside a term it points at. Name
+// falls back to the key when no line has named the rule.
+type ubiquitousRuleLink struct {
+	Name string
+	Href string
+}
+
+// ubiquitousRuleRow is one ubiquitous rule as the implementation holds it. The
+// row decides nothing: a rule with no name shows its key, and one named two
+// ways shows both, because the implementation is where either is put right.
+type ubiquitousRuleRow struct {
+	Anchor string
+	Key    string
+	Names  []string
+	Terms  []termCard
+	Places []ubiquitousRulePlaceView
+}
+
+// ubiquitousRulePlaceView is one line the rule was read from. Named marks the
+// line that gives the rule its name.
+type ubiquitousRulePlaceView struct {
+	Label string
+	Line  int
+	URL   string
+	Named bool
 }
 
 // glossaryView is the whole ubiquitous language as one table. Contexts are the
@@ -544,6 +574,9 @@ type glossaryView struct {
 	Sidebar  Sidebar
 	Terms    []glossaryCard
 	Contexts []string
+	// Rules are the ubiquitous rules read from the implementation, shown
+	// under the terms: they are the other thing that holds across stories.
+	Rules []ubiquitousRuleRow
 }
 
 // diffView is what changed between two revisions, gathered by resource type.

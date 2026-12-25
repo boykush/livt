@@ -96,9 +96,15 @@ var ja = Catalog{
 	"diff.status.rejected": "却下",
 	"diff.status.retired":  "退役",
 
-	"glossary.term":       "用語",
-	"glossary.key":        "キー",
-	"glossary.definition": "定義",
+	"glossary.term":            "用語",
+	"glossary.key":             "キー",
+	"glossary.definition":      "定義",
+	"glossary.rules":           "ユビキタスルール",
+	"glossary.rules.lead":      "ストーリーをまたいでどこにでも現れるルールです。実装にあるものを読み取って並べており、livtリポジトリで決めたものではありません。",
+	"glossary.rule":            "ルール",
+	"glossary.rule.places":     "書かれている場所",
+	"glossary.rule.unnamed":    "名前を書いた行がまだありません",
+	"glossary.rule.named-here": "ここで名付けている",
 
 	"story.metadata":    "メタデータ",
 	"story.related":     "関連",

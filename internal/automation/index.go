@@ -20,6 +20,7 @@ import (
 type Index struct {
 	byURI   map[string][]domain.Automation
 	reports []Report
+	rules   []domain.UbiquitousRule
 }
 
 // Load reads every report under dir. A missing directory is not an error: a
@@ -47,6 +48,7 @@ func Load(dir string) (*Index, error) {
 		}
 	}
 	sort.Slice(idx.reports, func(i, j int) bool { return idx.reports[i].Repo < idx.reports[j].Repo })
+	idx.rules = gatherUbiquitousRules(idx.reports)
 	return idx, nil
 }
 
@@ -111,4 +113,80 @@ func (i *Index) Attach(em *domain.ExampleMapping) {
 			ex.Automations = i.For(uri.Example(key, r.ID, ex.ID))
 		}
 	}
+}
+
+// gatherUbiquitousRules joins every report's lines by key. A scan sees one
+// repository, so this is the first place a rule named in one and pointed at
+// from another becomes one rule — and the first place a key nobody named, or
+// one named two ways, can be seen at all.
+func gatherUbiquitousRules(reports []Report) []domain.UbiquitousRule {
+	byKey := map[string]*domain.UbiquitousRule{}
+	var keys []string
+	for _, report := range reports {
+		for _, line := range report.UbiquitousRules {
+			rule, ok := byKey[line.Key]
+			if !ok {
+				rule = &domain.UbiquitousRule{Key: line.Key}
+				byKey[line.Key] = rule
+				keys = append(keys, line.Key)
+			}
+			if line.Name != "" && !contains(rule.Names, line.Name) {
+				rule.Names = append(rule.Names, line.Name)
+			}
+			for _, term := range line.Terms {
+				if !contains(rule.Terms, term) {
+					rule.Terms = append(rule.Terms, term)
+				}
+			}
+			rule.Places = append(rule.Places, domain.UbiquitousRulePlace{
+				Automation: domain.Automation{Repo: report.Repo, Rev: report.Rev, File: line.File, Line: line.Line, URL: line.URL},
+				Named:      line.Name != "",
+			})
+		}
+	}
+	sort.Strings(keys)
+	rules := make([]domain.UbiquitousRule, 0, len(keys))
+	for _, key := range keys {
+		rule := byKey[key]
+		sort.Strings(rule.Terms)
+		// The naming line is where a reader goes to read the rule, so it
+		// leads; the rest keep the order the reports gave them.
+		sort.SliceStable(rule.Places, func(i, j int) bool { return rule.Places[i].Named && !rule.Places[j].Named })
+		rules = append(rules, *rule)
+	}
+	return rules
+}
+
+func contains(values []string, v string) bool {
+	for _, value := range values {
+		if value == v {
+			return true
+		}
+	}
+	return false
+}
+
+// UbiquitousRules are the rules the implementation repositories hold, one per
+// key, in key order.
+func (i *Index) UbiquitousRules() []domain.UbiquitousRule {
+	if i == nil {
+		return nil
+	}
+	return i.rules
+}
+
+// UbiquitousRulesFor returns the rules that point at this term. A rule that
+// points at no term answers for none: it belongs to no concept, and is found
+// in the list of them all.
+func (i *Index) UbiquitousRulesFor(termURI string) []domain.UbiquitousRule {
+	if i == nil {
+		return nil
+	}
+	var rules []domain.UbiquitousRule
+	for _, rule := range i.rules {
+		if contains(rule.Terms, termURI) {
+			rules = append(rules, rule)
+		}
+	}
+	return rules
 }

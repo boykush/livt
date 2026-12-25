@@ -104,9 +104,15 @@ var en = Catalog{
 	"diff.status.rejected": "Rejected",
 	"diff.status.retired":  "Retired",
 
-	"glossary.term":       "Term",
-	"glossary.key":        "Key",
-	"glossary.definition": "Definition",
+	"glossary.term":            "Term",
+	"glossary.key":             "Key",
+	"glossary.definition":      "Definition",
+	"glossary.rules":           "Ubiquitous rules",
+	"glossary.rules.lead":      "Rules that appear everywhere rather than in one story. They live in the implementation and are read from it; nothing here is decided in the livt repository.",
+	"glossary.rule":            "Rule",
+	"glossary.rule.places":     "Where it is written",
+	"glossary.rule.unnamed":    "No line names this rule yet",
+	"glossary.rule.named-here": "named here",
 
 	"story.metadata":    "Metadata",
 	"story.related":     "Related",
