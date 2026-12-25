@@ -141,6 +141,8 @@ var ja = Catalog{
 	"opportunity.open-questions":    "未解決の疑問点",
 	"opportunity.proposed-rules":    "提案中のルール",
 	"opportunity.automated-rules":   "自動化済みのルール",
+	"opportunity.tile.mapped":       "実例マッピング済み",
+	"opportunity.tile.automated":    "自動化済み",
 	"opportunity.unautomated-rules": "未自動化のルール",
 	"opportunity.burn-up":           "バーンアップ",
 	"opportunity.burn-up-hint":      "全体まで増やしていく数",

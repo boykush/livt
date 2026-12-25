@@ -33,19 +33,20 @@
         here even though the dashboard has no meter for it: there the breakdown
         below says it slice by slice, and a tile has no room for a breakdown —
         one number is all it can offer, and that is the one. Each wears its
-        resource's sticky colour, which is what tells the two fractions apart at
-        this size.
+        resource's sticky colour and says in a word which it is, since the two
+        fractions are the same shape and the colour alone would not tell them
+        apart.
         */}}
         {{if .Progress.TotalStories}}
         <span class="ml-auto flex items-center gap-3 font-mono text-xs">
           <span class="flex items-center gap-1.5 text-gray-600" title="{{t "opportunity.mapped-stories"}}">
             <span class="w-2 h-2 rounded-sm bg-yellow-400" aria-hidden="true"></span>
-            <span class="sr-only">{{t "opportunity.mapped-stories"}}</span>{{.Progress.MappedStories}}<span class="text-gray-400">/{{.Progress.TotalStories}}</span>
+            <span class="font-sans">{{t "opportunity.tile.mapped"}}</span>{{.Progress.MappedStories}}<span class="text-gray-400">/{{.Progress.TotalStories}}</span>
           </span>
           {{if .Progress.AutomationKnown}}
           <span class="flex items-center gap-1.5 text-gray-600" title="{{t "opportunity.automated-rules"}}">
             <span class="w-2 h-2 rounded-sm bg-blue-500" aria-hidden="true"></span>
-            <span class="sr-only">{{t "opportunity.automated-rules"}}</span>{{.Progress.Automated}}<span class="text-gray-400">/{{.Progress.Rules}}</span>
+            <span class="font-sans">{{t "opportunity.tile.automated"}}</span>{{.Progress.Automated}}<span class="text-gray-400">/{{.Progress.Rules}}</span>
           </span>
           {{end}}
         </span>

@@ -41,26 +41,25 @@
   <h1 class="text-lg font-bold text-gray-900">{{.OpportunityName}}</h1>
   {{with .Diff}}{{template "diff-mark" .}}{{end}}
   <span class="text-xs font-semibold uppercase tracking-wide text-orange-600">{{t "label.opportunity-canvas"}}</span>
-  <div class="ml-auto flex items-center gap-4 text-[11px] text-gray-500">
-    <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-rose-100 border border-rose-300 rounded-sm"></span>{{t "canvas.zone.facts"}}</span>
-    <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-sky-100 border border-sky-300 rounded-sm"></span>{{t "canvas.zone.solution"}}</span>
-    <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-emerald-100 border border-emerald-300 rounded-sm"></span>{{t "canvas.zone.value"}}</span>
-  </div>
 </div>
 
 {{/*
 Left to right the sheet walks back from the idea to the problem it solves, then
 forward to the value it would create — which is why the boxes are not in the
-order they are filled in.
+order they are filled in. Each panel says its name at its head rather than in a
+legend, which would leave the colour as the only thing joining the two.
 */}}
 <div class="canvas bg-white border-2 border-orange-300 rounded-lg overflow-hidden shadow-sm">
   <div class="panel bg-rose-50">
+    <p class="panel-name bg-rose-100 border-rose-200 text-rose-900 border-b px-3.5 py-1.5 text-[11px] font-semibold">{{t "canvas.zone.facts"}}</p>
     {{range .Panels.Facts}}{{template "canvas-box" .}}{{end}}
   </div>
   <div class="panel bg-sky-50">
+    <p class="panel-name bg-sky-100 border-sky-200 text-sky-900 border-b px-3.5 py-1.5 text-[11px] font-semibold">{{t "canvas.zone.solution"}}</p>
     {{range .Panels.Solution}}{{template "canvas-box" .}}{{end}}
   </div>
   <div class="panel bg-emerald-50">
+    <p class="panel-name bg-emerald-100 border-emerald-200 text-emerald-900 border-b px-3.5 py-1.5 text-[11px] font-semibold">{{t "canvas.zone.value"}}</p>
     {{range .Panels.Value}}{{template "canvas-box" .}}{{end}}
   </div>
 </div>

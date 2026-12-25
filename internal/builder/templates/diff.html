@@ -9,14 +9,16 @@
   {{/*
   Red and green are git's, so a reader arriving from a pull request already
   knows them; here they pick out only the words that moved inside a sticky,
-  since the two columns already say which side is which.
+  since the two columns already say which side is which. A line through and a
+  line under say the same to a reader who cannot tell the two apart.
   */}}
   .diff-del { background-color: #fee2e2; text-decoration: line-through; text-decoration-color: #b91c1c; }
-  .diff-add { background-color: #dcfce7; }
+  .diff-add { background-color: #dcfce7; text-decoration: underline; text-decoration-color: #15803d; text-underline-offset: 3px; }
   .diff-del .moved { background-color: #fca5a5; }
   .diff-add .moved { background-color: #86efac; }
   .diff-del .moved, .diff-add .moved { border-radius: 0.125rem; }
   .diff-del .moved { text-decoration: line-through; text-decoration-color: #b91c1c; }
+  .diff-add .moved { text-decoration: underline; text-decoration-color: #15803d; text-underline-offset: 3px; }
   .reworded { background-color: transparent; text-decoration: none; }
   .diff-fold { margin: 0.25rem 0; }
   .diff-fold > summary { cursor: pointer; font-size: 0.75rem; color: #6b7280; list-style: none; border: 1px dashed #d1d5db; border-radius: 0.25rem; padding: 0.125rem 0.5rem; width: fit-content; }

@@ -60,6 +60,12 @@ func TestRenderOpportunityCanvasLaysOutTheThreeZones(t *testing.T) {
 	if facts >= solution || solution >= value {
 		t.Errorf("zones are out of order: facts=%d solution=%d value=%d", facts, solution, value)
 	}
+	// Each panel says its own name, so nobody has to match a colour to a legend.
+	for zone, panel := range map[string]string{"facts": html[facts:solution], "solution": html[solution:value], "value": html[value:]} {
+		if !strings.Contains(panel, en.Msg("canvas.zone."+zone)+"</p>") {
+			t.Errorf("the %s panel does not say its name", zone)
+		}
+	}
 }
 
 // A canvas stands without an opportunity file, the way a mapping stands without
@@ -658,6 +664,12 @@ func TestOpportunitiesHubCarriesTheSameFigures(t *testing.T) {
 	for _, fraction := range []string{">2<", ">1<"} {
 		if !strings.Contains(html, fraction) {
 			t.Errorf("tile does not carry %q", fraction)
+		}
+	}
+	// Two fractions of one shape: a word in sight tells them apart, not the dot.
+	for _, label := range []string{"opportunity.tile.mapped", "opportunity.tile.automated"} {
+		if !strings.Contains(html, `<span class="font-sans">`+en.Msg(label)+"</span>") {
+			t.Errorf("the tile does not say %q in sight", en.Msg(label))
 		}
 	}
 }

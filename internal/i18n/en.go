@@ -152,6 +152,8 @@ var en = Catalog{
 	"opportunity.open-questions":    "Open questions",
 	"opportunity.proposed-rules":    "Proposed rules",
 	"opportunity.automated-rules":   "Automated rules",
+	"opportunity.tile.mapped":       "Mapped",
+	"opportunity.tile.automated":    "Automated",
 	"opportunity.unautomated-rules": "Un-automated rules",
 	// The dashboard's two groups, named by the way their counts move: a
 	// burn-up climbs to the whole, a burn-down falls to zero. A fraction alone
