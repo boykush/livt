@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/boykush/livt/internal/codification"
 	"github.com/boykush/livt/internal/domain"
 	"github.com/boykush/livt/internal/parser"
 	"github.com/boykush/livt/internal/uri"
@@ -52,6 +53,7 @@ func (b *Builder) buildMappings() ([]mappingTile, taskSet, map[string]mappingTal
 	}
 	b.automationKnown = !reports.Empty()
 	automations := reports.Automations()
+	domainRules := reports.Codification()
 
 	var tiles []mappingTile
 	var open taskSet
@@ -62,6 +64,7 @@ func (b *Builder) buildMappings() ([]mappingTile, taskSet, map[string]mappingTal
 			return nil, taskSet{}, nil, fmt.Errorf("parse %s: %w", f, err)
 		}
 		automations.Attach(em)
+		domainRules.Attach(em)
 
 		name := em.DisplayName(parser.FindStoryByKey(b.StoriesDir, em.StoryKey))
 		storyPath := ""
@@ -72,7 +75,7 @@ func (b *Builder) buildMappings() ([]mappingTile, taskSet, map[string]mappingTal
 		ubiquitous := b.resolveTermCards(em.Ubiquitous, "../")
 
 		outPath := filepath.Join(b.OutDir, "mapping", em.StoryKey.Value+".html")
-		if err := b.buildMapping(outPath, em, name, storyPath, ubiquitous, b.automationKnown); err != nil {
+		if err := b.buildMapping(outPath, em, name, storyPath, ubiquitous, b.automationKnown, b.domainRuleHrefs(em, domainRules, "../")); err != nil {
 			return nil, taskSet{}, nil, err
 		}
 		fmt.Printf("  %s\n", strings.TrimPrefix(outPath, b.OutDir+"/"))
@@ -184,13 +187,43 @@ func (b *Builder) resolveStoryName(key domain.StoryKey) string {
 	return parser.FindStoryByKey(b.StoriesDir, key).DisplayName()
 }
 
-func (b *Builder) buildMapping(path string, em *domain.ExampleMapping, name, storyPath string, ubiquitous []termCard, known bool) error {
+// domainRuleHrefs says where each domain rule the board's rules name is
+// written up: its place on the page of the term it is about. A rule no report
+// holds, one about no term, and one whose term has no page get no entry, and
+// the board shows them without a link.
+func (b *Builder) domainRuleHrefs(em *domain.ExampleMapping, rules *codification.Index, prefix string) map[string]string {
+	hrefs := map[string]string{}
+	for _, r := range em.Rules {
+		for _, ref := range r.DomainRules {
+			rule, ok := rules.Rule(ref.Key)
+			if !ok {
+				continue
+			}
+			for _, term := range rule.Terms {
+				p, ok := uri.Parse(term)
+				if !ok || p.Kind != uri.KindTerm {
+					continue
+				}
+				if _, err := os.Stat(filepath.Join(b.UbiquitousDir, p.TermCtx, p.TermKey+".md")); err != nil {
+					continue
+				}
+				hrefs[ref.Key] = prefix + uri.TermPage(p.TermCtx, p.TermKey) + "#" + domainRuleAnchor(ref.Key)
+				break
+			}
+		}
+	}
+	return hrefs
+}
+
+func (b *Builder) buildMapping(path string, em *domain.ExampleMapping, name, storyPath string, ubiquitous []termCard, known bool, domainRuleHrefs map[string]string) error {
 	f, err := os.Create(path)
 	if err != nil {
 		return err
 	}
 	defer f.Close()
 	// The board is one level down, so the diff it points back to is too.
-	return renderMapping(f, b.Lang, b.boardFor(em, known), name, storyPath, ubiquitous,
+	bd := b.boardFor(em, known)
+	bd.DomainRuleHrefs = domainRuleHrefs
+	return renderMapping(f, b.Lang, bd, name, storyPath, ubiquitous,
 		b.diffMark("../", uri.Mapping(em.StoryKey.Value)), b.diffMarks("../"))
 }

@@ -15,7 +15,13 @@ import (
 // context-free terms, with one implementation repository's report.
 func buildWithRules(t *testing.T, terms []string, rules ...codification.Mark) Builder {
 	t.Helper()
-	b := emptyDirsBuilder(t)
+	return buildWithRulesOn(t, emptyDirsBuilder(t), terms, rules...)
+}
+
+// buildWithRulesOn is buildWithRules for a repository that already holds
+// other files, such as an example mapping.
+func buildWithRulesOn(t *testing.T, b Builder, terms []string, rules ...codification.Mark) Builder {
+	t.Helper()
 	b.AutomationsDir = t.TempDir()
 	for _, key := range terms {
 		writeGlossaryTerm(t, b.UbiquitousDir, "", key, strings.ToUpper(key))
