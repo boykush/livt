@@ -6,16 +6,19 @@ var en = Catalog{
 	// The <html lang> attribute of every page.
 	"lang.code": "en",
 
-	"nav.example-mappings": "Example Mappings",
-	"nav.story-maps":       "Story Maps",
-	"nav.stories":          "Stories",
-	"nav.ubiquitous":       "Ubiquitous Language",
-	"nav.tasks":            "Tasks",
-	"nav.design-rules":     "Design Rules",
-	"design-rules.lead":    "Rules kept at one interface the product is used through, whatever concept is on it. Each belongs to exactly one interface and to no story.",
-	"label.interface":      "Interface",
-	"empty.design-rules":   "No design rules found.",
-	"nav.diff":             "Diff",
+	"nav.example-mappings":        "Example Mappings",
+	"nav.story-maps":              "Story Maps",
+	"nav.stories":                 "Stories",
+	"nav.ubiquitous":              "Ubiquitous Language",
+	"nav.tasks":                   "Tasks",
+	"nav.design-rules":            "Design Rules",
+	"design-rules.lead":           "Rules kept at one interface the product is used through, whatever concept is on it. Each belongs to exactly one interface and to no story.",
+	"label.interface":             "Interface",
+	"empty.design-rules":          "No design rules found.",
+	"mapping.design-rule":         "Design rule",
+	"mapping.design-rule.unknown": "Design rule not found",
+	"design-rules.placed":         "Kept by",
+	"nav.diff":                    "Diff",
 
 	// What this build was made from. Not a nav entry beside the resource
 	// types: none of it is a decision or a view of one, and the sidebar carries it

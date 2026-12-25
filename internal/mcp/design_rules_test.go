@@ -109,3 +109,42 @@ func TestReadDesignRuleNotFound(t *testing.T) {
 		}
 	}
 }
+
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-04/example/EX-03
+func TestARuleStandingInForADesignRuleCarriesItsNameAndURI(t *testing.T) {
+	s := newDesignRuleTestServer(t)
+	writeFile(t, filepath.Join(s.cfg.Root, "discoveries", "example-mappings", "show-status.yaml"),
+		"rules:\n"+
+			"  - id: R-01\n"+
+			"    design_rule: gui/no-color-alone\n"+
+			"    examples:\n"+
+			"      - id: EX-01\n"+
+			"        name: チップはアイコンと形で見分けられる\n"+
+			"  - id: R-02\n"+
+			"    design_rule: gui/not-written-yet\n"+
+			"  - id: R-03\n"+
+			"    name: ストーリーが自分で書いたルール\n")
+
+	got := readResource[ruleResult](t, s.reader(uri.KindRule), "livt://mapping/show-status/rule/R-01")
+	r := got.Rule
+	if r.Name != "色だけに頼らない" {
+		t.Errorf("name = %q, want the design rule's", r.Name)
+	}
+	if r.DesignRule == nil || r.DesignRule.URI != "livt://design-rule/gui/no-color-alone" || !r.DesignRule.Found ||
+		r.DesignRule.Interface != "gui" || r.DesignRule.Key != "no-color-alone" {
+		t.Errorf("design_rule = %+v, want the one in its place, found", r.DesignRule)
+	}
+	if len(r.Examples) != 1 || r.Examples[0].URI != "livt://mapping/show-status/rule/R-01/example/EX-01" {
+		t.Errorf("examples = %+v, want the story's own, citable as ever", r.Examples)
+	}
+
+	missing := readResource[ruleResult](t, s.reader(uri.KindRule), "livt://mapping/show-status/rule/R-02").Rule
+	if missing.Name != "gui/not-written-yet" || missing.DesignRule == nil || missing.DesignRule.Found {
+		t.Errorf("R-02 = %q %+v, want the reference as written, not found", missing.Name, missing.DesignRule)
+	}
+
+	own := readResource[ruleResult](t, s.reader(uri.KindRule), "livt://mapping/show-status/rule/R-03").Rule
+	if own.DesignRule != nil {
+		t.Errorf("R-03 carries design_rule %+v, want none", own.DesignRule)
+	}
+}

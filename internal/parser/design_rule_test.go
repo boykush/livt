@@ -4,6 +4,8 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+
+	"github.com/boykush/livt/internal/domain"
 )
 
 func writeDesignRule(t *testing.T, dir, rel, content string) {
@@ -76,5 +78,85 @@ func TestParseDesignRuleRefusesAReferenceThatLeavesTheDirectory(t *testing.T) {
 	}
 	if _, err := ParseDesignRule(dir, "gui", "../gui/no-color-alone"); err == nil {
 		t.Error("a key holding a path was read")
+	}
+}
+
+func parseMappingWithRules(t *testing.T, rules string) (*domain.ExampleMapping, error) {
+	t.Helper()
+	dir := t.TempDir()
+	path := filepath.Join(dir, "show-status.yaml")
+	if err := os.WriteFile(path, []byte("rules:\n"+rules), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	return ParseExampleMapping(path)
+}
+
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-04
+func TestARuleCanPutADesignRuleInItsPlace(t *testing.T) {
+	designRules := t.TempDir()
+	writeDesignRule(t, designRules, "gui/no-color-alone.md", "---\nname: 違いを色だけに頼って示さない\n---\n")
+
+	// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-04/example/EX-01
+	// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-04/example/EX-02
+	// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-04/example/EX-03
+	// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-04/example/EX-04
+	em, err := parseMappingWithRules(t, ""+
+		"  - id: R-01\n"+
+		"    name: ルールごとに自動化の状態を出す\n"+
+		"  - id: R-02\n"+
+		"    design_rule: gui/no-color-alone\n"+
+		"    examples:\n"+
+		"      - id: EX-01\n"+
+		"        name: テストのチップと自動化Issueのチップは、アイコンと形で見分けられる\n"+
+		"  - id: R-03\n"+
+		"    design_rule: gui/not-written-yet\n")
+	if err != nil {
+		t.Fatal(err)
+	}
+	placed := em.Rules[1]
+	if placed.ID != "R-02" || placed.DesignRule == nil || placed.DesignRule.Interface != "gui" || placed.DesignRule.Key != "no-color-alone" {
+		t.Fatalf("R-02 = %+v, want it to keep its id and name the design rule", placed)
+	}
+	if len(placed.Examples) != 1 || placed.Examples[0].ID != "EX-01" {
+		t.Errorf("R-02's examples = %+v, want the story's own", placed.Examples)
+	}
+	if em.Rules[0].DesignRule != nil {
+		t.Error("a rule the story wrote itself names a design rule")
+	}
+	if len(em.Rules[2].Examples) != 0 {
+		t.Errorf("R-03's examples = %+v, want none", em.Rules[2].Examples)
+	}
+
+	// Until it is looked up, the rule goes by the reference as written.
+	if placed.Name != "gui/no-color-alone" || placed.DesignRule.Found {
+		t.Errorf("before the lookup R-02 = %q found=%v, want the reference, not found", placed.Name, placed.DesignRule.Found)
+	}
+	ResolveDesignRules(em, designRules)
+	if got := em.Rules[1]; got.Name != "違いを色だけに頼って示さない" || !got.DesignRule.Found {
+		t.Errorf("after the lookup R-02 = %q found=%v, want the design rule's name", got.Name, got.DesignRule.Found)
+	}
+	// One the repository does not hold stays as written.
+	if got := em.Rules[2]; got.Name != "gui/not-written-yet" || got.DesignRule.Found {
+		t.Errorf("R-03 = %q found=%v, want the reference as written, not found", got.Name, got.DesignRule.Found)
+	}
+}
+
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-04/example/EX-01
+func TestARuleWithADesignRuleWritesNoNameOfItsOwn(t *testing.T) {
+	_, err := parseMappingWithRules(t, ""+
+		"  - id: R-01\n"+
+		"    name: 色だけに頼らない\n"+
+		"    design_rule: gui/no-color-alone\n")
+	if err == nil {
+		t.Fatal("a rule with both a name and a design rule was read")
+	}
+}
+
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-03
+func TestARuleNamesADesignRuleWithItsInterface(t *testing.T) {
+	for _, ref := range []string{"no-color-alone", "gui/forms/no-color-alone", "gui/"} {
+		if _, err := parseMappingWithRules(t, "  - id: R-01\n    design_rule: "+ref+"\n"); err == nil {
+			t.Errorf("design_rule %q was read, want it refused", ref)
+		}
 	}
 }

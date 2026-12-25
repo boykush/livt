@@ -65,6 +65,7 @@ func (b *Builder) buildMappings() ([]mappingTile, taskSet, map[string]mappingTal
 		}
 		automations.Attach(em)
 		domainRules.Attach(em)
+		parser.ResolveDesignRules(em, b.DesignRulesDir)
 
 		name := em.DisplayName(parser.FindStoryByKey(b.StoriesDir, em.StoryKey))
 		storyPath := ""

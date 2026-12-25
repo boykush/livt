@@ -25,6 +25,7 @@ func funcs(lang i18n.Lang) template.FuncMap {
 		"opportunityValues": opportunityValuesJSON,
 		"contextValues":     contextValuesJSON,
 		"interfaceValues":   interfaceValuesJSON,
+		"designRulePage":    uri.DesignRulePage,
 		"ruleAnchor":        uri.RuleAnchor,
 		"exampleAnchor":     uri.ExampleAnchor,
 		"questionAnchor":    uri.QuestionAnchor,
@@ -823,6 +824,17 @@ type designRuleCard struct {
 	Name      string
 	URI       string
 	Body      template.HTML
+	// Placed are the rules of example mappings that put this design rule in
+	// their place: where it is kept, story by story.
+	Placed []designRulePlacing
+}
+
+// designRulePlacing is one rule of an example mapping standing in for a
+// design rule.
+type designRulePlacing struct {
+	Mapping string
+	RuleID  string
+	Href    string
 }
 
 func renderDesignRules(w io.Writer, lang i18n.Lang, view designRulesView) error {

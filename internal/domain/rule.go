@@ -30,6 +30,21 @@ type Rule struct {
 	// them nor restates them, and its own examples say only what the story
 	// adds on top.
 	DomainRules []DomainRuleRef
+	// DesignRule is the design rule standing in this rule's place, when the
+	// mapping put one there instead of writing a rule of its own. Name is then
+	// the design rule's, read from where it is written and never copied into
+	// the mapping; the examples under it are this story's.
+	DesignRule *DesignRuleRef
+}
+
+// DesignRuleRef names the design rule a rule of an example mapping puts in its
+// place, by interface and key as the mapping writes them. Found says whether
+// the livt repository holds that design rule: until it is looked up, and when
+// it is not there, the rule's name is the reference as written.
+type DesignRuleRef struct {
+	Interface string
+	Key       string
+	Found     bool
 }
 
 // DomainRuleRef names a domain rule from a rule of an example mapping. Key is

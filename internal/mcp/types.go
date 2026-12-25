@@ -350,6 +350,29 @@ type ruleJSON struct {
 	// reads them here: a test that cites this rule says the behaviour goes
 	// through them. Omitted when the rule names none.
 	DomainRules []ruleDomainRuleJSON `json:"domain_rules,omitempty"`
+	// DesignRule is the design rule standing in this rule's place. The rule's
+	// name is then that design rule's, and its examples are what the rule
+	// means on this story's part of the interface. Omitted for a rule the
+	// story wrote itself.
+	DesignRule *ruleDesignRuleJSON `json:"design_rule,omitempty"`
+}
+
+// ruleDesignRuleJSON points from a rule at the design rule in its place.
+type ruleDesignRuleJSON struct {
+	Interface string `json:"interface"`
+	Key       string `json:"key"`
+	// URI is the design rule's own resource, to read the reason from.
+	URI string `json:"uri"`
+	// Found is false when the livt repository holds no such design rule; the
+	// rule's name is then the reference as the mapping wrote it.
+	Found bool `json:"found"`
+}
+
+func toRuleDesignRuleJSON(ref *domain.DesignRuleRef) *ruleDesignRuleJSON {
+	if ref == nil {
+		return nil
+	}
+	return &ruleDesignRuleJSON{Interface: ref.Interface, Key: ref.Key, URI: uri.DesignRule(ref.Interface, ref.Key), Found: ref.Found}
 }
 
 type questionJSON struct {
@@ -541,7 +564,7 @@ func toRuleJSON(storyKey string, r domain.Rule) ruleJSON {
 	for _, e := range r.Examples {
 		examples = append(examples, toExampleJSON(storyKey, r.ID, e))
 	}
-	return ruleJSON{ID: r.ID, URI: uri.Rule(storyKey, r.ID), Name: r.Name, Status: string(r.Status.OrDefault()), Examples: examples, DecisionMakers: r.DecisionMakers, Issues: r.Issues, Automated: r.Automated(), Automations: toAutomationsJSON(r.Automations), SupersededBy: r.SupersededBy, DomainRules: toRuleDomainRulesJSON(r.DomainRules)}
+	return ruleJSON{ID: r.ID, URI: uri.Rule(storyKey, r.ID), Name: r.Name, Status: string(r.Status.OrDefault()), Examples: examples, DecisionMakers: r.DecisionMakers, Issues: r.Issues, Automated: r.Automated(), Automations: toAutomationsJSON(r.Automations), SupersededBy: r.SupersededBy, DomainRules: toRuleDomainRulesJSON(r.DomainRules), DesignRule: toRuleDesignRuleJSON(r.DesignRule)}
 }
 
 func toExampleJSON(storyKey, ruleID string, e domain.Example) exampleJSON {

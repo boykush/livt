@@ -170,6 +170,17 @@ back up into one row.
       one is the point. A key no report holds is shown as written, since
       nothing here can tell a rule not yet collected from a mistyped key.
       */}}
+      {{/*
+      A rule standing in for a design rule says so in words and leads to where
+      the design rule is written; its name above is that design rule's. One the
+      repository does not hold is shown as written and marked, in words too.
+      */}}
+      {{with $rule.DesignRule}}
+      <div class="rule-design-rule mt-2 text-[11px] font-normal">
+        {{if .Found}}<a class="inline-flex items-center gap-1 text-teal-700 bg-teal-50 border border-teal-200 rounded-full px-2 py-0.5 hover:bg-teal-100" href="../{{designRulePage .Interface .Key}}">{{t "mapping.design-rule"}}<span class="font-mono">{{.Interface}}</span></a>
+        {{else}}<span class="design-rule-unknown inline-flex items-center gap-1 text-gray-500 bg-gray-50 border border-dashed border-gray-300 rounded-full px-2 py-0.5">{{t "mapping.design-rule.unknown"}}</span>{{end}}
+      </div>
+      {{end}}
       {{if $rule.DomainRules}}
       <ul class="rule-domain-rules mt-2 flex flex-col gap-1 text-[11px] font-normal text-gray-600" title="{{t "mapping.domain-rules"}}">
         {{range $rule.DomainRules}}{{$href := index $.DomainRuleHrefs .Key}}

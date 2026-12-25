@@ -146,6 +146,7 @@ func (c Config) exampleMapping(storyKey string) (*domain.ExampleMapping, error) 
 	}
 	reports.Automations().Attach(em)
 	reports.Codification().Attach(em)
+	parser.ResolveDesignRules(em, c.designRulesDir())
 	return em, nil
 }
 

@@ -19,6 +19,11 @@ func (b *Builder) buildDesignRules() error {
 		return err
 	}
 
+	placed, err := b.designRulePlacings()
+	if err != nil {
+		return err
+	}
+
 	view := designRulesView{}
 	seen := make(map[string]bool)
 	for _, r := range rules {
@@ -29,6 +34,7 @@ func (b *Builder) buildDesignRules() error {
 			Name:      orKey(r.Name, r.Key),
 			URI:       uri.DesignRule(r.Interface, r.Key),
 			Body:      b.markdown(r.Body, filepath.Join(b.DesignRulesDir, r.Interface), ""),
+			Placed:    placed[uri.DesignRuleRef(r.Interface, r.Key)],
 		})
 		if !seen[r.Interface] {
 			seen[r.Interface] = true
@@ -50,4 +56,27 @@ func (b *Builder) buildDesignRules() error {
 	}
 	fmt.Printf("  %s\n", uri.DesignRulesPage)
 	return nil
+}
+
+// designRulePlacings reads which rules of which mappings stand in for each
+// design rule, keyed by the design rule's reference. Only live rules count: a
+// rule that closed no longer keeps anything.
+func (b *Builder) designRulePlacings() (map[string][]designRulePlacing, error) {
+	mappings, err := parser.ParseAllExampleMappings(b.MappingsDir)
+	if err != nil {
+		return nil, err
+	}
+	placed := make(map[string][]designRulePlacing)
+	for _, em := range mappings {
+		key := em.StoryKey.Value
+		name := em.DisplayName(parser.FindStoryByKey(b.StoriesDir, em.StoryKey))
+		for _, r := range em.Active().Rules {
+			if r.DesignRule == nil {
+				continue
+			}
+			ref := uri.DesignRuleRef(r.DesignRule.Interface, r.DesignRule.Key)
+			placed[ref] = append(placed[ref], designRulePlacing{Mapping: name, RuleID: r.ID, Href: uri.RulePage(key, r.ID)})
+		}
+	}
+	return placed, nil
 }

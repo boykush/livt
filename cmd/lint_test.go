@@ -151,3 +151,27 @@ func TestLintSaysNothingAboutDesignRulesWhereThereAreNone(t *testing.T) {
 		t.Errorf("output = %q, want no word about design rules", out)
 	}
 }
+
+func TestLintWarnsAboutARuleStandingInForADesignRuleNobodyWrote(t *testing.T) {
+	root := t.TempDir()
+	writeTo(t, filepath.Join(root, "design-rules", "gui", "no-color-alone.md"), "---\nname: 色だけに頼らない\n---\n")
+	writeTo(t, filepath.Join(root, "discoveries", "example-mappings", "show-status.yaml"),
+		"rules:\n"+
+			"  - id: R-01\n"+
+			"    design_rule: gui/no-color-alone\n"+
+			"  - id: R-02\n"+
+			"    design_rule: gui/no-colour-alone\n"+
+			"  - id: R-03\n"+
+			"    design_rule: gui/long-gone\n"+
+			"    status: retired\n")
+
+	out := lintOutput(t, root)
+	if want := "warning: discoveries/example-mappings/show-status.yaml: rule R-02 stands in for the design rule gui/no-colour-alone, which is not written"; !strings.Contains(out, want) {
+		t.Errorf("output = %q, want %q in it", out, want)
+	}
+	for _, quiet := range []string{"rule R-01", "rule R-03"} {
+		if strings.Contains(out, quiet) {
+			t.Errorf("output = %q, want nothing about %s", out, quiet)
+		}
+	}
+}

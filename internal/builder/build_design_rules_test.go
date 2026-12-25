@@ -68,3 +68,49 @@ func TestSidebarLeadsToDesignRulesOnlyWhenThereIsOne(t *testing.T) {
 		t.Error("the sidebar does not lead to the design rules")
 	}
 }
+
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-04/example/EX-05
+func TestBoardShowsTheDesignRuleInARulesPlace(t *testing.T) {
+	b := designRulesBuilder(t)
+	writeFile(t, filepath.Join(b.DesignRulesDir, "gui", "no-color-alone.md"), "---\nname: 違いを色だけに頼って示さない\n---\n")
+	writeFile(t, filepath.Join(b.StoriesDir, "show-status.md"), "---\nname: 自動化の状態を出す\n---\n\n本文\n")
+	writeFile(t, filepath.Join(b.MappingsDir, "show-status.yaml"),
+		"rules:\n"+
+			"  - id: R-01\n"+
+			"    design_rule: gui/no-color-alone\n"+
+			"    examples:\n"+
+			"      - id: EX-01\n"+
+			"        name: チップはアイコンと形で見分けられる\n"+
+			"  - id: R-02\n"+
+			"    design_rule: gui/not-written-yet\n"+
+			"  - id: R-03\n"+
+			"    design_rule: gui/no-color-alone\n"+
+			"    status: retired\n")
+	if err := b.Build(); err != nil {
+		t.Fatal(err)
+	}
+
+	board := readPage(t, b, "mapping/show-status.html")
+	for _, want := range []string{
+		// The sticky carries the design rule's name and leads to it.
+		"違いを色だけに頼って示さない",
+		`href="../design-rules.html#gui/no-color-alone"`,
+		"チップはアイコンと形で見分けられる",
+		// One the repository does not hold is shown as written, and marked.
+		"gui/not-written-yet",
+		"design-rule-unknown",
+	} {
+		if !strings.Contains(board, want) {
+			t.Errorf("the board lacks %s", want)
+		}
+	}
+
+	// The design rule says which stories keep it, and a closed rule is not one.
+	rules := readPage(t, b, "design-rules.html")
+	if !strings.Contains(rules, `href="mapping/show-status.html#rule-R-01"`) {
+		t.Error("the design rule does not lead back to the rule standing in for it")
+	}
+	if strings.Contains(rules, `#rule-R-03"`) {
+		t.Error("the design rule lists a retired rule as keeping it")
+	}
+}

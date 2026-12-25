@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"github.com/boykush/livt/internal/domain"
+	"github.com/boykush/livt/internal/uri"
 	"gopkg.in/yaml.v3"
 )
 
@@ -37,6 +38,56 @@ type ruleYAML struct {
 	// DomainRules names, by key, the domain rules the rule stands on. Keys
 	// and never names: the name is written once, in the implementation.
 	DomainRules []string `yaml:"domain_rules"`
+	// DesignRule puts a design rule in this rule's place, as
+	// {interface}/{key}. The rule then writes no name of its own.
+	DesignRule string `yaml:"design_rule"`
+}
+
+// designRule reads the design rule a rule puts in its place, and the name the
+// rule goes by until that design rule is looked up: the reference as written.
+// Both a name and a design rule is refused rather than one being dropped
+// silently: the name is written once, on the design rule, and a second
+// wording here would be the copy the reference exists to avoid.
+func (r ruleYAML) designRule() (name string, ref *domain.DesignRuleRef, err error) {
+	if r.DesignRule == "" {
+		return r.Name, nil, nil
+	}
+	if r.Name != "" {
+		return "", nil, fmt.Errorf("rule %q: has both name and design_rule; the name is written on the design rule only", r.ID)
+	}
+	iface, key, ok := uri.SplitDesignRuleRef(r.DesignRule)
+	if !ok {
+		return "", nil, fmt.Errorf("rule %q: design_rule %q is not {interface}/{key}", r.ID, r.DesignRule)
+	}
+	return r.DesignRule, &domain.DesignRuleRef{Interface: iface, Key: key}, nil
+}
+
+// ResolveDesignRules gives each rule that stands in for a design rule that
+// design rule's name. One the directory does not hold keeps the reference as
+// its name and stays marked not found, so a board can show it as written
+// instead of failing on a file that may arrive in the next commit.
+func ResolveDesignRules(em *domain.ExampleMapping, designRulesDir string) {
+	if em == nil || designRulesDir == "" {
+		return
+	}
+	for i := range em.Rules {
+		r := &em.Rules[i]
+		if r.DesignRule == nil {
+			continue
+		}
+		dr, err := ParseDesignRule(designRulesDir, r.DesignRule.Interface, r.DesignRule.Key)
+		if err != nil {
+			continue
+		}
+		// Resolved into a copy: the reference may be shared with another view
+		// of the same mapping.
+		ref := *r.DesignRule
+		ref.Found = true
+		r.DesignRule = &ref
+		if dr.Name != "" {
+			r.Name = dr.Name
+		}
+	}
 }
 
 // domainRules turns the keys into references, each key once and in the
@@ -105,7 +156,11 @@ func ParseExampleMapping(path string) (*domain.ExampleMapping, error) {
 		for _, ex := range r.Examples {
 			examples = append(examples, domain.Example{ID: ex.ID, Name: ex.Name, Retired: ex.Retired, SupersededBy: ex.SupersededBy})
 		}
-		rules = append(rules, domain.Rule{ID: r.ID, Name: r.Name, Examples: examples, Status: status, DecisionMakers: r.DecisionMakers, Issues: r.Issues, SupersededBy: r.SupersededBy, DomainRules: r.domainRules()})
+		name, designRule, err := r.designRule()
+		if err != nil {
+			return nil, err
+		}
+		rules = append(rules, domain.Rule{ID: r.ID, Name: name, DesignRule: designRule, Examples: examples, Status: status, DecisionMakers: r.DecisionMakers, Issues: r.Issues, SupersededBy: r.SupersededBy, DomainRules: r.domainRules()})
 	}
 
 	var questions []domain.Question
