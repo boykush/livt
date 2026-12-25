@@ -1,0 +1,36 @@
+{
+  "name": "livt-codification",
+  "version": "7.3.0",
+  "description": "The ubiquitous language in an implementation repository: an expert skill for Domain-Driven Design to consult on naming code in the team's terms, where one model ends and another begins, and where in the code a business rule belongs, and a skill for marking the rules that appear everywhere so livt can read them from the code",
+  "author": {
+    "name": "boykush",
+    "email": "boykush315@gmail.com"
+  },
+  "homepage": "https://boykush.github.io/livt",
+  "repository": "https://github.com/boykush/livt",
+  "license": "MIT",
+  "keywords": [
+    "livt",
+    "ddd",
+    "ubiquitous-language",
+    "design-by-contract"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "livt Ubiquitous",
+    "shortDescription": "Speak the team's terms in code, and mark ubiquitous rules",
+    "longDescription": "The ubiquitous language in an implementation repository: an expert skill for Domain-Driven Design to consult on naming code in the team's terms, where one model ends and another begins, and where in the code a business rule belongs, and a skill for marking the rules that appear everywhere so livt can read them from the code",
+    "developerName": "boykush",
+    "category": "Engineering",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://boykush.github.io/livt/",
+    "defaultPrompt": [
+      "Does this code speak the team's terms?",
+      "Mark the ubiquitous rule this code holds"
+    ],
+    "screenshots": []
+  }
+}
