@@ -16,9 +16,15 @@ func newDesignRuleTestServer(t *testing.T) *Server {
 	t.Helper()
 	s := newTestServer(t)
 	dir := filepath.Join(s.cfg.Root, "design-rules")
-	writeFile(t, filepath.Join(dir, "gui", "no-color-alone.md"), "---\nname: 色だけに頼らない\n---\n\n色の見分けがつかなくても読めるようにする\n")
-	writeFile(t, filepath.Join(dir, "gui", "filter-keeps-its-state-in-the-url.md"), "---\nname: 絞り込みの状態はURLに残る\n---\n")
-	writeFile(t, filepath.Join(dir, "mcp", "reading-an-unknown-key-is-not-found.md"), "---\nname: キーやURIで1つを読むとき、存在しなければ not found を返す\n---\n")
+	writeFile(t, filepath.Join(dir, "gui.yaml"), `- key: filter-keeps-its-state-in-the-url
+  name: 絞り込みの状態はURLに残る
+- key: no-color-alone
+  name: 色だけに頼らない
+  purpose: 色の見分けがつかなくても読めるようにする
+  behaviors:
+    - 状態は言葉でも示す
+`)
+	writeFile(t, filepath.Join(dir, "mcp.yaml"), "- key: reading-an-unknown-key-is-not-found\n  name: キーやURIで1つを読むとき、存在しなければ not found を返す\n")
 	return s
 }
 
@@ -84,7 +90,8 @@ func TestReadDesignRuleReturnsItsNameAndReason(t *testing.T) {
 	got := readResource[designRuleResult](t, s.reader(uri.KindDesignRule), "livt://design-rule/gui/no-color-alone")
 	r := got.DesignRule
 	if r.Interface != "gui" || r.Key != "no-color-alone" || r.Name != "色だけに頼らない" ||
-		r.Body != "色の見分けがつかなくても読めるようにする" || r.URI != "livt://design-rule/gui/no-color-alone" {
+		r.Purpose != "色の見分けがつかなくても読めるようにする" ||
+		len(r.Behaviors) != 1 || r.Behaviors[0] != "状態は言葉でも示す" || r.URI != "livt://design-rule/gui/no-color-alone" {
 		t.Errorf("design rule = %+v", r)
 	}
 }

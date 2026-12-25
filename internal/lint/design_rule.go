@@ -1,40 +1,40 @@
 package lint
 
 import (
-	"path/filepath"
-
 	"github.com/boykush/livt/internal/parser"
 )
 
 // DesignRuleIssue is a design rule file livt reads past or reads short.
 type DesignRuleIssue struct {
-	// Path is the file, relative to the design rules directory.
+	// Path names the entry: "{interface}.yaml: {key}", or "{interface}.yaml:
+	// entry {n}" for one that has no usable key.
 	Path string
-	// NoInterface marks a file directly in the directory: it names no
-	// interface, so it is not read as a design rule at all.
-	NoInterface bool
-	// NoName marks a rule whose frontmatter gives no name. The name is the
-	// rule's statement, so without it the rule says nothing.
+	// NoKey marks an entry livt reads past: it has no key, a key that is not
+	// one path segment, or a key its file already used.
+	NoKey bool
+	// NoName marks a rule with no name. The name is the rule itself, so
+	// without one the entry says nothing that can be kept.
 	NoName bool
 }
 
 // DesignRules reads every design rule under designRulesDir and answers with
-// how many it read and which files need a hand.
+// how many it read and what it read past or read short.
 func DesignRules(designRulesDir string) (checked int, issues []DesignRuleIssue, err error) {
-	stray, err := parser.DesignRulesWithoutInterface(designRulesDir)
+	stray, err := parser.DesignRulesWithoutKey(designRulesDir)
 	if err != nil {
 		return 0, nil, err
 	}
 	for _, name := range stray {
-		issues = append(issues, DesignRuleIssue{Path: name, NoInterface: true})
+		issues = append(issues, DesignRuleIssue{Path: name, NoKey: true})
 	}
 	rules, err := parser.ParseAllDesignRules(designRulesDir)
 	if err != nil {
 		return 0, nil, err
 	}
 	for _, r := range rules {
+		path := r.Interface + ".yaml: " + r.Key
 		if r.Name == "" {
-			issues = append(issues, DesignRuleIssue{Path: filepath.Join(r.Interface, r.Key+".md"), NoName: true})
+			issues = append(issues, DesignRuleIssue{Path: path, NoName: true})
 		}
 	}
 	return len(rules), issues, nil

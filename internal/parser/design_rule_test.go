@@ -3,6 +3,7 @@ package parser
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -20,12 +21,21 @@ func writeDesignRule(t *testing.T, dir, rel, content string) {
 // livt:automates livt://mapping/write-design-rules-by-interface/rule/R-01
 func TestParseAllDesignRulesReadsThemByInterface(t *testing.T) {
 	dir := t.TempDir()
-	writeDesignRule(t, dir, "gui/no-color-alone.md", "---\nname: 色だけに頼らない\n---\n\n色の見分けがつかなくても読めるようにする\n")
-	writeDesignRule(t, dir, "mcp/reading-an-unknown-key-is-not-found.md", "---\nname: 存在しなければ not found を返す\n---\n")
-	writeDesignRule(t, dir, "admin-gui/no-color-alone.md", "---\nname: 色だけに頼らない\n---\n")
-	// Neither of these is under exactly one interface.
-	writeDesignRule(t, dir, "stray.md", "---\nname: インターフェースなし\n---\n")
-	writeDesignRule(t, dir, "gui/forms/nested.md", "---\nname: 深すぎる\n---\n")
+	writeDesignRule(t, dir, "gui.yaml", `- key: lists-narrow-by-opportunity
+  name: 一覧はオポチュニティで絞り込みできる
+  purpose: 取り組んでいるオポチュニティの分だけを読めるようにする。
+  behaviors:
+    - 絞り込み状態をURLで共有できる
+- key: back-to-the-sticky
+  name: 付箋に戻る
+- name: キーなし
+- key: lists-narrow-by-opportunity
+  name: 同じキー
+`)
+	writeDesignRule(t, dir, "mcp.yaml", "- key: read-by-livt-uri\n  name: livt URI で読む\n")
+	writeDesignRule(t, dir, "admin-gui.yaml", "- key: lists-narrow-by-opportunity\n  name: 一覧はオポチュニティで絞り込みできる\n")
+	// A file below an interface is not read: an interface is one file.
+	writeDesignRule(t, dir, "gui/nested.yaml", "- key: nested\n  name: 深すぎる\n")
 
 	rules, err := ParseAllDesignRules(dir)
 	if err != nil {
@@ -35,27 +45,27 @@ func TestParseAllDesignRulesReadsThemByInterface(t *testing.T) {
 	for _, r := range rules {
 		got = append(got, r.Interface+"/"+r.Key)
 	}
-	want := []string{"admin-gui/no-color-alone", "gui/no-color-alone", "mcp/reading-an-unknown-key-is-not-found"}
-	if len(got) != len(want) {
+	// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-09
+	// By interface, then in the order the file lists them.
+	want := []string{"admin-gui/lists-narrow-by-opportunity", "gui/lists-narrow-by-opportunity", "gui/back-to-the-sticky", "mcp/read-by-livt-uri"}
+	if strings.Join(got, " ") != strings.Join(want, " ") {
 		t.Fatalf("rules = %v, want %v", got, want)
 	}
-	for i := range want {
-		if got[i] != want[i] {
-			t.Fatalf("rules = %v, want %v", got, want)
-		}
-	}
-	// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-01
-	if r := rules[1]; r.Name != "色だけに頼らない" || r.Body != "色の見分けがつかなくても読めるようにする" {
-		t.Errorf("gui/no-color-alone = %+v, want its name and the reason beside it", r)
+	// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-08
+	// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-10
+	if r := rules[1]; r.Name != "一覧はオポチュニティで絞り込みできる" || r.Purpose != "取り組んでいるオポチュニティの分だけを読めるようにする。" ||
+		len(r.Behaviors) != 1 || r.Behaviors[0] != "絞り込み状態をURLで共有できる" {
+		t.Errorf("gui/lists-narrow-by-opportunity = %+v, want its name, purpose and behavior", r)
 	}
 
-	// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-03
-	stray, err := DesignRulesWithoutInterface(dir)
+	// An entry with no key, or with a key its file already used, is read past
+	// and named by its position.
+	stray, err := DesignRulesWithoutKey(dir)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(stray) != 1 || stray[0] != "stray.md" {
-		t.Errorf("files without an interface = %v, want [stray.md]", stray)
+	if strings.Join(stray, "|") != "gui.yaml: entry 3|gui.yaml: entry 4" {
+		t.Errorf("entries without a key = %v, want the third and fourth of gui.yaml", stray)
 	}
 }
 
@@ -70,7 +80,7 @@ func TestParseAllDesignRulesReadsNothingFromAnUnsetDirectory(t *testing.T) {
 
 func TestParseDesignRuleRefusesAReferenceThatLeavesTheDirectory(t *testing.T) {
 	dir := t.TempDir()
-	writeDesignRule(t, dir, "gui/no-color-alone.md", "---\nname: 色だけに頼らない\n---\n")
+	writeDesignRule(t, dir, "gui.yaml", "- key: no-color-alone\n  name: 色だけに頼らない\n")
 	if _, err := ParseDesignRule(dir, "..", "no-color-alone"); err == nil {
 		t.Error("an interface of .. was read")
 	}

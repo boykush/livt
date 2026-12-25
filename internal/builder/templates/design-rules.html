@@ -29,7 +29,12 @@
         <span class="design-rule-interface text-[11px] text-teal-700 bg-teal-50 border border-teal-200 rounded-full px-2 py-0.5">{{.Interface}}</span>
         <span class="text-xs font-mono text-teal-700 break-all">{{.Key}}</span>
       </div>
-      {{if .Body}}<div class="mt-3 prose prose-sm max-w-none text-gray-700 leading-relaxed">{{.Body}}</div>{{end}}
+      {{if .Purpose}}<p class="design-rule-purpose mt-3 text-sm text-gray-600">{{.Purpose}}</p>{{end}}
+      {{if .Behaviors}}
+      <ul class="design-rule-behaviors mt-2 space-y-1 text-sm text-gray-700 list-disc pl-5">
+      {{range .Behaviors}}<li>{{.}}</li>{{end}}
+      </ul>
+      {{end}}
       <p class="mt-3 text-[11px] font-mono text-gray-400 break-all select-all">{{.URI}}</p>
     </li>
   {{end}}

@@ -2,7 +2,7 @@ package uri
 
 import "testing"
 
-// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-07/example/EX-01
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-07/example/EX-05
 func TestDesignRuleURICarriesItsInterface(t *testing.T) {
 	raw := DesignRule("gui", "no-color-alone")
 	if raw != "livt://design-rule/gui/no-color-alone" {
@@ -20,7 +20,7 @@ func TestDesignRuleURICarriesItsInterface(t *testing.T) {
 	}
 }
 
-// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-03
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-09
 func TestDesignRuleURINeedsExactlyOneInterface(t *testing.T) {
 	for _, raw := range []string{
 		"livt://design-rule/no-color-alone",

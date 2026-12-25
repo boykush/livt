@@ -124,23 +124,25 @@ func TestLintTreatsLengthAsAPromptNotAnError(t *testing.T) {
 	})
 }
 
-// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-03
-func TestLintWarnsAboutADesignRuleUnderNoInterface(t *testing.T) {
+func TestLintWarnsAboutADesignRuleReadPastOrReadShort(t *testing.T) {
 	root := t.TempDir()
-	writeTo(t, filepath.Join(root, "design-rules", "no-color-alone.md"), "---\nname: 色だけに頼らない\n---\n")
-	writeTo(t, filepath.Join(root, "design-rules", "gui", "unnamed.md"), "名前のないルール\n")
-	writeTo(t, filepath.Join(root, "design-rules", "gui", "no-color-alone.md"), "---\nname: 色だけに頼らない\n---\n")
+	writeTo(t, filepath.Join(root, "design-rules", "gui.yaml"), `- name: キーなし
+- key: unnamed
+  purpose: 名前がない
+- key: in-order
+  name: そろっている
+`)
 
 	out := lintOutput(t, root)
 	for _, want := range []string{
-		"warning: design-rules/no-color-alone.md: not read as a design rule, because it is under no interface",
-		"warning: design-rules/gui/unnamed.md: the design rule has no name",
+		"warning: design-rules/gui.yaml: entry 1: not read as a design rule, because it has no key of its own",
+		"warning: design-rules/gui.yaml: unnamed: the design rule has no name",
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("output = %q, want %q in it", out, want)
 		}
 	}
-	if strings.Contains(out, "design-rules/gui/no-color-alone.md") {
+	if strings.Contains(out, "in-order") {
 		t.Errorf("output = %q, want nothing about a rule that is in order", out)
 	}
 }

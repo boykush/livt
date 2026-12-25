@@ -28,7 +28,8 @@ func (b *Builder) buildDesignRules() error {
 			Key:       r.Key,
 			Name:      orKey(r.Name, r.Key),
 			URI:       uri.DesignRule(r.Interface, r.Key),
-			Body:      b.markdown(r.Body, filepath.Join(b.DesignRulesDir, r.Interface), ""),
+			Purpose:   r.Purpose,
+			Behaviors: r.Behaviors,
 		})
 		if !seen[r.Interface] {
 			seen[r.Interface] = true
