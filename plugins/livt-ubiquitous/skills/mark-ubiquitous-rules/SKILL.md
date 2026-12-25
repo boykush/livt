@@ -30,15 +30,15 @@ The first names the rule, the second also points at a term, and the third points
 
 ## Which Rules Get a Mark
 
-All three have to be true:
+All five have to be true:
 
-1. **It belongs to no story.** A rule agreed in an example mapping is decided in the livt repository, and its tests claim it with `livt:automates`. Never write such a rule as a ubiquitous one. If a rule needs people to agree on it first, it belongs in an example mapping.
-2. **It appears everywhere.** Several places follow it, or a new one would have to. A rule only one function will ever care about is that function's detail.
-3. **Something holds it.** The code would fail if the rule were broken: a type that cannot be built wrongly, a contract the language proves or checks, or a test. A name over code that nothing holds is a wish, and livt would show it as a rule.
+1. **It is a rule of the product.** It says something about what the product does, that someone who uses it or decides about it would care for. How the code is organised — which package holds what, what may depend on what, a coding convention, an architecture decision — is not the product's rule, however widely it is followed. Leave it where the repository keeps such things.
+2. **It says something a reader would not already assume.** What a term's definition already says is not worth a mark, and neither is a rule nobody would think of breaking.
+3. **It belongs to no story.** A rule agreed in an example mapping is decided in the livt repository, and its tests claim it with `livt:automates`. Never write such a rule as a ubiquitous one. If a rule needs people to agree on it first, it belongs in an example mapping.
+4. **It appears everywhere.** Several places follow it, or a new one would have to. A rule only one function will ever care about is that function's detail.
+5. **Something holds it.** The code would fail if the rule were broken: a type that cannot be built wrongly, a contract the language proves or checks, or a test. A name over code that nothing holds is a wish, and livt would show it as a rule.
 
-When the first two hold and the third does not, say so and offer to write the test. Do not mark it yet.
-
-Coding conventions and architecture decisions are not the product's rules. Leave them where the repository keeps them.
+When only the last is missing, say so and offer to write the test. Do not mark it yet.
 
 ## Where the Name Goes
 
@@ -94,7 +94,7 @@ Quote the `uri` that `list_terms` returns. Do not add a term because the rule ha
 
 ## Sweeping a Repository
 
-When asked to look for rules worth naming, bring candidates before writing marks: the name you would give each, where it would go, and what holds it. A repository usually has few. Repetition is the best lead — the same condition in several places, the same assertion in several tests, or the same sentence in several example mappings.
+When asked to look for rules worth naming, bring candidates before writing marks: the name you would give each, where it would go, and what holds it. A repository usually has few, and finding none is a fair answer. Repetition is the best lead — the same condition in several places, the same assertion in several tests, or the same sentence in several example mappings.
 
 A rule written in example mappings stays there when you mark it in code. Whether to retire it from them is the team's decision; mention it.
 
@@ -102,7 +102,7 @@ A rule written in example mappings stays there when you mark it in code. Whether
 
 - Don't write a name twice. When a rule already has one, a new wording changes that line.
 - Don't put a livt URI of a mapping rule on this line, or a ubiquitous rule's key on a `livt:automates` line.
-- Don't mark a rule nothing holds.
+- Don't mark a rule about how the code is organised, one a term's definition already says, or one nothing holds.
 - Don't create a file for the rule in the livt repository, or edit its `automations/` reports: they are collected from the code.
 - Don't change code only to make a mark fit. Say what is missing instead.
 
