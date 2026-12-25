@@ -50,8 +50,3 @@ rules:
         name: どのマップにも載らないストーリーには、ユーザーストーリーマップへのリンクがない
 
 questions: []
-
-ubiquitous:
-  - story-map
-  - story
-  - release-slice

@@ -38,6 +38,5 @@ canvas:
 ubiquitous:
   - usm/discovery
   - record
-  - story-map
   - example-mapping
   - livt-repository

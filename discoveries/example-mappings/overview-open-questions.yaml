@@ -45,6 +45,4 @@ questions:
 ubiquitous:
   - livt-repository
   - example-mapping
-  - story
-  - opportunity
   - bdd/discovery

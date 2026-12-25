@@ -6,13 +6,13 @@ title: livt と BDD - livt
 
 ## プラクティスと違うところ
 
-### 定式化：実例マッピングを正にする
+### 定式化：実例マッピングをそのまま仕様にする
 
-主流の BDD では、開発者とテスターがルールと具体例を feature file（Gherkin）に書き起こし、それが仕様の正になります。livt では実例マッピング形式の YAML ファイルが正で、[定式化](https://boykush.github.io/livt/demo/ubiquitous.html#bdd/formulation)はそのファイルを書き換えることです。feature file は要るならそこから生成するもので、今の livt はまだ生成しません。
+主流の BDD では、開発者とテスターがルールと具体例を feature file（Gherkin）に書き起こし、それが仕様になります。livt では実例マッピング形式の YAML ファイルが仕様で、[定式化](https://boykush.github.io/livt/demo/ubiquitous.html#bdd/formulation)はそのファイルを書き換えることです。feature file は要るならそこから生成するもので、今の livt はまだ生成しません。
 
 PdM やデザイナーも、その後の疑問点の解消やルールの変更に実例マッピングとして加われるので、学習コストが下がります。
 
-<!-- figure: 上にプラクティス、下に livt。プラクティス：実例マッピング →（開発者とテスターが書き起こす）→ feature file（Gherkin）（正、開発者・テスター）、feature file は開発とテストの手元に置かれる。livt：実例マッピング →（記録して書き換える）→ 実例マッピング形式の YAML（正、スリーアミーゴス）、そこから点線で feature file（要るなら生成）。PdM とデザイナーも、その後の疑問点の解消とルールの変更に加わる。 -->
+<!-- figure: 上にプラクティス、下に livt。プラクティス：実例マッピング →（開発者とテスターが書き起こす）→ feature file（Gherkin）（仕様、開発者・テスター）、feature file は開発とテストの手元に置かれる。livt：実例マッピング →（記録して書き換える）→ 実例マッピング形式の YAML（仕様、スリーアミーゴス）、そこから点線で feature file（要るなら生成）。PdM とデザイナーも、その後の疑問点の解消とルールの変更に加わる。 -->
 
 ### 自動化：AI エージェントに任せる
 
