@@ -9,6 +9,15 @@ They are marked so that the ubiquitous language's Markdown does not swell with n
 
 So such a rule is written in the implementation, and the livt repository holds no file for it. A comment line gives it a key, a name, and the term it is about; livt collects those lines and keeps the rule beside the term. Your job is to put each name on the domain code that promises the rule, so that a reader who follows it from livt lands on the code that answers for it.
 
+## The Usual Order
+
+Terms come first, and marks follow them. Exploration adds terms to the ubiquitous language; over time a definition swells as it starts to explain how the concept behaves; then that behaviour moves out of the definition and becomes domain rules in the code. So the usual way in is one of two:
+
+- a term's definition that has started to explain behaviour, or
+- code that a defined term already covers.
+
+A rule that would need a new term is the irregular case. Do not add the term for the sake of the mark: leave the mark out and tell the team the rule is there. Whether the word belongs to the language is for their discovery to decide.
+
 ## Language
 
 This skill is written in English for maintainability — English is not the language to answer in. Match the user: hold the conversation and write your report in the language they are using. A rule's name follows the language of the team's livt repository; its key is English. Code and comments stay as the repository already writes them.
@@ -101,7 +110,7 @@ The line that names a rule points at the term the rule is about. That is what pu
 
 Quote the `uri` that `list_terms` returns. Point at the term whose behaviour the rule states, not at every term the name happens to mention.
 
-When no term fits, do not mark, and never define a term in order to have something to point at. Either the rule is not a domain rule, or the team has a word it has not defined yet. Say which you think it is and leave the term to them.
+When no term fits, do not mark, and never define a term in order to have something to point at. Either the rule is not a domain rule, or the team has a word it has not defined yet. Say which you think it is, tell them where the rule is, and leave the term to them.
 
 ## Sweeping a Repository
 
