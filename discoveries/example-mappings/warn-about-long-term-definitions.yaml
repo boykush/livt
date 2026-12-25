@@ -1,0 +1,58 @@
+rules:
+  - id: R-01
+    name: livt lint は、定義が上限より長い用語を警告する
+    examples:
+      - id: EX-01
+        name: 上限が150字のとき、200字ある「発見」の定義は、ファイルの場所と長さを添えて警告される
+      - id: EX-02
+        name: ちょうど150字の定義は警告されない
+      - id: EX-03
+        name: 文脈を持つ用語も、持たない用語も調べる
+      - id: EX-04
+        name: 上限より長い定義がなければ、調べた用語の数とともに、そのことが分かる
+  - id: R-02
+    name: 数えるのは地の文だけで、図やリンク先は数えない
+    examples:
+      - id: EX-01
+        name: mermaid などのコードブロックと画像は、どれだけ大きくても長さに入らない
+      - id: EX-02
+        name: リンクは、テキストだけを数え、URLは数えない
+  - id: R-03
+    name: 長さは全角の字数で数え、半角は2文字で1字とする
+    examples:
+      - id: EX-01
+        name: 日本語の150字と英語の300文字は、同じ長さになる
+      - id: EX-02
+        name: 「livtに残す」は、半角4文字と全角4文字で6字になる
+      - id: EX-03
+        name: livt.yaml の lang がどちらでも、数え方は変わらない
+  - id: R-04
+    name: 警告は、長くなった理由を2つ問い、それぞれの移し先を示す
+    examples:
+      - id: EX-01
+        name: 振る舞いを説明しているなら、ドメインルールとしてドメインのコードへ、または決めたストーリーの実例マッピングへ移すよう促す
+      - id: EX-02
+        name: ほかの用語が説明していることを説明しているなら、その用語の定義に任せてリンクするよう促す
+  - id: R-05
+    name: 長いことは見直しの合図で、間違いとは扱わない
+    examples:
+      - id: EX-01
+        name: 警告があっても、livt lint は正常に終わる
+      - id: EX-02
+        name: livt build は長さを調べず、長い定義があってもこれまでどおりサイトを作る
+      - id: EX-03
+        name: 用語のファイルが読めないときは、警告ではなく失敗になる
+  - id: R-06
+    name: 上限は150字で、livt.yaml でチームが変えられる
+    examples:
+      - id: EX-01
+        name: livt.yaml に何も書かなければ、150字になる
+      - id: EX-02
+        name: lint の definition_length に200と書くと、200字になる
+      - id: EX-03
+        name: 0以下の数や、lint にない項目を書くと、黙って無視せずエラーになる
+
+ubiquitous:
+  - livt-repository
+  - domain-rule
+  - example-mapping
