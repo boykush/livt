@@ -25,7 +25,7 @@ const httpPath = "/mcp"
 // instructions rides the MCP handshake, so it reaches the consuming agent on
 // every session. It carries the one practice the payloads cannot teach on their
 // own: how to cite the livt repository in artifacts that outlive the connection.
-const instructions = `livt serves the livt repository: opportunities and their canvases, story maps, stories, example mappings, and ubiquitous language. It is the product's text — what the team has agreed on the opportunities it is working on, not a specification of everything the product already does — and it is read-only.
+const instructions = `livt serves the livt repository: opportunities and their canvases, story maps, stories, example mappings, ubiquitous language, and design rules. It is the product's text — what the team has agreed on the opportunities it is working on, not a specification of everything the product already does — and it is read-only.
 
 Cite the livt repository by livt URI. Whenever a rule, example, or question is referenced outside the livt repository — a test comment, an issue body, a commit message, a PR description — copy the "uri" from the result verbatim, and never write a bare "id". Ids are unique only within one mapping file, so R-02 exists in every mapping and identifies nothing on its own.
 
@@ -43,6 +43,8 @@ A domain rule is the other thing a comment can hold: a rule the domain code itse
     follows it: // ` + codification.Marker + ` prices-include-tax
 
 A rule of an example mapping can name the domain rules it stands on; they come back with the rule as domain_rules, by key and name. A claim on such a rule says more than that the outcome is right: it says the behaviour goes through those domain rules. Claim it when the code under test reaches the domain code, or the result of an API backed by it, and the test's data makes the domain rule matter, such as one retired item among five. Add that data first when it is missing. When the judgement is copied in place, do not claim, even if the outcome is right: the rule then stays unautomated, which is true. Leave the cases the domain rule tells apart to the domain's own unit tests.
+
+A design rule is a rule kept at one interface the product is used through, such as a GUI, an MCP server or a CLI, whatever concept is on it. It is written in the livt repository and has a livt URI with the interface in it; ` + listDesignRulesTool + ` returns them all. Read the ones of the interface you are working on before adding a screen, a tool or a command to it.
 
 A published living-document URL is a convenience link for humans, not the citation form: it depends on where the site is deployed, and the livt URI does not.`
 
@@ -65,6 +67,7 @@ type Dirs struct {
 	Stories       string
 	USM           string
 	Ubiquitous    string
+	DesignRules   string
 	Automations   string
 }
 
@@ -118,6 +121,13 @@ func (c Config) ubiquitousDir() string {
 		return c.Dirs.Ubiquitous
 	}
 	return filepath.Join(c.Root, "ubiquitous")
+}
+
+func (c Config) designRulesDir() string {
+	if c.Dirs != nil {
+		return c.Dirs.DesignRules
+	}
+	return filepath.Join(c.Root, "design-rules")
 }
 
 // Server exposes the livt repository under Config over MCP. version is the livt build

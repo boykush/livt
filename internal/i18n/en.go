@@ -11,6 +11,10 @@ var en = Catalog{
 	"nav.stories":          "Stories",
 	"nav.ubiquitous":       "Ubiquitous Language",
 	"nav.tasks":            "Tasks",
+	"nav.design-rules":     "Design Rules",
+	"design-rules.lead":    "Rules kept at one interface the product is used through, whatever concept is on it. Each belongs to exactly one interface and to no story.",
+	"label.interface":      "Interface",
+	"empty.design-rules":   "No design rules found.",
 	"nav.diff":             "Diff",
 
 	// What this build was made from. Not a nav entry beside the resource

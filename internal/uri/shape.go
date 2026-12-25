@@ -112,6 +112,14 @@ var Shapes = []Shape{
 		},
 		page: termPage,
 	},
+	{
+		Template: DesignRuleTemplate, Kind: KindDesignRule,
+		parse: func(s string) (Parsed, bool) {
+			iface, key, ok := ParseDesignRule(s)
+			return Parsed{Kind: KindDesignRule, Interface: iface, DesignRuleKey: key}, ok
+		},
+		page: func(p Parsed) string { return DesignRulePage(p.Interface, p.DesignRuleKey) },
+	},
 }
 
 func termPage(p Parsed) string { return TermPage(p.TermCtx, p.TermKey) }

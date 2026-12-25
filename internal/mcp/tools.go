@@ -44,7 +44,13 @@ func (s *Server) registerTools(srv *mcpsdk.Server) {
 		Name:        listDomainRulesTool,
 		Description: "List the domain rules — rules the domain code itself promises, each about a term of the ubiquitous language. They are not decided in the livt repository: each lives in an implementation repository, which names it on one line, and this lists what every repository's last report held. Look here before implementing something a rule elsewhere may already cover, including a rule written in another repository. Each entry carries the key, its names (one, unless no line names it yet or two lines disagree), the uri of the term it is about, in terms, and places: every line carrying the key, with repo, file, line and url. The place marked named is the source — read the rule there. To say your code follows a rule, write " + codification.Marker + " and the key on a comment line; the name is written only where the rule is named.",
 	}, s.listDomainRules)
+	mcpsdk.AddTool(srv, &mcpsdk.Tool{
+		Name:        listDesignRulesTool,
+		Description: "List the design rules — rules kept at one interface the product is used through (a GUI, an MCP server, a CLI), whatever concept is on it. They are written in the livt repository, each under exactly one interface, and belong to no story. Each entry carries the interface, the key, the name, which is the rule's statement, and the uri of its design rule resource (livt://design-rule/{interface}/{design_rule_key}) to read the reason from. Pass interface to list one interface's rules; an interface with no rules gives an empty list. Look here before adding a screen, a tool or a command, so it keeps what the rest of that interface keeps.",
+	}, s.listDesignRules)
 }
+
+const listDesignRulesTool = "list_design_rules"
 
 // listDomainRulesTool follows the working name of the thing it lists, as
 // the marker does.
@@ -80,6 +86,14 @@ func (s *Server) listStoryMaps(_ context.Context, _ *mcpsdk.CallToolRequest, _ l
 		return nil, listStoryMapsOutput{}, err
 	}
 	return nil, listStoryMapsOutput{versioned: s.versioned(), StoryMaps: maps}, nil
+}
+
+func (s *Server) listDesignRules(_ context.Context, _ *mcpsdk.CallToolRequest, in listDesignRulesInput) (*mcpsdk.CallToolResult, listDesignRulesOutput, error) {
+	rules, err := s.cfg.designRules(in.Interface)
+	if err != nil {
+		return nil, listDesignRulesOutput{}, err
+	}
+	return nil, listDesignRulesOutput{versioned: s.versioned(), DesignRules: rules}, nil
 }
 
 func (s *Server) listTerms(_ context.Context, _ *mcpsdk.CallToolRequest, _ listTermsInput) (*mcpsdk.CallToolResult, listTermsOutput, error) {
@@ -411,6 +425,40 @@ func (c Config) terms() ([]termSummaryJSON, error) {
 		out = append(out, termSummaryJSON{Key: term.Key, Ctx: term.Ctx, Name: term.Name, URI: uri.Term(term.Ctx, term.Key)})
 	}
 	return out, nil
+}
+
+// designRules lists the design rules, by interface and then by key. An empty
+// iface lists every interface's; a missing design rules directory yields an
+// empty list, not an error.
+func (c Config) designRules(iface string) ([]designRuleSummaryJSON, error) {
+	all, err := parser.ParseAllDesignRules(c.designRulesDir())
+	if err != nil {
+		return nil, err
+	}
+	out := make([]designRuleSummaryJSON, 0, len(all))
+	for _, r := range all {
+		if iface != "" && r.Interface != iface {
+			continue
+		}
+		out = append(out, designRuleSummaryJSON{Interface: r.Interface, Key: r.Key, Name: r.Name, URI: uri.DesignRule(r.Interface, r.Key)})
+	}
+	return out, nil
+}
+
+// designRule loads the design rule of one interface by key.
+func (c Config) designRule(iface, key string) (*domain.DesignRule, error) {
+	ref := uri.DesignRuleRef(iface, key)
+	if !uri.ValidSegment(iface) || !uri.ValidSegment(key) {
+		return nil, fmt.Errorf("design rule %q not found", ref)
+	}
+	if _, err := os.Stat(filepath.Join(c.designRulesDir(), iface, key+".md")); err != nil {
+		return nil, fmt.Errorf("design rule %q not found", ref)
+	}
+	rule, err := parser.ParseDesignRule(c.designRulesDir(), iface, key)
+	if err != nil {
+		return nil, fmt.Errorf("parse design rule %q: %w", ref, err)
+	}
+	return rule, nil
 }
 
 // storyMap loads the story map drawn for an opportunity. It is filed under the

@@ -33,6 +33,15 @@ above the page instead: all of them in sight, with nothing to open first.
       <span class="w-2.5 h-2.5 rounded-sm bg-pink-400"></span>{{t "nav.ubiquitous"}}<span class="ml-auto text-xs text-gray-400">{{.Terms}}</span>
     </a>
     {{/*
+    Design rules are written by some livt repositories and not by others, so
+    the entry is there only when there is a rule to read.
+    */}}
+    {{if .DesignRules}}
+    <a href="{{.Prefix}}design-rules.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg {{if eq .Active "design-rule"}}bg-teal-50 text-teal-900 font-medium{{else}}text-gray-600 hover:bg-gray-50{{end}}">
+      <span class="w-2.5 h-2.5 rounded-sm bg-teal-400"></span>{{t "nav.design-rules"}}<span class="ml-auto text-xs text-gray-400">{{.DesignRules}}</span>
+    </a>
+    {{end}}
+    {{/*
     Tasks sits below the four resource types, and carries an outline marker
     rather than a sticky colour, because it is a view derived from the mappings
     rather than a resource the livt repository holds.

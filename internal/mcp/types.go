@@ -141,6 +141,49 @@ type termSummaryJSON struct {
 	URI string `json:"uri"`
 }
 
+// --- list_design_rules tool ---
+
+type listDesignRulesInput struct {
+	Interface string `json:"interface,omitempty" jsonschema:"only the design rules of this interface, such as gui, mcp or cli; omit for every interface"`
+}
+
+type listDesignRulesOutput struct {
+	versioned
+	DesignRules []designRuleSummaryJSON `json:"design_rules"`
+}
+
+// designRuleSummaryJSON is one design rule in a list: enough to know what it
+// says and where to read why.
+type designRuleSummaryJSON struct {
+	Interface string `json:"interface"`
+	Key       string `json:"key"`
+	Name      string `json:"name"`
+	// URI is the rule's own resource,
+	// livt://design-rule/{interface}/{design_rule_key}.
+	URI string `json:"uri"`
+}
+
+// designRuleResult is the body of the design rule resource.
+type designRuleResult struct {
+	versioned
+	DesignRule designRuleJSON `json:"design_rule"`
+}
+
+// designRuleJSON is a design rule read whole. Interface and Key together
+// identify it: the same key under two interfaces is two rules.
+type designRuleJSON struct {
+	Interface string `json:"interface"`
+	Key       string `json:"key"`
+	URI       string `json:"uri"`
+	// Name is the rule's statement, and Body what is written beside it.
+	Name string `json:"name"`
+	Body string `json:"body"`
+}
+
+func toDesignRuleJSON(r *domain.DesignRule) designRuleJSON {
+	return designRuleJSON{Interface: r.Interface, Key: r.Key, URI: uri.DesignRule(r.Interface, r.Key), Name: r.Name, Body: r.Body}
+}
+
 // --- list_domain_rules tool ---
 
 type listDomainRulesInput struct{}

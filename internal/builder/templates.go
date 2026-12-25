@@ -24,6 +24,7 @@ func funcs(lang i18n.Lang) template.FuncMap {
 		"filter":            newFilterView,
 		"opportunityValues": opportunityValuesJSON,
 		"contextValues":     contextValuesJSON,
+		"interfaceValues":   interfaceValuesJSON,
 		"ruleAnchor":        uri.RuleAnchor,
 		"exampleAnchor":     uri.ExampleAnchor,
 		"questionAnchor":    uri.QuestionAnchor,
@@ -176,6 +177,7 @@ type filterView struct {
 var filterTints = map[string][2]string{
 	"opportunity": {"text-orange-700 bg-orange-50 border border-orange-200 hover:bg-orange-100", "#ea580c"},
 	"context":     {"text-pink-700 bg-pink-50 border border-pink-200 hover:bg-pink-100", "#db2777"},
+	"interface":   {"text-teal-700 bg-teal-50 border border-teal-200 hover:bg-teal-100", "#0f766e"},
 }
 
 var neutralTint = [2]string{"text-gray-700 bg-gray-50 border border-gray-200 hover:bg-gray-100", "#4b5563"}
@@ -250,6 +252,12 @@ func contextValuesJSON(ctx string) string {
 	return filterValuesJSON([]string{ctx})
 }
 
+// interfaceValuesJSON is the filter hook for a design rule: the one interface
+// it is kept at.
+func interfaceValuesJSON(iface string) string {
+	return filterValuesJSON([]string{iface})
+}
+
 // rootRelativeOpportunities rebases refs whose Path is relative to the story/
 // directory ("../story-map/x.html") onto the output root ("story-map/x.html"),
 // where the Stories and Example Mappings lists render.
@@ -294,6 +302,9 @@ type Sidebar struct {
 	StoryMaps int
 	Stories   int
 	Terms     int
+	// DesignRules counts the design rules. The nav shows its entry only when
+	// there is one: a livt repository that writes none has no page to lead to.
+	DesignRules int
 	// LivtVersion, SpecVersion and Built are what the foot of every page says
 	// this build was made from, and the link there leads to the rest of it.
 	// They sit below the nav rather than in it: none of the three is a decision or
@@ -808,6 +819,27 @@ func renderStoryMap(w io.Writer, lang i18n.Lang, view storyMapView) error {
 
 func renderGlossary(w io.Writer, lang i18n.Lang, view glossaryView) error {
 	return templates(lang).ExecuteTemplate(w, "glossary.html", view)
+}
+
+// designRulesView is the page every design rule is on.
+type designRulesView struct {
+	Sidebar    Sidebar
+	Interfaces []string
+	Rules      []designRuleCard
+}
+
+// designRuleCard is one design rule as the page shows it.
+type designRuleCard struct {
+	Anchor    string
+	Interface string
+	Key       string
+	Name      string
+	URI       string
+	Body      template.HTML
+}
+
+func renderDesignRules(w io.Writer, lang i18n.Lang, view designRulesView) error {
+	return templates(lang).ExecuteTemplate(w, "design-rules.html", view)
 }
 
 func renderTerm(w io.Writer, lang i18n.Lang, view termView) error {

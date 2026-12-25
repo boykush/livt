@@ -21,6 +21,8 @@ var values = map[string]string{
 	"opportunity_key": "demo",
 	"term_key":        "story",
 	"ctx":             "bdd",
+	"interface":       "gui",
+	"design_rule_key": "no-color-alone",
 }
 
 var placeholder = regexp.MustCompile(`\{([^}]+)\}`)
@@ -66,8 +68,9 @@ func Write(t *testing.T, root string) {
 			"questions:\n" +
 			"  - id: Q-01\n" +
 			"    text: 質問1\n",
-		"ubiquitous/story.md":     "---\nname: ストーリー\n---\n\nどの文脈でも通じる定義\n",
-		"ubiquitous/bdd/story.md": "---\nname: ストーリー\n---\n\nBDD の文脈での定義\n",
+		"ubiquitous/story.md":                "---\nname: ストーリー\n---\n\nどの文脈でも通じる定義\n",
+		"ubiquitous/bdd/story.md":            "---\nname: ストーリー\n---\n\nBDD の文脈での定義\n",
+		"design-rules/gui/no-color-alone.md": "---\nname: 色だけに頼らない\n---\n\n色の見分けがつかなくても読めるようにする\n",
 	}
 	for rel, content := range files {
 		path := filepath.Join(root, filepath.FromSlash(rel))

@@ -64,12 +64,35 @@ func lintRepository(out io.Writer, root string) error {
 	}
 	if len(long) == 0 {
 		fmt.Fprintf(out, "ok: %d definition(s) checked, none longer than %d\n", checked, cfg.DefinitionLength)
-		return nil
+	} else {
+		for _, d := range long {
+			fmt.Fprintf(out, "warning: %s: the definition of %s is %d characters long, over %d\n",
+				filepath.ToSlash(filepath.Join(ubiquitousDir, d.Path)), d.Name, d.Length, cfg.DefinitionLength)
+		}
+		fmt.Fprintln(out, longDefinitionAdvice)
 	}
-	for _, d := range long {
-		fmt.Fprintf(out, "warning: %s: the definition of %s is %d characters long, over %d\n",
-			filepath.ToSlash(filepath.Join(ubiquitousDir, d.Path)), d.Name, d.Length, cfg.DefinitionLength)
+	return lintDesignRules(out, root)
+}
+
+// lintDesignRules reports the design rule files livt reads past or reads
+// short. A repository that writes no design rule hears nothing about them.
+func lintDesignRules(out io.Writer, root string) error {
+	const designRulesDir = "design-rules"
+	checked, issues, err := lint.DesignRules(filepath.Join(root, designRulesDir))
+	if err != nil {
+		return err
 	}
-	fmt.Fprintln(out, longDefinitionAdvice)
+	for _, i := range issues {
+		path := filepath.ToSlash(filepath.Join(designRulesDir, i.Path))
+		switch {
+		case i.NoInterface:
+			fmt.Fprintf(out, "warning: %s: not read as a design rule, because it is under no interface; move it to %s/{interface}/\n", path, designRulesDir)
+		case i.NoName:
+			fmt.Fprintf(out, "warning: %s: the design rule has no name; write the rule itself as name in the frontmatter\n", path)
+		}
+	}
+	if len(issues) == 0 && checked > 0 {
+		fmt.Fprintf(out, "ok: %d design rule(s) checked\n", checked)
+	}
 	return nil
 }
