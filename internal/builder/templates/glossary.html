@@ -36,7 +36,7 @@
     {{range .Terms}}
       <tr id="{{.Anchor}}" data-filter-values="{{contextValues .Ctx}}" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
         <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
-          <div class="flex flex-wrap items-baseline gap-2"><a href="{{.Path}}" class="hover:text-pink-700 hover:underline">{{.Name}}</a>{{with .Diff}}{{template "diff-mark" .}}{{end}}</div>
+          <div class="flex flex-wrap items-baseline gap-2"><a href="{{.Path}}" class="underline decoration-pink-300 underline-offset-4 hover:text-pink-700 hover:decoration-pink-500">{{.Name}}</a>{{with .Diff}}{{template "diff-mark" .}}{{end}}</div>
         </td>
         <td class="px-5 py-3">
           <div class="flex flex-col items-start gap-1">

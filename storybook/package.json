@@ -1,0 +1,15 @@
+{
+  "name": "livt-storybook",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node .storybook/render.js && storybook dev --port 6006",
+    "build": "node .storybook/render.js && storybook build"
+  },
+  "devDependencies": {
+    "@storybook/html": "11.1.0",
+    "@storybook/html-vite": "11.1.0",
+    "storybook": "11.1.0",
+    "vite": "8.4.6"
+  }
+}

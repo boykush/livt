@@ -1,0 +1,54 @@
+{
+  "repo": "acme/shop",
+  "rev": "0f3c1ab",
+  "generated_at": "2026-12-01T00:00:00Z",
+  "citations": [],
+  "domain_rules": [
+    {
+      "key": "pointed-at-only",
+      "terms": [
+        "livt://ubiquitous/sales/price"
+      ],
+      "file": "app/cart/total.go",
+      "line": 9,
+      "url": "https://github.com/acme/shop/blob/0f3c1ab/app/cart/total.go#L9"
+    },
+    {
+      "key": "named-twice",
+      "name": "価格は税込みで持つ",
+      "terms": [
+        "livt://ubiquitous/sales/price"
+      ],
+      "file": "domain/price.go",
+      "line": 12,
+      "url": "https://github.com/acme/shop/blob/0f3c1ab/domain/price.go#L12"
+    },
+    {
+      "key": "named-twice",
+      "name": "価格は税を含めて持つ",
+      "terms": [
+        "livt://ubiquitous/sales/price"
+      ],
+      "file": "domain/tax.go",
+      "line": 5,
+      "url": "https://github.com/acme/shop/blob/0f3c1ab/domain/tax.go#L5"
+    },
+    {
+      "key": "points-at-no-term",
+      "name": "注文は1点以上の商品を持つ",
+      "file": "domain/order.go",
+      "line": 60,
+      "url": "https://github.com/acme/shop/blob/0f3c1ab/domain/order.go#L60"
+    },
+    {
+      "key": "points-at-an-undefined-term",
+      "name": "配送先は注文ごとに1つ",
+      "terms": [
+        "livt://ubiquitous/sales/shipping-address"
+      ],
+      "file": "domain/shipping.go",
+      "line": 15,
+      "url": "https://github.com/acme/shop/blob/0f3c1ab/domain/shipping.go#L15"
+    }
+  ]
+}
