@@ -90,7 +90,7 @@ Say the rule as one of the three, and its place usually follows:
 | Says when an operation is allowed, or what it results in — a change of state, a calculation | Pre- or postcondition | That operation, on the entity or value object |
 | Is the same, for an operation no entity or value object naturally owns | Pre- or postcondition | The domain service |
 | Orders the steps of a use case and decides no business question | None of its own | The application layer, which stays thin |
-| Is about how something is shown or stored | Not a business rule | The UI or infrastructure |
+| Is about how something is shown or stored | Not a business rule | The UI, in the shared component that can promise it, or infrastructure |
 
 Prefer an invariant where the rule can be said as one. It is stated once, on the type, and everyone holding a value of that type can rely on it; a precondition has to be met again at every call.
 
@@ -111,6 +111,7 @@ Prefer an invariant where the rule can be said as one. It is stated once, on the
 - Name it in the ubiquitous language, so the code says which rule it is
 - Use the strongest means the language has. Some languages prove a contract when the program is built, some check it as the program runs, and in many a type that cannot be constructed wrongly is as close as it gets
 - Where the language cannot state it, Evans's answer is an automated unit test. Put it on the object that owns the contract, not on a screen that depends on it
+- The same holds for what a user interface promises. The shared component makes the promise, and its story in a tool such as Storybook is where the promise is checked, as a unit test does for a domain object. A story that only displays the component checks nothing
 
 ### Code without a domain layer
 Much code was never written this way, and a rule there may be spread over handlers and queries. Say where the rule is now and which single place could promise it. A function's boundary can carry a contract without any domain layer around it. Do not ask for a rewrite in order to place one rule.
@@ -142,13 +143,13 @@ When reviewing a glossary, a context, or a rule's place:
 
 ## In livt
 
-The team's terms and rules live in the livt repository, and an implementation repository reads them over the livt MCP server. Look a word up there before naming a type, a function, or a test after it.
+The team's terms and rules live in the livt repository, and an implementation repository reads them over the livt MCP server, which the livt-automation plugin connects. Look a word up there before naming a type, a function, or a test after it.
 
 - A term's URI says where its meaning holds: `livt://ubiquitous/{term-key}` across all contexts, `livt://ubiquitous/{ctx}/{term-key}` in one. The same key in both is two terms, so read the one whose context the code belongs to
 - A term with no definition yet is still open. Do not guess its meaning in code; ask the team
 - When the code and a term disagree, say so. Either may be the one that is wrong, and the team decides which
 
-A story's rules are decided in its example mapping, with their examples. The layers above are about where the code carries them out, not about what they say. Tests cite them by livt URI; `cite-automations` has where the citation goes.
+A story's rules are decided in its example mapping, with their examples. The layers above are about where the code carries them out, not about what they say. Tests cite them by livt URI; `cite-automations` from the livt-automation plugin has where the citation goes.
 
 In the livt repository itself, a term is `ubiquitous/{term-key}.md`, or `ubiquitous/{ctx}/{term-key}.md` in a context: `name:` is the word the team says, and the body is its definition. The context is part of the URI, so moving a term to another one breaks the references to it. Settle the boundary before filing. Keys stay in **English**; `name:` and the definition follow the language the user is speaking.
 

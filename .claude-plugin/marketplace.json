@@ -5,7 +5,7 @@
     "email": "boykush315@gmail.com"
   },
   "metadata": {
-    "description": "Claude Code plugins for livt, one per ring: livt-discovery records what the conversations decide, livt-delivery carries the agreed record to the implementation and brings the result back, and livt-automation lets an implementation repo's agent read the product's text over MCP and cite it",
+    "description": "Claude Code plugins for livt: livt-discovery records what the conversations decide, livt-delivery carries the agreed record to the implementation and brings the result back, livt-automation lets an implementation repo's agent read the product's text over MCP and cite it, and livt-ubiquitous advises on the ubiquitous language in both",
     "version": "7.3.0"
   },
   "plugins": [
@@ -20,6 +20,10 @@
     {
       "name": "livt-automation",
       "source": "./plugins/livt-automation"
+    },
+    {
+      "name": "livt-ubiquitous",
+      "source": "./plugins/livt-ubiquitous"
     }
   ]
 }
