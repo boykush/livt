@@ -68,3 +68,6 @@ questions:
     text: design-rules/ と design_rule という名前でよいか
   - id: Q-04
     text: このストーリーは「揮発するディスカバリー」のものとしてよいか（同じ議論をやり直さずに済む、に当たる）
+ubiquitous:
+  - design-rule
+  - domain-rule
