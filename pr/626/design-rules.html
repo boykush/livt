@@ -35,7 +35,7 @@
     
     
     <a href="design-rules.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg bg-teal-50 text-teal-900 font-medium">
-      <span class="w-2.5 h-2.5 rounded-sm bg-teal-400"></span>デザインルール<span class="ml-auto text-xs text-gray-400">3</span>
+      <span class="w-2.5 h-2.5 rounded-sm bg-teal-400"></span>デザインルール<span class="ml-auto text-xs text-gray-400">4</span>
     </a>
     
     
@@ -49,9 +49,9 @@
       <div class="flex items-baseline gap-2 min-w-0">
         <span class="text-xs font-medium text-gray-600">livt</span>
         
-        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.24.3-0.20261225150209-2cf5d686bacb">v0.24.3-0.20261225150209-2cf5d686bacb</span>
+        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.24.3-0.20261225151058-80fd69bbca35">v0.24.3-0.20261225151058-80fd69bbca35</span>
       </div>
-      <div class="text-[11px] text-gray-400 font-mono md:mt-0.5 ml-auto shrink-0 whitespace-nowrap">2cf5d686 · 2026-12-25 15:03</div>
+      <div class="text-[11px] text-gray-400 font-mono md:mt-0.5 ml-auto shrink-0 whitespace-nowrap">80fd69bb · 2026-12-25 15:11</div>
     </a>
   </div>
 </aside>
@@ -87,6 +87,28 @@
   
   <ul class="space-y-3">
   
+    <li id="gui/collected-items-lead-to-their-sticky" data-filter-values="[&#34;gui&#34;]" class="design-rule scroll-mt-4 target:ring-2 target:ring-teal-400 bg-white rounded-lg border border-gray-200 border-l-4 border-l-teal-400 px-5 py-4">
+      <p class="font-medium text-gray-900">疑問点やルールを集めた一覧では、どのストーリーのものか分かり、その付箋まで辿れる</p>
+      <div class="mt-1 flex flex-wrap items-center gap-2">
+        <span class="design-rule-interface text-[11px] text-teal-700 bg-teal-50 border border-teal-200 rounded-full px-2 py-0.5">gui</span>
+        <span class="text-xs font-mono text-teal-700 break-all">collected-items-lead-to-their-sticky</span>
+      </div>
+      <div class="mt-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>実例マッピングをまたいで集めた一覧から、その項目が決まった場所へ戻れるようにする。項目は出どころのストーリーの名前を持ち、ボードのその付箋へ直接着地する。</p>
+</div>
+      
+      
+      <div class="design-rule-placed mt-3">
+        <h3 class="text-xs text-gray-500 mb-1.5">このルールを置いているストーリー</h3>
+        <ul class="flex flex-wrap gap-2">
+        <li><a href="mapping/overview-open-questions.html#rule-R-02" class="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg border bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100 transition">未解決の疑問点を横断で見渡す<span class="font-mono text-[11px]">R-02</span> &rarr;</a></li>
+        <li><a href="mapping/overview-unautomated-rules.html#rule-R-02" class="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg border bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100 transition">未自動化のルールを横断で見渡す<span class="font-mono text-[11px]">R-02</span> &rarr;</a></li>
+        
+        </ul>
+      </div>
+      
+      <p class="mt-3 text-[11px] font-mono text-gray-400 break-all select-all">livt://design-rule/gui/collected-items-lead-to-their-sticky</p>
+    </li>
+  
     <li id="gui/filter-keeps-its-state-in-the-url" data-filter-values="[&#34;gui&#34;]" class="design-rule scroll-mt-4 target:ring-2 target:ring-teal-400 bg-white rounded-lg border border-gray-200 border-l-4 border-l-teal-400 px-5 py-4">
       <p class="font-medium text-gray-900">絞り込み状態をURLで共有できる</p>
       <div class="mt-1 flex flex-wrap items-center gap-2">
@@ -110,12 +132,12 @@
     </li>
   
     <li id="gui/lists-narrow-by-opportunity" data-filter-values="[&#34;gui&#34;]" class="design-rule scroll-mt-4 target:ring-2 target:ring-teal-400 bg-white rounded-lg border border-gray-200 border-l-4 border-l-teal-400 px-5 py-4">
-      <p class="font-medium text-gray-900">一覧はオポチュニティで絞り込める</p>
+      <p class="font-medium text-gray-900">1つのオポチュニティにいくつも紐づく livtリソースの一覧は、オポチュニティで絞り込める</p>
       <div class="mt-1 flex flex-wrap items-center gap-2">
         <span class="design-rule-interface text-[11px] text-teal-700 bg-teal-50 border border-teal-200 rounded-full px-2 py-0.5">gui</span>
         <span class="text-xs font-mono text-teal-700 break-all">lists-narrow-by-opportunity</span>
       </div>
-      <div class="mt-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>ストーリーに連なるものの一覧を、いま取り組んでいるオポチュニティの分だけに絞って読めるようにする。どの一覧にも、同じ絞り込みの部品を使う。</p>
+      <div class="mt-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>ストーリー、実例マッピング、タスクの一覧を、いま取り組んでいるオポチュニティの分だけに絞って読めるようにする。どの一覧にも、同じ絞り込みの部品を使う。</p>
 </div>
       
       
