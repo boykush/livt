@@ -1,0 +1,35 @@
+{
+  "name": "livt-ubiquitous",
+  "version": "7.3.0",
+  "description": "The ubiquitous language of a product, in its livt repository and in the code: an expert skill for Domain-Driven Design to consult on what a term means, which context it holds in, and where in an implementation a business rule belongs",
+  "author": {
+    "name": "boykush",
+    "email": "boykush315@gmail.com"
+  },
+  "homepage": "https://boykush.github.io/livt",
+  "repository": "https://github.com/boykush/livt",
+  "license": "MIT",
+  "keywords": [
+    "livt",
+    "ddd",
+    "ubiquitous-language",
+    "design-by-contract"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "livt Ubiquitous",
+    "shortDescription": "Consult on terms, contexts, and where a rule belongs",
+    "longDescription": "The ubiquitous language of a product, in its livt repository and in the code: an expert skill for Domain-Driven Design to consult on what a term means, which context it holds in, and where in an implementation a business rule belongs",
+    "developerName": "boykush",
+    "category": "Engineering",
+    "capabilities": [
+      "Read"
+    ],
+    "websiteURL": "https://boykush.github.io/livt/",
+    "defaultPrompt": [
+      "Review this term's definition",
+      "Where in the code does this rule belong?"
+    ],
+    "screenshots": []
+  }
+}
