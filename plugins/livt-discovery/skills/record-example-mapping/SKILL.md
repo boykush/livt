@@ -57,6 +57,8 @@ name: {the yellow sticky, as written on the board — only when the story has no
 rules:
   - id: R-01
     name: {rule description, as written on the board}
+    domain_rules:
+      - {key of a domain rule the room said this rule stands on — only when it did}
     examples:
       - id: EX-01
         name: {concrete example, as written on the board}
@@ -74,6 +76,7 @@ ubiquitous:
 - IDs follow the ID Contract below. A board recorded for the first time simply numbers from 01 in each scope.
 - Keep `key:` identifiers in English; `name:`/`text:` follow the board's language.
 - `ubiquitous` lists the board's pink stickies as term references (see Ubiquitous Language below).
+- `domain_rules` is optional and most rules have none (see Domain Rules below).
 
 ## ID Contract
 
@@ -101,6 +104,27 @@ Pink stickies are the words the room agreed on, and the record is their only pat
 - When the board carries the term's agreed **definition**, write `ubiquitous/{term-key}.md` with the board's word as `name:` and the definition as the body.
 - When it carries only the word, capture the reference and tell the user which terms are still undefined; `define-term` is where one gets its definition. An unknown key renders as a plain pink card, so a reference without a file is a safe and visible state — inventing a definition is not.
 - A term already in `ubiquitous/` keeps its definition. The board naming a word does not license rewriting what the glossary already says about it.
+
+## Domain Rules
+
+A domain rule is a rule the domain code already promises, about a term of the ubiquitous language. It is written in the implementation and only read here: a term's page on the site lists the ones about that term, and the reports under `automations/` hold them all as `domain_rules`, each with its key and name.
+
+When the room asked "and what if one of them is retired?" and found the answer is already a domain rule, the record is the rule's **key** under the story's rule that stands on it, not a green card restating it:
+
+```yaml
+  - id: R-02
+    name: オポチュニティのページに、残りのルールの数を出す
+    domain_rules:
+      - closed-rule-is-not-unfinished
+```
+
+- Write the key and never the name: the name is written once, in the implementation.
+- Name a domain rule only when the room said the rule stands on it. Listing a term in `ubiquitous:` names none of its domain rules, and you do not add one on your own reading.
+- The rule keeps its own ID and its own examples. They say what this story adds, such as where the number is shown, and leave the cases the domain rule tells apart to the domain.
+- The question is still worth asking in the room. Only the record changes: a key when a domain rule answers it, a new rule or a red card when none does.
+- Use a key that exists. If the room named a domain rule you cannot find, ask the user for its key; a key no report holds stays visible on the board as unknown, so one written ahead of the code is a safe state, and an invented one is not.
+- A rule already on the default branch is not rewritten because a domain rule was codified later. Its examples stay as decided.
+- Read the reports, never edit them.
 
 ## Re-recording an Existing Mapping
 
@@ -132,6 +156,7 @@ Before the baseline commit, verify the record is complete — not whether the ma
 - Every green card sits under the same rule it sat under on the board.
 - Every red card is preserved as a Question — none were silently answered.
 - Every pink card appears in `ubiquitous:`, and every term whose definition the board carried has its `ubiquitous/{term-key}.md`.
+- Every `domain_rules` key is one the room named, spelled as the implementation spells it.
 - Wording matches the board; nothing was paraphrased away.
 - Re-recording only: every ID the default branch holds still names the same card, and nothing it holds was deleted to make room.
 
