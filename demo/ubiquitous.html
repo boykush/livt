@@ -29,7 +29,7 @@
       <span class="w-2.5 h-2.5 rounded-sm bg-yellow-400"></span>ストーリー<span class="ml-auto text-xs text-gray-400">34</span>
     </a>
     <a href="ubiquitous.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-pink-50 text-pink-900 font-medium">
-      <span class="w-2.5 h-2.5 rounded-sm bg-pink-400"></span>ユビキタス言語<span class="ml-auto text-xs text-gray-400">4</span>
+      <span class="w-2.5 h-2.5 rounded-sm bg-pink-400"></span>ユビキタス言語<span class="ml-auto text-xs text-gray-400">9</span>
     </a>
     
     <a href="tasks.html" class="flex items-center gap-2.5 px-3 py-2 mt-3 rounded-lg text-gray-600 hover:bg-gray-50">
@@ -42,9 +42,9 @@
       <div class="flex items-baseline gap-2">
         <span class="text-xs font-medium text-gray-600">livt</span>
         
-        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.0.0-20261225062338-32690363877b">v0.0.0-20261225062338-32690363877b</span>
+        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.0.0-20261225062402-7db29a44476e">v0.0.0-20261225062402-7db29a44476e</span>
       </div>
-      <div class="text-[11px] text-gray-400 font-mono mt-0.5">3269036 · 2026-12-25 06:24</div>
+      <div class="text-[11px] text-gray-400 font-mono mt-0.5">7db29a4 · 2026-12-25 06:24</div>
     </a>
   </div>
 </aside>
@@ -89,6 +89,48 @@
     </thead>
     <tbody>
     
+      <tr id="codification" data-filter-values="[]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
+        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
+          <div class="flex flex-wrap items-baseline gap-2">明文化</div>
+        </td>
+        <td class="px-5 py-3">
+          <div class="flex flex-col items-start gap-1">
+            <span class="text-xs font-mono text-pink-600">codification</span>
+            
+          </div>
+        </td>
+        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>実装にある<a href="ubiquitous.html#ubiquitous-rule">ユビキタスルール</a>を、プロダクトの生きたテキストとして残すこと。</p>
+</td>
+      </tr>
+    
+      <tr id="implementation-repository" data-filter-values="[]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
+        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
+          <div class="flex flex-wrap items-baseline gap-2">実装リポジトリ</div>
+        </td>
+        <td class="px-5 py-3">
+          <div class="flex flex-col items-start gap-1">
+            <span class="text-xs font-mono text-pink-600">implementation-repository</span>
+            
+          </div>
+        </td>
+        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>プロダクトを実装するリポジトリ。ルールの<a href="ubiquitous.html#bdd/automation">自動化</a>はここで行い、<a href="ubiquitous.html#ubiquitous-rule">ユビキタスルール</a>もここに書く。Storybook のようなデザインツールのリポジトリも含む。</p>
+</td>
+      </tr>
+    
+      <tr id="livt-repository" data-filter-values="[]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
+        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
+          <div class="flex flex-wrap items-baseline gap-2">livtリポジトリ</div>
+        </td>
+        <td class="px-5 py-3">
+          <div class="flex flex-col items-start gap-1">
+            <span class="text-xs font-mono text-pink-600">livt-repository</span>
+            
+          </div>
+        </td>
+        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>プロダクトについてチームが決めたことと、ユビキタス言語を残すリポジトリ。<a href="ubiquitous.html#bdd/automation">自動化</a>するのも、<a href="ubiquitous.html#ubiquitous-rule">ユビキタスルール</a>を書くのも、<a href="ubiquitous.html#implementation-repository">実装リポジトリ</a>のほう。</p>
+</td>
+      </tr>
+    
       <tr id="story-card" data-filter-values="[]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
         <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
           <div class="flex flex-wrap items-baseline gap-2">ストーリーカード</div>
@@ -101,6 +143,34 @@
         </td>
         <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>次に開発するストーリーとして選んだ候補に書くカード。書いたら、続けて<a href="ubiquitous.html#bdd/discovery">発見</a>を行う。選ぶまでは、マップ上の名前だけの候補にしておく。<br>
 <a href="https://ronjeffries.com/xprog/articles/expcardconversationconfirmation/">3つのC</a>のカードにあたり、要求ではなく、これから行う会話の覚え書き。</p>
+</td>
+      </tr>
+    
+      <tr id="ubiquitous-rule" data-filter-values="[]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
+        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
+          <div class="flex flex-wrap items-baseline gap-2">ユビキタスルール</div>
+        </td>
+        <td class="px-5 py-3">
+          <div class="flex flex-col items-start gap-1">
+            <span class="text-xs font-mono text-pink-600">ubiquitous-rule</span>
+            
+          </div>
+        </td>
+        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>どのストーリーにも属さず、どこにでも現れるルール。<a href="ubiquitous.html#implementation-repository">実装リポジトリ</a>に書き、livt は<a href="ubiquitous.html#codification">明文化</a>して残す。</p>
+</td>
+      </tr>
+    
+      <tr id="bdd/automation" data-filter-values="[&#34;bdd&#34;]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
+        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
+          <div class="flex flex-wrap items-baseline gap-2">自動化</div>
+        </td>
+        <td class="px-5 py-3">
+          <div class="flex flex-col items-start gap-1">
+            <span class="text-xs font-mono text-pink-600">automation</span>
+            <span class="text-[11px] text-purple-700 bg-purple-50 border border-purple-200 rounded-full px-2 py-0.5">bdd</span>
+          </div>
+        </td>
+        <td class="px-5 py-3 prose prose-sm max-w-none text-gray-700 leading-relaxed"><p>チームが決めたルールを、<a href="ubiquitous.html#implementation-repository">実装リポジトリ</a>のテストで確かめられるようにすること。</p>
 </td>
       </tr>
     
