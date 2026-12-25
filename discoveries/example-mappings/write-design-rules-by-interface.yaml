@@ -82,12 +82,17 @@ rules:
     examples:
       - id: EX-01
         name: design-rules/gui/no-color-alone.md は livt://design-rule/gui/no-color-alone で指せる
+        retired: true
+        superseded_by:
+          - livt://mapping/write-design-rules-by-interface/rule/R-07/example/EX-05
       - id: EX-02
         name: サイトには、インターフェースごとにデザインルールが並ぶページがあり、URIはそのルールの場所に着地する
       - id: EX-03
         name: MCPでは、URIのリソースとして1つを読め、一覧のツールで全部を引ける
       - id: EX-04
         name: 存在しないインターフェースやキーのURIは not found を返す
+      - id: EX-05
+        name: design-rules/gui.yaml の lists-narrow-by-opportunity は livt://design-rule/gui/lists-narrow-by-opportunity で指せる
   - id: R-08
     name: テストはデザインルールそのものを引用でき、引用はデザインルールのページに出る
     examples:
