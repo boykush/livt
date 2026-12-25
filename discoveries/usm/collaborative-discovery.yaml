@@ -7,6 +7,7 @@ ubiquitous:
   - bdd/formulation
   - context
   - livt-repository
+  - ubiquitous-language
 activities:
   - key: story-mapping
     name: 全体ストーリーを組み立てる
