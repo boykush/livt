@@ -7,13 +7,13 @@
 <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-50 min-h-screen">
-<div class="flex min-h-screen">
+<div class="md:flex min-h-screen">
 {{template "sidebar" .Sidebar}}
 <div class="flex-1 min-w-0">
-  <header class="bg-white border-b border-gray-200 px-8 py-4">
+  <header class="bg-white border-b border-gray-200 px-4 md:px-8 py-4">
     <h2 class="text-lg font-semibold text-gray-800">{{t "nav.tasks"}}</h2>
   </header>
-  <main class="px-8 py-8 max-w-3xl">
+  <main class="px-4 md:px-8 py-6 md:py-8 max-w-3xl">
   {{$anchors := tasksAnchors}}
   {{/*
   What the livt repository leaves unfinished, one list per way of closing it: a
@@ -30,7 +30,7 @@
   itself has nothing here — and the two must not claim each other's meaning.
   */}}
   <section id="{{index $anchors "questions"}}" data-filter-scope class="scroll-mt-6 mb-10">
-    <div class="flex items-baseline gap-2 mb-3">
+    <div class="flex flex-wrap items-baseline gap-2 mb-3">
       <span class="w-2.5 h-2.5 rounded-sm bg-red-400"></span>
       <h3 class="text-sm font-semibold text-gray-800">{{t "tasks.questions"}}</h3>
       <span data-filter-count class="text-xs text-gray-400">{{len .Questions}}</span>
@@ -45,7 +45,7 @@
   </section>
 
   <section id="{{index $anchors "proposed"}}" data-filter-scope class="scroll-mt-6 mb-10">
-    <div class="flex items-baseline gap-2 mb-3">
+    <div class="flex flex-wrap items-baseline gap-2 mb-3">
       <span class="w-2.5 h-2.5 rounded-sm bg-blue-100 border border-dashed border-blue-400"></span>
       <h3 class="text-sm font-semibold text-gray-800">{{t "tasks.proposed"}}</h3>
       <span data-filter-count class="text-xs text-gray-400">{{len .ProposedRules}}</span>
@@ -61,7 +61,7 @@
 
   {{if .AutomationKnown}}
   <section id="{{index $anchors "rules"}}" data-filter-scope class="scroll-mt-6">
-    <div class="flex items-baseline gap-2 mb-3">
+    <div class="flex flex-wrap items-baseline gap-2 mb-3">
       <span class="w-2.5 h-2.5 rounded-sm bg-blue-400"></span>
       <h3 class="text-sm font-semibold text-gray-800">{{t "tasks.rules"}}</h3>
       <span data-filter-count class="text-xs text-gray-400">{{len .UnautomatedRules}}</span>
@@ -91,7 +91,7 @@ sticky colour the item carries on that board.
 */}}
 <div data-filter-values="{{opportunityValues .Opportunities}}" class="relative bg-white rounded-lg border border-gray-200 border-l-4 {{if eq .Kind "question"}}border-l-red-400 hover:border-l-red-500{{else if eq .Kind "proposed-rule"}}border-dashed border-l-blue-300 hover:border-l-blue-400{{else}}border-l-blue-400 hover:border-l-blue-500{{end}} px-5 py-4 mb-3 hover:shadow-sm transition">
   <a href="{{.MappingPath}}" class="absolute inset-0 z-10 rounded-lg" aria-label="{{.Text}}"></a>
-  <span class="text-base text-gray-900">{{.Text}}</span>
+  <span class="text-base text-gray-900 break-words">{{.Text}}</span>
   <div class="flex items-center gap-2 mt-2 flex-wrap">
     {{if .ID}}<span class="font-mono text-xs text-gray-400">{{.ID}}</span>{{end}}
     {{if .StoryPath}}

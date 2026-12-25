@@ -60,6 +60,10 @@ repository is the same rule. A rule is about one term: a line that names a
 rule and points at none, or at more than one, is collected with a warning. A rule of an example mapping is never written this
 way: it is decided in the livt repository and claimed with ` + automation.Marker + `.
 
+Warnings go to stderr. The command exits non-zero when a marked line could not
+be read, since the report was then written without it; a warning about a line
+that was collected leaves the exit status at zero.
+
 The report carries the citations and the domain rules, and nothing else —
 whether a rule counts as automated is derived when the site is built, not
 decided here.`,
@@ -96,14 +100,25 @@ decided here.`,
 		if err := writeReport(cmd.OutOrStdout(), report); err != nil {
 			return err
 		}
-		for _, w := range warnings {
-			fmt.Fprintln(os.Stderr, "warning: "+w)
-		}
-		if len(warnings) > 0 {
-			return fmt.Errorf("%d citation(s) could not be read; the report was written without them", len(warnings))
-		}
-		return nil
+		return reportWarnings(cmd.ErrOrStderr(), warnings)
 	},
+}
+
+// reportWarnings says what to put right, and fails only when the report lacks a
+// line that meant to be in it: CI must not carry back a report missing a claim,
+// and must not lose a whole report over a line it does hold.
+func reportWarnings(warn io.Writer, warnings []collect.Warning) error {
+	leftOut := 0
+	for _, w := range warnings {
+		fmt.Fprintln(warn, "warning: "+w.Text)
+		if w.LeftOut {
+			leftOut++
+		}
+	}
+	if leftOut > 0 {
+		return fmt.Errorf("%d marked line(s) could not be read; the report was written without them", leftOut)
+	}
+	return nil
 }
 
 var automationsChangedCmd = &cobra.Command{

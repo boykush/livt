@@ -37,6 +37,8 @@ func TestDesignRulesPageListsThemByInterface(t *testing.T) {
 		`data-filter-value="gui"`,
 		`data-filter-value="mcp"`,
 		`data-filter-values="[&#34;gui&#34;]"`,
+		// It stacks under the sidebar on a narrow screen, as the other lists do.
+		`<div class="md:flex `,
 	} {
 		if !strings.Contains(html, want) {
 			t.Errorf("design-rules.html lacks %s", want)

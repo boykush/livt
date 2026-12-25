@@ -33,10 +33,19 @@ type Options struct {
 	Now         func() time.Time
 }
 
-// Scan reads a checkout and reports what its tests claim to automate. The
-// warnings name lines that meant to be citations and are not, because a
+// Warning is something to put right about one marked line, said because a
 // malformed claim that scans as nothing is the one failure nobody would see.
-func Scan(root string, opts Options) (Report, []string, error) {
+type Warning struct {
+	Text string
+	// LeftOut says the report was written without the line. A line that was
+	// read all the same, such as a domain rule naming no term, leaves the
+	// report whole.
+	LeftOut bool
+}
+
+// Scan reads a checkout and reports what its tests claim to automate, with a
+// warning for each marked line that needs putting right.
+func Scan(root string, opts Options) (Report, []Warning, error) {
 	now := opts.Now
 	if now == nil {
 		now = time.Now
@@ -47,7 +56,7 @@ func Scan(root string, opts Options) (Report, []string, error) {
 		GeneratedAt: now().UTC().Truncate(time.Second),
 		Citations:   []automation.Citation{},
 	}
-	var warnings []string
+	var warnings []Warning
 
 	err := filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
 		if err != nil {
@@ -86,7 +95,7 @@ func Scan(root string, opts Options) (Report, []string, error) {
 	return report, warnings, nil
 }
 
-func scanFile(path, rel string, opts Options, rev string) ([]automation.Citation, []codification.Mark, []string, error) {
+func scanFile(path, rel string, opts Options, rev string) ([]automation.Citation, []codification.Mark, []Warning, error) {
 	f, err := os.Open(path) // #nosec G304 -- the path comes from walking the root the caller named
 	if err != nil {
 		return nil, nil, nil, err
@@ -111,7 +120,7 @@ func scanFile(path, rel string, opts Options, rev string) ([]automation.Citation
 
 	var found []automation.Citation
 	var marks []codification.Mark
-	var warnings []string
+	var warnings []Warning
 	line := 0
 	for text := range strings.Lines(string(data)) {
 		line++
@@ -121,7 +130,7 @@ func scanFile(path, rel string, opts Options, rev string) ([]automation.Citation
 		case codification.Marked(text):
 			mark, warning, ok := codification.Read(text)
 			if warning != "" {
-				warnings = append(warnings, fmt.Sprintf("%s:%d: %s", rel, line, warning))
+				warnings = append(warnings, Warning{Text: fmt.Sprintf("%s:%d: %s", rel, line, warning), LeftOut: !ok})
 			}
 			if ok {
 				mark.File, mark.Line, mark.URL = rel, line, lineURL(opts, rev, rel, line)
@@ -130,7 +139,7 @@ func scanFile(path, rel string, opts Options, rev string) ([]automation.Citation
 		case automation.Marked(text):
 			claimed, warning := automation.Read(text)
 			if warning != "" {
-				warnings = append(warnings, fmt.Sprintf("%s:%d: %s", rel, line, warning))
+				warnings = append(warnings, Warning{Text: fmt.Sprintf("%s:%d: %s", rel, line, warning), LeftOut: claimed == ""})
 			}
 			if claimed != "" {
 				found = append(found, automation.Citation{URI: claimed, File: rel, Line: line, URL: lineURL(opts, rev, rel, line)})

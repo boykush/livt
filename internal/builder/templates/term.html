@@ -58,6 +58,20 @@
           </li>
           {{end}}
         </ul>
+        {{/*
+        The way back from the rule's sticky. Absent where nothing stands on the
+        rule: most domain rules are used without a story naming them, and a line
+        saying so on each would read as something left undone.
+        */}}
+        {{if .Standing}}{{$prefix := .Prefix}}
+        <div class="domain-rule-standing mt-4 pt-3 border-t border-gray-100">
+          <h3 class="text-xs text-gray-500 mb-1.5">{{t "term.rule.standing"}}</h3>
+          <ul class="space-y-1 text-sm">
+            {{range .Standing}}<li><a href="{{$prefix}}{{.Page}}" class="text-blue-700 hover:text-blue-900 hover:underline">{{.Name}}</a>{{if .Proposed}} <span class="text-[11px] text-blue-600 border border-dashed border-blue-400 rounded-full px-1.5">{{t "mapping.proposed-badge"}}</span>{{end}} <span class="text-xs text-gray-500">{{.Mapping}}</span></li>
+            {{end}}
+          </ul>
+        </div>
+        {{end}}
       </li>
     {{end}}
     </ul>
