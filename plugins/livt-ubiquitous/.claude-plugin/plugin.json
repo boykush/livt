@@ -1,7 +1,7 @@
 {
   "name": "livt-ubiquitous",
   "version": "7.3.0",
-  "description": "The ubiquitous language of a product, in its livt repository and in the code: an expert skill for Domain-Driven Design to consult on what a term means, which context it holds in, and where in an implementation a business rule belongs",
+  "description": "The ubiquitous language of a product, in its livt repository and in the code: an expert skill for Domain-Driven Design to consult on what a term means, which context it holds in, and where in an implementation a business rule belongs, and a skill for marking the rules that appear everywhere so livt can read them from the code",
   "author": {
     "name": "boykush",
     "email": "boykush315@gmail.com"

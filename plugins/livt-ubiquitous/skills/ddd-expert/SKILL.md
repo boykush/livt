@@ -151,7 +151,7 @@ The team's terms and the rules of its stories live in the livt repository, and a
 
 A story's rules are decided in its example mapping, with their examples. The layers above are about where the code carries them out, not about what they say. Tests cite them by livt URI; `cite-automations` from the livt-automation plugin has where the citation goes.
 
-A **ubiquitous rule** belongs to no story and appears everywhere. It is written in the implementation repository, not in the livt repository, and livt reads it from there and keeps it as text. So where the contract sits in the code is where the rule is written. It may be about a term, or about none.
+A **ubiquitous rule** belongs to no story and appears everywhere. It is written in the implementation repository, not in the livt repository, and livt reads it from there and keeps it as text. So where the contract sits in the code is where the rule is written. It may be about a term, or about none. `mark-ubiquitous-rules` has how it is marked.
 
 In the livt repository itself, a term is `ubiquitous/{term-key}.md`, or `ubiquitous/{ctx}/{term-key}.md` in a context: `name:` is the word the team says, and the body is its definition. The context is part of the URI, so moving a term to another one breaks the references to it. Settle the boundary before filing. Keys stay in **English**; `name:` and the definition follow the language the user is speaking.
 
