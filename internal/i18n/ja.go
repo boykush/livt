@@ -89,6 +89,7 @@ var ja = Catalog{
 	"diff.field.status":         "状態",
 	"diff.field.issue":          "自動化Issue",
 	"diff.field.decision-maker": "合意が要る人",
+	"diff.field.domain-rule":    "拠って立つドメインルール",
 	"diff.field.superseded-by":  "後継",
 	"diff.field.retired":        "退役",
 	"diff.field.release":        "リリース",

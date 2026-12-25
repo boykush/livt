@@ -95,6 +95,7 @@ var en = Catalog{
 	"diff.field.status":         "Status",
 	"diff.field.issue":          "Automation issue",
 	"diff.field.decision-maker": "Decision-maker",
+	"diff.field.domain-rule":    "Domain rule it stands on",
 	"diff.field.superseded-by":  "Superseded by",
 	"diff.field.retired":        "Retired",
 	"diff.field.release":        "Release",
