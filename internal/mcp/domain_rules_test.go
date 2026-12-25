@@ -105,3 +105,16 @@ func TestInstructionsTeachTheDomainRuleMarkerApartFromTheClaim(t *testing.T) {
 		t.Errorf("instructions = %q, want the tool that lists the rules", instructions)
 	}
 }
+
+// livt:automates livt://mapping/point-at-domain-rules-from-example-mappings/rule/R-05/example/EX-03
+// The server cannot check whether a test goes through a domain rule, so what
+// it can do is say when a claim is not to be written.
+func TestInstructionsSayWhenARuleNamingDomainRulesIsNotClaimed(t *testing.T) {
+	_, instructions := callListDomainRules(t, newTestServer(t))
+
+	for _, want := range []string{"domain_rules", "goes through those domain rules", "do not claim"} {
+		if !strings.Contains(instructions, want) {
+			t.Errorf("instructions lack %q", want)
+		}
+	}
+}

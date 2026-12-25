@@ -103,8 +103,8 @@ func TestResolveURIWritesTheURLForm(t *testing.T) {
 		{"livt://mapping/demo/rule/R-01/example/EX-01", base + "/mapping/demo.html#rule-R-01-example-EX-01"},
 		{"livt://mapping/demo/question/Q-01", base + "/mapping/demo.html#question-Q-01"},
 		{"livt://story/demo", base + "/story/demo.html"},
-		{"livt://ubiquitous/story", base + "/ubiquitous.html#story"},
-		{"livt://ubiquitous/billing/invoice", base + "/ubiquitous.html#billing/invoice"},
+		{"livt://ubiquitous/story", base + "/term/story.html"},
+		{"livt://ubiquitous/billing/invoice", base + "/term/billing/invoice.html"},
 		{"livt://story-map/demo-map", base + "/story-map/demo-map.html"},
 	}
 	for _, c := range cases {

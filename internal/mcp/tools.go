@@ -42,7 +42,7 @@ func (s *Server) registerTools(srv *mcpsdk.Server) {
 	}, s.listTerms)
 	mcpsdk.AddTool(srv, &mcpsdk.Tool{
 		Name:        listDomainRulesTool,
-		Description: "List the domain rules — rules the domain code itself promises, each about a term of the ubiquitous language. They are not decided in the livt repository: each lives in an implementation repository, which names it on one line, and this lists what every repository's last report held. Look here before implementing something a rule elsewhere may already cover, including a rule written in another repository. Each entry carries the key, its names (one, unless no line names it yet or two lines disagree), the uris of the terms it points at when it points at any, and places: every line carrying the key, with repo, file, line and url. The place marked named is the source — read the rule there. To say your code follows a rule, write " + codification.Marker + " and the key on a comment line; the name is written only where the rule is named.",
+		Description: "List the domain rules — rules the domain code itself promises, each about a term of the ubiquitous language. They are not decided in the livt repository: each lives in an implementation repository, which names it on one line, and this lists what every repository's last report held. Look here before implementing something a rule elsewhere may already cover, including a rule written in another repository. Each entry carries the key, its names (one, unless no line names it yet or two lines disagree), the uri of the term it is about, in terms, and places: every line carrying the key, with repo, file, line and url. The place marked named is the source — read the rule there. To say your code follows a rule, write " + codification.Marker + " and the key on a comment line; the name is written only where the rule is named.",
 	}, s.listDomainRules)
 }
 
@@ -131,6 +131,7 @@ func (c Config) exampleMapping(storyKey string) (*domain.ExampleMapping, error) 
 		return nil, fmt.Errorf("read automations: %w", err)
 	}
 	reports.Automations().Attach(em)
+	reports.Codification().Attach(em)
 	return em, nil
 }
 

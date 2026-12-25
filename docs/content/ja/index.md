@@ -37,6 +37,7 @@ livt の考え方は、Gáspár Nagy と Seb Rose が『[The BDD Books](https://
 - ディスカバリーで決めたことは開発のあいだも変わるが、ボードに置かれたまま古びていく
 - オポチュニティ、ストーリー、ルールがボードごとに分かれ、つながりをたどれない
 - 決めたことが実装の側から読まれず、どこまで実装・自動化されたかも追いづらい
+- ユビキタス言語の定義が振る舞いまで説明しはじめると膨れ上がり、誰もメンテナンスできない文書になる
 
 ### 顧客とユーザー
 
@@ -54,6 +55,7 @@ livt の考え方は、Gáspár Nagy と Seb Rose が『[The BDD Books](https://
 - 各プラクティスのボードを、その形のままリポジトリに記録し、変更を差分として重ねる
 - オポチュニティからユーザーストーリーマップ、実例マッピングまでを URI でつなぐ
 - 自動化は AI エージェントに任せ、テストが引用したルールを集めて、オポチュニティごとの現況まで示す
+- ユビキタス言語の定義は[概念の説明まで](https://github.com/boykush/livt/blob/main/plugins/livt-discovery/skills/define-term/SKILL.md)にする。振る舞いは[ドメインルール](https://github.com/boykush/livt/blob/main/plugins/livt-codification/skills/mark-domain-rules/SKILL.md)としてドメインのコードに書いてテストで守り、livt がコードから読み取って用語のページに並べる
 
 ### ユーザーは価値を得るために何をするか
 

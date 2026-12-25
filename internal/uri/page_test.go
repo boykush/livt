@@ -12,6 +12,8 @@ import (
 // The cases below write down the derivation from a livt URI to its anchor on
 // the page, and this is the one implementation the SSG and the CLI both read
 // it through, so neither can drift off the table.
+// livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-01/example/EX-01
+// livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-01/example/EX-02
 func TestPagesFollowTheDocumentedScheme(t *testing.T) {
 	cases := []struct {
 		uri  string
@@ -24,8 +26,8 @@ func TestPagesFollowTheDocumentedScheme(t *testing.T) {
 		{Question("checkout", "Q-01"), QuestionPage("checkout", "Q-01"), "mapping/checkout.html#question-Q-01"},
 		{Story("checkout"), StoryPage("checkout"), "story/checkout.html"},
 		{StoryMap("discovery"), StoryMapPage("discovery"), "story-map/discovery.html"},
-		{Term("", "livt-uri"), TermPage("", "livt-uri"), "ubiquitous.html#livt-uri"},
-		{Term("billing", "invoice"), TermPage("billing", "invoice"), "ubiquitous.html#billing/invoice"},
+		{Term("", "livt-uri"), TermPage("", "livt-uri"), "term/livt-uri.html"},
+		{Term("billing", "invoice"), TermPage("billing", "invoice"), "term/billing/invoice.html"},
 	}
 
 	for _, c := range cases {

@@ -58,16 +58,21 @@ func StoryMapPage(opportunityKey string) string {
 	return "story-map/" + opportunityKey + ".html"
 }
 
-// TermPage is where Term lands. The whole ubiquitous language is one table, so
-// a term's anchor is enough to reach it.
+// TermPage is where Term lands: the term's own page. A context is a directory
+// here as it is in the livt repository, so one key under two contexts gives two
+// pages. The directory is term/ and not ubiquitous/, because a build empties
+// the directories it writes, and one that writes into the livt repository's
+// root would empty the definitions themselves.
 func TermPage(ctx, termKey string) string {
-	return "ubiquitous.html#" + TermAnchor(ctx, termKey)
+	return "term/" + TermRef(ctx, termKey) + ".html"
 }
 
-// TermAnchor is the id of a term's row in the glossary table. It is the term's
-// reference verbatim, separator included: joining a context to a key with
-// anything kebab-case can hold would let a scoped term collide with a
-// context-free one whose key reads the same joined up.
+// TermAnchor is the id of a term's row in the glossary table. The term's livt
+// URI lands on its page, not here; the row keeps its anchor for the links
+// shared before a term had a page. It is the term's reference verbatim,
+// separator included: joining a context to a key with anything kebab-case can
+// hold would let a scoped term collide with a context-free one whose key reads
+// the same joined up.
 func TermAnchor(ctx, termKey string) string {
 	return TermRef(ctx, termKey)
 }

@@ -1,0 +1,6 @@
+canvas:
+  problems:
+    - 送料を足した金額が、最後の画面まで分からない
+
+ubiquitous:
+  - sales/price

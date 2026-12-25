@@ -1,0 +1,10 @@
+rules:
+  - id: R-01
+    name: 合計は、カートに入っている商品の価格の和になる
+    examples:
+      - id: EX-01
+        name: 1,200円と800円の商品が入っていれば、合計は2,000円
+
+ubiquitous:
+  - sales/price
+  - customer

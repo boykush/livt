@@ -263,7 +263,7 @@ func (b *Builder) toStoryMapView(sm *domain.StoryMap, opportunity *opportunityRe
 			Activities:      activities,
 			ReleaseRows:     releaseRows,
 			UnscopedStories: unscopedStories,
-			Ubiquitous:      b.resolveTermCards(sm.Ubiquitous),
+			Ubiquitous:      b.resolveTermCards(sm.Ubiquitous, "../"),
 		},
 	}
 }

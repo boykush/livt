@@ -1,0 +1,44 @@
+{
+  "repo": "acme/shop",
+  "rev": "0f3c1ab",
+  "generated_at": "2026-12-01T00:00:00Z",
+  "citations": [],
+  "domain_rules": [
+    {
+      "key": "price-includes-tax",
+      "name": "価格は税込みで持つ",
+      "terms": [
+        "livt://ubiquitous/sales/price"
+      ],
+      "file": "domain/price.go",
+      "line": 12,
+      "url": "https://github.com/acme/shop/blob/0f3c1ab/domain/price.go#L12"
+    },
+    {
+      "key": "price-is-never-negative",
+      "name": "価格は0円を下回らない",
+      "terms": [
+        "livt://ubiquitous/sales/price"
+      ],
+      "file": "domain/price.go",
+      "line": 31,
+      "url": "https://github.com/acme/shop/blob/0f3c1ab/domain/price.go#L31"
+    },
+    {
+      "key": "price-is-fixed-when-ordered",
+      "name": "注文した時点の価格は、あとから商品の価格が変わっても変わらない",
+      "terms": [
+        "livt://ubiquitous/sales/price"
+      ],
+      "file": "domain/order.go",
+      "line": 48,
+      "url": "https://github.com/acme/shop/blob/0f3c1ab/domain/order.go#L48"
+    },
+    {
+      "key": "price-includes-tax",
+      "file": "app/cart/total.go",
+      "line": 77,
+      "url": "https://github.com/acme/shop/blob/0f3c1ab/app/cart/total.go#L77"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+name: クーポンで割引を受ける
+
+rules:
+  - id: R-01
+    name: クーポンは1つの注文に1枚だけ使える
+    examples:
+      - id: EX-01
+        name: 2枚目のクーポンを入れると、どちらか1枚を選ぶ
+
+ubiquitous:
+  - sales/price
+  - sales/discount

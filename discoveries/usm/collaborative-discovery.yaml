@@ -58,10 +58,14 @@ activities:
         stories:
           - name: ユビキタス言語を用語集で引く
             key: look-up-terms-in-glossary
+          - name: 用語を1つずつ、詳細ページで読む
+            key: read-each-term-on-its-own-page
           - name: 用語を文脈で切り分ける
             key: scope-terms-by-context
           - name: 本文から、用語をlivt URIでリンクする
             key: link-artifacts-from-body-text
+          - name: 長くなりすぎた用語の定義に警告で気づく
+            key: warn-about-long-term-definitions
   - key: record-and-formulate
     name: 発見の成果を記録して定式化する
     steps:

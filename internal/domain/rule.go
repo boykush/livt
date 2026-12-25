@@ -25,13 +25,28 @@ type Rule struct {
 	// that reasoning here would drift from it. Absent means nothing replaced
 	// it.
 	SupersededBy []string
+	// DomainRules are the domain rules this rule stands on, named by key as
+	// the mapping writes them. They are premises: the rule neither decides
+	// them nor restates them, and its own examples say only what the story
+	// adds on top.
+	DomainRules []DomainRuleRef
+}
+
+// DomainRuleRef names a domain rule from a rule of an example mapping. Key is
+// what the mapping wrote. Names are what the implementation repositories'
+// reports call that rule, filled when the reports are read: none means no
+// report holds the key yet, and the reference stays as written rather than
+// failing, since a report arrives later than the code it describes.
+type DomainRuleRef struct {
+	Key   string
+	Names []string
 }
 
 // Automated reports whether any test cites the rule itself. Examples are
 // asked separately: deriving one from the other would be an inference, and
 // the test author already said which they meant.
 //
-// livt:domain-rule rule-is-automated-when-a-test-cites-it "ルールが自動化済みかは、それを引用しているテストがあるかで決まる" livt://ubiquitous/bdd/automation livt://ubiquitous/bdd/rule
+// livt:domain-rule rule-is-automated-when-a-test-cites-it "ルールが自動化済みかは、それを引用しているテストがあるかで決まる" livt://ubiquitous/bdd/automation
 func (r Rule) Automated() bool { return len(r.Automations) > 0 }
 
 // Proposed reports whether the rule is still waiting to be agreed — the one
