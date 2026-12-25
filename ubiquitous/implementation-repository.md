@@ -2,4 +2,4 @@
 name: 実装リポジトリ
 ---
 
-プロダクトを実装するリポジトリ。[自動化](livt://ubiquitous/bdd/automation)と[ユビキタスルール](livt://ubiquitous/ubiquitous-rule)の正はここにある。Storybook のリポジトリも含む。
+プロダクトを実装するリポジトリ。ルールの[自動化](livt://ubiquitous/bdd/automation)はここで行い、[ユビキタスルール](livt://ubiquitous/ubiquitous-rule)もここに書く。Storybook のリポジトリも含む。
