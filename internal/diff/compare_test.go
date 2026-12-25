@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"github.com/boykush/livt/internal/automation"
+	"github.com/boykush/livt/internal/collect"
 	"github.com/boykush/livt/internal/uri"
 )
 
@@ -492,7 +493,7 @@ func TestCompareReadsARenamedMappingAsAChangeToIt(t *testing.T) {
 
 // scanned writes one example mapping beside the reports implementation
 // repositories sent, and snapshots the repository holding them all.
-func scanned(t *testing.T, key, yaml string, reports ...automation.Report) *Snapshot {
+func scanned(t *testing.T, key, yaml string, reports ...collect.Report) *Snapshot {
 	t.Helper()
 	dirs := repoDirs(t.TempDir())
 	write(t, filepath.Join(dirs.Mappings, key+".yaml"), yaml)
@@ -508,7 +509,7 @@ func scanned(t *testing.T, key, yaml string, reports ...automation.Report) *Snap
 
 // writeReport lays a report where the collect station commits it: one file
 // per implementation repository, named after it.
-func writeReport(t *testing.T, dir string, r automation.Report) {
+func writeReport(t *testing.T, dir string, r collect.Report) {
 	t.Helper()
 	data, err := json.Marshal(r)
 	if err != nil {
@@ -519,13 +520,13 @@ func writeReport(t *testing.T, dir string, r automation.Report) {
 
 // report is one scan of an implementation repository, each citation's URL
 // pinned to the revision scanned, as `livt automations` pins it.
-func report(repo, rev string, cites ...automation.Citation) automation.Report {
+func report(repo, rev string, cites ...automation.Citation) collect.Report {
 	pinned := make([]automation.Citation, 0, len(cites))
 	for _, c := range cites {
 		c.URL = "https://github.com/" + repo + "/blob/" + rev + "/" + c.File + "#L" + strconv.Itoa(c.Line)
 		pinned = append(pinned, c)
 	}
-	return automation.Report{Repo: repo, Rev: rev, Citations: pinned}
+	return collect.Report{Repo: repo, Rev: rev, Citations: pinned}
 }
 
 func cite(u, file string, line int) automation.Citation {

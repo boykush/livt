@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/boykush/livt/internal/automation"
+	"github.com/boykush/livt/internal/collect"
 )
 
 // fixedClock pins the build time so a page that prints it can be asserted on,
@@ -27,7 +28,7 @@ func writeReportAt(t *testing.T, b Builder, repo, rev string, at time.Time, uris
 	for i, u := range uris {
 		citations = append(citations, automation.Citation{URI: u, File: "x_test.go", Line: i + 1})
 	}
-	data, err := json.MarshalIndent(automation.Report{Repo: repo, Rev: rev, GeneratedAt: at, Citations: citations}, "", "  ")
+	data, err := json.MarshalIndent(collect.Report{Repo: repo, Rev: rev, GeneratedAt: at, Citations: citations}, "", "  ")
 	if err != nil {
 		t.Fatal(err)
 	}

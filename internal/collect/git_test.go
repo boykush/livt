@@ -1,4 +1,4 @@
-package automation
+package collect
 
 // livt:automates livt://mapping/collect-automations/rule/R-06
 

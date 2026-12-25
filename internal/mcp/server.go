@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/boykush/livt/internal/automation"
+	"github.com/boykush/livt/internal/codification"
 	mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
@@ -38,8 +39,8 @@ A test that automates a rule or an example claims it, and a claim carries the ma
 
 A ubiquitous rule is the other thing a comment can hold: a rule that appears everywhere rather than in one story. It is not decided in the livt repository. It lives in the implementation, named on one line by a key and a name, and any other line that follows it carries the key alone; ` + listUbiquitousRulesTool + ` returns the ones every repository has reported. A rule of an example mapping is never written this way.
 
-    names it:   // ` + automation.UbiquitousRuleMarker + ` prices-include-tax "A price is shown with tax"
-    follows it: // ` + automation.UbiquitousRuleMarker + ` prices-include-tax
+    names it:   // ` + codification.Marker + ` prices-include-tax "A price is shown with tax"
+    follows it: // ` + codification.Marker + ` prices-include-tax
 
 A published living-document URL is a convenience link for humans, not the citation form: it depends on where the site is deployed, and the livt URI does not.`
 

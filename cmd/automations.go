@@ -8,6 +8,8 @@ import (
 	"path/filepath"
 
 	"github.com/boykush/livt/internal/automation"
+	"github.com/boykush/livt/internal/codification"
+	"github.com/boykush/livt/internal/collect"
 	"github.com/spf13/cobra"
 )
 
@@ -50,7 +52,7 @@ The same walk collects the ubiquitous rules the repository holds: rules that
 appear everywhere rather than in one story, which live in the implementation
 and are only read by livt. One line names a rule, with its key and its name:
 
-    // ` + automation.UbiquitousRuleMarker + ` {key} "{name}"
+    // ` + codification.Marker + ` {key} "{name}"
 
 Any other line points at it with the key alone, and the same key in another
 repository is the same rule. Either line may end with the livt URIs of the
@@ -74,19 +76,19 @@ decided here.`,
 		if rel, err := filepath.Rel(root, automationsOut); err == nil && automationsOut != "" {
 			ignore = append(ignore, filepath.ToSlash(rel))
 		}
-		origin := automation.ReadOrigin(root, ignore...)
-		template, err := automation.URLTemplate(automationsForge, automationsURLTemplate, origin)
+		origin := collect.ReadOrigin(root, ignore...)
+		template, err := collect.URLTemplate(automationsForge, automationsURLTemplate, origin)
 		if err != nil {
 			return err
 		}
-		opts := automation.Options{
+		opts := collect.Options{
 			Repo:        firstNonEmpty(automationsRepo, origin.Repo),
 			Rev:         firstNonEmpty(automationsRev, origin.Rev),
 			Base:        origin.Base,
 			URLTemplate: template,
 		}
 
-		report, warnings, err := automation.Scan(root, opts)
+		report, warnings, err := collect.Scan(root, opts)
 		if err != nil {
 			return err
 		}
@@ -137,7 +139,7 @@ wrong skip is a board that lies.`,
 // reportChanged answers on stdout and explains itself on stderr, so CI reads
 // the answer with a plain command substitution and still sees why.
 func reportChanged(out, warn io.Writer, root, base, head string) {
-	changed, err := automation.Changed(root, base, head)
+	changed, err := collect.Changed(root, base, head)
 	if err != nil {
 		fmt.Fprintln(warn, "warning: "+err.Error()+"; answering true rather than guessing")
 		changed = true
@@ -148,7 +150,7 @@ func reportChanged(out, warn io.Writer, root, base, head string) {
 // writeReport puts the report where the caller asked. --out exists so CI can
 // land it on the path the livt repository expects without a shell redirect
 // swallowing the exit code.
-func writeReport(stdout interface{ Write([]byte) (int, error) }, report automation.Report) error {
+func writeReport(stdout interface{ Write([]byte) (int, error) }, report collect.Report) error {
 	data, err := json.MarshalIndent(report, "", "  ")
 	if err != nil {
 		return err

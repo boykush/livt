@@ -6,13 +6,13 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/boykush/livt/internal/automation"
+	"github.com/boykush/livt/internal/codification"
+	"github.com/boykush/livt/internal/collect"
 	"github.com/boykush/livt/internal/domain"
+	"github.com/boykush/livt/internal/gitrev"
 	"github.com/boykush/livt/internal/parser"
 	"github.com/boykush/livt/internal/uri"
 	mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"
-
-	"github.com/boykush/livt/internal/gitrev"
 )
 
 // registerTools wires the discovery tools. Reads of the livt repository (opportunities and
@@ -42,7 +42,7 @@ func (s *Server) registerTools(srv *mcpsdk.Server) {
 	}, s.listTerms)
 	mcpsdk.AddTool(srv, &mcpsdk.Tool{
 		Name:        listUbiquitousRulesTool,
-		Description: "List the ubiquitous rules — rules that appear everywhere rather than in one story, such as one every screen follows. They are not decided in the livt repository: each lives in an implementation repository, which names it on one line, and this lists what every repository's last report held. Look here before implementing something a rule elsewhere may already cover, including a rule written in another repository, such as a design system's. Each entry carries the key, its names (one, unless no line names it yet or two lines disagree), the uris of the terms it points at when it points at any, and places: every line carrying the key, with repo, file, line and url. The place marked named is the source — read the rule there. To say your code follows a rule, write " + automation.UbiquitousRuleMarker + " and the key on a comment line; the name is written only where the rule is named.",
+		Description: "List the ubiquitous rules — rules that appear everywhere rather than in one story, such as one every screen follows. They are not decided in the livt repository: each lives in an implementation repository, which names it on one line, and this lists what every repository's last report held. Look here before implementing something a rule elsewhere may already cover, including a rule written in another repository, such as a design system's. Each entry carries the key, its names (one, unless no line names it yet or two lines disagree), the uris of the terms it points at when it points at any, and places: every line carrying the key, with repo, file, line and url. The place marked named is the source — read the rule there. To say your code follows a rule, write " + codification.Marker + " and the key on a comment line; the name is written only where the rule is named.",
 	}, s.listUbiquitousRules)
 }
 
@@ -126,11 +126,11 @@ func (c Config) exampleMapping(storyKey string) (*domain.ExampleMapping, error) 
 	if err != nil {
 		return nil, fmt.Errorf("parse example mapping for story %q: %w", storyKey, err)
 	}
-	idx, err := automation.Load(c.automationsDir())
+	reports, err := collect.Load(c.automationsDir())
 	if err != nil {
 		return nil, fmt.Errorf("read automations: %w", err)
 	}
-	idx.Attach(em)
+	reports.Automations().Attach(em)
 	return em, nil
 }
 
@@ -475,11 +475,11 @@ func (c Config) term(ref string) (*domain.Term, error) {
 // their collected reports give them. With no report there are none: a livt
 // repository holds no ubiquitous rule of its own.
 func (c Config) ubiquitousRules() ([]ubiquitousRuleJSON, error) {
-	idx, err := automation.Load(c.automationsDir())
+	reports, err := collect.Load(c.automationsDir())
 	if err != nil {
 		return nil, fmt.Errorf("read automations: %w", err)
 	}
-	rules := idx.UbiquitousRules()
+	rules := reports.Codification().Rules()
 	out := make([]ubiquitousRuleJSON, 0, len(rules))
 	for _, r := range rules {
 		row := ubiquitousRuleJSON{Key: r.Key, Names: r.Names, Terms: r.Terms, Places: make([]ubiquitousRulePlaceJSON, 0, len(r.Places))}

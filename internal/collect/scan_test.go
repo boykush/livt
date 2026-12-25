@@ -1,4 +1,4 @@
-package automation
+package collect
 
 // livt:automates livt://mapping/collect-automations/rule/R-06
 
@@ -7,6 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/boykush/livt/internal/automation"
 )
 
 // repo writes files into a scratch directory and returns it, so each test
@@ -46,7 +48,7 @@ func uris(r Report) []string {
 // livt:automates livt://mapping/collect-automations/rule/R-01/example/EX-01
 func TestScanCollectsAMarkedLine(t *testing.T) {
 	root := repo(t, map[string]string{"a_test.go": "" +
-		"// " + Marker + " livt://mapping/checkout/rule/R-01/example/EX-02\n" +
+		"// " + automation.Marker + " livt://mapping/checkout/rule/R-01/example/EX-02\n" +
 		"func TestOutOfStock(t *testing.T) {}\n"})
 
 	report, warnings := scan(t, root, Options{})
@@ -66,10 +68,10 @@ func TestScanCollectsAMarkedLine(t *testing.T) {
 // livt:automates livt://mapping/collect-automations/rule/R-01/example/EX-02
 func TestScanReadsEveryLanguagesCommentSyntax(t *testing.T) {
 	root := repo(t, map[string]string{
-		"a_test.go":  "// " + Marker + " livt://mapping/checkout/rule/R-01\n",
-		"b_test.py":  "# " + Marker + " livt://mapping/checkout/rule/R-02\n",
-		"c_test.sql": "-- " + Marker + " livt://mapping/checkout/rule/R-03\n",
-		"d_test.rb":  "  #  " + Marker + " livt://mapping/checkout/rule/R-04\n",
+		"a_test.go":  "// " + automation.Marker + " livt://mapping/checkout/rule/R-01\n",
+		"b_test.py":  "# " + automation.Marker + " livt://mapping/checkout/rule/R-02\n",
+		"c_test.sql": "-- " + automation.Marker + " livt://mapping/checkout/rule/R-03\n",
+		"d_test.rb":  "  #  " + automation.Marker + " livt://mapping/checkout/rule/R-04\n",
 	})
 
 	report, warnings := scan(t, root, Options{})
@@ -97,8 +99,8 @@ func TestScanLeavesAnUnmarkedURIAlone(t *testing.T) {
 // livt:automates livt://mapping/collect-automations/rule/R-01/example/EX-04
 func TestScanTakesOneURIPerLine(t *testing.T) {
 	root := repo(t, map[string]string{"a_test.go": "" +
-		"// " + Marker + " livt://mapping/checkout/rule/R-01/example/EX-01\n" +
-		"// " + Marker + " livt://mapping/checkout/rule/R-01/example/EX-02\n" +
+		"// " + automation.Marker + " livt://mapping/checkout/rule/R-01/example/EX-01\n" +
+		"// " + automation.Marker + " livt://mapping/checkout/rule/R-01/example/EX-02\n" +
 		"func TestBoth(t *testing.T) {}\n"})
 
 	report, warnings := scan(t, root, Options{})
@@ -114,7 +116,7 @@ func TestScanTakesOneURIPerLine(t *testing.T) {
 // livt:automates livt://mapping/collect-automations/rule/R-01
 func TestScanWarnsRatherThanDroppingAMalformedClaim(t *testing.T) {
 	root := repo(t, map[string]string{"a_test.go": "" +
-		"// " + Marker + " livt://mapping/checkout/rule/R-01/example/EX-01 and EX-02\n"})
+		"// " + automation.Marker + " livt://mapping/checkout/rule/R-01/example/EX-01 and EX-02\n"})
 
 	report, warnings := scan(t, root, Options{})
 
@@ -129,8 +131,8 @@ func TestScanWarnsRatherThanDroppingAMalformedClaim(t *testing.T) {
 // livt:automates livt://mapping/collect-automations/rule/R-02/example/EX-01
 func TestScanCollectsRulesAndExamplesIndependently(t *testing.T) {
 	root := repo(t, map[string]string{"a_test.go": "" +
-		"// " + Marker + " livt://mapping/checkout/rule/R-01\n" +
-		"// " + Marker + " livt://mapping/checkout/rule/R-01/example/EX-01\n"})
+		"// " + automation.Marker + " livt://mapping/checkout/rule/R-01\n" +
+		"// " + automation.Marker + " livt://mapping/checkout/rule/R-01/example/EX-01\n"})
 
 	report, _ := scan(t, root, Options{})
 
@@ -145,7 +147,7 @@ func TestScanCollectsRulesAndExamplesIndependently(t *testing.T) {
 func TestScanIgnoresTheStructureAroundACitation(t *testing.T) {
 	nested := "" +
 		"func TestRule(t *testing.T) {\n" +
-		"\t// " + Marker + " livt://mapping/checkout/rule/R-01/example/EX-01\n" +
+		"\t// " + automation.Marker + " livt://mapping/checkout/rule/R-01/example/EX-01\n" +
 		"\tt.Run(\"first\", func(t *testing.T) {})\n" +
 		"}\n"
 
@@ -158,9 +160,9 @@ func TestScanIgnoresTheStructureAroundACitation(t *testing.T) {
 
 func TestScanSkipsPlaceholdersAndHiddenTrees(t *testing.T) {
 	root := repo(t, map[string]string{
-		"README.md":              "// " + Marker + " livt://mapping/{story-key}/rule/{rule-id}\n",
-		".claude/worktrees/a.go": "// " + Marker + " livt://mapping/checkout/rule/R-01\n",
-		"node_modules/b.go":      "// " + Marker + " livt://mapping/checkout/rule/R-02\n",
+		"README.md":              "// " + automation.Marker + " livt://mapping/{story-key}/rule/{rule-id}\n",
+		".claude/worktrees/a.go": "// " + automation.Marker + " livt://mapping/checkout/rule/R-01\n",
+		"node_modules/b.go":      "// " + automation.Marker + " livt://mapping/checkout/rule/R-02\n",
 	})
 
 	report, warnings := scan(t, root, Options{})
@@ -175,7 +177,7 @@ func TestScanSkipsPlaceholdersAndHiddenTrees(t *testing.T) {
 
 // A minified bundle or an inlined fixture is one line nearly the size of its file.
 func TestScanReadsPastALineAsLongAsTheFile(t *testing.T) {
-	rest := "\n// " + Marker + " livt://mapping/checkout/rule/R-01\n"
+	rest := "\n// " + automation.Marker + " livt://mapping/checkout/rule/R-01\n"
 	root := repo(t, map[string]string{"a_test.go": strings.Repeat("x", maxFileSize-len(rest)) + rest})
 
 	report, warnings := scan(t, root, Options{})
@@ -191,7 +193,7 @@ func TestScanReadsPastALineAsLongAsTheFile(t *testing.T) {
 // livt:automates livt://mapping/collect-automations/rule/R-06/example/EX-03
 func TestScanPinsLineURLsToTheScannedRevision(t *testing.T) {
 	root := repo(t, map[string]string{"a_test.go": "" +
-		"// " + Marker + " livt://mapping/checkout/rule/R-01\n"})
+		"// " + automation.Marker + " livt://mapping/checkout/rule/R-01\n"})
 
 	report, _ := scan(t, root, Options{
 		Rev:         "abc123",
@@ -208,7 +210,7 @@ func TestScanPinsLineURLsToTheScannedRevision(t *testing.T) {
 // livt:automates livt://mapping/collect-automations/rule/R-06/example/EX-04
 func TestScanLeavesTheURLEmptyWhenNoForgeIsKnown(t *testing.T) {
 	root := repo(t, map[string]string{"a_test.go": "" +
-		"// " + Marker + " livt://mapping/checkout/rule/R-01\n"})
+		"// " + automation.Marker + " livt://mapping/checkout/rule/R-01\n"})
 
 	report, _ := scan(t, root, Options{Rev: "abc123", Base: "https://git.acme.com/backend"})
 
