@@ -1,10 +1,5 @@
-// The glossary with the domain rules an implementation reported, one state per
-// repository in fixtures/.
-export default { title: "Ubiquitous language/Domain rules", args: { page: "ubiquitous.html" } };
+// The list of terms. What livt knows about one term is on its own page, in
+// term.stories.js.
+export default { title: "Ubiquitous language/Glossary", args: { page: "ubiquitous.html" } };
 
-export const SeveralRulesUnderATerm = { args: { repository: "several-rules-under-a-term" } };
-export const NoRules = { args: { repository: "no-rules" } };
-
-// Unnamed, named twice, pointing at no term, and pointing at one the glossary
-// does not define.
-export const RulesToPutRight = { args: { repository: "rules-to-put-right" } };
+export const TermsInContexts = { args: { repository: "shop" } };

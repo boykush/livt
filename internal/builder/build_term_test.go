@@ -1,0 +1,216 @@
+package builder
+
+import (
+	"encoding/json"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"github.com/boykush/livt/internal/automation"
+	"github.com/boykush/livt/internal/codification"
+	"github.com/boykush/livt/internal/collect"
+)
+
+// buildWithRules builds the whole site of a livt repository defining the given
+// context-free terms, with one implementation repository's report.
+func buildWithRules(t *testing.T, terms []string, rules ...codification.Mark) Builder {
+	t.Helper()
+	b := emptyDirsBuilder(t)
+	b.AutomationsDir = t.TempDir()
+	for _, key := range terms {
+		writeGlossaryTerm(t, b.UbiquitousDir, "", key, strings.ToUpper(key))
+	}
+	data, err := json.Marshal(collect.Report{
+		Repo: "acme/app", Rev: "abc123", Citations: []automation.Citation{}, DomainRules: rules,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	writeFile(t, filepath.Join(b.AutomationsDir, "acme-app.json"), string(data))
+	if err := b.Build(); err != nil {
+		t.Fatal(err)
+	}
+	return b
+}
+
+func termHTML(t *testing.T, b Builder, ref string) string {
+	t.Helper()
+	return readPage(t, b, filepath.Join("term", filepath.FromSlash(ref)+".html"))
+}
+
+// ruleOf returns the card of one domain rule on a term's page.
+func ruleOf(t *testing.T, html, key string) string {
+	t.Helper()
+	start := strings.Index(html, `<li id="domain-rule-`+key+`"`)
+	if start < 0 {
+		t.Fatalf("no domain rule %s on the page", key)
+	}
+	rest := html[start:]
+	if next := strings.Index(rest[1:], `<li id="domain-rule-`); next >= 0 {
+		return rest[:next+1]
+	}
+	return rest[:strings.Index(rest, "</section>")]
+}
+
+// livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-01/example/EX-02
+func TestBuildTermKeepsOneKeyInTwoContextsApart(t *testing.T) {
+	b := emptyDirsBuilder(t)
+	writeGlossaryTerm(t, b.UbiquitousDir, "", "invoice", "共通の請求書")
+	writeGlossaryTerm(t, b.UbiquitousDir, "billing", "invoice", "請求の請求書")
+	writeGlossaryTerm(t, b.UbiquitousDir, "shipping", "invoice", "出荷の請求書")
+	if err := b.Build(); err != nil {
+		t.Fatal(err)
+	}
+
+	for ref, name := range map[string]string{"invoice": "共通の請求書", "billing/invoice": "請求の請求書", "shipping/invoice": "出荷の請求書"} {
+		html := termHTML(t, b, ref)
+		if !strings.Contains(html, "<h1") || !strings.Contains(html, name+"</h1>") || !strings.Contains(html, "Definition of "+name) {
+			t.Errorf("%s does not hold its own name and definition", ref)
+		}
+		if shown := strings.Contains(html, "term-context"); shown != strings.Contains(ref, "/") {
+			t.Errorf("%s: context shown is %v", ref, shown)
+		}
+	}
+}
+
+// Links on the page of a term in a context climb one level more than those on
+// the page of a term without one.
+func TestBuildTermLinksFromBothDepths(t *testing.T) {
+	b := emptyDirsBuilder(t)
+	writeFile(t, filepath.Join(b.UbiquitousDir, "price.md"), "---\nname: 価格\n---\n\n[](livt://ubiquitous/billing/invoice)に載る。\n")
+	writeFile(t, filepath.Join(b.UbiquitousDir, "billing", "invoice.md"), "---\nname: 請求書\n---\n\n[](livt://ubiquitous/price)を載せる。\n")
+	if err := b.Build(); err != nil {
+		t.Fatal(err)
+	}
+
+	for ref, wants := range map[string][]string{
+		"price":           {`href="../ubiquitous.html"`, `<a href="../term/billing/invoice.html">請求書</a>`},
+		"billing/invoice": {`href="../../ubiquitous.html"`, `<a href="../../term/price.html">価格</a>`},
+	} {
+		html := termHTML(t, b, ref)
+		for _, want := range wants {
+			if !strings.Contains(html, want) {
+				t.Errorf("%s is missing %s", ref, want)
+			}
+		}
+	}
+}
+
+// livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-02/example/EX-01
+// livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-02/example/EX-02
+// livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-02/example/EX-04
+// livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-08/example/EX-03
+func TestBuildTermListsTheDomainRulesThatPointAtIt(t *testing.T) {
+	const url = "https://github.com/acme/app/blob/abc123/domain/price.go#L12"
+	b := buildWithRules(t, []string{"price", "cart"},
+		codification.Mark{Key: "price-includes-tax", Name: "価格は税込みで持つ", Terms: []string{"livt://ubiquitous/price"}, File: "domain/price.go", Line: 12, URL: url},
+		codification.Mark{Key: "price-is-never-negative", Name: "価格は負にならない", Terms: []string{"livt://ubiquitous/price"}, File: "domain/price.go", Line: 30},
+	)
+
+	html := termHTML(t, b, "price")
+	taxed := ruleOf(t, html, "price-includes-tax")
+	for _, want := range []string{"価格は税込みで持つ", "price-includes-tax", `href="` + url + `"`, "app: price.go:12"} {
+		if !strings.Contains(taxed, want) {
+			t.Errorf("the rule is missing %q:\n%s", want, taxed)
+		}
+	}
+	if !strings.Contains(ruleOf(t, html, "price-is-never-negative"), "価格は負にならない") {
+		t.Error("the second rule is not on the page")
+	}
+	if other := termHTML(t, b, "cart"); strings.Contains(other, `id="domain-rules"`) {
+		t.Error("a term no rule points at has a place for domain rules")
+	}
+}
+
+// livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-02/example/EX-03
+func TestBuildGlossaryListsNoDomainRules(t *testing.T) {
+	b := buildWithRules(t, []string{"price"}, codification.Mark{
+		Key: "price-includes-tax", Name: "価格は税込みで持つ", Terms: []string{"livt://ubiquitous/price"}, File: "price.go", Line: 12,
+	})
+
+	if html := readPage(t, b, "ubiquitous.html"); strings.Contains(html, "価格は税込みで持つ") || strings.Contains(html, "price-includes-tax") {
+		t.Error("the glossary shows a domain rule")
+	}
+}
+
+// livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-04/example/EX-03
+func TestBuildTermMarksTheLineThatNamesADomainRule(t *testing.T) {
+	b := buildWithRules(t, []string{"price"},
+		codification.Mark{Key: "price-includes-tax", File: "internal/cart.go", Line: 40},
+		codification.Mark{Key: "price-includes-tax", Name: "価格は税込みで持つ", Terms: []string{"livt://ubiquitous/price"}, File: "domain/price.ts", Line: 4},
+	)
+
+	rule := ruleOf(t, termHTML(t, b, "price"), "price-includes-tax")
+	named, pointing := strings.Index(rule, "price.ts:4"), strings.Index(rule, "cart.go:40")
+	if named < 0 || pointing < 0 || named > pointing {
+		t.Fatalf("expected both lines, the naming one first, got:\n%s", rule)
+	}
+	if strings.Count(rule, "named here") != 1 || strings.Index(rule, "named here") > pointing {
+		t.Errorf("expected only the naming line to be marked, got:\n%s", rule)
+	}
+}
+
+// How a rule nobody named, or one named two ways, should be treated is still
+// an open question; until it is answered the page shows what the lines say.
+func TestBuildTermShowsAnUnnamedOrTwiceNamedDomainRuleAsItIs(t *testing.T) {
+	terms := []string{"livt://ubiquitous/price"}
+	b := buildWithRules(t, []string{"price"},
+		codification.Mark{Key: "pointed-at-only", Terms: terms, File: "a.go", Line: 1},
+		codification.Mark{Key: "named-twice", Name: "価格は税込みで持つ", Terms: terms, File: "a.go", Line: 2},
+		codification.Mark{Key: "named-twice", Name: "価格は税を含めて持つ", Terms: terms, File: "b.go", Line: 3},
+	)
+
+	html := termHTML(t, b, "price")
+	if unnamed := ruleOf(t, html, "pointed-at-only"); !strings.Contains(unnamed, "No line names this rule yet") {
+		t.Errorf("expected the unnamed rule to say so, got:\n%s", unnamed)
+	}
+	twice := ruleOf(t, html, "named-twice")
+	if !strings.Contains(twice, "価格は税込みで持つ") || !strings.Contains(twice, "価格は税を含めて持つ") {
+		t.Errorf("expected both names, got:\n%s", twice)
+	}
+}
+
+// livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-03/example/EX-01
+// livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-03/example/EX-02
+// livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-03/example/EX-03
+func TestBuildTermListsTheBoardsThatUseIt(t *testing.T) {
+	b := emptyDirsBuilder(t)
+	writeGlossaryTerm(t, b.UbiquitousDir, "", "cart", "カート")
+	writeGlossaryTerm(t, b.UbiquitousDir, "order", "cart", "注文カート")
+	writeGlossaryTerm(t, b.UbiquitousDir, "", "price", "価格")
+	writeFile(t, filepath.Join(b.StoriesDir, "checkout.md"), "---\nname: 注文する\n---\n")
+	writeFile(t, filepath.Join(b.MappingsDir, "checkout.yaml"), "ubiquitous:\n  - cart\n  - cart\n")
+	writeFile(t, filepath.Join(b.MappingsDir, "confirm.yaml"), "name: 注文を確かめる\nubiquitous:\n  - order/cart\n")
+	writeFile(t, filepath.Join(b.USMDir, "shopping.yaml"), "name: 買い物ジャーニー\nubiquitous:\n  - cart\n")
+	writeFile(t, filepath.Join(b.OpportunitiesDir, "shopping.md"), "---\nname: 買い物体験\n---\n")
+	writeFile(t, filepath.Join(b.CanvasesDir, "shopping.yaml"), "ubiquitous:\n  - cart\n")
+	if err := b.Build(); err != nil {
+		t.Fatal(err)
+	}
+
+	cart := termHTML(t, b, "cart")
+	last := -1
+	for _, want := range []string{
+		`href="../mapping/checkout.html"`, "注文する",
+		`href="../story-map/shopping.html"`, "買い物ジャーニー",
+		`href="../opportunity-canvas/shopping.html"`, "買い物体験",
+	} {
+		at := strings.Index(cart, want)
+		if at <= last {
+			t.Errorf("%q is missing or out of order", want)
+		}
+		last = at
+	}
+	if strings.Count(cart, "mapping/checkout.html") != 1 {
+		t.Error("a board listing the term twice is shown twice")
+	}
+	if strings.Contains(cart, "confirm.html") {
+		t.Error("a board that uses the word of another context is among this term's boards")
+	}
+	if scoped := termHTML(t, b, "order/cart"); !strings.Contains(scoped, `href="../../mapping/confirm.html"`) {
+		t.Error("the scoped term does not lead to the board that lists it")
+	}
+	if unused := termHTML(t, b, "price"); !strings.Contains(unused, "No board uses this term yet.") {
+		t.Error("a term no board lists does not say so")
+	}
+}

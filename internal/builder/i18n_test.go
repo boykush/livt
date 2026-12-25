@@ -83,6 +83,8 @@ var pages = []string{
 	filepath.Join("story", "checkout.html"),
 	filepath.Join("mapping", "checkout.html"),
 	filepath.Join("story-map", "shopping.html"),
+	filepath.Join("term", "cart.html"),
+	filepath.Join("term", "order", "cart.html"),
 }
 
 // This is what lets Catalog.T treat an unknown key as an error: every page is
@@ -135,6 +137,8 @@ func TestBuildTranslatesTheChromeAndLeavesTheProseAlone(t *testing.T) {
 		filepath.Join("story", "checkout.html"): {"メタデータ", "関連", "説明"},
 		filepath.Join("mapping", "checkout.html"):              {"ルール", "具体例", "疑問点", "テストが自動化している", "提案中のルール", "まだ合意されていない提案", "ユビキタス言語", "ボード", "リスト"},
 		filepath.Join("story-map", "shopping.html"):            {"オポチュニティ", "アクティビティ", "ユーザータスク", "ストーリー"},
+		filepath.Join("term", "cart.html"):                     {"定義", "使われているボード", "実例マッピング", "ユーザーストーリーマップ"},
+		filepath.Join("term", "order", "cart.html"):            {"まだどのボードでも使われていません。"},
 		"opportunities.html":                                   {"オポチュニティ"},
 		filepath.Join("opportunity", "shopping.html"):          {"メタデータ", "オポチュニティ"},
 		filepath.Join("opportunity-canvas", "shopping.html"):   {"オポチュニティキャンバス", "確かめられる事実", "価値についての仮説", "解決策のアイデア", "未記入"},

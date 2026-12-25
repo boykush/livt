@@ -293,7 +293,7 @@ func (b *Builder) buildOpportunityCanvas(canvas *domain.OpportunityCanvas, o *do
 		OpportunityKey:  key,
 		OpportunityName: key,
 		Panels:          canvas.Panels(),
-		Ubiquitous:      b.resolveTermCards(canvas.Ubiquitous),
+		Ubiquitous:      b.resolveTermCards(canvas.Ubiquitous, "../"),
 	}
 	if o != nil {
 		view.OpportunityName = o.DisplayName()

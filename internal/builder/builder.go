@@ -197,7 +197,7 @@ func (b *Builder) sidebar(active, prefix string) (Sidebar, error) {
 
 // generatedDirs are the output subdirectories holding one page per resource.
 // Build owns their contents end to end, so it empties them on every run.
-var generatedDirs = []string{"story", "mapping", "story-map", "opportunity", "opportunity-canvas", "opportunity-progress"}
+var generatedDirs = []string{"story", "mapping", "story-map", "opportunity", "opportunity-canvas", "opportunity-progress", "term"}
 
 // resetGeneratedDirs empties the per-resource output subdirectories, so a page
 // for a renamed or deleted resource cannot outlive its source and keep being
@@ -318,6 +318,9 @@ func (b *Builder) Build() error {
 	}
 
 	if err := b.buildGlossary(); err != nil {
+		return err
+	}
+	if err := b.buildTerms(); err != nil {
 		return err
 	}
 
