@@ -17,7 +17,7 @@ func designRulesBuilder(t *testing.T) Builder {
 func TestDesignRulesPageListsThemByInterface(t *testing.T) {
 	b := designRulesBuilder(t)
 	writeFile(t, filepath.Join(b.DesignRulesDir, "gui.yaml"),
-		"- key: no-color-alone\n  name: 色だけに頼らない\n  purpose: 色の見分けがつかなくても読めるようにする\n  guidelines:\n    - 状態は言葉でも示す\n")
+		"- key: no-color-alone\n  name: 色だけに頼らない\n  purpose: 色の見分けがつかなくても読めるようにする\n  recommendations:\n    - 状態は言葉でも示す\n")
 	writeFile(t, filepath.Join(b.DesignRulesDir, "mcp.yaml"),
 		"- key: reading-an-unknown-key-is-not-found\n  name: 存在しなければ not found を返す\n")
 	if err := b.Build(); err != nil {
@@ -31,7 +31,7 @@ func TestDesignRulesPageListsThemByInterface(t *testing.T) {
 		`id="mcp/reading-an-unknown-key-is-not-found"`,
 		"色だけに頼らない",
 		"色の見分けがつかなくても読めるようにする",
-		// Its guidelines are listed under it.
+		// Its recommendations are listed under it.
 		"<li>状態は言葉でも示す</li>",
 		"livt://design-rule/gui/no-color-alone",
 		// The list narrows by interface with the filter the other lists use.

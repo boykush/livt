@@ -9,13 +9,13 @@ package domain
 // interfaces is written in each file, and the file keeps the two apart. Key
 // names the rule within its interface. Name is the rule itself, a sentence
 // that can be answered as kept or not, and Purpose says why in one sentence.
-// Guidelines are optional: sentences saying what following the rule involves,
+// Recommendations are optional: sentences saying what following the rule involves,
 // the same wherever the rule applies and hard to show in a component
 // catalogue. What only one story shows stays in that story's example mapping.
 type DesignRule struct {
-	Interface  string
-	Key        string
-	Name       string
-	Purpose    string
-	Guidelines []string
+	Interface       string
+	Key             string
+	Name            string
+	Purpose         string
+	Recommendations []string
 }

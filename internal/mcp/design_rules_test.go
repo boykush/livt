@@ -21,7 +21,7 @@ func newDesignRuleTestServer(t *testing.T) *Server {
 - key: no-color-alone
   name: 色だけに頼らない
   purpose: 色の見分けがつかなくても読めるようにする
-  guidelines:
+  recommendations:
     - 状態は言葉でも示す
 `)
 	writeFile(t, filepath.Join(dir, "mcp.yaml"), "- key: reading-an-unknown-key-is-not-found\n  name: キーやURIで1つを読むとき、存在しなければ not found を返す\n")
@@ -91,7 +91,7 @@ func TestReadDesignRuleReturnsItsNameAndReason(t *testing.T) {
 	r := got.DesignRule
 	if r.Interface != "gui" || r.Key != "no-color-alone" || r.Name != "色だけに頼らない" ||
 		r.Purpose != "色の見分けがつかなくても読めるようにする" ||
-		len(r.Guidelines) != 1 || r.Guidelines[0] != "状態は言葉でも示す" || r.URI != "livt://design-rule/gui/no-color-alone" {
+		len(r.Recommendations) != 1 || r.Recommendations[0] != "状態は言葉でも示す" || r.URI != "livt://design-rule/gui/no-color-alone" {
 		t.Errorf("design rule = %+v", r)
 	}
 }

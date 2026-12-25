@@ -30,9 +30,9 @@
         <span class="text-xs font-mono text-teal-700 break-all">{{.Key}}</span>
       </div>
       {{if .Purpose}}<p class="design-rule-purpose mt-3 text-sm text-gray-600">{{.Purpose}}</p>{{end}}
-      {{if .Guidelines}}
-      <ul class="design-rule-guidelines mt-2 space-y-1 text-sm text-gray-700 list-disc pl-5">
-      {{range .Guidelines}}<li>{{.}}</li>{{end}}
+      {{if .Recommendations}}
+      <ul class="design-rule-recommendations mt-2 space-y-1 text-sm text-gray-700 list-disc pl-5">
+      {{range .Recommendations}}<li>{{.}}</li>{{end}}
       </ul>
       {{end}}
       <p class="mt-3 text-[11px] font-mono text-gray-400 break-all select-all">{{.URI}}</p>
