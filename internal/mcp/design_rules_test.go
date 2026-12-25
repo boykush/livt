@@ -8,6 +8,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/boykush/livt/internal/automation"
+	"github.com/boykush/livt/internal/collect"
+	"github.com/boykush/livt/internal/designref"
 	"github.com/boykush/livt/internal/uri"
 	mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"
 )
@@ -114,5 +117,26 @@ func TestReadDesignRuleNotFound(t *testing.T) {
 		if !errors.As(err, &rpcErr) || !strings.Contains(strings.ToLower(err.Error()), "not found") {
 			t.Errorf("%s: err = %v, want not found", raw, err)
 		}
+	}
+}
+
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-09/example/EX-05
+func TestReadDesignRuleReturnsThePlacesThatPointAtIt(t *testing.T) {
+	s := newDesignRuleTestServer(t)
+	data, err := json.Marshal(collect.Report{Repo: "acme/web", Rev: "abc", Citations: []automation.Citation{}, DesignRuleReferences: []designref.Reference{
+		{URI: "livt://design-rule/gui/no-color-alone", File: "src/Badge.stories.js", Line: 3},
+	}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	writeFile(t, filepath.Join(s.cfg.Root, "automations", "acme-web.json"), string(data))
+
+	got := readResource[designRuleResult](t, s.reader(uri.KindDesignRule), "livt://design-rule/gui/no-color-alone").DesignRule
+	if len(got.References) != 1 || got.References[0].Repo != "acme/web" || got.References[0].File != "src/Badge.stories.js" || got.References[0].Line != 3 {
+		t.Errorf("references = %+v, want the one reported", got.References)
+	}
+	other := readResource[designRuleResult](t, s.reader(uri.KindDesignRule), "livt://design-rule/gui/filter-keeps-its-state-in-the-url").DesignRule
+	if len(other.References) != 0 {
+		t.Errorf("references = %+v, want none for a rule nothing points at", other.References)
 	}
 }

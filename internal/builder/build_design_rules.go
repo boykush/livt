@@ -19,17 +19,24 @@ func (b *Builder) buildDesignRules() error {
 		return err
 	}
 
+	reports, err := b.collected()
+	if err != nil {
+		return err
+	}
+	references := reports.DesignRuleReferences()
+
 	view := designRulesView{}
 	seen := make(map[string]bool)
 	for _, r := range rules {
 		view.Rules = append(view.Rules, designRuleCard{
-			Anchor:    uri.DesignRuleAnchor(r.Interface, r.Key),
-			Interface: r.Interface,
-			Key:       r.Key,
-			Name:      orKey(r.Name, r.Key),
-			URI:       uri.DesignRule(r.Interface, r.Key),
-			Purpose:   r.Purpose,
-			Behaviors: r.Behaviors,
+			Anchor:     uri.DesignRuleAnchor(r.Interface, r.Key),
+			Interface:  r.Interface,
+			Key:        r.Key,
+			Name:       orKey(r.Name, r.Key),
+			URI:        uri.DesignRule(r.Interface, r.Key),
+			Purpose:    r.Purpose,
+			Behaviors:  r.Behaviors,
+			References: references.For(uri.DesignRule(r.Interface, r.Key)),
 		})
 		if !seen[r.Interface] {
 			seen[r.Interface] = true
