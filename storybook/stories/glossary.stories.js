@@ -4,7 +4,6 @@ export default { title: "Ubiquitous language/Domain rules", args: { page: "ubiqu
 
 export const SeveralRulesUnderATerm = { args: { repository: "several-rules-under-a-term" } };
 export const NoRules = { args: { repository: "no-rules" } };
-export const ARuleUnderTwoTerms = { args: { repository: "a-rule-under-two-terms" } };
 
 // Unnamed, named twice, pointing at no term, and pointing at one the glossary
 // does not define.
