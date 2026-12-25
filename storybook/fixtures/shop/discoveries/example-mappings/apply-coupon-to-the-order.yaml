@@ -6,6 +6,13 @@ rules:
     examples:
       - id: EX-01
         name: 2枚目のクーポンを入れると、どちらか1枚を選ぶ
+  - id: R-02
+    name: 割引が価格より大きいクーポンを使うと、支払いは0円になる
+    domain_rules:
+      - price-is-never-negative
+    examples:
+      - id: EX-01
+        name: 800円の商品に1,000円引きのクーポンを使うと、支払いは0円
 
 ubiquitous:
   - sales/price

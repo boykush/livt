@@ -677,3 +677,28 @@ func TestCompareReadsARemovedDecisionMakerAsAChangeToTheRule(t *testing.T) {
 		t.Errorf("lines = %v, want %v", got, want)
 	}
 }
+
+// A rule that comes to stand on a domain rule says something it did not say
+// before, with its own wording untouched. Left out of the diff, a pull request
+// that only adds the reference previews as no change at all.
+func TestCompareReadsADomainRuleARuleNamesAsAChangeToTheRule(t *testing.T) {
+	const base = "rules:\n  - id: R-01\n    name: first\n    domain_rules:\n      - price-includes-tax\n"
+	for name, tc := range map[string]struct {
+		base, head string
+		want       string
+	}{
+		"added":   {base, base + "      - price-is-fixed\n", "+"},
+		"removed": {base + "      - price-is-fixed\n", base, "-"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			change := only(t, Compare(mapping(t, "checkout", tc.base), mapping(t, "checkout", tc.head)))
+			if change.URI != "livt://mapping/checkout/rule/R-01" {
+				t.Fatalf("changed %s, want the rule itself", change.URI)
+			}
+			want := []string{" first", " " + status("accepted"), " " + LabelDomainRule + ": price-includes-tax", tc.want + LabelDomainRule + ": price-is-fixed"}
+			if got := lineTexts(change.Lines); !equal(got, want) {
+				t.Errorf("lines = %v, want %v", got, want)
+			}
+		})
+	}
+}
