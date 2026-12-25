@@ -114,3 +114,31 @@ func TestBoardShowsTheDesignRuleInARulesPlace(t *testing.T) {
 		t.Error("the design rule lists a retired rule as keeping it")
 	}
 }
+
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-08
+func TestDesignRulePageShowsTheTestsThatCiteIt(t *testing.T) {
+	b := designRulesBuilder(t)
+	writeFile(t, filepath.Join(b.DesignRulesDir, "gui", "filter-keeps-its-state-in-the-url.md"), "---\nname: 絞り込みの状態はURLに残る\n---\n")
+	writeFile(t, filepath.Join(b.DesignRulesDir, "gui", "no-color-alone.md"), "---\nname: 違いを色だけに頼って示さない\n---\n")
+	// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-08/example/EX-01
+	writeAutomations(t, b, "livt://design-rule/gui/filter-keeps-its-state-in-the-url")
+	if err := b.Build(); err != nil {
+		t.Fatal(err)
+	}
+	html := readPage(t, b, "design-rules.html")
+
+	// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-08/example/EX-02
+	cited := html[strings.Index(html, `id="gui/filter-keeps-its-state-in-the-url"`):strings.Index(html, `id="gui/no-color-alone"`)]
+	if !strings.Contains(cited, "test-chip") || !strings.Contains(cited, "x_test.go:1") {
+		t.Error("the cited design rule does not show the test that cites it")
+	}
+
+	// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-08/example/EX-03
+	uncited := html[strings.Index(html, `id="gui/no-color-alone"`):]
+	if strings.Contains(uncited, "test-chip") {
+		t.Error("a design rule nobody cites shows a test")
+	}
+	if tasks := readPage(t, b, "tasks.html"); strings.Contains(tasks, "違いを色だけに頼って示さない") {
+		t.Error("a design rule nobody cites is listed as a task")
+	}
+}

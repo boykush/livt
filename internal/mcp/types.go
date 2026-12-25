@@ -161,6 +161,10 @@ type designRuleSummaryJSON struct {
 	// URI is the rule's own resource,
 	// livt://design-rule/{interface}/{design_rule_key}.
 	URI string `json:"uri"`
+	// Automated says whether a test cites the design rule itself. False is
+	// not a task: a rule each screen keeps in its own way is checked by the
+	// rules of example mappings standing in for it.
+	Automated bool `json:"automated"`
 }
 
 // designRuleResult is the body of the design rule resource.
@@ -178,10 +182,19 @@ type designRuleJSON struct {
 	// Name is the rule's statement, and Body what is written beside it.
 	Name string `json:"name"`
 	Body string `json:"body"`
+	// Automated says whether a test cites the design rule itself, and
+	// Automations are those tests. False is not a task: a rule each screen
+	// keeps in its own way is checked by the rules standing in for it.
+	Automated   bool             `json:"automated"`
+	Automations []automationJSON `json:"automations,omitempty"`
 }
 
-func toDesignRuleJSON(r *domain.DesignRule) designRuleJSON {
-	return designRuleJSON{Interface: r.Interface, Key: r.Key, URI: uri.DesignRule(r.Interface, r.Key), Name: r.Name, Body: r.Body}
+func toDesignRuleJSON(r *domain.DesignRule, automations []domain.Automation) designRuleJSON {
+	out := designRuleJSON{Interface: r.Interface, Key: r.Key, URI: uri.DesignRule(r.Interface, r.Key), Name: r.Name, Body: r.Body, Automated: len(automations) > 0}
+	if len(automations) > 0 {
+		out.Automations = toAutomationsJSON(automations)
+	}
+	return out
 }
 
 // --- list_domain_rules tool ---

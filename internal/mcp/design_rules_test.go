@@ -148,3 +148,31 @@ func TestARuleStandingInForADesignRuleCarriesItsNameAndURI(t *testing.T) {
 		t.Errorf("R-03 carries design_rule %+v, want none", own.DesignRule)
 	}
 }
+
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-08
+func TestADesignRuleCarriesTheTestsThatCiteIt(t *testing.T) {
+	s := newDesignRuleTestServer(t)
+	writeFile(t, filepath.Join(s.cfg.Root, "automations", "acme", "site.json"), `{
+  "repo": "acme/site", "rev": "abc1",
+  "citations": [{"livt_uri": "livt://design-rule/gui/filter-keeps-its-state-in-the-url", "file": "filter_test.go", "line": 9}]
+}`)
+
+	cited := readResource[designRuleResult](t, s.reader(uri.KindDesignRule), "livt://design-rule/gui/filter-keeps-its-state-in-the-url").DesignRule
+	if !cited.Automated || len(cited.Automations) != 1 || cited.Automations[0].File != "filter_test.go" || cited.Automations[0].Repo != "acme/site" {
+		t.Errorf("cited design rule = %+v, want automated by the one test", cited)
+	}
+	uncited := readResource[designRuleResult](t, s.reader(uri.KindDesignRule), "livt://design-rule/gui/no-color-alone").DesignRule
+	if uncited.Automated || len(uncited.Automations) != 0 {
+		t.Errorf("uncited design rule = %+v, want not automated", uncited)
+	}
+
+	all, instructions := callListDesignRules(t, s, map[string]any{"interface": "gui"})
+	for _, r := range all.DesignRules {
+		if want := r.Key == "filter-keeps-its-state-in-the-url"; r.Automated != want {
+			t.Errorf("%s automated = %v, want %v", r.Key, r.Automated, want)
+		}
+	}
+	if !strings.Contains(instructions, "livt://design-rule/gui/") {
+		t.Error("instructions do not show how a test claims a design rule")
+	}
+}

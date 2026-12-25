@@ -46,7 +46,7 @@ func (s *Server) registerTools(srv *mcpsdk.Server) {
 	}, s.listDomainRules)
 	mcpsdk.AddTool(srv, &mcpsdk.Tool{
 		Name:        listDesignRulesTool,
-		Description: "List the design rules — rules kept at one interface the product is used through (a GUI, an MCP server, a CLI), whatever concept is on it. They are written in the livt repository, each under exactly one interface, and belong to no story. Each entry carries the interface, the key, the name, which is the rule's statement, and the uri of its design rule resource (livt://design-rule/{interface}/{design_rule_key}) to read the reason from. Pass interface to list one interface's rules; an interface with no rules gives an empty list. Look here before adding a screen, a tool or a command, so it keeps what the rest of that interface keeps.",
+		Description: "List the design rules — rules kept at one interface the product is used through (a GUI, an MCP server, a CLI), whatever concept is on it. They are written in the livt repository, each under exactly one interface, and belong to no story. Each entry carries the interface, the key, the name, which is the rule's statement, the uri of its design rule resource (livt://design-rule/{interface}/{design_rule_key}) to read the reason from, and automated: whether a test cites the design rule itself. Pass interface to list one interface's rules; an interface with no rules gives an empty list. Look here before adding a screen, a tool or a command, so it keeps what the rest of that interface keeps.",
 	}, s.listDesignRules)
 }
 
@@ -436,12 +436,18 @@ func (c Config) designRules(iface string) ([]designRuleSummaryJSON, error) {
 	if err != nil {
 		return nil, err
 	}
+	reports, err := collect.Load(c.automationsDir())
+	if err != nil {
+		return nil, fmt.Errorf("read automations: %w", err)
+	}
+	automations := reports.Automations()
 	out := make([]designRuleSummaryJSON, 0, len(all))
 	for _, r := range all {
 		if iface != "" && r.Interface != iface {
 			continue
 		}
-		out = append(out, designRuleSummaryJSON{Interface: r.Interface, Key: r.Key, Name: r.Name, URI: uri.DesignRule(r.Interface, r.Key)})
+		ruleURI := uri.DesignRule(r.Interface, r.Key)
+		out = append(out, designRuleSummaryJSON{Interface: r.Interface, Key: r.Key, Name: r.Name, URI: ruleURI, Automated: len(automations.For(ruleURI)) > 0})
 	}
 	return out, nil
 }

@@ -44,7 +44,9 @@ A domain rule is the other thing a comment can hold: a rule the domain code itse
 
 A rule of an example mapping can name the domain rules it stands on; they come back with the rule as domain_rules, by key and name. A claim on such a rule says more than that the outcome is right: it says the behaviour goes through those domain rules. Claim it when the code under test reaches the domain code, or the result of an API backed by it, and the test's data makes the domain rule matter, such as one retired item among five. Add that data first when it is missing. When the judgement is copied in place, do not claim, even if the outcome is right: the rule then stays unautomated, which is true. Leave the cases the domain rule tells apart to the domain's own unit tests.
 
-A design rule is a rule kept at one interface the product is used through, such as a GUI, an MCP server or a CLI, whatever concept is on it. It is written in the livt repository and has a livt URI with the interface in it; ` + listDesignRulesTool + ` returns them all. Read the ones of the interface you are working on before adding a screen, a tool or a command to it.
+A design rule is a rule kept at one interface the product is used through, such as a GUI, an MCP server or a CLI, whatever concept is on it. It is written in the livt repository and has a livt URI with the interface in it; ` + listDesignRulesTool + ` returns them all. Read the ones of the interface you are working on before adding a screen, a tool or a command to it. A test can claim a design rule itself, with the same marker and the design rule's uri. Do that on the test of the shared part that keeps the rule for every screen, once. Where each screen keeps the rule in its own way, an example mapping's rule stands in for the design rule, and the claim goes on that rule as on any other.
+
+    claim: // ` + automation.Marker + ` livt://design-rule/gui/filter-keeps-its-state-in-the-url
 
 A published living-document URL is a convenience link for humans, not the citation form: it depends on where the site is deployed, and the livt URI does not.`
 

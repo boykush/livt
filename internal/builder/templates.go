@@ -827,6 +827,9 @@ type designRuleCard struct {
 	// Placed are the rules of example mappings that put this design rule in
 	// their place: where it is kept, story by story.
 	Placed []designRulePlacing
+	// Automations are the tests that cite the design rule itself: the check
+	// made once, where a shared part keeps the rule for every screen.
+	Automations []domain.Automation
 }
 
 // designRulePlacing is one rule of an example mapping standing in for a

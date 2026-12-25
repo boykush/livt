@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/boykush/livt/internal/collect"
 	"github.com/boykush/livt/internal/uri"
 )
 
@@ -99,7 +100,12 @@ func (s *Server) Resolve(p uri.Parsed) (any, error) {
 		if err != nil {
 			return nil, notFound(err)
 		}
-		return designRuleResult{versioned: s.versioned(), DesignRule: toDesignRuleJSON(rule)}, nil
+		reports, err := collect.Load(s.cfg.automationsDir())
+		if err != nil {
+			return nil, fmt.Errorf("read automations: %w", err)
+		}
+		cited := reports.Automations().For(uri.DesignRule(rule.Interface, rule.Key))
+		return designRuleResult{versioned: s.versioned(), DesignRule: toDesignRuleJSON(rule, cited)}, nil
 	}
 	return nil, fmt.Errorf("cannot resolve livt URI kind %q", p.Kind)
 }

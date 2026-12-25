@@ -24,6 +24,12 @@ func (b *Builder) buildDesignRules() error {
 		return err
 	}
 
+	reports, err := b.collected()
+	if err != nil {
+		return err
+	}
+	automations := reports.Automations()
+
 	view := designRulesView{}
 	seen := make(map[string]bool)
 	for _, r := range rules {
@@ -35,6 +41,10 @@ func (b *Builder) buildDesignRules() error {
 			URI:       uri.DesignRule(r.Interface, r.Key),
 			Body:      b.markdown(r.Body, filepath.Join(b.DesignRulesDir, r.Interface), ""),
 			Placed:    placed[uri.DesignRuleRef(r.Interface, r.Key)],
+			// A design rule nobody cites is not marked as missing anything:
+			// one each screen keeps in its own way is checked by the rules
+			// standing in for it, and has no test of its own to have.
+			Automations: automations.For(uri.DesignRule(r.Interface, r.Key)),
 		})
 		if !seen[r.Interface] {
 			seen[r.Interface] = true
