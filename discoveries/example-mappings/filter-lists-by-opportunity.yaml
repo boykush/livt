@@ -48,7 +48,7 @@ rules:
     issues:
       - https://github.com/boykush/livt/issues/78
   - id: R-04
-    design_rule: gui/filter-keeps-its-state-in-the-url
+    name: 絞り込み状態をURLで共有できる
     examples:
       - id: EX-01
         name: オポチュニティで絞り込むと、その状態がURLに反映される

@@ -20,7 +20,7 @@ rules:
     name: 2つのインターフェースで成り立つ決まりは、インターフェースごとに書く
     examples:
       - id: EX-01
-        name: gui/filter-keeps-its-state-in-the-url「絞り込み状態をURLで共有できる」と mcp/lists-filter-by-opportunity-key「一覧はオポチュニティのキーで絞り込める」は、別のルールである
+        name: gui/filter-keeps-its-state-in-the-url「絞り込みはURLに残り、解除すると全件に戻る」と mcp/lists-filter-by-opportunity-key「一覧はオポチュニティのキーで絞り込める」は、別のルールである
       - id: EX-02
         name: 同じ文面になってもよく、「違いを色だけに頼って示さない」は gui にも cli にも書ける
       - id: EX-03
@@ -84,11 +84,6 @@ rules:
         name: デザインルールのページは、それを引用しているテストを示す
       - id: EX-03
         name: 引用のないデザインルールは、未自動化として数えない（画面ごとに確かめる決まりは、置いたストーリーのルールが引用を持つ）
-  - id: R-09
-    design_rule: gui/filter-keeps-its-state-in-the-url
-    examples:
-      - id: EX-01
-        name: デザインルールの一覧は、ほかの一覧と同じ絞り込みの部品で、インターフェースで絞り込める
 questions:
   - id: Q-01
     text: 新しい画面がデザインルールを置かなかったとき、どう気づくか（全ページを通すテストを1つ持つ手がある）

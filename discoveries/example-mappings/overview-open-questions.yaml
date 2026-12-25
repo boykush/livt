@@ -10,7 +10,7 @@ rules:
         name: livtリポジトリ全体で疑問点が1件もなければ、空状態のメッセージが表示される
 
   - id: R-02
-    design_rule: gui/collected-items-lead-to-their-sticky
+    name: 各疑問点はどのストーリーのものか分かり、その付箋まで辿れる
     examples:
       - id: EX-01
         name: 疑問点カードは出どころのストーリー名を持つ
