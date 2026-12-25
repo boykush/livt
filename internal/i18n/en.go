@@ -12,7 +12,6 @@ var en = Catalog{
 	"nav.ubiquitous":       "Ubiquitous Language",
 	"nav.tasks":            "Tasks",
 	"nav.design-rules":     "Design Rules",
-	"design-rules.lead":    "Rules kept at each interface, such as the GUI or MCP.",
 	"label.interface":      "Interface",
 	"empty.design-rules":   "No design rules found.",
 	"nav.diff":             "Diff",

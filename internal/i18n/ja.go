@@ -15,7 +15,6 @@ var ja = Catalog{
 	"nav.ubiquitous":       "ユビキタス言語",
 	"nav.tasks":            "タスク",
 	"nav.design-rules":     "デザインルール",
-	"design-rules.lead":    "GUI や MCP など、インターフェースごとに守るルールです。",
 	"label.interface":      "インターフェース",
 	"empty.design-rules":   "デザインルールが見つかりません。",
 	"nav.diff":             "差分",
