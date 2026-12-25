@@ -64,7 +64,7 @@ type Builder struct {
 }
 
 // collected loads the reports once per build. Every surface that asks what a
-// rule is automated by, or which ubiquitous rules the implementation holds,
+// rule is automated by, or which domain rules the implementation holds,
 // goes through here, so the boards and the counts cannot end up reading
 // different answers.
 func (b *Builder) collected() (*collect.Reports, error) {

@@ -12,7 +12,7 @@ import (
 
 // Changed reports whether the diff between two revisions adds or removes a
 // line holding either marker — the only change that can alter what a report
-// says. A ubiquitous rule renamed where it stands changes its line too, so the
+// says. A domain rule renamed where it stands changes its line too, so the
 // new name asks for a walk as a new rule would. A rename or a line that merely moved produces neither, and a deleted
 // file shows its marker lines as removals, so one question covers both.
 func Changed(root, base, head string) (bool, error) {

@@ -148,7 +148,7 @@ The team's terms and the rules of its stories live in the livt repository, and a
 
 A story's rules are decided in its example mapping, with their examples. The layers above are about where the code carries them out, not about what they say. Tests cite them by livt URI; `cite-automations` from the livt-automation plugin has where the citation goes.
 
-A **ubiquitous rule** belongs to no story and appears everywhere. It is written in the implementation repository, not in the livt repository, and livt reads it from there and keeps it as text. So where the contract sits in the code is where the rule is written. It may be about a term, or about none. `mark-ubiquitous-rules` has how it is marked.
+A **domain rule** is one the domain code promises. It is written in the implementation repository, not in the livt repository, and livt reads it from there and keeps it as text beside the term it is about. So where the contract sits in the code is where the rule is written. A rule that each outer place has to keep anew is not one, since no code can promise it. `mark-domain-rules` has how it is marked.
 
 ## Sources
 

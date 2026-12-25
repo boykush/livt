@@ -48,7 +48,7 @@
           <div class="prose prose-sm max-w-none leading-relaxed">{{.Definition}}</div>
           {{if .Rules}}
           <ul class="mt-2 flex flex-wrap gap-1.5 text-xs">
-            {{range .Rules}}<li><a href="{{.Href}}" class="ubiquitous-rule-link inline-flex items-center rounded-sm px-1.5 py-0.5 border border-slate-300 text-slate-700 hover:bg-slate-100">{{.Name}}</a></li>{{end}}
+            {{range .Rules}}<li><a href="{{.Href}}" class="domain-rule-link inline-flex items-center rounded-sm px-1.5 py-0.5 border border-slate-300 text-slate-700 hover:bg-slate-100">{{.Name}}</a></li>{{end}}
           </ul>
           {{end}}
         </td>
@@ -62,13 +62,13 @@
   {{end}}
   {{if .Rules}}
   {{/*
-  Ubiquitous rules are read from the implementation and never decided here, so
+  Domain rules are read from the implementation and never decided here, so
   they are kept off the boards' sticky colours and out of every count: a plain
   slate row, under a line that says where they come from. A rule nobody named
   shows its key, and one named two ways shows both names — the implementation
   is where either is put right, and hiding it would hide the reason to.
   */}}
-  <section id="ubiquitous-rules" class="mt-10">
+  <section id="domain-rules" class="mt-10">
     <h3 class="text-base font-semibold text-gray-800">{{t "glossary.rules"}}</h3>
     <p class="mt-1 mb-4 text-sm text-gray-500">{{t "glossary.rules.lead"}}</p>
     <div class="overflow-x-auto bg-white rounded-lg border border-gray-200">
@@ -82,7 +82,7 @@
       </thead>
       <tbody>
       {{range .Rules}}
-        <tr id="{{.Anchor}}" class="ubiquitous-rule border-b border-gray-100 last:border-0 align-top target:bg-slate-100 hover:bg-gray-50">
+        <tr id="{{.Anchor}}" class="domain-rule border-b border-gray-100 last:border-0 align-top target:bg-slate-100 hover:bg-gray-50">
           <td class="px-5 py-3 border-l-4 border-slate-400 font-medium text-gray-900">
             {{if .Names}}{{range .Names}}<div>{{.}}</div>{{end}}{{else}}<div class="font-normal text-sm text-gray-400">{{t "glossary.rule.unnamed"}}</div>{{end}}
             {{if .Terms}}<div class="mt-2 flex flex-wrap gap-1.5 font-normal">{{range .Terms}}{{template "term-card" .}}{{end}}</div>{{end}}
