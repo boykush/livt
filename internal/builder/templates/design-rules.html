@@ -7,14 +7,14 @@
 <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
 </head>
 <body class="bg-gray-50 min-h-screen">
-<div class="flex min-h-screen">
+<div class="md:flex min-h-screen">
 {{template "sidebar" .Sidebar}}
 <div class="flex-1 min-w-0">
-  <header class="bg-white border-b border-gray-200 px-8 py-4">
+  <header class="bg-white border-b border-gray-200 px-4 md:px-8 py-4">
     <h2 class="text-lg font-semibold text-gray-800">{{t "nav.design-rules"}}</h2>
     <p class="mt-1 text-xs text-gray-500">{{t "design-rules.lead"}}</p>
   </header>
-  <main class="px-8 py-8 max-w-4xl">
+  <main class="px-4 md:px-8 py-6 md:py-8 max-w-4xl">
   {{template "filter" (filter "interface" (t "label.interface") .Interfaces)}}
   {{if .Rules}}
   {{/*
