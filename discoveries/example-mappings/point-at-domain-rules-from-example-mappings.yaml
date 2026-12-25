@@ -3,7 +3,7 @@ rules:
     name: 実例マッピングのルールは、自分が拠って立つドメインルールを名指しで参照できる
     examples:
       - id: EX-01
-        name: ルール「オポチュニティのページに、残りのルールの数を出す」に domain-rules を足し、closed-rule-is-not-unfinished を並べる
+        name: ルール「オポチュニティのページに、残りのルールの数を出す」に domain_rules を足し、closed-rule-is-not-unfinished を並べる
       - id: EX-02
         name: 参照はIDで書き、名前は書き写さない
       - id: EX-03
@@ -72,7 +72,7 @@ rules:
         name: 却下、退役、提案中といった場合分けはドメインの単体テストが持ち、ストーリーのテストでは繰り返さない
 questions:
   - id: Q-01
-    text: domain-rules というフィールドの名前でよいか（参照はIDで書くか、livt URIで書くかを含む）
+    text: domain_rules というフィールドの名前でよいか（参照はIDで書くか、livt URIで書くかを含む）
   - id: Q-02
     text: ドメインルールにlivt URIを持たせるか（参照だけならIDで足りる）
   - id: Q-03
