@@ -18,7 +18,7 @@ rules:
         name: 疑問点カードから実例マッピングボードの当該の疑問点付箋へ直接ジャンプできる
 
   - id: R-03
-    name: 一覧はオポチュニティで絞り込める
+    design_rule: gui/lists-narrow-by-opportunity
     examples:
       - id: EX-01
         name: オポチュニティを選ぶと、そのマップに載るストーリーの疑問点だけが表示される
