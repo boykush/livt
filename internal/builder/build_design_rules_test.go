@@ -4,6 +4,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/boykush/livt/internal/uri"
 )
 
 func designRulesBuilder(t *testing.T) Builder {
@@ -193,5 +195,52 @@ func TestEveryListThatNarrowsUsesTheSharedFilter(t *testing.T) {
 	}
 	if narrowing < 3 {
 		t.Errorf("%d page(s) offer a filter, want the lists that narrow among them", narrowing)
+	}
+}
+
+// Where a list of each kind of thing a livt URI names is found, when an
+// opportunity has many of that kind. A kind an opportunity has one of, or none,
+// has no list to narrow; an example is read under its rule and has no list.
+var listOfManyPerOpportunity = map[uri.Kind]string{
+	uri.KindStory:    "stories.html",
+	uri.KindMapping:  "index.html",
+	uri.KindRule:     "tasks.html",
+	uri.KindQuestion: "tasks.html",
+	uri.KindExample:  "",
+
+	uri.KindOpportunity:       "",
+	uri.KindOpportunityCanvas: "",
+	uri.KindStoryMap:          "",
+	uri.KindTerm:              "",
+	uri.KindDesignRule:        "",
+}
+
+// The rule is about every list of what an opportunity has many of, so it is
+// held over every kind a livt URI names: a kind added later has to say here
+// whether it has such a list, and the list has to narrow.
+//
+// livt:automates livt://design-rule/gui/lists-narrow-by-opportunity
+func TestEveryListOfWhatAnOpportunityHasManyOfNarrowsByOpportunity(t *testing.T) {
+	b := filledBuilder(t)
+	if err := b.Build(); err != nil {
+		t.Fatal(err)
+	}
+	checked := map[string]bool{}
+	for _, shape := range uri.Shapes {
+		page, known := listOfManyPerOpportunity[shape.Kind]
+		if !known {
+			t.Errorf("%s: not said whether an opportunity has many of it, and where they are listed", shape.Kind)
+			continue
+		}
+		if page == "" || checked[page] {
+			continue
+		}
+		checked[page] = true
+		if html := readPage(t, b, page); !strings.Contains(html, `data-filter-param="opportunity"`) {
+			t.Errorf("%s lists %ss and does not narrow by opportunity", page, shape.Kind)
+		}
+	}
+	if len(checked) == 0 {
+		t.Fatal("no list was checked")
 	}
 }
