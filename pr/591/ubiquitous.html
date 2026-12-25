@@ -29,7 +29,7 @@
       <span class="w-2.5 h-2.5 rounded-sm bg-yellow-400"></span>ストーリー<span class="ml-auto text-xs text-gray-400">35</span>
     </a>
     <a href="ubiquitous.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-pink-50 text-pink-900 font-medium">
-      <span class="w-2.5 h-2.5 rounded-sm bg-pink-400"></span>ユビキタス言語<span class="ml-auto text-xs text-gray-400">10</span>
+      <span class="w-2.5 h-2.5 rounded-sm bg-pink-400"></span>ユビキタス言語<span class="ml-auto text-xs text-gray-400">11</span>
     </a>
     
     <a href="tasks.html" class="flex items-center gap-2.5 px-3 py-2 mt-3 rounded-lg text-gray-600 hover:bg-gray-50">
@@ -42,9 +42,9 @@
       <div class="flex items-baseline gap-2">
         <span class="text-xs font-medium text-gray-600">livt</span>
         
-        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.24.3-0.20261225065351-d9126d7b0329">v0.24.3-0.20261225065351-d9126d7b0329</span>
+        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.24.3-0.20261225073016-446d73b60d06">v0.24.3-0.20261225073016-446d73b60d06</span>
       </div>
-      <div class="text-[11px] text-gray-400 font-mono mt-0.5">d9126d7 · 2026-12-25 06:54</div>
+      <div class="text-[11px] text-gray-400 font-mono mt-0.5">446d73b6 · 2026-12-25 07:31</div>
     </a>
   </div>
 </aside>
@@ -100,7 +100,24 @@
           </div>
         </td>
         <td class="px-5 py-3 text-gray-700">
-          <div class="prose prose-sm max-w-none leading-relaxed"><p>実装にある<a href="ubiquitous.html#ubiquitous-rule">ユビキタスルール</a>を、プロダクトの生きたテキストとして残すこと。</p>
+          <div class="prose prose-sm max-w-none leading-relaxed"><p>実装にある<a href="ubiquitous.html#domain-rule">ドメインルール</a>を、プロダクトの生きたテキストとして残すこと。</p>
+</div>
+          
+        </td>
+      </tr>
+    
+      <tr id="domain-rule" data-filter-values="[]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
+        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
+          <div class="flex flex-wrap items-baseline gap-2">ドメインルール</div>
+        </td>
+        <td class="px-5 py-3">
+          <div class="flex flex-col items-start gap-1">
+            <span class="text-xs font-mono text-pink-600">domain-rule</span>
+            
+          </div>
+        </td>
+        <td class="px-5 py-3 text-gray-700">
+          <div class="prose prose-sm max-w-none leading-relaxed"><p>ドメインのコードが約束しているルール。<a href="ubiquitous.html#implementation-repository">実装リポジトリ</a>に書き、livt は<a href="ubiquitous.html#codification">明文化</a>して残す。</p>
 </div>
           
         </td>
@@ -117,7 +134,7 @@
           </div>
         </td>
         <td class="px-5 py-3 text-gray-700">
-          <div class="prose prose-sm max-w-none leading-relaxed"><p>プロダクトを実装するリポジトリ。ルールの<a href="ubiquitous.html#bdd/automation">自動化</a>はここで行い、<a href="ubiquitous.html#ubiquitous-rule">ユビキタスルール</a>もここに書く。Storybook のようなデザインツールのリポジトリも含む。</p>
+          <div class="prose prose-sm max-w-none leading-relaxed"><p>プロダクトを実装するリポジトリ。ルールの<a href="ubiquitous.html#bdd/automation">自動化</a>はここで行い、<a href="ubiquitous.html#domain-rule">ドメインルール</a>もここに書く。Storybook のようなデザインツールのリポジトリも含む。</p>
 </div>
           
         </td>
@@ -134,7 +151,7 @@
           </div>
         </td>
         <td class="px-5 py-3 text-gray-700">
-          <div class="prose prose-sm max-w-none leading-relaxed"><p>プロダクトについてチームが決めたことと、ユビキタス言語を残すリポジトリ。<a href="ubiquitous.html#bdd/automation">自動化</a>するのも、<a href="ubiquitous.html#ubiquitous-rule">ユビキタスルール</a>を書くのも、<a href="ubiquitous.html#implementation-repository">実装リポジトリ</a>のほう。</p>
+          <div class="prose prose-sm max-w-none leading-relaxed"><p>プロダクトについてチームが決めたことと、ユビキタス言語を残すリポジトリ。<a href="ubiquitous.html#bdd/automation">自動化</a>するのも、<a href="ubiquitous.html#domain-rule">ドメインルール</a>を書くのも、<a href="ubiquitous.html#implementation-repository">実装リポジトリ</a>のほう。</p>
 </div>
           
         </td>
@@ -170,23 +187,6 @@
         <td class="px-5 py-3 text-gray-700">
           <div class="prose prose-sm max-w-none leading-relaxed"><p>次に開発するストーリーとして選んだ候補に書くカード。書いたら、続けて<a href="ubiquitous.html#bdd/discovery">発見</a>を行う。選ぶまでは、マップ上の名前だけの候補にしておく。<br>
 <a href="https://ronjeffries.com/xprog/articles/expcardconversationconfirmation/">3つのC</a>のカードにあたり、要求ではなく、これから行う会話の覚え書き。</p>
-</div>
-          
-        </td>
-      </tr>
-    
-      <tr id="ubiquitous-rule" data-filter-values="[]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
-        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
-          <div class="flex flex-wrap items-baseline gap-2">ユビキタスルール</div>
-        </td>
-        <td class="px-5 py-3">
-          <div class="flex flex-col items-start gap-1">
-            <span class="text-xs font-mono text-pink-600">ubiquitous-rule</span>
-            
-          </div>
-        </td>
-        <td class="px-5 py-3 text-gray-700">
-          <div class="prose prose-sm max-w-none leading-relaxed"><p>どのストーリーにも属さず、どこにでも現れるプロダクトのルール。<a href="ubiquitous.html#implementation-repository">実装リポジトリ</a>に書き、livt は<a href="ubiquitous.html#codification">明文化</a>して残す。</p>
 </div>
           
         </td>
@@ -240,6 +240,23 @@
         <td class="px-5 py-3 text-gray-700">
           <div class="prose prose-sm max-w-none leading-relaxed"><p><a href="ubiquitous.html#bdd/discovery">発見</a>で見つけた具体例を、誰が読んでも同じ振る舞いに読める文書にすること。扱うのは具体例。オーナーは開発者とテスターで、プロダクトオーナーとほかの職能はレビュワーに回る。提案中のステータスは使わない。開発のあいだ続き、ルールを足すときや、意味が変わるときは発見に戻す。<br>
 具体例には、ルールの振る舞いを示すのに要ることだけを残し、画面の文言は入れない。BDD の Formulation にあたる。livt では Gherkin を書かず、実例マッピングそのものを書き直す。</p>
+</div>
+          
+        </td>
+      </tr>
+    
+      <tr id="bdd/rule" data-filter-values="[&#34;bdd&#34;]" class="border-b border-gray-100 last:border-0 align-top target:bg-pink-50 hover:bg-gray-50">
+        <td class="px-5 py-3 border-l-4 border-pink-300 font-medium text-gray-900">
+          <div class="flex flex-wrap items-baseline gap-2">ルール</div>
+        </td>
+        <td class="px-5 py-3">
+          <div class="flex flex-col items-start gap-1">
+            <span class="text-xs font-mono text-pink-600">rule</span>
+            <span class="text-[11px] text-purple-700 bg-purple-50 border border-purple-200 rounded-full px-2 py-0.5">bdd</span>
+          </div>
+        </td>
+        <td class="px-5 py-3 text-gray-700">
+          <div class="prose prose-sm max-w-none leading-relaxed"><p>ストーリーの望ましい振る舞いについて、実例マッピングで決めたこと。</p>
 </div>
           
         </td>
