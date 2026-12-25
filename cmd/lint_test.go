@@ -128,21 +128,15 @@ func TestLintWarnsAboutADesignRuleReadPastOrReadShort(t *testing.T) {
 	root := t.TempDir()
 	writeTo(t, filepath.Join(root, "design-rules", "gui.yaml"), `- name: キーなし
 - key: unnamed
-  promises:
-    - 何かを守る
-- key: no-promises
-  name: 約束なし
+  purpose: 名前がない
 - key: in-order
   name: そろっている
-  promises:
-    - 何かを守る
 `)
 
 	out := lintOutput(t, root)
 	for _, want := range []string{
 		"warning: design-rules/gui.yaml: entry 1: not read as a design rule, because it has no key of its own",
 		"warning: design-rules/gui.yaml: unnamed: the design rule has no name",
-		"warning: design-rules/gui.yaml: no-promises: the design rule has no promises",
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("output = %q, want %q in it", out, want)

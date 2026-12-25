@@ -12,12 +12,9 @@ type DesignRuleIssue struct {
 	// NoKey marks an entry livt reads past: it has no key, a key that is not
 	// one path segment, or a key its file already used.
 	NoKey bool
-	// NoName marks a rule with no name. The name is what a board shows where
-	// the rule is used, so without one it shows the key.
+	// NoName marks a rule with no name. The name is the rule itself, so
+	// without one the entry says nothing that can be kept.
 	NoName bool
-	// NoPromises marks a rule with nothing the interface keeps true, so
-	// nothing about it can be checked.
-	NoPromises bool
 }
 
 // DesignRules reads every design rule under designRulesDir and answers with
@@ -38,9 +35,6 @@ func DesignRules(designRulesDir string) (checked int, issues []DesignRuleIssue, 
 		path := r.Interface + ".yaml: " + r.Key
 		if r.Name == "" {
 			issues = append(issues, DesignRuleIssue{Path: path, NoName: true})
-		}
-		if len(r.Promises) == 0 {
-			issues = append(issues, DesignRuleIssue{Path: path, NoPromises: true})
 		}
 	}
 	return len(rules), issues, nil

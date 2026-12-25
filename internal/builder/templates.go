@@ -830,13 +830,13 @@ type designRulesView struct {
 
 // designRuleCard is one design rule as the page shows it.
 type designRuleCard struct {
-	Anchor    string
-	Interface string
-	Key       string
-	Name      string
-	URI       string
-	Purpose   string
-	Promises  []string
+	Anchor     string
+	Interface  string
+	Key        string
+	Name       string
+	URI        string
+	Purpose    string
+	Guidelines []string
 }
 
 func renderDesignRules(w io.Writer, lang i18n.Lang, view designRulesView) error {

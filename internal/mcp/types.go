@@ -175,15 +175,15 @@ type designRuleJSON struct {
 	Interface string `json:"interface"`
 	Key       string `json:"key"`
 	URI       string `json:"uri"`
-	// Name says what the rule does, Purpose why, and Promises what the
-	// interface keeps true to serve it.
-	Name     string   `json:"name"`
-	Purpose  string   `json:"purpose,omitempty"`
-	Promises []string `json:"promises"`
+	// Name is the rule itself, and Purpose why it is there.
+	Name    string `json:"name"`
+	Purpose string `json:"purpose,omitempty"`
+	// Guidelines say what following the rule involves, wherever it applies.
+	Guidelines []string `json:"guidelines,omitempty"`
 }
 
 func toDesignRuleJSON(r *domain.DesignRule) designRuleJSON {
-	return designRuleJSON{Interface: r.Interface, Key: r.Key, URI: uri.DesignRule(r.Interface, r.Key), Name: r.Name, Purpose: r.Purpose, Promises: r.Promises}
+	return designRuleJSON{Interface: r.Interface, Key: r.Key, URI: uri.DesignRule(r.Interface, r.Key), Name: r.Name, Purpose: r.Purpose, Guidelines: r.Guidelines}
 }
 
 // --- list_domain_rules tool ---

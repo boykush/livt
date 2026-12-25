@@ -18,22 +18,22 @@ func writeDesignRule(t *testing.T, dir, rel, content string) {
 	}
 }
 
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-01
 func TestParseAllDesignRulesReadsThemByInterface(t *testing.T) {
 	dir := t.TempDir()
-	writeDesignRule(t, dir, "gui.yaml", `- key: narrow-by-opportunity
-  name: オポチュニティで絞り込む
+	writeDesignRule(t, dir, "gui.yaml", `- key: lists-narrow-by-opportunity
+  name: 一覧はオポチュニティで絞り込みできる
   purpose: 取り組んでいるオポチュニティの分だけを読めるようにする。
-  promises:
-    - 一覧はオポチュニティで絞り込みできる
+  guidelines:
     - 絞り込み状態をURLで共有できる
 - key: back-to-the-sticky
   name: 付箋に戻る
 - name: キーなし
-- key: narrow-by-opportunity
+- key: lists-narrow-by-opportunity
   name: 同じキー
 `)
 	writeDesignRule(t, dir, "mcp.yaml", "- key: read-by-livt-uri\n  name: livt URI で読む\n")
-	writeDesignRule(t, dir, "admin-gui.yaml", "- key: narrow-by-opportunity\n  name: オポチュニティで絞り込む\n")
+	writeDesignRule(t, dir, "admin-gui.yaml", "- key: lists-narrow-by-opportunity\n  name: 一覧はオポチュニティで絞り込みできる\n")
 	// A file below an interface is not read: an interface is one file.
 	writeDesignRule(t, dir, "gui/nested.yaml", "- key: nested\n  name: 深すぎる\n")
 
@@ -45,14 +45,17 @@ func TestParseAllDesignRulesReadsThemByInterface(t *testing.T) {
 	for _, r := range rules {
 		got = append(got, r.Interface+"/"+r.Key)
 	}
+	// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-09
 	// By interface, then in the order the file lists them.
-	want := []string{"admin-gui/narrow-by-opportunity", "gui/narrow-by-opportunity", "gui/back-to-the-sticky", "mcp/read-by-livt-uri"}
+	want := []string{"admin-gui/lists-narrow-by-opportunity", "gui/lists-narrow-by-opportunity", "gui/back-to-the-sticky", "mcp/read-by-livt-uri"}
 	if strings.Join(got, " ") != strings.Join(want, " ") {
 		t.Fatalf("rules = %v, want %v", got, want)
 	}
-	if r := rules[1]; r.Name != "オポチュニティで絞り込む" || r.Purpose != "取り組んでいるオポチュニティの分だけを読めるようにする。" ||
-		len(r.Promises) != 2 || r.Promises[1] != "絞り込み状態をURLで共有できる" {
-		t.Errorf("gui/narrow-by-opportunity = %+v, want its name, purpose and two promises", r)
+	// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-08
+	// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-10
+	if r := rules[1]; r.Name != "一覧はオポチュニティで絞り込みできる" || r.Purpose != "取り組んでいるオポチュニティの分だけを読めるようにする。" ||
+		len(r.Guidelines) != 1 || r.Guidelines[0] != "絞り込み状態をURLで共有できる" {
+		t.Errorf("gui/lists-narrow-by-opportunity = %+v, want its name, purpose and guideline", r)
 	}
 
 	// An entry with no key, or with a key its file already used, is read past

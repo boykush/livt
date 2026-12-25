@@ -7,13 +7,15 @@ package domain
 //
 // Interface is the name of the file holding the rule: a rule that holds at two
 // interfaces is written in each file, and the file keeps the two apart. Key
-// names the rule within its interface. Name says in a few words what the rule
-// does, Purpose why in one sentence, and Promises what the interface keeps
-// true to serve it, each a sentence that can be answered as kept or not.
+// names the rule within its interface. Name is the rule itself, a sentence
+// that can be answered as kept or not, and Purpose says why in one sentence.
+// Guidelines are optional: sentences saying what following the rule involves,
+// the same wherever the rule applies and hard to show in a component
+// catalogue. What only one story shows stays in that story's example mapping.
 type DesignRule struct {
-	Interface string
-	Key       string
-	Name      string
-	Purpose   string
-	Promises  []string
+	Interface  string
+	Key        string
+	Name       string
+	Purpose    string
+	Guidelines []string
 }

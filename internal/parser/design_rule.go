@@ -14,15 +14,15 @@ import (
 
 // designRuleEntry is one design rule as written in an interface's file.
 type designRuleEntry struct {
-	Key      string   `yaml:"key"`
-	Name     string   `yaml:"name"`
-	Purpose  string   `yaml:"purpose"`
-	Promises []string `yaml:"promises"`
+	Key        string   `yaml:"key"`
+	Name       string   `yaml:"name"`
+	Purpose    string   `yaml:"purpose"`
+	Guidelines []string `yaml:"guidelines"`
 }
 
 // parseDesignRuleFile reads the design rules of one interface, in the order
-// the file lists them. The file is YAML and nothing else: each rule is a name,
-// a purpose and its promises, with no free text to grow. An entry without a
+// the file lists them. The file is YAML and nothing else: each rule is a key, a
+// name, a purpose and, where it has them, guidelines, with no free text to grow. An entry without a
 // usable key cannot be pointed at, so it is not a design rule; skipped counts
 // those, by their position in the file, for lint to report.
 func parseDesignRuleFile(path string) (rules []*domain.DesignRule, skipped []int, err error) {
@@ -42,7 +42,7 @@ func parseDesignRuleFile(path string) (rules []*domain.DesignRule, skipped []int
 			continue
 		}
 		seen[e.Key] = true
-		rules = append(rules, &domain.DesignRule{Interface: iface, Key: e.Key, Name: e.Name, Purpose: e.Purpose, Promises: e.Promises})
+		rules = append(rules, &domain.DesignRule{Interface: iface, Key: e.Key, Name: e.Name, Purpose: e.Purpose, Guidelines: e.Guidelines})
 	}
 	return rules, skipped, nil
 }
