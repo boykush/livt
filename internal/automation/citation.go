@@ -65,5 +65,11 @@ func Read(text string) (claimed string, warning string) {
 	if _, ok := uri.Parse(m[1]); !ok {
 		return "", fmt.Sprintf("%q is not a livt URI", m[1])
 	}
+	if _, _, ok := uri.ParseDesignRule(m[1]); ok {
+		// A design rule is pointed at, not automated: a place that has to
+		// do with it claims nothing about it being kept, and it has a mark
+		// of its own for that.
+		return "", fmt.Sprintf("%q is a design rule, which is pointed at and not automated: write livt:design-rule in place of %s", m[1], Marker)
+	}
 	return m[1], ""
 }

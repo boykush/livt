@@ -1,6 +1,7 @@
 package mcp
 
 import (
+	"github.com/boykush/livt/internal/designref"
 	"github.com/boykush/livt/internal/domain"
 	"github.com/boykush/livt/internal/i18n"
 	"github.com/boykush/livt/internal/uri"
@@ -185,10 +186,27 @@ type designRuleJSON struct {
 	// Behaviors are the finer things the rule lets a user do, wherever it
 	// applies. They are kept like the rule, not advice.
 	Behaviors []string `json:"behaviors,omitempty"`
+	// References are the places in implementation repositories that point
+	// at the rule. They are where to look for how it is applied, and say
+	// nothing about whether it is kept.
+	References []placeJSON `json:"references,omitempty"`
 }
 
-func toDesignRuleJSON(r *domain.DesignRule) designRuleJSON {
-	return designRuleJSON{Interface: r.Interface, Key: r.Key, URI: uri.DesignRule(r.Interface, r.Key), Name: r.Name, Purpose: r.Purpose, Behaviors: r.Behaviors}
+// placeJSON is one line of an implementation repository.
+type placeJSON struct {
+	Repo string `json:"repo,omitempty"`
+	Rev  string `json:"rev,omitempty"`
+	File string `json:"file"`
+	Line int    `json:"line"`
+	URL  string `json:"url,omitempty"`
+}
+
+func toDesignRuleJSON(r *domain.DesignRule, references []designref.Place) designRuleJSON {
+	out := designRuleJSON{Interface: r.Interface, Key: r.Key, URI: uri.DesignRule(r.Interface, r.Key), Name: r.Name, Purpose: r.Purpose, Behaviors: r.Behaviors}
+	for _, p := range references {
+		out.References = append(out.References, placeJSON{Repo: p.Repo, Rev: p.Rev, File: p.File, Line: p.Line, URL: p.URL})
+	}
+	return out
 }
 
 // --- list_domain_rules tool ---

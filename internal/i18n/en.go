@@ -6,15 +6,16 @@ var en = Catalog{
 	// The <html lang> attribute of every page.
 	"lang.code": "en",
 
-	"nav.example-mappings": "Example Mappings",
-	"nav.story-maps":       "Story Maps",
-	"nav.stories":          "Stories",
-	"nav.ubiquitous":       "Ubiquitous Language",
-	"nav.tasks":            "Tasks",
-	"nav.design-rules":     "Design Rules",
-	"label.interface":      "Interface",
-	"empty.design-rules":   "No design rules found.",
-	"nav.diff":             "Diff",
+	"nav.example-mappings":    "Example Mappings",
+	"nav.story-maps":          "Story Maps",
+	"nav.stories":             "Stories",
+	"nav.ubiquitous":          "Ubiquitous Language",
+	"nav.tasks":               "Tasks",
+	"nav.design-rules":        "Design Rules",
+	"label.interface":         "Interface",
+	"empty.design-rules":      "No design rules found.",
+	"design-rules.references": "Referred to from",
+	"nav.diff":                "Diff",
 
 	// What this build was made from. Not a nav entry beside the resource
 	// types: none of it is a decision or a view of one, and the sidebar carries it

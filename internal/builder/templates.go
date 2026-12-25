@@ -7,6 +7,7 @@ import (
 	"io"
 	"strings"
 
+	"github.com/boykush/livt/internal/designref"
 	"github.com/boykush/livt/internal/domain"
 	"github.com/boykush/livt/internal/i18n"
 	"github.com/boykush/livt/internal/uri"
@@ -837,6 +838,10 @@ type designRuleCard struct {
 	URI       string
 	Purpose   string
 	Behaviors []string
+	// References are the places in implementation repositories that point
+	// at the rule. They say nothing about the rule being kept, so the page
+	// lists them and marks no rule as lacking one.
+	References []designref.Place
 }
 
 func renderDesignRules(w io.Writer, lang i18n.Lang, view designRulesView) error {

@@ -35,6 +35,19 @@
       {{range .Behaviors}}<li>{{.}}</li>{{end}}
       </ul>
       {{end}}
+      {{if .References}}
+      {{/*
+      Places that point at the rule: a component, a story, a test. Plain grey
+      outlines, apart from the violet a board spends on automation, because a
+      reference claims nothing about the rule being kept.
+      */}}
+      <div class="design-rule-references mt-3">
+        <p class="text-[11px] text-gray-500">{{t "design-rules.references"}}</p>
+        <div class="mt-1 flex flex-wrap gap-1 font-mono text-[10px]">
+          {{range .References}}{{if .URL}}<a href="{{.URL}}" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">{{.Label}}:{{.Line}}</span></a>{{else}}<span class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300"><span class="min-w-0 break-all">{{.Label}}:{{.Line}}</span></span>{{end}}{{end}}
+        </div>
+      </div>
+      {{end}}
       <p class="mt-3 text-[11px] font-mono text-gray-400 break-all select-all">{{.URI}}</p>
     </li>
   {{end}}
