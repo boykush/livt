@@ -93,7 +93,7 @@ A design rule is a rule kept at one interface the product is used through, whate
 - **A shared part keeps it for every screen** — one filter all the lists use, one function every command reports through. Cite the design rule itself, once, on the test of that part:
 
   ```
-  // livt:automates livt://design-rule/gui/filter-keeps-its-state-in-the-url
+  // livt:automates livt://design-rule/{interface}/{key}
   ```
 
   A story whose rule stands in for that design rule then needs no second check of the behaviour. Its test shows that the screen uses the shared part, and cites the story's rule.
