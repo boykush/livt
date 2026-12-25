@@ -8,18 +8,20 @@ import (
 	"testing"
 
 	"github.com/boykush/livt/internal/automation"
+	"github.com/boykush/livt/internal/codification"
+	"github.com/boykush/livt/internal/collect"
 )
 
 // glossaryWithRules builds the glossary page of a livt repository holding the
 // given terms' definitions and one implementation repository's report.
-func glossaryWithRules(t *testing.T, terms []string, rules ...automation.UbiquitousRule) string {
+func glossaryWithRules(t *testing.T, terms []string, rules ...codification.Mark) string {
 	t.Helper()
 	ubiquitousDir := t.TempDir()
 	for _, key := range terms {
 		writeGlossaryTerm(t, ubiquitousDir, "", key, strings.ToUpper(key))
 	}
 	b := Builder{UbiquitousDir: ubiquitousDir, AutomationsDir: t.TempDir(), OutDir: t.TempDir()}
-	data, err := json.Marshal(automation.Report{
+	data, err := json.Marshal(collect.Report{
 		Repo: "acme/app", Rev: "abc123", Citations: []automation.Citation{}, UbiquitousRules: rules,
 	})
 	if err != nil {
@@ -38,7 +40,7 @@ func glossaryWithRules(t *testing.T, terms []string, rules ...automation.Ubiquit
 
 // livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-05/example/EX-01
 func TestBuildGlossaryListsAUbiquitousRuleThatPointsAtNoTerm(t *testing.T) {
-	html := glossaryWithRules(t, nil, automation.UbiquitousRule{
+	html := glossaryWithRules(t, nil, codification.Mark{
 		Key: "no-color-alone", Name: "色だけに頼らない",
 		File: "internal/builder/sticky_test.go", Line: 12, URL: "https://github.com/acme/app/blob/abc123/internal/builder/sticky_test.go#L12",
 	})
@@ -58,7 +60,7 @@ func TestBuildGlossaryListsAUbiquitousRuleThatPointsAtNoTerm(t *testing.T) {
 
 // livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-05/example/EX-02
 func TestBuildGlossaryNamesAUbiquitousRuleBesideTheTermItPointsAt(t *testing.T) {
-	html := glossaryWithRules(t, []string{"retirement", "story-card"}, automation.UbiquitousRule{
+	html := glossaryWithRules(t, []string{"retirement", "story-card"}, codification.Mark{
 		Key: "closed-is-not-unfinished", Name: "閉じたものは未完了に数えない",
 		Terms: []string{"livt://ubiquitous/retirement"}, File: "progress_test.go", Line: 3,
 	})
@@ -79,8 +81,8 @@ func TestBuildGlossaryNamesAUbiquitousRuleBesideTheTermItPointsAt(t *testing.T) 
 // livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-04/example/EX-01
 func TestBuildGlossaryMarksTheLineThatNamesAUbiquitousRule(t *testing.T) {
 	html := glossaryWithRules(t, nil,
-		automation.UbiquitousRule{Key: "no-color-alone", File: "internal/board.go", Line: 40},
-		automation.UbiquitousRule{Key: "no-color-alone", Name: "色だけに頼らない", File: "src/Sticky.stories.tsx", Line: 4},
+		codification.Mark{Key: "no-color-alone", File: "internal/board.go", Line: 40},
+		codification.Mark{Key: "no-color-alone", Name: "色だけに頼らない", File: "src/Sticky.stories.tsx", Line: 4},
 	)
 
 	row := rowOf(t, html, `id="ubiquitous-rule-no-color-alone"`)
@@ -109,9 +111,9 @@ func TestBuildGlossaryShowsNoUbiquitousRulesWithoutAReport(t *testing.T) {
 // an open question; until it is answered the page shows what the lines say.
 func TestBuildGlossaryShowsAnUnnamedOrTwiceNamedUbiquitousRuleAsItIs(t *testing.T) {
 	html := glossaryWithRules(t, nil,
-		automation.UbiquitousRule{Key: "pointed-at-only", File: "a.go", Line: 1},
-		automation.UbiquitousRule{Key: "named-twice", Name: "色だけに頼らない", File: "a.go", Line: 2},
-		automation.UbiquitousRule{Key: "named-twice", Name: "色だけで見分けさせない", File: "b.go", Line: 3},
+		codification.Mark{Key: "pointed-at-only", File: "a.go", Line: 1},
+		codification.Mark{Key: "named-twice", Name: "色だけに頼らない", File: "a.go", Line: 2},
+		codification.Mark{Key: "named-twice", Name: "色だけで見分けさせない", File: "b.go", Line: 3},
 	)
 
 	if unnamed := rowOf(t, html, `id="ubiquitous-rule-pointed-at-only"`); !strings.Contains(unnamed, "No line names this rule yet") {

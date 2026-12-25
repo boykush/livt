@@ -21,7 +21,7 @@ func stamp(t time.Time) string { return t.UTC().Format("2006-01-02 15:04") }
 // what was derived; this one says whose answer it is and how old, which is what
 // tells a board that is current from one nobody has refreshed.
 func (b *Builder) buildInfo() error {
-	idx, err := b.automationIndex()
+	collected, err := b.collected()
 	if err != nil {
 		return err
 	}
@@ -29,7 +29,7 @@ func (b *Builder) buildInfo() error {
 	if err != nil {
 		return err
 	}
-	reports := idx.Reports()
+	reports := collected.All()
 	rows := make([]buildReportRow, 0, len(reports))
 	for _, r := range reports {
 		rows = append(rows, buildReportRow{

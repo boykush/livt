@@ -21,17 +21,18 @@ func (b *Builder) buildGlossary() error {
 		return err
 	}
 
-	automations, err := b.automationIndex()
+	reports, err := b.collected()
 	if err != nil {
 		return err
 	}
+	rules := reports.Codification()
 
 	var cards []glossaryCard
 	var contexts []string
 	seen := make(map[string]bool)
 	for _, t := range terms {
 		cards = append(cards, glossaryCard{
-			Rules:      ubiquitousRuleLinks(automations.UbiquitousRulesFor(uri.Term(t.Ctx, t.Key))),
+			Rules:      ubiquitousRuleLinks(rules.For(uri.Term(t.Ctx, t.Key))),
 			Anchor:     uri.TermAnchor(t.Ctx, t.Key),
 			Ctx:        t.Ctx,
 			Key:        t.Key,
@@ -64,7 +65,7 @@ func (b *Builder) buildGlossary() error {
 		Sidebar:  sb,
 		Terms:    cards,
 		Contexts: contexts,
-		Rules:    b.ubiquitousRuleRows(automations.UbiquitousRules()),
+		Rules:    b.ubiquitousRuleRows(rules.Rules()),
 	}); err != nil {
 		return err
 	}

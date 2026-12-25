@@ -1,4 +1,4 @@
-package automation
+package collect
 
 import (
 	"os"
@@ -6,13 +6,16 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/boykush/livt/internal/automation"
+	"github.com/boykush/livt/internal/codification"
 )
 
 // The marker is spelled through the constant so these fixtures are not read as
 // citations when livt scans itself — the same reason the scan skips a marker
 // written inside code.
 var (
-	marked = "package p\n\n// " + Marker + " livt://mapping/checkout/rule/R-02/example/EX-01\nfunc TestCard(t *testing.T) {}\n"
+	marked = "package p\n\n// " + automation.Marker + " livt://mapping/checkout/rule/R-02/example/EX-01\nfunc TestCard(t *testing.T) {}\n"
 	plain  = "package p\n\nfunc TestCard(t *testing.T) {}\n"
 )
 
@@ -143,7 +146,7 @@ func TestUnchangedWhenTheClaimsStandStill(t *testing.T) {
 // livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-06/example/EX-01
 func TestChangedWhenAUbiquitousRuleIsAddedOrRenamed(t *testing.T) {
 	named := func(name string) string {
-		return "package p\n\n// " + UbiquitousRuleMarker + ` no-color-alone "` + name + `"` + "\nfunc TestStamp(t *testing.T) {}\n"
+		return "package p\n\n// " + codification.Marker + ` no-color-alone "` + name + `"` + "\nfunc TestStamp(t *testing.T) {}\n"
 	}
 
 	t.Run("a rule is added", func(t *testing.T) {

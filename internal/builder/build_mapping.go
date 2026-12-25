@@ -46,11 +46,12 @@ func (b *Builder) buildMappings() ([]mappingTile, taskSet, map[string]mappingTal
 		return nil, taskSet{}, nil, err
 	}
 
-	automations, err := b.automationIndex()
+	reports, err := b.collected()
 	if err != nil {
 		return nil, taskSet{}, nil, err
 	}
-	b.automationKnown = !automations.Empty()
+	b.automationKnown = !reports.Empty()
+	automations := reports.Automations()
 
 	var tiles []mappingTile
 	var open taskSet

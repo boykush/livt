@@ -13,6 +13,7 @@ import (
 	"strings"
 
 	"github.com/boykush/livt/internal/automation"
+	"github.com/boykush/livt/internal/collect"
 	"github.com/boykush/livt/internal/domain"
 	"github.com/boykush/livt/internal/parser"
 	"github.com/boykush/livt/internal/uri"
@@ -319,7 +320,11 @@ func loadAutomations(dir string) (*automation.Index, error) {
 	if dir == "" {
 		return nil, nil
 	}
-	return automation.Load(dir)
+	reports, err := collect.Load(dir)
+	if err != nil {
+		return nil, err
+	}
+	return reports.Automations(), nil
 }
 
 // withAutomation lines up the implementation repositories whose tests cite the

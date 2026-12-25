@@ -1,0 +1,153 @@
+package collect
+
+import (
+	"bytes"
+	"fmt"
+	"io"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/boykush/livt/internal/automation"
+	"github.com/boykush/livt/internal/codification"
+)
+
+// skipDirs are trees that hold other people's code. Hidden directories are
+// skipped too, which is what keeps a nested worktree in .claude out of a scan
+// of the repository around it.
+var skipDirs = map[string]bool{"node_modules": true, "vendor": true, "dist": true, "target": true}
+
+// maxFileSize keeps a scan away from data files a repository happens to carry.
+const maxFileSize = 4 << 20
+
+// Options carry what a checkout cannot answer for itself, all optional: an
+// origin read from git fills the rest.
+type Options struct {
+	Repo        string
+	Rev         string
+	Base        string
+	URLTemplate string
+	Now         func() time.Time
+}
+
+// Scan reads a checkout and reports what its tests claim to automate. The
+// warnings name lines that meant to be citations and are not, because a
+// malformed claim that scans as nothing is the one failure nobody would see.
+func Scan(root string, opts Options) (Report, []string, error) {
+	now := opts.Now
+	if now == nil {
+		now = time.Now
+	}
+	report := Report{
+		Repo:        opts.Repo,
+		Rev:         opts.Rev,
+		GeneratedAt: now().UTC().Truncate(time.Second),
+		Citations:   []automation.Citation{},
+	}
+	var warnings []string
+
+	err := filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		name := d.Name()
+		if d.IsDir() {
+			if path != root && (strings.HasPrefix(name, ".") || skipDirs[name]) {
+				return filepath.SkipDir
+			}
+			return nil
+		}
+		if !d.Type().IsRegular() {
+			return nil
+		}
+		info, err := d.Info()
+		if err != nil || info.Size() > maxFileSize {
+			return nil
+		}
+		rel, err := filepath.Rel(root, path)
+		if err != nil {
+			return err
+		}
+		found, rules, warned, err := scanFile(path, filepath.ToSlash(rel), opts, report.Rev)
+		if err != nil {
+			return err
+		}
+		report.Citations = append(report.Citations, found...)
+		report.UbiquitousRules = append(report.UbiquitousRules, rules...)
+		warnings = append(warnings, warned...)
+		return nil
+	})
+	if err != nil {
+		return Report{}, nil, err
+	}
+	return report, warnings, nil
+}
+
+func scanFile(path, rel string, opts Options, rev string) ([]automation.Citation, []codification.Mark, []string, error) {
+	f, err := os.Open(path) // #nosec G304 -- the path comes from walking the root the caller named
+	if err != nil {
+		return nil, nil, nil, err
+	}
+	defer f.Close() //nolint:errcheck // read-only
+
+	head := make([]byte, 8000)
+	n, _ := f.Read(head)
+	if bytes.IndexByte(head[:n], 0) >= 0 {
+		return nil, nil, nil, nil
+	}
+	if _, err := f.Seek(0, 0); err != nil {
+		return nil, nil, nil, err
+	}
+	// Read whole, so the walk's size cap is the only limit: a minified bundle
+	// is one line as long as its file, and a line too long to read would stop
+	// the scan of every other file with it.
+	data, err := io.ReadAll(f)
+	if err != nil {
+		return nil, nil, nil, fmt.Errorf("%s: %w", rel, err)
+	}
+
+	var found []automation.Citation
+	var marks []codification.Mark
+	var warnings []string
+	line := 0
+	for text := range strings.Lines(string(data)) {
+		line++
+		// What a marked line means is its owner's to say. The walk only
+		// knows where the line stands, and adds that.
+		switch {
+		case codification.Marked(text):
+			mark, warning, ok := codification.Read(text)
+			if warning != "" {
+				warnings = append(warnings, fmt.Sprintf("%s:%d: %s", rel, line, warning))
+			}
+			if ok {
+				mark.File, mark.Line, mark.URL = rel, line, lineURL(opts, rev, rel, line)
+				marks = append(marks, mark)
+			}
+		case automation.Marked(text):
+			claimed, warning := automation.Read(text)
+			if warning != "" {
+				warnings = append(warnings, fmt.Sprintf("%s:%d: %s", rel, line, warning))
+			}
+			if claimed != "" {
+				found = append(found, automation.Citation{URI: claimed, File: rel, Line: line, URL: lineURL(opts, rev, rel, line)})
+			}
+		}
+	}
+	return found, marks, warnings, nil
+}
+
+func lineURL(opts Options, rev, rel string, line int) string {
+	if opts.URLTemplate == "" || opts.Base == "" || rev == "" {
+		return ""
+	}
+	return strings.NewReplacer(
+		"{base}", opts.Base,
+		"{rev}", rev,
+		"{path}", rel,
+		"{line}", strconv.Itoa(line),
+	).Replace(opts.URLTemplate)
+}
