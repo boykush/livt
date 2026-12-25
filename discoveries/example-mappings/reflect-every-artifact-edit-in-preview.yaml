@@ -40,3 +40,4 @@ questions: []
 ubiquitous:
   - livt-repository
   - example-mapping
+  - ubiquitous-language

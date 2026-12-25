@@ -210,3 +210,4 @@ ubiquitous:
   - livt-uri
   - livt-repository
   - bdd/automation
+  - ubiquitous-language
