@@ -61,16 +61,34 @@ rules:
         name: 「一覧はオポチュニティで絞り込める」と書いた4つのルールと、「色だけに頼らない」とただし書きした2つの具体例は、決まったまま残る
       - id: EX-02
         name: これから書く実例マッピングは、同じ決まりを繰り返す代わりにデザインルールを置く
+  - id: R-07
+    name: デザインルールはlivt URIを持ち、サイトとMCPで読める
+    examples:
+      - id: EX-01
+        name: design-rules/gui/no-color-alone.md は livt://design-rule/gui/no-color-alone で指せる
+      - id: EX-02
+        name: サイトには、インターフェースごとにデザインルールが並ぶページがあり、URIはそのルールの場所に着地する
+      - id: EX-03
+        name: MCPでは、URIのリソースとして1つを読め、一覧のツールで全部を引ける
+      - id: EX-04
+        name: 存在しないインターフェースやキーのURIは not found を返す
+  - id: R-08
+    name: テストはデザインルールそのものを引用でき、引用はデザインルールのページに出る
+    examples:
+      - id: EX-01
+        name: 一覧が共有する絞り込みの部品のテストは、livt://design-rule/gui/filter-keeps-its-state-in-the-url を引用する
+      - id: EX-02
+        name: デザインルールのページは、それを引用しているテストを示す
+      - id: EX-03
+        name: 引用のないデザインルールは、未自動化として数えない（画面ごとに確かめる決まりは、置いたストーリーのルールが引用を持つ）
 questions:
   - id: Q-01
-    text: 共有の部品のテストは、何を引用するか（デザインルール自体を引用できるようにすると、デザインルールにlivt URI、ページ、MCPの読み口が要る）
-  - id: Q-02
     text: 新しい画面がデザインルールを置かなかったとき、どう気づくか（全ページを通すテストを1つ持つ手がある）
-  - id: Q-03
+  - id: Q-02
     text: design-rules/ と design_rule という名前でよいか
-  - id: Q-04
+  - id: Q-03
     text: このストーリーは「揮発するディスカバリー」のものとしてよいか（同じ議論をやり直さずに済む、に当たる）
-  - id: Q-05
+  - id: Q-04
     text: cli の警告は、どこに出し、終了コードをどうするか（livt lint は標準出力に出して成功で終わり、livt automations は標準エラーに出して失敗で終わる。揃えると決めれば、cli の最初のデザインルールになる）
 ubiquitous:
   - design-rule
