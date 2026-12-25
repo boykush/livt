@@ -83,6 +83,7 @@ const (
 	LabelAutomated     = "mapping.automated-title"
 	LabelIssue         = "diff.field.issue"
 	LabelDecisionMaker = "diff.field.decision-maker"
+	LabelDomainRule    = "diff.field.domain-rule"
 	LabelSupersededBy  = "diff.field.superseded-by"
 	LabelRetired       = "diff.field.retired"
 	LabelRelease       = "diff.field.release"
@@ -297,9 +298,16 @@ func idNumber(id string) int {
 // a rule that writes its default explicitly diffs against one that omits it as
 // no change at all. The status is carried as a message key, since the site has
 // words for these and "accepted" is the spelling in the file, not the reading.
+//
+// A domain rule is carried by its key, which is what the mapping decided. Its
+// name is the implementation's, and carrying it here would show every rule that
+// names it as changed whenever the implementation reworded it.
 func ruleFields(r domain.Rule) []Field {
 	fields := []Field{text(r.Name), labelled(LabelStatus, statusPrefix+string(r.Status.OrDefault()))}
 	fields = append(fields, listed(LabelDecisionMaker, r.DecisionMakers)...)
+	for _, ref := range r.DomainRules {
+		fields = append(fields, labelled(LabelDomainRule, ref.Key))
+	}
 	fields = append(fields, listed(LabelIssue, r.Issues)...)
 	return append(fields, listed(LabelSupersededBy, r.SupersededBy)...)
 }
