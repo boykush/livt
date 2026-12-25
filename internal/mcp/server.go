@@ -28,6 +28,8 @@ const httpPath = "/mcp"
 // own: how to cite the livt repository in artifacts that outlive the connection.
 const instructions = `livt serves the livt repository: opportunities and their canvases, story maps, stories, example mappings, ubiquitous language, and design rules. It is the product's text — what the team has agreed on the opportunities it is working on, not a specification of everything the product already does — and it is read-only.
 
+The words in it mean what its ubiquitous language says, which may differ from their usual meaning. Look a word up with ` + listTermsTool + `, even one you already know, before naming things in code and tests and before deciding what something is or where it belongs.
+
 Cite the livt repository by livt URI. Whenever a rule, example, or question is referenced outside the livt repository — a test comment, an issue body, a commit message, a PR description — copy the "uri" from the result verbatim, and never write a bare "id". Ids are unique only within one mapping file, so R-02 exists in every mapping and identifies nothing on its own.
 
     good: // livt://mapping/place-order-with-saved-card/rule/R-13/example/EX-01

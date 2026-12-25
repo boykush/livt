@@ -56,7 +56,7 @@ func TestEndToEnd(t *testing.T) {
 	if err != nil {
 		t.Fatalf("list tools: %v", err)
 	}
-	want := []string{"list_opportunities", "list_stories", "list_example_mappings", "list_story_maps", "list_terms", listDomainRulesTool, listDesignRulesTool}
+	want := []string{"list_opportunities", "list_stories", "list_example_mappings", "list_story_maps", listTermsTool, listDomainRulesTool, listDesignRulesTool}
 	names := toolNames(tools.Tools)
 	if len(names) != len(want) {
 		t.Fatalf("tools = %v, want %v", names, want)
@@ -64,6 +64,22 @@ func TestEndToEnd(t *testing.T) {
 	for _, w := range want {
 		if !hasName(names, w) {
 			t.Fatalf("tools = %v, want %v", names, want)
+		}
+	}
+
+	// livt:automates livt://mapping/automate-from-master-in-impl-repos/rule/R-17/example/EX-01
+	// livt:automates livt://mapping/automate-from-master-in-impl-repos/rule/R-17/example/EX-02
+	// Both places say when to look a word up, and that a known word is no
+	// exception. An agent may read only one of them before it decides.
+	instructions := cs.InitializeResult().Instructions
+	if !strings.Contains(instructions, listTermsTool) {
+		t.Errorf("instructions do not name %s", listTermsTool)
+	}
+	for where, text := range map[string]string{"instructions": instructions, listTermsTool: toolDescription(tools.Tools, listTermsTool)} {
+		for _, want := range []string{"before naming things", "before deciding what something is or where it belongs", "you already know"} {
+			if !strings.Contains(text, want) {
+				t.Errorf("%s lacks %q", where, want)
+			}
 		}
 	}
 
@@ -361,4 +377,13 @@ func opportunitiesOf(stories []storySummaryJSON, key string) []opportunityRefJSO
 		}
 	}
 	return nil
+}
+
+func toolDescription(tools []*mcpsdk.Tool, name string) string {
+	for _, tool := range tools {
+		if tool.Name == name {
+			return tool.Description
+		}
+	}
+	return ""
 }
