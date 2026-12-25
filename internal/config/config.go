@@ -26,22 +26,39 @@ type Config struct {
 	// empty states. It does not touch the livt repository's own prose, which is
 	// rendered as written.
 	Lang i18n.Lang
+	// DefinitionLength is how long a term's definition may be before
+	// `livt lint` warns about it, in full-width characters.
+	DefinitionLength int
 }
+
+// DefaultDefinitionLength is the limit of a repository that sets none.
+const DefaultDefinitionLength = 250
 
 // Default is the config of a repository that ships no livt.yaml.
 func Default() Config {
-	return Config{Lang: i18n.Default}
+	return Config{Lang: i18n.Default, DefinitionLength: DefaultDefinitionLength}
 }
 
 // configYAML mirrors livt.yaml.
 type configYAML struct {
-	Lang string `yaml:"lang"`
+	Lang string   `yaml:"lang"`
+	Lint lintYAML `yaml:"lint"`
 }
 
-// knownFields is what livt.yaml defines, in the order an error offers them.
+// lintYAML mirrors the lint section. The limit is a pointer so that a zero
+// written down is told apart from no limit written at all.
+type lintYAML struct {
+	DefinitionLength *int `yaml:"definition_length"`
+}
+
+// knownFields and knownLintFields are what livt.yaml and its lint section
+// define, in the order an error offers them.
 // Field names are checked against this rather than by yaml's KnownFields so the
 // message names the file's own vocabulary instead of livt's Go types.
-var knownFields = []string{"lang"}
+var (
+	knownFields     = []string{"lang", "lint"}
+	knownLintFields = []string{"definition_length"}
+)
 
 // Load reads the config at path. A missing file is not an error — it is the
 // common case — but a malformed or unknown value is, since it means the site
@@ -72,6 +89,12 @@ func Load(path string) (Config, error) {
 		}
 		cfg.Lang = lang
 	}
+	if n := raw.Lint.DefinitionLength; n != nil {
+		if *n < 1 {
+			return cfg, fmt.Errorf("%s: lint.definition_length is %d, want 1 or more", path, *n)
+		}
+		cfg.DefinitionLength = *n
+	}
 	return cfg, nil
 }
 
@@ -90,13 +113,29 @@ func checkFields(path string, data []byte) error {
 	if len(doc.Content) == 0 || doc.Content[0].Kind != yaml.MappingNode {
 		return nil
 	}
+	fields := doc.Content[0]
+	if err := checkMapping(path, "livt.yaml", fields, knownFields); err != nil {
+		return err
+	}
+	for i := 0; i+1 < len(fields.Content); i += 2 {
+		if fields.Content[i].Value == "lint" {
+			return checkMapping(path, "lint", fields.Content[i+1], knownLintFields)
+		}
+	}
+	return nil
+}
+
+// checkMapping rejects the first key of a mapping that is not among known.
+func checkMapping(path, owner string, mapping *yaml.Node, known []string) error {
+	if mapping.Kind != yaml.MappingNode {
+		return nil
+	}
 	// A mapping node holds its keys and values as alternating children.
-	fields := doc.Content[0].Content
-	for i := 0; i < len(fields); i += 2 {
-		key := fields[i]
-		if !slices.Contains(knownFields, key.Value) {
-			return fmt.Errorf("%s:%d: unknown field %q (livt.yaml defines: %s)",
-				path, key.Line, key.Value, strings.Join(knownFields, ", "))
+	for i := 0; i < len(mapping.Content); i += 2 {
+		key := mapping.Content[i]
+		if !slices.Contains(known, key.Value) {
+			return fmt.Errorf("%s:%d: unknown field %q (%s defines: %s)",
+				path, key.Line, key.Value, owner, strings.Join(known, ", "))
 		}
 	}
 	return nil
