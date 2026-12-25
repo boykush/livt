@@ -76,6 +76,44 @@ func TestLoadRejectsMalformedYAML(t *testing.T) {
 	}
 }
 
+// livt:automates livt://mapping/warn-about-long-term-definitions/rule/R-06
+func TestLoadReadsTheDefinitionLength(t *testing.T) {
+	// livt:automates livt://mapping/warn-about-long-term-definitions/rule/R-06/example/EX-01
+	t.Run("250 when nothing is written", func(t *testing.T) {
+		for _, content := range []string{"", "lang: ja\n", "lint:\n"} {
+			cfg, err := Load(writeConfig(t, content))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if cfg.DefinitionLength != 250 {
+				t.Errorf("%q: definition length = %d, want 250", content, cfg.DefinitionLength)
+			}
+		}
+	})
+	// livt:automates livt://mapping/warn-about-long-term-definitions/rule/R-06/example/EX-02
+	t.Run("what the team writes", func(t *testing.T) {
+		cfg, err := Load(writeConfig(t, "lint:\n  definition_length: 200\n"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if cfg.DefinitionLength != 200 {
+			t.Errorf("definition length = %d, want 200", cfg.DefinitionLength)
+		}
+	})
+	// livt:automates livt://mapping/warn-about-long-term-definitions/rule/R-06/example/EX-03
+	t.Run("an error for what it cannot follow", func(t *testing.T) {
+		for content, want := range map[string]string{
+			"lint:\n  definition_length: 0\n":  "definition_length",
+			"lint:\n  definition_length: -5\n": "definition_length",
+			"lint:\n  length: 200\n":           `"length"`,
+		} {
+			if _, err := Load(writeConfig(t, content)); err == nil || !strings.Contains(err.Error(), want) {
+				t.Errorf("%q: err = %v, want one naming %s", content, err, want)
+			}
+		}
+	})
+}
+
 func writeConfig(t *testing.T, content string) string {
 	t.Helper()
 	path := filepath.Join(t.TempDir(), Path)
