@@ -2,7 +2,9 @@ package mcp
 
 import (
 	"context"
+	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 
@@ -451,10 +453,10 @@ func (c Config) designRule(iface, key string) (*domain.DesignRule, error) {
 	if !uri.ValidSegment(iface) || !uri.ValidSegment(key) {
 		return nil, fmt.Errorf("design rule %q not found", ref)
 	}
-	if _, err := os.Stat(filepath.Join(c.designRulesDir(), iface, key+".md")); err != nil {
+	rule, err := parser.ParseDesignRule(c.designRulesDir(), iface, key)
+	if errors.Is(err, fs.ErrNotExist) {
 		return nil, fmt.Errorf("design rule %q not found", ref)
 	}
-	rule, err := parser.ParseDesignRule(c.designRulesDir(), iface, key)
 	if err != nil {
 		return nil, fmt.Errorf("parse design rule %q: %w", ref, err)
 	}

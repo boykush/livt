@@ -835,7 +835,8 @@ type designRuleCard struct {
 	Key       string
 	Name      string
 	URI       string
-	Body      template.HTML
+	Purpose   string
+	Promises  []string
 }
 
 func renderDesignRules(w io.Writer, lang i18n.Lang, view designRulesView) error {

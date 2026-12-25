@@ -85,10 +85,12 @@ func lintDesignRules(out io.Writer, root string) error {
 	for _, i := range issues {
 		path := filepath.ToSlash(filepath.Join(designRulesDir, i.Path))
 		switch {
-		case i.NoInterface:
-			fmt.Fprintf(out, "warning: %s: not read as a design rule, because it is under no interface; move it to %s/{interface}/\n", path, designRulesDir)
+		case i.NoKey:
+			fmt.Fprintf(out, "warning: %s: not read as a design rule, because it has no key of its own; give it a key of lowercase words joined by hyphens\n", path)
+		case i.NoPromises:
+			fmt.Fprintf(out, "warning: %s: the design rule has no promises; write what the interface keeps true under promises\n", path)
 		case i.NoName:
-			fmt.Fprintf(out, "warning: %s: the design rule has no name; write the rule itself as name in the frontmatter\n", path)
+			fmt.Fprintf(out, "warning: %s: the design rule has no name; say in a few words what it does\n", path)
 		}
 	}
 	if len(issues) == 0 && checked > 0 {

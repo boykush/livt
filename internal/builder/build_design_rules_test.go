@@ -16,10 +16,10 @@ func designRulesBuilder(t *testing.T) Builder {
 // livt:automates livt://mapping/write-design-rules-by-interface/rule/R-07/example/EX-02
 func TestDesignRulesPageListsThemByInterface(t *testing.T) {
 	b := designRulesBuilder(t)
-	writeFile(t, filepath.Join(b.DesignRulesDir, "gui", "no-color-alone.md"),
-		"---\nname: 色だけに頼らない\n---\n\n色の見分けがつかなくても読めるようにする\n")
-	writeFile(t, filepath.Join(b.DesignRulesDir, "mcp", "reading-an-unknown-key-is-not-found.md"),
-		"---\nname: 存在しなければ not found を返す\n---\n")
+	writeFile(t, filepath.Join(b.DesignRulesDir, "gui.yaml"),
+		"- key: no-color-alone\n  name: 色だけに頼らない\n  purpose: 色の見分けがつかなくても読めるようにする\n  promises:\n    - 状態は言葉でも示す\n")
+	writeFile(t, filepath.Join(b.DesignRulesDir, "mcp.yaml"),
+		"- key: reading-an-unknown-key-is-not-found\n  name: 存在しなければ not found を返す\n")
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
@@ -31,6 +31,8 @@ func TestDesignRulesPageListsThemByInterface(t *testing.T) {
 		`id="mcp/reading-an-unknown-key-is-not-found"`,
 		"色だけに頼らない",
 		"色の見分けがつかなくても読めるようにする",
+		// What the interface keeps true is listed under the purpose.
+		"<li>状態は言葉でも示す</li>",
 		"livt://design-rule/gui/no-color-alone",
 		// The list narrows by interface with the filter the other lists use.
 		`data-filter-param="interface"`,
@@ -62,7 +64,7 @@ func TestSidebarLeadsToDesignRulesOnlyWhenThereIsOne(t *testing.T) {
 		t.Error("the sidebar leads to design rules in a repository that has none")
 	}
 
-	writeFile(t, filepath.Join(b.DesignRulesDir, "gui", "no-color-alone.md"), "---\nname: 色だけに頼らない\n---\n")
+	writeFile(t, filepath.Join(b.DesignRulesDir, "gui.yaml"), "- key: no-color-alone\n  name: 色だけに頼らない\n")
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
