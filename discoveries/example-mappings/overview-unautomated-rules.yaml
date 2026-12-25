@@ -23,7 +23,7 @@ rules:
         name: ルールカードから実例マッピングボードの当該のルール付箋へ直接ジャンプできる
 
   - id: R-03
-    name: 一覧はオポチュニティで絞り込める
+    design_rule: gui/lists-narrow-by-opportunity
     examples:
       - id: EX-01
         name: オポチュニティを選ぶと、そのマップに載るストーリーのルールだけが表示される
