@@ -1,0 +1,28 @@
+// Every story is one page `livt build` wrote: the repository it was built from
+// and the page's path in it. A page is a whole document with its own scripts,
+// so it goes in a frame rather than into the story's DOM.
+export default {
+  parameters: { layout: "fullscreen", controls: { disable: true } },
+  initialGlobals: { lang: "ja" },
+  globalTypes: {
+    lang: {
+      description: "Language of the site's labels",
+      toolbar: {
+        title: "Language",
+        icon: "globe",
+        items: [
+          { value: "ja", title: "日本語" },
+          { value: "en", title: "English" },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
+  render: ({ repository, page }, { globals }) => {
+    const frame = document.createElement("iframe");
+    frame.src = `pages/${globals.lang}/${repository}/${page}`;
+    frame.title = page;
+    frame.style.cssText = "display:block;width:100%;height:100vh;border:0";
+    return frame;
+  },
+};

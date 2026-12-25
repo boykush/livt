@@ -1,0 +1,19 @@
+{
+  "repo": "acme/shop",
+  "rev": "0f3c1ab",
+  "generated_at": "2026-12-01T00:00:00Z",
+  "citations": [],
+  "domain_rules": [
+    {
+      "key": "discount-never-exceeds-price",
+      "name": "割引は価格を超えない",
+      "terms": [
+        "livt://ubiquitous/sales/price",
+        "livt://ubiquitous/sales/discount"
+      ],
+      "file": "domain/discount.go",
+      "line": 20,
+      "url": "https://github.com/acme/shop/blob/0f3c1ab/domain/discount.go#L20"
+    }
+  ]
+}

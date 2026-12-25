@@ -60,6 +60,17 @@ for plugin in plugins/*/; do
 done
 '''
 
+[tasks.storybook]
+description = "Browse the site's pages in Storybook, state by state"
+dir = "storybook"
+run = ["npm ci", "npm run dev"]
+
+[tasks.storybook-build]
+description = "Build Storybook as a static site (storybook/storybook-static)"
+# Not part of check, which needs no npm packages; CI runs it in a job of its own.
+dir = "storybook"
+run = ["npm ci", "npm run build"]
+
 [tasks.snapshot]
 description = "Dry-run the goreleaser release build locally (no publish)"
 run = "goreleaser release --snapshot --clean"
