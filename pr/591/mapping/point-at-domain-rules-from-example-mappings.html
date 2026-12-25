@@ -111,7 +111,7 @@
 <div class="list-head items-baseline gap-2">
   <span class="w-2.5 h-2.5 rounded-sm bg-blue-400"></span>
   <h2 class="text-sm font-semibold text-gray-800">ルール</h2>
-  <span class="text-xs text-gray-400">4</span>
+  <span class="text-xs text-gray-400">7</span>
 </div>
 
 
@@ -155,7 +155,7 @@
    class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-01</a>
 
       <div class="example-body min-w-0">
-      <span class="sticky-text">ルール「オポチュニティのページに、残りのルールの数を出す」に domain-rules を足し、closed-rule-is-not-unfinished を並べる</span>
+      <span class="sticky-text">ルール「オポチュニティのページに、残りのルールの数を出す」に domain_rules を足し、closed-rule-is-not-unfinished を並べる</span>
       
 <a href="../diff.html#mapping/point-at-domain-rules-from-example-mappings/rule/R-01/example/EX-01" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
 
@@ -245,7 +245,7 @@
    class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-06</a>
 
       <div class="example-body min-w-0">
-      <span class="sticky-text">参照したドメインルールは前提で、そのストーリーでは決め直さず、確かめ直しもしない（ドメインのコードとその単体テストが守っている）</span>
+      <span class="sticky-text">参照したドメインルールは前提で、そのストーリーでは決め直さない。確かめ直さないのはドメインのコードが決めることまでで、振る舞いがそこを通ることは、そのストーリーのテストが示す</span>
       
 <a href="../diff.html#mapping/point-at-domain-rules-from-example-mappings/rule/R-01/example/EX-06" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
 
@@ -507,6 +507,309 @@
     
   </div>
 
+  <div class="rule-group" data-rule-group data-foldable>
+    
+    
+    <div id="rule-R-05" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+      
+      <button type="button" data-fold aria-expanded="false" aria-controls="examples-4" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
+      
+      
+
+<a href="#rule-R-05" data-copy-link title="リンクをコピー"
+   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-blue-400/70 hover:text-blue-600 hover:underline cursor-pointer select-none">#R-05</a>
+
+      
+      
+      <div class="rule-body min-w-0">
+      <span class="rule-name sticky-text">ドメインルールを名指しするルールを引用するテストは、その振る舞いがドメインルールを通ることを示す</span>
+      
+<a href="../diff.html#mapping/point-at-domain-rules-from-example-mappings/rule/R-05" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
+
+      
+      
+      
+      
+      </div>
+      
+      <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>6</span>
+      
+    </div>
+    
+    <div id="examples-4" class="example-stack">
+    
+    
+    
+    <div id="rule-R-05-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+      
+
+<a href="#rule-R-05-example-EX-01" data-copy-link title="リンクをコピー"
+   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-01</a>
+
+      <div class="example-body min-w-0">
+      <span class="sticky-text">振る舞いがドメインのコードを通り、5つのルールのうち1つが退役で「4件中」と出るように、ドメインルールが結果を左右するデータがあれば、引用する</span>
+      
+<a href="../diff.html#mapping/point-at-domain-rules-from-example-mappings/rule/R-05/example/EX-01" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
+
+      
+      
+      </div>
+    </div>
+    
+    
+    
+    <div id="rule-R-05-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+      
+
+<a href="#rule-R-05-example-EX-02" data-copy-link title="リンクをコピー"
+   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-02</a>
+
+      <div class="example-body min-w-0">
+      <span class="sticky-text">通っているが、そのデータがないテストは、データを足してから引用する</span>
+      
+<a href="../diff.html#mapping/point-at-domain-rules-from-example-mappings/rule/R-05/example/EX-02" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
+
+      
+      
+      </div>
+    </div>
+    
+    
+    
+    <div id="rule-R-05-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+      
+
+<a href="#rule-R-05-example-EX-03" data-copy-link title="リンクをコピー"
+   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-03</a>
+
+      <div class="example-body min-w-0">
+      <span class="sticky-text">判定をその場に写しているなら、結果が合っていても引用せず、ルールは未自動化のまま残る</span>
+      
+<a href="../diff.html#mapping/point-at-domain-rules-from-example-mappings/rule/R-05/example/EX-03" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
+
+      
+      
+      </div>
+    </div>
+    
+    
+    
+    <div id="rule-R-05-example-EX-04" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+      
+
+<a href="#rule-R-05-example-EX-04" data-copy-link title="リンクをコピー"
+   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-04</a>
+
+      <div class="example-body min-w-0">
+      <span class="sticky-text">ドメインのコードに支えられたAPIの結果を使うのは、通っていることに数える</span>
+      
+<a href="../diff.html#mapping/point-at-domain-rules-from-example-mappings/rule/R-05/example/EX-04" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
+
+      
+      
+      </div>
+    </div>
+    
+    
+    
+    <div id="rule-R-05-example-EX-05" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+      
+
+<a href="#rule-R-05-example-EX-05" data-copy-link title="リンクをコピー"
+   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-05</a>
+
+      <div class="example-body min-w-0">
+      <span class="sticky-text">通っているかは書き手が判断し、livtは確かめない</span>
+      
+<a href="../diff.html#mapping/point-at-domain-rules-from-example-mappings/rule/R-05/example/EX-05" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
+
+      
+      
+      </div>
+    </div>
+    
+    
+    
+    <div id="rule-R-05-example-EX-06" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+      
+
+<a href="#rule-R-05-example-EX-06" data-copy-link title="リンクをコピー"
+   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-06</a>
+
+      <div class="example-body min-w-0">
+      <span class="sticky-text">ドメインルールを名指ししないルールの引用は、これまでどおりである</span>
+      
+<a href="../diff.html#mapping/point-at-domain-rules-from-example-mappings/rule/R-05/example/EX-06" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
+
+      
+      
+      </div>
+    </div>
+    
+    </div>
+    
+  </div>
+
+  <div class="rule-group" data-rule-group data-foldable>
+    
+    
+    <div id="rule-R-06" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+      
+      <button type="button" data-fold aria-expanded="false" aria-controls="examples-5" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
+      
+      
+
+<a href="#rule-R-06" data-copy-link title="リンクをコピー"
+   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-blue-400/70 hover:text-blue-600 hover:underline cursor-pointer select-none">#R-06</a>
+
+      
+      
+      <div class="rule-body min-w-0">
+      <span class="rule-name sticky-text">MCPは、ルールとともに、それが参照しているドメインルールのIDと名前を返す</span>
+      
+<a href="../diff.html#mapping/point-at-domain-rules-from-example-mappings/rule/R-06" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
+
+      
+      
+      
+      
+      </div>
+      
+      <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>2</span>
+      
+    </div>
+    
+    <div id="examples-5" class="example-stack">
+    
+    
+    
+    <div id="rule-R-06-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+      
+
+<a href="#rule-R-06-example-EX-01" data-copy-link title="リンクをコピー"
+   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-01</a>
+
+      <div class="example-body min-w-0">
+      <span class="sticky-text">ルールを読んだテストの書き手は、closed-rule-is-not-unfinished と、その名前を見られる</span>
+      
+<a href="../diff.html#mapping/point-at-domain-rules-from-example-mappings/rule/R-06/example/EX-01" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
+
+      
+      
+      </div>
+    </div>
+    
+    
+    
+    <div id="rule-R-06-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+      
+
+<a href="#rule-R-06-example-EX-02" data-copy-link title="リンクをコピー"
+   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-02</a>
+
+      <div class="example-body min-w-0">
+      <span class="sticky-text">どのレポートにもないIDは、名前のないまま返る</span>
+      
+<a href="../diff.html#mapping/point-at-domain-rules-from-example-mappings/rule/R-06/example/EX-02" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
+
+      
+      
+      </div>
+    </div>
+    
+    </div>
+    
+  </div>
+
+  <div class="rule-group" data-rule-group data-foldable>
+    
+    
+    <div id="rule-R-07" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+      
+      <button type="button" data-fold aria-expanded="false" aria-controls="examples-6" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
+      
+      
+
+<a href="#rule-R-07" data-copy-link title="リンクをコピー"
+   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-blue-400/70 hover:text-blue-600 hover:underline cursor-pointer select-none">#R-07</a>
+
+      
+      
+      <div class="rule-body min-w-0">
+      <span class="rule-name sticky-text">自動化のテストを書くスキルは、ドメインルールが結果を左右するデータをテストに含める</span>
+      
+<a href="../diff.html#mapping/point-at-domain-rules-from-example-mappings/rule/R-07" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
+
+      
+      
+      
+      
+      </div>
+      
+      <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>3</span>
+      
+    </div>
+    
+    <div id="examples-6" class="example-stack">
+    
+    
+    
+    <div id="rule-R-07-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+      
+
+<a href="#rule-R-07-example-EX-01" data-copy-link title="リンクをコピー"
+   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-01</a>
+
+      <div class="example-body min-w-0">
+      <span class="sticky-text">「残りのルールの数を出す」のテストに、5つのルールのうち1つが退役のデータを入れる</span>
+      
+<a href="../diff.html#mapping/point-at-domain-rules-from-example-mappings/rule/R-07/example/EX-01" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
+
+      
+      
+      </div>
+    </div>
+    
+    
+    
+    <div id="rule-R-07-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+      
+
+<a href="#rule-R-07-example-EX-02" data-copy-link title="リンクをコピー"
+   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-02</a>
+
+      <div class="example-body min-w-0">
+      <span class="sticky-text">実例マッピングには、そのための具体例を求めない</span>
+      
+<a href="../diff.html#mapping/point-at-domain-rules-from-example-mappings/rule/R-07/example/EX-02" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
+
+      
+      
+      </div>
+    </div>
+    
+    
+    
+    <div id="rule-R-07-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+      
+
+<a href="#rule-R-07-example-EX-03" data-copy-link title="リンクをコピー"
+   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-03</a>
+
+      <div class="example-body min-w-0">
+      <span class="sticky-text">却下、退役、提案中といった場合分けはドメインの単体テストが持ち、ストーリーのテストでは繰り返さない</span>
+      
+<a href="../diff.html#mapping/point-at-domain-rules-from-example-mappings/rule/R-07/example/EX-03" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
+
+      
+      
+      </div>
+    </div>
+    
+    </div>
+    
+  </div>
+
 
   <div class="question-group">
     <div class="list-head items-baseline gap-2">
@@ -527,7 +830,7 @@
 <a href="#question-Q-01" data-copy-link title="リンクをコピー"
    class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-red-400/70 hover:text-red-600 hover:underline cursor-pointer select-none">#Q-01</a>
 
-      <span class="sticky-text">domain-rules というフィールドの名前でよいか（参照はIDで書くか、livt URIで書くかを含む）</span>
+      <span class="sticky-text">domain_rules というフィールドの名前でよいか（参照はIDで書くか、livt URIで書くかを含む）</span>
       
 <a href="../diff.html#mapping/point-at-domain-rules-from-example-mappings/question/Q-01" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
 
@@ -583,7 +886,7 @@
 <a href="#question-Q-05" data-copy-link title="リンクをコピー"
    class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-red-400/70 hover:text-red-600 hover:underline cursor-pointer select-none">#Q-05</a>
 
-      <span class="sticky-text">MCPのルールの応答に、参照しているドメインルールを含めるか</span>
+      <span class="sticky-text">ドメインルールの側から、参照しているルールを辿れるようにするか</span>
       
 <a href="../diff.html#mapping/point-at-domain-rules-from-example-mappings/question/Q-05" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
 
@@ -597,7 +900,7 @@
 <a href="#question-Q-06" data-copy-link title="リンクをコピー"
    class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-red-400/70 hover:text-red-600 hover:underline cursor-pointer select-none">#Q-06</a>
 
-      <span class="sticky-text">ドメインルールの側から、参照しているルールを辿れるようにするか</span>
+      <span class="sticky-text">このストーリーはどのオポチュニティのものか</span>
       
 <a href="../diff.html#mapping/point-at-domain-rules-from-example-mappings/question/Q-06" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
 
@@ -611,7 +914,7 @@
 <a href="#question-Q-07" data-copy-link title="リンクをコピー"
    class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-red-400/70 hover:text-red-600 hover:underline cursor-pointer select-none">#Q-07</a>
 
-      <span class="sticky-text">このストーリーはどのオポチュニティのものか</span>
+      <span class="sticky-text">デザインルールのように、コードが約束できないルールはここでは指せない。それをどこで扱うか</span>
       
 <a href="../diff.html#mapping/point-at-domain-rules-from-example-mappings/question/Q-07" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
 
@@ -625,7 +928,7 @@
 <a href="#question-Q-08" data-copy-link title="リンクをコピー"
    class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-red-400/70 hover:text-red-600 hover:underline cursor-pointer select-none">#Q-08</a>
 
-      <span class="sticky-text">デザインルールのように、コードが約束できないルールはここでは指せない。それをどこで扱うか</span>
+      <span class="sticky-text">具体例の単位でも参照できるようにするか</span>
       
 <a href="../diff.html#mapping/point-at-domain-rules-from-example-mappings/question/Q-08" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
 
@@ -639,7 +942,7 @@
 <a href="#question-Q-09" data-copy-link title="リンクをコピー"
    class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-red-400/70 hover:text-red-600 hover:underline cursor-pointer select-none">#Q-09</a>
 
-      <span class="sticky-text">具体例の単位でも参照できるようにするか</span>
+      <span class="sticky-text">ドメインルールを名指しするルールに、引用するテストがまだないことを、livtがほかの未自動化と分けて示すか</span>
       
 <a href="../diff.html#mapping/point-at-domain-rules-from-example-mappings/question/Q-09" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
 
