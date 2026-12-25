@@ -6,6 +6,7 @@ rules:
         name: 実装のコメントに印とキーと名前「色だけに頼らない」を1行で書くと、ドメインルールとして読まれる
       - id: EX-02
         name: Storybookのファイルも実装に含み、同じ書き方で置ける
+        retired: true
       - id: EX-03
         name: livtリポジトリにドメインルールのファイルは置かない
   - id: R-02
@@ -27,8 +28,13 @@ rules:
     examples:
       - id: EX-01
         name: Storybookで名前を書いたドメインルールを、実装からIDだけで指す
+        retired: true
+        superseded_by:
+          - livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-04/example/EX-03
       - id: EX-02
         name: 別のリポジトリに書いた同じIDは、同じドメインルールを指す
+      - id: EX-03
+        name: ドメインのモデルに名前を書いたドメインルールを、ほかの場所からIDだけで指す
   - id: R-05
     name: ドメインルールは用語を指してもよい
     examples:
@@ -48,6 +54,11 @@ rules:
     examples:
       - id: EX-01
         name: Storybookと実装が別のリポジトリにあるとき、実装側はMCPでIDと名前と場所を引く
+        retired: true
+        superseded_by:
+          - livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-07/example/EX-02
+      - id: EX-02
+        name: 別のリポジトリに書かれたドメインルールを、MCPでIDと名前と場所から引く
 
 questions:
   - id: Q-01
