@@ -143,13 +143,15 @@ When reviewing a glossary, a context, or a rule's place:
 
 ## In livt
 
-The team's terms and rules live in the livt repository, and an implementation repository reads them over the livt MCP server, which the livt-automation plugin connects. Look a word up there before naming a type, a function, or a test after it.
+The team's terms and the rules of its stories live in the livt repository, and an implementation repository reads them over the livt MCP server, which the livt-automation plugin connects. Look a word up there before naming a type, a function, or a test after it.
 
 - A term's URI says where its meaning holds: `livt://ubiquitous/{term-key}` across all contexts, `livt://ubiquitous/{ctx}/{term-key}` in one. The same key in both is two terms, so read the one whose context the code belongs to
-- A term with no definition yet is still open. Do not guess its meaning in code; ask the team
+- A word with no definition may still be open, or the team may use it in its usual sense. Where it matters to the code, ask rather than guess
 - When the code and a term disagree, say so. Either may be the one that is wrong, and the team decides which
 
 A story's rules are decided in its example mapping, with their examples. The layers above are about where the code carries them out, not about what they say. Tests cite them by livt URI; `cite-automations` from the livt-automation plugin has where the citation goes.
+
+A **ubiquitous rule** belongs to no story and appears everywhere. It is written in the implementation repository, not in the livt repository, and livt reads it from there and keeps it as text. So where the contract sits in the code is where the rule is written. It may be about a term, or about none.
 
 In the livt repository itself, a term is `ubiquitous/{term-key}.md`, or `ubiquitous/{ctx}/{term-key}.md` in a context: `name:` is the word the team says, and the body is its definition. The context is part of the URI, so moving a term to another one breaks the references to it. Settle the boundary before filing. Keys stay in **English**; `name:` and the definition follow the language the user is speaking.
 

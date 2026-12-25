@@ -1,6 +1,6 @@
 # livt-ubiquitous
 
-Skills for a product's **ubiquitous language**: what its words mean, where each meaning holds, and where in the code the rules said in those words belong.
+Skills for a product's **ubiquitous language**: what its words mean, where each meaning holds, and where in the code a rule belongs.
 
 ## Where it sits
 
