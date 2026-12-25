@@ -33,7 +33,7 @@ func init() {
 
 var automationsCmd = &cobra.Command{
 	Use:   "automations [path]",
-	Short: "Collect what a repository's tests say they automate",
+	Short: "Collect what a repository's tests say they automate, and the ubiquitous rules it holds",
 	Long: `Collect the automations an implementation repository's tests declare.
 
 A test declares one by writing the marker and a livt URI on a comment line
@@ -46,8 +46,20 @@ URI, and never reads the structure around them. A livt URI without the marker
 is a reference, not a claim, and is not collected; neither is one written with
 placeholders, so the form can be documented without inventing a citation.
 
-The report carries the citations and nothing else — whether a rule counts as
-automated is derived when the site is built, not decided here.`,
+The same walk collects the ubiquitous rules the repository holds: rules that
+appear everywhere rather than in one story, which live in the implementation
+and are only read by livt. One line names a rule, with its key and its name:
+
+    // ` + automation.UbiquitousRuleMarker + ` {key} "{name}"
+
+Any other line points at it with the key alone, and the same key in another
+repository is the same rule. Either line may end with the livt URIs of the
+terms the rule is about. A rule of an example mapping is never written this
+way: it is decided in the livt repository and claimed with ` + automation.Marker + `.
+
+The report carries the citations and the ubiquitous rules, and nothing else —
+whether a rule counts as automated is derived when the site is built, not
+decided here.`,
 	Args: cobra.MaximumNArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		cmd.SilenceUsage = true
@@ -97,7 +109,9 @@ var automationsChangedCmd = &cobra.Command{
 	Long: `Report whether the diff between two revisions adds or removes a marker line.
 
 Collecting walks every file, which is worth avoiding on a large repository,
-and only an added or removed marker line can change what a report claims. A
+and only an added or removed marker line can change what a report says. That
+covers a ubiquitous rule's line as well as a citation's, and a rule renamed
+where it stands, since the name is on the line. A
 rename, or a line that merely moved, produces neither and answers false: a
 report is a dated snapshot, so a later commit that shifts a cited line leaves
 the link pinned to the revision the report names. A deleted test's markers

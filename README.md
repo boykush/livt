@@ -1,7 +1,7 @@
 <h1 align="center">livt</h1>
 
 <p align="center">
-  <b>Your team's product decisions, living in text — context for AI.</b>
+  <b>Your product's living text — context for AI.</b>
 </p>
 
 <p align="center">
@@ -12,7 +12,7 @@
 
 ## What is livt?
 
-livt is your team's decision log for the opportunities it is working on. It keeps what a discovery session decided as text in a repository, shows it as the board it came from, and serves it as context to the coding agents that build it — so the decision is still readable, and still quotable, when someone implements it months later. It is not a specification of everything the product already does.
+livt keeps your product's text in a repository: what your team decided about the opportunities it is working on, and its ubiquitous language. It shows what came from a board as that board, takes changes as diffs, and serves the text as context to the coding agents that build the product — so it is still readable, and still quotable, when someone implements it months later. It is not a specification of everything the product already does.
 
 ![Story Map board](docs/images/story-map.png)
 

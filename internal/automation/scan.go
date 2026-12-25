@@ -27,6 +27,18 @@ var (
 	// which is how the old free-form citations lost half their examples.
 	citation = regexp.MustCompile(commentLead + regexp.QuoteMeta(Marker) + `\s+(\S+)\s*$`)
 	attempt  = regexp.MustCompile(commentLead + regexp.QuoteMeta(Marker) + `\b`)
+
+	// A ubiquitous rule's line holds its key, then the name in quotes on the
+	// one line that names it, then any terms it points at. The name is quoted
+	// because it is prose with spaces in it, and the quotes are what keep a
+	// term URI after it from being read as its last word.
+	ubiquitousRule        = regexp.MustCompile(commentLead + regexp.QuoteMeta(UbiquitousRuleMarker) + `\s+(\S+)(?:\s+"([^"]*)")?((?:\s+\S+)*)\s*$`)
+	ubiquitousRuleAttempt = regexp.MustCompile(commentLead + regexp.QuoteMeta(UbiquitousRuleMarker) + `(\s|$)`)
+
+	// ubiquitousRuleKey is a story key's alphabet: words of lowercase letters
+	// and digits joined by hyphens, so a key reads the same in a comment, a
+	// URL and a file name.
+	ubiquitousRuleKey = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
 )
 
 // skipDirs are trees that hold other people's code. Hidden directories are
@@ -85,11 +97,12 @@ func Scan(root string, opts Options) (Report, []string, error) {
 		if err != nil {
 			return err
 		}
-		found, warned, err := scanFile(path, filepath.ToSlash(rel), opts, report.Rev)
+		found, rules, warned, err := scanFile(path, filepath.ToSlash(rel), opts, report.Rev)
 		if err != nil {
 			return err
 		}
 		report.Citations = append(report.Citations, found...)
+		report.UbiquitousRules = append(report.UbiquitousRules, rules...)
 		warnings = append(warnings, warned...)
 		return nil
 	})
@@ -99,34 +112,46 @@ func Scan(root string, opts Options) (Report, []string, error) {
 	return report, warnings, nil
 }
 
-func scanFile(path, rel string, opts Options, rev string) ([]Citation, []string, error) {
+func scanFile(path, rel string, opts Options, rev string) ([]Citation, []UbiquitousRule, []string, error) {
 	f, err := os.Open(path) // #nosec G304 -- the path comes from walking the root the caller named
 	if err != nil {
-		return nil, nil, err
+		return nil, nil, nil, err
 	}
 	defer f.Close() //nolint:errcheck // read-only
 
 	head := make([]byte, 8000)
 	n, _ := f.Read(head)
 	if bytes.IndexByte(head[:n], 0) >= 0 {
-		return nil, nil, nil
+		return nil, nil, nil, nil
 	}
 	if _, err := f.Seek(0, 0); err != nil {
-		return nil, nil, err
+		return nil, nil, nil, err
 	}
 	// Read whole, so the walk's size cap is the only limit: a minified bundle
 	// is one line as long as its file, and a line too long to read would stop
 	// the scan of every other file with it.
 	data, err := io.ReadAll(f)
 	if err != nil {
-		return nil, nil, fmt.Errorf("%s: %w", rel, err)
+		return nil, nil, nil, fmt.Errorf("%s: %w", rel, err)
 	}
 
 	var found []Citation
+	var rules []UbiquitousRule
 	var warnings []string
 	line := 0
 	for text := range strings.Lines(string(data)) {
 		line++
+		if ubiquitousRuleAttempt.MatchString(text) {
+			rule, warning, ok := readUbiquitousRule(text)
+			if warning != "" {
+				warnings = append(warnings, fmt.Sprintf("%s:%d: %s", rel, line, warning))
+			}
+			if ok {
+				rule.File, rule.Line, rule.URL = rel, line, lineURL(opts, rev, rel, line)
+				rules = append(rules, rule)
+			}
+			continue
+		}
 		if !attempt.MatchString(text) {
 			continue
 		}
@@ -147,7 +172,40 @@ func scanFile(path, rel string, opts Options, rev string) ([]Citation, []string,
 		}
 		found = append(found, Citation{URI: m[1], File: rel, Line: line, URL: lineURL(opts, rev, rel, line)})
 	}
-	return found, warnings, nil
+	return found, rules, warnings, nil
+}
+
+// readUbiquitousRule reads one marked line. It answers with a warning rather
+// than a rule when the line meant to be one and is not, for the reason a
+// malformed citation does: a line that scans as nothing is the failure nobody
+// would see.
+func readUbiquitousRule(text string) (UbiquitousRule, string, bool) {
+	if strings.ContainsAny(text, "{}") {
+		// A template shows the shape and names no rule, as with a citation.
+		return UbiquitousRule{}, "", false
+	}
+	m := ubiquitousRule.FindStringSubmatch(text)
+	if m == nil {
+		return UbiquitousRule{}, UbiquitousRuleMarker + ` must be followed by a key, then optionally a name in double quotes and the livt URIs of terms`, false
+	}
+	key, name := m[1], m[2]
+	if !ubiquitousRuleKey.MatchString(key) {
+		return UbiquitousRule{}, fmt.Sprintf("%q is not a key: write words of lowercase letters and digits joined by hyphens", key), false
+	}
+	if strings.Contains(m[0], `""`) && name == "" {
+		return UbiquitousRule{}, "the name in quotes is empty: leave the quotes out on a line that only points at the rule", false
+	}
+	rule := UbiquitousRule{Key: key, Name: name}
+	for _, term := range strings.Fields(m[3]) {
+		// Only a term can be pointed at from here. A rule of an example
+		// mapping is decided in the livt repository and claimed with the
+		// other marker, and the two are kept apart on purpose.
+		if _, _, ok := uri.ParseTerm(term); !ok {
+			return UbiquitousRule{}, fmt.Sprintf("%q is not the livt URI of a term; a rule of an example mapping is claimed with %s", term, Marker), false
+		}
+		rule.Terms = append(rule.Terms, term)
+	}
+	return rule, "", true
 }
 
 func lineURL(opts Options, rev, rel string, line int) string {

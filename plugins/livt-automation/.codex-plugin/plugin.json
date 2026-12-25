@@ -1,7 +1,7 @@
 {
   "name": "livt-automation",
   "version": "7.3.0",
-  "description": "The implementation repository's end of the delivery ring: connect a coding agent to a locally running livt MCP server (livt mcp --http) so it reads the team's decision log — stories, example mappings, rules, ubiquitous language — as context and cites it by livt URI while automating rules as tests — with a skill for where each test's livt:automates citation goes, and an expert skill for Domain-Driven Design",
+  "description": "The implementation repository's end of the delivery ring: connect a coding agent to a locally running livt MCP server (livt mcp --http) so it reads the product's text — stories, example mappings, rules, ubiquitous language — as context and cites it by livt URI while automating rules as tests — with a skill for where each test's livt:automates citation goes, and an expert skill for Domain-Driven Design",
   "author": {
     "name": "boykush",
     "email": "boykush315@gmail.com"
@@ -24,8 +24,8 @@
   },
   "interface": {
     "displayName": "livt Automation",
-    "shortDescription": "Read the livt decision log over MCP and cite it from tests",
-    "longDescription": "The implementation repository's end of the delivery ring: connect a coding agent to a locally running livt MCP server (livt mcp --http) so it reads the team's decision log — stories, example mappings, rules, ubiquitous language — as context and cites it by livt URI while automating rules as tests — with a skill for where each test's livt:automates citation goes, and an expert skill for Domain-Driven Design",
+    "shortDescription": "Read the product's text in livt over MCP and cite it from tests",
+    "longDescription": "The implementation repository's end of the delivery ring: connect a coding agent to a locally running livt MCP server (livt mcp --http) so it reads the product's text — stories, example mappings, rules, ubiquitous language — as context and cites it by livt URI while automating rules as tests — with a skill for where each test's livt:automates citation goes, and an expert skill for Domain-Driven Design",
     "developerName": "boykush",
     "category": "Engineering",
     "capabilities": [
