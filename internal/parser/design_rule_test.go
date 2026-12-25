@@ -24,7 +24,7 @@ func TestParseAllDesignRulesReadsThemByInterface(t *testing.T) {
 	writeDesignRule(t, dir, "gui.yaml", `- key: lists-narrow-by-opportunity
   name: 一覧はオポチュニティで絞り込みできる
   purpose: 取り組んでいるオポチュニティの分だけを読めるようにする。
-  recommendations:
+  behaviors:
     - 絞り込み状態をURLで共有できる
 - key: back-to-the-sticky
   name: 付箋に戻る
@@ -54,8 +54,8 @@ func TestParseAllDesignRulesReadsThemByInterface(t *testing.T) {
 	// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-08
 	// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-10
 	if r := rules[1]; r.Name != "一覧はオポチュニティで絞り込みできる" || r.Purpose != "取り組んでいるオポチュニティの分だけを読めるようにする。" ||
-		len(r.Recommendations) != 1 || r.Recommendations[0] != "絞り込み状態をURLで共有できる" {
-		t.Errorf("gui/lists-narrow-by-opportunity = %+v, want its name, purpose and recommendation", r)
+		len(r.Behaviors) != 1 || r.Behaviors[0] != "絞り込み状態をURLで共有できる" {
+		t.Errorf("gui/lists-narrow-by-opportunity = %+v, want its name, purpose and behavior", r)
 	}
 
 	// An entry with no key, or with a key its file already used, is read past

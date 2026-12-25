@@ -1,5 +1,5 @@
 - key: lists-narrow-by-opportunity
   name: オポチュニティに含まれるlivtリソースの一覧は、オポチュニティで絞り込みできる
   purpose: 取り組んでいるオポチュニティの分だけを読めるようにする。
-  recommendations:
+  behaviors:
     - 絞り込み状態をURLで共有できる

@@ -91,7 +91,7 @@ var resourceWords = map[string]resourceWording{
 	uri.DesignRuleTemplate: {
 		Name:        "design-rule",
 		Title:       "Design rule",
-		Description: "A design rule: a rule kept at one interface the product is used through, addressed by interface and key. name is the rule's statement and body the reason written beside it. The interface is part of the address, so the same key under two interfaces names two rules.",
+		Description: "A design rule: a rule kept at one interface the product is used through, addressed by interface and key. name is the rule's statement, purpose says why in one sentence, and behaviors, where it has them, are the finer things the rule lets a user do. The interface is part of the address, so the same key under two interfaces names two rules.",
 	},
 	uri.ScopedTermTemplate: {
 		Name:        "ubiquitous-term-in-context",
