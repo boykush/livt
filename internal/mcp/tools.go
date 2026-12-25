@@ -39,8 +39,8 @@ func (s *Server) registerTools(srv *mcpsdk.Server) {
 		Description: "List all story maps, one per opportunity. Each entry hands out the opportunity_key the map is filed under, the map's name, and the uri of its story map resource (livt://story-map/{opportunity_key}).",
 	}, s.listStoryMaps)
 	mcpsdk.AddTool(srv, &mcpsdk.Tool{
-		Name:        "list_terms",
-		Description: "List the ubiquitous language — the team's agreed vocabulary — as every term's key, display name, and the uri of its term resource (livt://ubiquitous/{term_key}) to read the definition from. Look a word up here before naming things in code and tests, so the implementation speaks the domain's language. A term scoped to one context also carries ctx; the same key can name one term across contexts and another inside one, so the pair identifies it.",
+		Name:        listTermsTool,
+		Description: "List the ubiquitous language — the team's agreed vocabulary — as every term's key, display name, definition in body, and the uri of its term resource (livt://ubiquitous/{term_key}). Look a word up here before naming things in code and tests, and before deciding what something is or where it belongs. Look up a word you already know too: its meaning here may differ from the usual one. A term scoped to one context also carries ctx; the same key can name one term across contexts and another inside one, so the pair identifies it.",
 	}, s.listTerms)
 	mcpsdk.AddTool(srv, &mcpsdk.Tool{
 		Name:        listDomainRulesTool,
@@ -51,6 +51,8 @@ func (s *Server) registerTools(srv *mcpsdk.Server) {
 		Description: "List the design rules — rules kept at one interface the product is used through (a GUI, an MCP server, a CLI), whatever concept is on it. They are written in the livt repository, each under exactly one interface, and belong to no story. Each entry carries the interface, the key, the name, which is the rule's statement, and the uri of its design rule resource (livt://design-rule/{interface}/{design_rule_key}) to read the reason from. Pass interface to list one interface's rules; an interface with no rules gives an empty list. Look here before adding a screen, a tool or a command, so it keeps what the rest of that interface keeps.",
 	}, s.listDesignRules)
 }
+
+const listTermsTool = "list_terms"
 
 const listDesignRulesTool = "list_design_rules"
 
@@ -424,7 +426,7 @@ func (c Config) terms() ([]termSummaryJSON, error) {
 	}
 	out := make([]termSummaryJSON, 0, len(all))
 	for _, term := range all {
-		out = append(out, termSummaryJSON{Key: term.Key, Ctx: term.Ctx, Name: term.Name, URI: uri.Term(term.Ctx, term.Key)})
+		out = append(out, termSummaryJSON{Key: term.Key, Ctx: term.Ctx, Name: term.Name, Body: term.Body, URI: uri.Term(term.Ctx, term.Key)})
 	}
 	return out, nil
 }
