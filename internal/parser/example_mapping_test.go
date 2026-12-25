@@ -369,3 +369,42 @@ func TestParseExampleMappingReadsRulesWithoutDecisionMakers(t *testing.T) {
 		t.Errorf("rules = %+v, want R-01 accepted and R-02 proposed as before", em.Rules)
 	}
 }
+
+// livt:automates livt://mapping/point-at-domain-rules-from-example-mappings/rule/R-01/example/EX-01
+// livt:automates livt://mapping/point-at-domain-rules-from-example-mappings/rule/R-01/example/EX-03
+// livt:automates livt://mapping/point-at-domain-rules-from-example-mappings/rule/R-01/example/EX-04
+func TestParseExampleMappingReadsTheDomainRulesARuleNames(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "story.yaml")
+	data := []byte("rules:\n" +
+		"  - id: R-01\n" +
+		"    name: オポチュニティのページに、残りのルールの数を出す\n" +
+		"    domain_rules:\n" +
+		"      - closed-rule-is-not-unfinished\n" +
+		"      - rule-without-status-is-agreed\n" +
+		"      - closed-rule-is-not-unfinished\n" +
+		"    examples:\n" +
+		"      - id: EX-01\n" +
+		"        name: 5つのうち1つが退役なら「4件中」と出る\n" +
+		"  - id: R-02\n" +
+		"    name: 素のルール\n")
+	if err := os.WriteFile(path, data, 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	em, err := ParseExampleMapping(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	named := em.Rules[0]
+	if len(named.DomainRules) != 2 || named.DomainRules[0].Key != "closed-rule-is-not-unfinished" || named.DomainRules[1].Key != "rule-without-status-is-agreed" {
+		t.Fatalf("domain rules = %+v, want the two keys, each once, in the order written", named.DomainRules)
+	}
+	// Naming a domain rule takes nothing from the rule itself.
+	if named.ID != "R-01" || len(named.Examples) != 1 {
+		t.Errorf("rule = %+v, want its own id and example kept", named)
+	}
+	if bare := em.Rules[1]; len(bare.DomainRules) != 0 {
+		t.Errorf("domain rules = %+v, want none on a rule that names none", bare.DomainRules)
+	}
+}

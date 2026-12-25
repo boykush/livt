@@ -302,6 +302,11 @@ type ruleJSON struct {
 	// context on a hop most callers never take. Omitted when nothing replaced
 	// the rule, so it reads as the exception it marks.
 	SupersededBy []string `json:"superseded_by,omitempty"`
+	// DomainRules are the domain rules the rule stands on, by key, with the
+	// names the implementation gives them. Whoever writes the rule's test
+	// reads them here: a test that cites this rule says the behaviour goes
+	// through them. Omitted when the rule names none.
+	DomainRules []ruleDomainRuleJSON `json:"domain_rules,omitempty"`
 }
 
 type questionJSON struct {
@@ -464,12 +469,36 @@ type opportunityRefJSON struct {
 	URI  string `json:"uri"`
 }
 
+// ruleDomainRuleJSON is one domain rule a rule stands on. Key is what the
+// mapping names it by, and what list_domain_rules lists it under. Names are
+// the names the implementation gives it: one in the ordinary case, none when
+// no report holds the key yet.
+type ruleDomainRuleJSON struct {
+	Key   string   `json:"key"`
+	Names []string `json:"names"`
+}
+
+func toRuleDomainRulesJSON(refs []domain.DomainRuleRef) []ruleDomainRuleJSON {
+	if len(refs) == 0 {
+		return nil
+	}
+	out := make([]ruleDomainRuleJSON, 0, len(refs))
+	for _, ref := range refs {
+		names := ref.Names
+		if names == nil {
+			names = []string{}
+		}
+		out = append(out, ruleDomainRuleJSON{Key: ref.Key, Names: names})
+	}
+	return out
+}
+
 func toRuleJSON(storyKey string, r domain.Rule) ruleJSON {
 	examples := make([]exampleJSON, 0, len(r.Examples))
 	for _, e := range r.Examples {
 		examples = append(examples, toExampleJSON(storyKey, r.ID, e))
 	}
-	return ruleJSON{ID: r.ID, URI: uri.Rule(storyKey, r.ID), Name: r.Name, Status: string(r.Status.OrDefault()), Examples: examples, DecisionMakers: r.DecisionMakers, Issues: r.Issues, Automated: r.Automated(), Automations: toAutomationsJSON(r.Automations), SupersededBy: r.SupersededBy}
+	return ruleJSON{ID: r.ID, URI: uri.Rule(storyKey, r.ID), Name: r.Name, Status: string(r.Status.OrDefault()), Examples: examples, DecisionMakers: r.DecisionMakers, Issues: r.Issues, Automated: r.Automated(), Automations: toAutomationsJSON(r.Automations), SupersededBy: r.SupersededBy, DomainRules: toRuleDomainRulesJSON(r.DomainRules)}
 }
 
 func toExampleJSON(storyKey, ruleID string, e domain.Example) exampleJSON {

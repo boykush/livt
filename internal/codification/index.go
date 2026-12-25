@@ -80,6 +80,26 @@ func (i *Index) Rules() []domain.DomainRule {
 	return i.rules
 }
 
+// Attach gives each domain rule a mapping's rules name the names the reports
+// hold for it. A key no report holds keeps no name: the reference is shown as
+// written, since nothing here can tell a rule not yet reported from a
+// mistyped key.
+func (i *Index) Attach(em *domain.ExampleMapping) {
+	if i == nil || em == nil {
+		return
+	}
+	names := map[string][]string{}
+	for _, rule := range i.rules {
+		names[rule.Key] = rule.Names
+	}
+	for ri := range em.Rules {
+		refs := em.Rules[ri].DomainRules
+		for di := range refs {
+			refs[di].Names = names[refs[di].Key]
+		}
+	}
+}
+
 // For returns the rules that point at this term. A rule that
 // points at no term answers for none: it belongs to no concept, and is found
 // in the list of them all.
