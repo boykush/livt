@@ -16,14 +16,18 @@ rules:
 
   - id: R-02
     name: 各ルールはどのストーリーのものか分かり、その付箋まで辿れる
+    status: retired
     examples:
       - id: EX-01
         name: ルールカードは出どころのストーリー名を持つ
+        retired: true
       - id: EX-02
         name: ルールカードから実例マッピングボードの当該のルール付箋へ直接ジャンプできる
+        retired: true
 
   - id: R-03
     name: 一覧はオポチュニティで絞り込める
+    status: retired
     examples:
       - id: EX-01
         name: オポチュニティを選ぶと、そのマップに載るストーリーのルールだけが表示される
@@ -32,10 +36,13 @@ rules:
           - livt://mapping/overview-unautomated-rules/rule/R-03/example/EX-04
       - id: EX-02
         name: 既存の一覧と同じ絞り込みUIで、同じ軸が使える
+        retired: true
       - id: EX-03
         name: 絞り込み状態はURLに反映され、共有したURLで同じ一覧が開く
+        retired: true
       - id: EX-04
         name: オポチュニティを選ぶと、そのオポチュニティのストーリーのルールだけが表示される
+        retired: true
 
   - id: R-04
     name: 一覧の並び順は意味を持たず、どこから書くかの優先度を表さない
@@ -57,3 +64,7 @@ ubiquitous:
   - livt-repository
   - example-mapping
   - bdd/automation
+design_rules:
+  - gui/collected-items-lead-to-their-sticky
+  - gui/lists-narrow-by-opportunity
+  - gui/filter-keeps-its-state-in-the-url

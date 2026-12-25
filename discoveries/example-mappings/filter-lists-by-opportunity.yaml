@@ -1,6 +1,7 @@
 rules:
   - id: R-01
     name: 一覧はオポチュニティで絞り込める
+    status: retired
     examples:
       - id: EX-01
         name: Stories一覧でオポチュニティを選ぶと、そのマップに載るストーリーだけが表示される
@@ -9,10 +10,13 @@ rules:
           - livt://mapping/filter-lists-by-opportunity/rule/R-01/example/EX-04
       - id: EX-02
         name: Example Mappings一覧でも同じ軸で絞り込める
+        retired: true
       - id: EX-03
         name: 絞り込みを解除すると全件表示に戻る
+        retired: true
       - id: EX-04
         name: Stories一覧でオポチュニティを選ぶと、そのオポチュニティのストーリーだけが表示される
+        retired: true
     issues:
       - https://github.com/boykush/livt/issues/76
   - id: R-02
@@ -49,11 +53,14 @@ rules:
       - https://github.com/boykush/livt/issues/78
   - id: R-04
     name: 絞り込み状態をURLで共有できる
+    status: retired
     examples:
       - id: EX-01
         name: オポチュニティで絞り込むと、その状態がURLに反映される
+        retired: true
       - id: EX-02
         name: 共有されたURLを開くと、同じ絞り込みが適用された一覧が表示される
+        retired: true
     issues:
       - https://github.com/boykush/livt/issues/79
 
@@ -61,3 +68,6 @@ questions: []
 
 ubiquitous:
   - example-mapping
+design_rules:
+  - gui/lists-narrow-by-opportunity
+  - gui/filter-keeps-its-state-in-the-url

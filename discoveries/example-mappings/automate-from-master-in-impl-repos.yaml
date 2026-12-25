@@ -38,6 +38,7 @@ rules:
         name: resources/read livt://mapping/{story_key}/rule/{rule_id} で単一ルールと具体例を取得する
       - id: EX-02
         name: 存在しないキーやルールIDのURIは not found を返す
+        retired: true
   - id: R-06
     name: 実装リポジトリは利用可能なストーリーの一覧を取得できる
     examples:
@@ -94,6 +95,7 @@ rules:
         name: マップはオポチュニティのキー（ファイル名）で番地付けされ、名前を変えてもURIとビルド出力（story-map/{opportunity_key}.html）は変わらない
       - id: EX-08
         name: 存在しないキーは not found を返す
+        retired: true
   - id: R-10
     name: 実装リポジトリはストーリー本文をリソースとして取得できる
     examples:
@@ -105,6 +107,7 @@ rules:
         name: 実例マッピングがあるストーリーは、そのリソースURI（livt://mapping/{story_key}）も示す
       - id: EX-04
         name: 存在しないストーリーキーは not found を返す
+        retired: true
   - id: R-11
     name: 実装リポジトリはユビキタス言語の用語をリソースとして取得できる
     examples:
@@ -116,6 +119,7 @@ rules:
         name: 用語ファイルがないキーはURIなしでキーのみを示す
       - id: EX-04
         name: 存在しない用語キーは not found を返す
+        retired: true
   - id: R-12
     name: 公開対象の一覧はツールとリソーステンプレートで提供し、concrete resources と変更通知には広げない
     examples:
@@ -211,3 +215,5 @@ ubiquitous:
   - livt-repository
   - bdd/automation
   - ubiquitous-language
+design_rules:
+  - mcp/reading-an-unknown-key-is-not-found

@@ -11,14 +11,18 @@ rules:
 
   - id: R-02
     name: 各疑問点はどのストーリーのものか分かり、その付箋まで辿れる
+    status: retired
     examples:
       - id: EX-01
         name: 疑問点カードは出どころのストーリー名を持つ
+        retired: true
       - id: EX-02
         name: 疑問点カードから実例マッピングボードの当該の疑問点付箋へ直接ジャンプできる
+        retired: true
 
   - id: R-03
     name: 一覧はオポチュニティで絞り込める
+    status: retired
     examples:
       - id: EX-01
         name: オポチュニティを選ぶと、そのマップに載るストーリーの疑問点だけが表示される
@@ -27,10 +31,13 @@ rules:
           - livt://mapping/overview-open-questions/rule/R-03/example/EX-04
       - id: EX-02
         name: Stories・Example Mappings一覧と同じ絞り込みUIで、同じ軸が使える
+        retired: true
       - id: EX-03
         name: 絞り込み状態はURLに反映され、共有したURLで同じ一覧が開く
+        retired: true
       - id: EX-04
         name: オポチュニティを選ぶと、そのオポチュニティのストーリーの疑問点だけが表示される
+        retired: true
 
 questions:
   - id: Q-01
@@ -46,3 +53,7 @@ ubiquitous:
   - livt-repository
   - example-mapping
   - bdd/discovery
+design_rules:
+  - gui/collected-items-lead-to-their-sticky
+  - gui/lists-narrow-by-opportunity
+  - gui/filter-keeps-its-state-in-the-url
