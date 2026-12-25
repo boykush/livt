@@ -5,7 +5,7 @@ description: livt keeps your product's text in the repository: what your team de
 
 # Your product's living text — context for AI.
 
-Teams decide what to build on a whiteboard, often an online one such as Miro or FigJam. livt keeps what they decide, along with the team's ubiquitous language, in the repository as your product's text, and changes are layered on it there. It covers the opportunities the team is working on, and is not a specification of everything the product already does. Each board keeps its own format, so that every role on the team owns it. Coding agents read it as context and follow it as one thread, from the opportunity to the tests.
+Teams decide what to build on a whiteboard, often an online one such as Miro or FigJam. livt keeps what they decide, along with the team's ubiquitous language, in the repository as your product's text, and changes are layered on it there. The decisions are about the opportunities the team is working on, and are not a specification of everything the product already does. Each board keeps its own format, so that every role on the team owns it. Coding agents read it as context and follow it as one thread, from the opportunity to the tests.
 
 [Open the live demo](https://boykush.github.io/livt/demo/)
 
