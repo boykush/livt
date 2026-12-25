@@ -160,3 +160,44 @@ func TestARuleNamesADesignRuleWithItsInterface(t *testing.T) {
 		}
 	}
 }
+
+// A draft alternative to placing a design rule as a rule: the mapping lists the
+// design rules its story keeps, with no rule ID and no examples of its own.
+func TestAMappingCanListTheDesignRulesItKeeps(t *testing.T) {
+	designRules := t.TempDir()
+	writeDesignRule(t, designRules, "mcp/reading-an-unknown-key-is-not-found.md", "---\nname: 存在しなければ not found を返す\n---\n")
+	path := filepath.Join(t.TempDir(), "read-terms.yaml")
+	body := "rules:\n  - id: R-01\n    name: 用語を読める\n" +
+		"design_rules:\n  - mcp/reading-an-unknown-key-is-not-found\n  - mcp/not-written-yet\n"
+	if err := os.WriteFile(path, []byte(body), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	em, err := ParseExampleMapping(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ResolveDesignRules(em, designRules)
+
+	if len(em.Rules) != 1 {
+		t.Errorf("rules = %d, want the list to add none", len(em.Rules))
+	}
+	if len(em.DesignRules) != 2 {
+		t.Fatalf("design rules kept = %+v, want two", em.DesignRules)
+	}
+	if k := em.DesignRules[0]; !k.Found || k.Name != "存在しなければ not found を返す" || k.Interface != "mcp" {
+		t.Errorf("first = %+v, want it found, with the design rule's name", k)
+	}
+	if k := em.DesignRules[1]; k.Found || k.Name != "mcp/not-written-yet" {
+		t.Errorf("second = %+v, want it kept as written and not found", k)
+	}
+	if kept := em.Active().DesignRules; len(kept) != 2 {
+		t.Errorf("the live mapping keeps %d, want both", len(kept))
+	}
+
+	if err := os.WriteFile(path, []byte("design_rules:\n  - not-found\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := ParseExampleMapping(path); err == nil {
+		t.Error("a reference with no interface was read, want it refused")
+	}
+}

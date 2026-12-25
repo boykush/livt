@@ -16,6 +16,9 @@ type exampleMappingYAML struct {
 	Rules      []ruleYAML     `yaml:"rules"`
 	Questions  []questionYAML `yaml:"questions"`
 	Ubiquitous []string       `yaml:"ubiquitous"`
+	// DesignRules lists, as {interface}/{key}, the design rules the story
+	// keeps with nothing of its own to add.
+	DesignRules []string `yaml:"design_rules"`
 }
 
 type ruleYAML struct {
@@ -69,6 +72,22 @@ func (r ruleYAML) designRule() (name string, ref *domain.DesignRuleRef, err erro
 func ResolveDesignRules(em *domain.ExampleMapping, designRulesDir string) {
 	if em == nil || designRulesDir == "" {
 		return
+	}
+	if len(em.DesignRules) > 0 {
+		// Resolved into a copy, as below: the list may be shared.
+		kept := make([]domain.KeptDesignRule, len(em.DesignRules))
+		copy(kept, em.DesignRules)
+		for i := range kept {
+			dr, err := ParseDesignRule(designRulesDir, kept[i].Interface, kept[i].Key)
+			if err != nil {
+				continue
+			}
+			kept[i].Found = true
+			if dr.Name != "" {
+				kept[i].Name = dr.Name
+			}
+		}
+		em.DesignRules = kept
 	}
 	for i := range em.Rules {
 		r := &em.Rules[i]
@@ -168,12 +187,22 @@ func ParseExampleMapping(path string) (*domain.ExampleMapping, error) {
 		questions = append(questions, domain.Question{ID: q.ID, Text: q.Text, Retired: q.Retired, SupersededBy: q.SupersededBy})
 	}
 
+	var kept []domain.KeptDesignRule
+	for _, ref := range raw.DesignRules {
+		iface, key, ok := uri.SplitDesignRuleRef(ref)
+		if !ok {
+			return nil, fmt.Errorf("design_rules: %q is not {interface}/{key}", ref)
+		}
+		kept = append(kept, domain.KeptDesignRule{DesignRuleRef: domain.DesignRuleRef{Interface: iface, Key: key}, Name: ref})
+	}
+
 	return &domain.ExampleMapping{
-		StoryKey:   storyKey,
-		Name:       raw.Name,
-		Rules:      rules,
-		Questions:  questions,
-		Ubiquitous: raw.Ubiquitous,
+		StoryKey:    storyKey,
+		Name:        raw.Name,
+		Rules:       rules,
+		Questions:   questions,
+		Ubiquitous:  raw.Ubiquitous,
+		DesignRules: kept,
 	}, nil
 }
 

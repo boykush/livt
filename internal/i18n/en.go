@@ -17,6 +17,7 @@ var en = Catalog{
 	"empty.design-rules":          "No design rules found.",
 	"mapping.design-rule":         "Design rule",
 	"mapping.design-rule.unknown": "Design rule not found",
+	"mapping.design-rules.kept":   "Design rules kept",
 	"design-rules.placed":         "Kept by",
 	"nav.diff":                    "Diff",
 

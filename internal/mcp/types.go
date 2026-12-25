@@ -416,6 +416,17 @@ type exampleMappingJSON struct {
 	// UbiquitousTerms carries the same keys resolved to term resources.
 	Ubiquitous      []string      `json:"ubiquitous,omitempty"`
 	UbiquitousTerms []termRefJSON `json:"ubiquitous_terms,omitempty"`
+	// DesignRules are the design rules the story keeps with nothing of its own
+	// to add, with their names, so whoever builds the story reads them with it.
+	DesignRules []keptDesignRuleJSON `json:"design_rules,omitempty"`
+}
+
+type keptDesignRuleJSON struct {
+	Interface string `json:"interface"`
+	Key       string `json:"key"`
+	URI       string `json:"uri"`
+	// Name is omitted when no such design rule is written.
+	Name string `json:"name,omitempty"`
 }
 
 type storyMapJSON struct {
@@ -607,6 +618,13 @@ func (c Config) toExampleMappingJSON(em *domain.ExampleMapping) exampleMappingJS
 		Questions:       questions,
 		Ubiquitous:      em.Ubiquitous,
 		UbiquitousTerms: c.toTermRefs(em.Ubiquitous),
+	}
+	for _, k := range em.DesignRules {
+		row := keptDesignRuleJSON{Interface: k.Interface, Key: k.Key, URI: uri.DesignRule(k.Interface, k.Key)}
+		if k.Found {
+			row.Name = k.Name
+		}
+		out.DesignRules = append(out.DesignRules, row)
 	}
 	if c.hasStory(out.StoryKey) {
 		out.StoryURI = uri.Story(out.StoryKey)

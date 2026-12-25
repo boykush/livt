@@ -43,6 +43,7 @@ func DesignRules(designRulesDir string) (checked int, issues []DesignRuleIssue, 
 // MissingDesignRule is a rule of an example mapping standing in for a design
 // rule the repository does not hold.
 type MissingDesignRule struct {
+	// RuleID is empty when the mapping's own design_rules list names it.
 	// Mapping is the mapping's file name, RuleID the rule's id in it, and Ref
 	// the design rule as the mapping wrote it.
 	Mapping string
@@ -61,6 +62,14 @@ func DesignRuleRefs(mappingsDir, designRulesDir string) ([]MissingDesignRule, er
 	var missing []MissingDesignRule
 	for _, em := range mappings {
 		parser.ResolveDesignRules(em, designRulesDir)
+		for _, k := range em.DesignRules {
+			if !k.Found {
+				missing = append(missing, MissingDesignRule{
+					Mapping: em.StoryKey.Value + ".yaml",
+					Ref:     k.Interface + "/" + k.Key,
+				})
+			}
+		}
 		for _, r := range em.Active().Rules {
 			if r.DesignRule != nil && !r.DesignRule.Found {
 				missing = append(missing, MissingDesignRule{

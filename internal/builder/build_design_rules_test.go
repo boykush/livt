@@ -195,3 +195,38 @@ func TestEveryListThatNarrowsUsesTheSharedFilter(t *testing.T) {
 		t.Errorf("%d page(s) offer a filter, want the lists that narrow among them", narrowing)
 	}
 }
+
+// The draft alternative: design rules listed on the mapping are folded under
+// the board, add no sticky, and ask for no automation.
+func TestBoardFoldsTheDesignRulesAMappingLists(t *testing.T) {
+	b := designRulesBuilder(t)
+	writeFile(t, filepath.Join(b.DesignRulesDir, "mcp", "reading-an-unknown-key-is-not-found.md"), "---\nname: 存在しなければ not found を返す\n---\n")
+	writeFile(t, filepath.Join(b.StoriesDir, "read-terms.md"), "---\nname: 用語を読む\n---\n\n本文\n")
+	writeFile(t, filepath.Join(b.MappingsDir, "read-terms.yaml"),
+		"rules:\n  - id: R-01\n    name: 用語を読める\n"+
+			"design_rules:\n  - mcp/reading-an-unknown-key-is-not-found\n  - mcp/not-written-yet\n")
+	if err := b.Build(); err != nil {
+		t.Fatal(err)
+	}
+
+	board := readPage(t, b, "mapping/read-terms.html")
+	for _, want := range []string{
+		`<details class="kept-design-rules`,
+		"存在しなければ not found を返す",
+		`href="../design-rules.html#mcp/reading-an-unknown-key-is-not-found"`,
+		"mcp/not-written-yet",
+	} {
+		if !strings.Contains(board, want) {
+			t.Errorf("the board lacks %s", want)
+		}
+	}
+	if n := strings.Count(board, `data-sticky-id="R-`); n > 1 {
+		t.Errorf("the board has %d rule stickies, want the list to add none", n)
+	}
+
+	// The design rule says which stories keep it this way too.
+	page := readPage(t, b, "design-rules.html")
+	if !strings.Contains(page, `href="mapping/read-terms.html"`) || !strings.Contains(page, "用語を読む") {
+		t.Error("the design rule does not lead to the story that lists it")
+	}
+}

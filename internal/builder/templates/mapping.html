@@ -268,6 +268,20 @@ back up into one row.
 </div>
 </div>
 
+{{/*
+Design rules the story keeps with nothing of its own to add. Folded, because a
+story can keep many and none of them is a decision made on this board.
+*/}}
+{{with .Mapping.DesignRules}}
+<details class="kept-design-rules mt-8">
+  <summary class="cursor-pointer text-xs font-semibold uppercase tracking-wide text-gray-400">{{t "mapping.design-rules.kept"}} <span class="font-normal">{{len .}}</span></summary>
+  <ul class="mt-2 flex flex-wrap gap-2">
+  {{range .}}<li>{{if .Found}}<a class="inline-flex items-center gap-1.5 text-xs text-teal-800 bg-teal-50 border border-teal-200 rounded-lg px-2.5 py-1 hover:bg-teal-100" href="../{{designRulePage .Interface .Key}}"><span class="font-mono text-[11px] text-teal-600">{{.Interface}}</span>{{.Name}}</a>{{else}}<span class="design-rule-unknown inline-flex items-center gap-1.5 text-xs text-gray-500 bg-gray-50 border border-dashed border-gray-300 rounded-lg px-2.5 py-1">{{t "mapping.design-rule.unknown"}} <span class="font-mono">{{.Interface}}/{{.Key}}</span></span>{{end}}</li>
+  {{end}}
+  </ul>
+</details>
+{{end}}
+
 {{if .Ubiquitous}}
 <div class="mt-8">
   <div class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">{{t "nav.ubiquitous"}}</div>

@@ -80,6 +80,10 @@ func (b *Builder) designRulePlacings() (map[string][]designRulePlacing, error) {
 	for _, em := range mappings {
 		key := em.StoryKey.Value
 		name := em.DisplayName(parser.FindStoryByKey(b.StoriesDir, em.StoryKey))
+		for _, k := range em.DesignRules {
+			ref := uri.DesignRuleRef(k.Interface, k.Key)
+			placed[ref] = append(placed[ref], designRulePlacing{Mapping: name, Href: uri.MappingPage(key)})
+		}
 		for _, r := range em.Active().Rules {
 			if r.DesignRule == nil {
 				continue

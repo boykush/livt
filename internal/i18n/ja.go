@@ -20,6 +20,7 @@ var ja = Catalog{
 	"empty.design-rules":          "デザインルールが見つかりません。",
 	"mapping.design-rule":         "デザインルール",
 	"mapping.design-rule.unknown": "デザインルールが見つかりません",
+	"mapping.design-rules.kept":   "守るデザインルール",
 	"design-rules.placed":         "このルールを置いているストーリー",
 	"nav.diff":                    "差分",
 

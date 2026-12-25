@@ -97,6 +97,11 @@ func lintDesignRules(out io.Writer, root string) error {
 		return err
 	}
 	for _, m := range missing {
+		if m.RuleID == "" {
+			fmt.Fprintf(out, "warning: %s: design_rules lists %s, which is not written; add %s/%s.md or correct the reference\n",
+				filepath.ToSlash(filepath.Join(mappingsDir, m.Mapping)), m.Ref, designRulesDir, m.Ref)
+			continue
+		}
 		fmt.Fprintf(out, "warning: %s: rule %s stands in for the design rule %s, which is not written; add %s/%s.md or correct the reference\n",
 			filepath.ToSlash(filepath.Join(mappingsDir, m.Mapping)), m.RuleID, m.Ref, designRulesDir, m.Ref)
 	}
