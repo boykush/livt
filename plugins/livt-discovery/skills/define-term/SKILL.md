@@ -39,16 +39,16 @@ A glossary is a single source of truth, and what has one home is an explanation,
 - **An overlap is one purpose served twice.** If *order* and *order number* both explain that a number is never used again, one of them is doing the other's work. Keep it with the term it explains, here *order number*. Left in both, it gets changed in one place and stays wrong in the other
 - **Terms may point at each other.** Two terms that meet in the product often need each other to be understood, and links both ways are fine: `[{name}](livt://ubiquitous/{term-key})`. A definition that says nothing but "see the other" explains nothing
 - **Read the neighbours before you write.** Read every definition the new one links to, and every one that mentions the word, and ask of each sentence whether its purpose is already served there
-- **A rule has its home elsewhere.** See below
+- **Behaviour has its home elsewhere.** See Stop at the Concept
 
-## When a Definition Starts to Carry a Rule
+## Stop at the Concept
 
-Definitions rarely get long by explaining a word. They get long by collecting rules about how the thing behaves, one at a time, with nothing to say when to stop and nothing to notice when one stops being true.
+In discovery, a definition explains the concept and stops there. **The moment it starts to explain behaviour is the sign that it is beginning to swell**: one behaviour invites the next, nothing says when to stop, and nothing notices when one of them is no longer true.
 
-When a sentence says what must hold rather than what the word means, take it out of the definition:
+Look for the sign sentence by sentence. "A coupon is a promise of a discount, given to one customer" is the concept. "A coupon cannot be combined with another" is behaviour: it says what happens, when, or what is not allowed. Take that sentence out, and put it where behaviour is kept:
 
 - **A rule one story decided** stays in that story's example mapping. When it is not on file yet, `change-rule` records it
-- **A rule about the term itself, whatever the story,** is left to the code that keeps it. Marked there with the term's livt URI, it is listed by livt under the term, so a reader still finds it from the definition, in the words of the code that holds it true. The livt-codification plugin has how a rule is marked
+- **A rule the domain code promises**, whatever the story, is written in that code. Marked there with the term's livt URI, it is listed by livt under the term, so a reader still finds it from the definition, in the words of the code that holds it true. The livt-codification plugin has how a rule is marked
 - **A rule no code keeps yet** is not made true by the glossary saying so. Tell the user, and let the team decide whether it is a rule
 
 ## Writing It
@@ -95,7 +95,7 @@ One term, one commit: the definition with the references and links that had to m
 
 - The user has agreed to the text as it stands, not to an earlier draft
 - No sentence is there to explain what another definition already explains
-- No sentence is a rule
+- No sentence explains behaviour
 - Every link in it resolves to a file, or to a term you have told the user is still undefined
 
 ## Sources
