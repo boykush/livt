@@ -68,6 +68,24 @@ Until then, leave the rule uncited — a rule with one example uncovered is not 
 
 A test that checks it cites it directly, nested or flat.
 
+## A Rule That Names Domain Rules
+
+A rule's resource may carry `domain_rules`: the domain rules the story stands on, each by `key` with the `names` the implementation gives it. They are premises. The story did not decide them and its examples do not restate them; the domain code promises them and its unit tests hold them.
+
+On such a rule a citation claims more than a right outcome. It claims **the behaviour goes through those domain rules**. A screen that copies the judgement shows the same number today and the wrong one the day the domain rule changes, and a passing test cannot tell the two apart. So before citing, read the code under test, not only the test:
+
+- **It goes through, and the test's data makes the domain rule matter** — cite. For a rule "show the number of remaining rules" standing on "a rejected or retired rule no longer counts as unfinished", five rules with one retired, shown as "of 4", is such data. Five live rules are not: the domain rule is never met.
+- **It goes through, but no data meets the domain rule** — add that data to the test, then cite.
+- **The judgement is copied in place** — do not cite, even though the outcome is right. Leave the rule uncited, say so in your report, and recommend routing the code through the domain first. The board then reads the rule as unautomated, which is true.
+
+Going through means reaching the code that carries the domain rule's `livt:domain-rule` line (`list_domain_rules` gives its places), directly or through the result of an API that code backs. A frontend in a repository of its own goes through the domain when it shows what that API returned and decides nothing itself.
+
+One case that meets the domain rule is enough. The cases the domain rule tells apart, such as rejected, retired, proposed and no status, belong to the domain's unit tests; do not repeat them in the story's tests, and do not ask the livt repository for an example per case.
+
+A key that comes back with no `names` is one no report holds yet: the rule was named in the mapping before the implementation's line was collected, or the key is mistyped. You cannot go through a rule you cannot find, so say so in your report instead of citing.
+
+You judge this and livt does not check it. A rule that names no domain rule is cited as it always was.
+
 ## The Inference Stays Here
 
 Counting a rule as automated because its examples all are is a judgment, and it is yours: you make it and write it down as a citation, where a reviewer sees it in the diff. livt never makes it for you. Don't ask for the scan to infer it, and don't count a rule automated on the board's behalf.
@@ -79,9 +97,11 @@ When a rule you once cited this way has gained an example no test here cites, le
 - Don't let one test case cite several examples; give each its own case.
 - Don't cite a rule in a flat test before every live example of it is cited in this repository.
 - Don't cite a proposed rule, or a retired rule or example.
+- Don't cite a rule that names domain rules when the code under test copies their judgement instead of going through them, or before the test's data meets them.
+- Don't repeat in a story's tests the cases a domain rule's own unit tests hold.
 - Don't write a bare ID or a deployed URL where the livt URI goes, and don't put two URIs on one line.
 - Don't edit the livt repository or its `automations/` reports: the report is collected from your tests, never written by hand.
 
 ## Output
 
-Test files whose marker lines follow the convention above, in the working tree for the repository's normal review. Report the rules you newly cited, and any cited rule with an example no test here covers yet.
+Test files whose marker lines follow the convention above, in the working tree for the repository's normal review. Report the rules you newly cited, any cited rule with an example no test here covers yet, and any rule you left uncited because its behaviour does not go through a domain rule it names.
