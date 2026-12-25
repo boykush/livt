@@ -4,18 +4,34 @@ rules:
     examples:
       - id: EX-01
         name: design-rules/gui/no-color-alone.md に、名前「違いを色だけに頼って示さない」と説明を書く
+        retired: true
+        superseded_by:
+          - livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-08
+          - livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-10
       - id: EX-02
         name: このリポジトリのインターフェースは gui、mcp、cli で、mcp/reading-an-unknown-key-is-not-found「キーやURIで1つを読むとき、存在しなければ not found を返す」のように書く
       - id: EX-03
         name: インターフェースはちょうど1つ要り、design-rules/ の直下には書けない
+        retired: true
+        superseded_by:
+          - livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-09
       - id: EX-04
         name: 1つのlivtリポジトリが複数のアプリケーションを扱うなら、admin-gui のようにインターフェースを増やす
       - id: EX-05
         name: インターフェースはフォルダの名前で、定義のページを持たない
+        retired: true
+        superseded_by:
+          - livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-09
       - id: EX-06
         name: デザインルールは、どのストーリーにも、どの文脈にも属さない
       - id: EX-07
         name: 用語にもインターフェースにも紐づかない決まりは、UXの原則か内部の決まりで、ドメインルールにもデザインルールにも書かない
+      - id: EX-08
+        name: design-rules/gui.yaml に、キー lists-narrow-by-opportunity と、名前（ルールそのものの文）と、目的（1文）を書く
+      - id: EX-09
+        name: インターフェースはファイルの名前（gui.yaml なら gui）で、定義のページを持たない。フォルダの下に置いたファイルは読まない
+      - id: EX-10
+        name: 説明の本文は持たない。どこでも同じように守ることは、ガイドラインとして文を並べて添えられる（「絞り込み状態をURLで共有できる」）
   - id: R-02
     name: 2つのインターフェースで成り立つ決まりは、インターフェースごとに書く
     examples:
