@@ -69,6 +69,22 @@ Map the contexts as they are before proposing how they should be. The relationsh
 
 A shared kernel costs coordination on every change. Meaning the same thing today is not reason enough to share.
 
+## Concepts That Share a Mechanism
+
+Two concepts can run on the same machinery, such as one walk over the files or one report, and still be two concepts. Sharing how the work is done does not make them one.
+
+Evans has two patterns that bear on this:
+- **Modules** — a module holds a cohesive set of concepts, and its name joins the language: "Seek low coupling in the sense of concepts that can be understood and reasoned about independently."
+- **Cohesive mechanisms** — when "the conceptual 'what' is swamped by the mechanistic 'how'", the mechanism moves out behind an interface that says what it does, and the domain is left to state the problem
+
+Put together, as this skill's own advice:
+- Give each concept a module named by its term, holding what is true of that concept alone: its types, its reading, its rules
+- Put the shared work in a module of its own under a plain technical name. Named after one of the concepts, it makes the other look like a special case of it
+- Neither concept depends on the other. If one has to, that is a sign that something shared has not been moved out yet
+- Split on meaning, not on size. Ask whether a change to one concept's rules should ever change the other; if it always should, they may be one concept with two names
+
+A small mechanism with one user needs no module. Move it out when the second concept arrives.
+
 ## Where a Rule Belongs
 
 Put a rule where its contract does: on the part of the code that can promise it. For a business rule that is the domain layer; screens, APIs, and storage rely on the promise from there.
@@ -159,4 +175,4 @@ This skill is a summary of the original, not a substitute for it. When the user 
 - **Rules in the domain layer** — Martin Fowler, [Anemic Domain Model](https://martinfowler.com/bliki/AnemicDomainModel.html), where the anti-pattern gets its name.
 - **Design by Contract** — Bertrand Meyer, [Applying "Design by Contract"](https://www.kth.se/social/files/59526bfb56be5b4f17000807/meyer-92-contracts.pdf) (*Computer*, October 1992), short and readable, and the source of the three forms and of one owner per condition. The full treatment is his book *Object-Oriented Software Construction* (2nd edition, Prentice Hall, 1997).
 - **DDD and BDD** — Greg Young, *BDD and the Shared Language* (2007); [Japanese translation](https://digitalsoul.hatenadiary.org/entry/20091129/1259487865), published with his permission.
-- **This skill's own** — the advice on naming, the signs for and against a boundary, and the table placing rules are working summaries, not Evans's or Meyer's wording. Reading an aggregate's rules as Meyer's invariants is the join this skill makes between the two; Evans uses the word, and his Assertions pattern asks for the same statements. Argue with them freely.
+- **This skill's own** — the advice on naming, the signs for and against a boundary, the advice on concepts that share a mechanism, and the table placing rules are working summaries, not Evans's or Meyer's wording. Reading an aggregate's rules as Meyer's invariants is the join this skill makes between the two; Evans uses the word, and his Assertions pattern asks for the same statements. Argue with them freely.
