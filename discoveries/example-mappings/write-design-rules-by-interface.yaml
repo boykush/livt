@@ -86,6 +86,11 @@ rules:
     examples:
       - id: EX-01
         name: デザインルールの一覧は、ルールごとのインターフェースを、色に加えて文字で示す
+  - id: R-10
+    design_rule: gui/filter-keeps-its-state-in-the-url
+    examples:
+      - id: EX-01
+        name: デザインルールの一覧は、ほかの一覧と同じ絞り込みの部品で、インターフェースで絞り込める
 questions:
   - id: Q-01
     text: 新しい画面がデザインルールを置かなかったとき、どう気づくか（全ページを通すテストを1つ持つ手がある）
