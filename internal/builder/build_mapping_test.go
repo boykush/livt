@@ -296,6 +296,7 @@ func TestRenderMappingLinksRuleIssues(t *testing.T) {
 
 // livt:automates livt://mapping/show-automation-status-per-rule/rule/R-01/example/EX-07
 // livt:automates livt://mapping/show-automation-status-per-rule/rule/R-01/example/EX-08
+// livt:ubiquitous-rule no-color-alone "色だけに頼らない"
 // A sticky links each test that automates it by repository, file and line, on
 // a filled chip with the executable-specification icon. An automation issue
 // beside it is an outlined, dashed chip with an icon of its own: off GitHub
@@ -616,6 +617,7 @@ func stickyClass(t *testing.T, html, id string) string {
 }
 
 // livt:automates livt://mapping/propose-rule-before-agreement/rule/R-02
+// livt:ubiquitous-rule no-color-alone
 // A proposed rule and its examples are drawn pale beside an agreed pair, and
 // the rule is stamped so telling them apart never rests on colour alone. The
 // legend explains the look.
