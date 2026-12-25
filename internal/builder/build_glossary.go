@@ -6,37 +6,30 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/boykush/livt/internal/domain"
 	"github.com/boykush/livt/internal/parser"
 	"github.com/boykush/livt/internal/uri"
 )
 
 // buildGlossary renders every ubiquitous language term as a row in the glossary
-// table at ubiquitous.html. Each row carries an id={term-ref} anchor so it can
-// be linked as ubiquitous.html#{term-ref} (e.g. from a story map or example
-// mapping), where the reference holds the term's context when it has one.
+// table at ubiquitous.html, leading to the term's own page. Each row keeps an
+// id={term-ref} anchor, which is where a term's livt URI landed before terms had
+// pages, so a link shared then still reaches its row.
 func (b *Builder) buildGlossary() error {
 	terms, err := parser.ParseAllTerms(b.UbiquitousDir)
 	if err != nil {
 		return err
 	}
 
-	reports, err := b.collected()
-	if err != nil {
-		return err
-	}
-	rules := reports.Codification()
-
 	var cards []glossaryCard
 	var contexts []string
 	seen := make(map[string]bool)
 	for _, t := range terms {
 		cards = append(cards, glossaryCard{
-			Rules:      domainRuleLinks(rules.For(uri.Term(t.Ctx, t.Key))),
 			Anchor:     uri.TermAnchor(t.Ctx, t.Key),
 			Ctx:        t.Ctx,
 			Key:        t.Key,
-			Name:       t.Name,
+			Name:       orKey(t.Name, t.Key),
+			Path:       uri.TermPage(t.Ctx, t.Key),
 			Definition: b.markdown(t.Body, filepath.Join(b.UbiquitousDir, t.Ctx), ""),
 			Diff:       b.diffMark("", uri.Term(t.Ctx, t.Key)),
 		})
@@ -65,7 +58,6 @@ func (b *Builder) buildGlossary() error {
 		Sidebar:  sb,
 		Terms:    cards,
 		Contexts: contexts,
-		Rules:    b.domainRuleRows(rules.Rules()),
 	}); err != nil {
 		return err
 	}
@@ -75,12 +67,13 @@ func (b *Builder) buildGlossary() error {
 
 // resolveTermCards turns referenced term references (from a story map or example
 // mapping) into pink sticky cards. A reference with a matching term file links
-// to its glossary row; an unresolved one renders as a plain card showing the
-// reference, mirroring how keyless story cards degrade.
-func (b *Builder) resolveTermCards(refs []string) []termCard {
+// to the term's page; an unresolved one renders as a plain card showing the
+// reference, mirroring how keyless story cards degrade. prefix is the way back
+// to the output root from the page the cards are drawn on.
+func (b *Builder) resolveTermCards(refs []string, prefix string) []termCard {
 	var cards []termCard
 	for _, ref := range refs {
-		cards = append(cards, b.resolveTermCard(ref))
+		cards = append(cards, b.resolveTermCard(ref, prefix))
 	}
 	return cards
 }
@@ -89,7 +82,7 @@ func (b *Builder) resolveTermCards(refs []string) []termCard {
 // The context stays on the card even when the term resolves: two contexts can
 // hold the same word for different things, so a sticky showing only the display
 // name would not say which of them is meant.
-func (b *Builder) resolveTermCard(ref string) termCard {
+func (b *Builder) resolveTermCard(ref, prefix string) termCard {
 	ctx, key, ok := uri.SplitTermRef(ref)
 	if !ok {
 		return termCard{Name: ref}
@@ -98,59 +91,10 @@ func (b *Builder) resolveTermCard(ref string) termCard {
 	if _, err := os.Stat(path); err != nil {
 		return termCard{Name: key, Ctx: ctx}
 	}
-	card := termCard{Name: key, Ctx: ctx, Href: "../" + uri.TermPage(ctx, key)}
+	card := termCard{Name: key, Ctx: ctx, Href: prefix + uri.TermPage(ctx, key)}
 	term, err := parser.ParseTerm(b.UbiquitousDir, ref)
 	if err == nil && term.Name != "" {
 		card.Name = term.Name
 	}
 	return card
-}
-
-// domainRuleAnchor is a rule's row on the glossary page. The prefix keeps
-// it apart from a term's anchor, which is the bare term reference and could
-// otherwise be the same word.
-func domainRuleAnchor(key string) string {
-	return "domain-rule-" + key
-}
-
-// domainRuleLinks names the rules that point at a term, for the term's
-// own row.
-func domainRuleLinks(rules []domain.DomainRule) []domainRuleLink {
-	var links []domainRuleLink
-	for _, r := range rules {
-		name := r.Key
-		if len(r.Names) > 0 {
-			name = r.Names[0]
-		}
-		links = append(links, domainRuleLink{Name: name, Href: "#" + domainRuleAnchor(r.Key)})
-	}
-	return links
-}
-
-// domainRuleRows lays the rules out as rows. A term a rule points at
-// resolves the way a board's pink sticky does, so one the glossary does not
-// define still shows, as a plain card.
-func (b *Builder) domainRuleRows(rules []domain.DomainRule) []domainRuleRow {
-	var rows []domainRuleRow
-	for _, r := range rules {
-		row := domainRuleRow{Anchor: domainRuleAnchor(r.Key), Key: r.Key, Names: r.Names}
-		for _, term := range r.Terms {
-			ctx, key, ok := uri.ParseTerm(term)
-			if !ok {
-				continue
-			}
-			card := b.resolveTermCard(uri.TermRef(ctx, key))
-			if card.Href != "" {
-				// The rule sits on the glossary page itself, so the term is
-				// an anchor on this page rather than a page one level up.
-				card.Href = "#" + uri.TermAnchor(ctx, key)
-			}
-			row.Terms = append(row.Terms, card)
-		}
-		for _, p := range r.Places {
-			row.Places = append(row.Places, domainRulePlaceView{Label: p.Label(), Line: p.Line, URL: p.URL, Named: p.Named})
-		}
-		rows = append(rows, row)
-	}
-	return rows
 }

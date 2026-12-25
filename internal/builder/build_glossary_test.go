@@ -161,3 +161,34 @@ func TestBuildGlossaryWithoutTermsRendersEmptyState(t *testing.T) {
 		t.Fatal("expected empty-state message when no terms exist")
 	}
 }
+
+// livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-01/example/EX-03
+// livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-01/example/EX-04
+// A row leads to the term's page, and keeps the anchor a livt URI landed on
+// before terms had pages.
+func TestBuildGlossaryLeadsToEachTermsPageAndKeepsItsRow(t *testing.T) {
+	dir := t.TempDir()
+	writeGlossaryTerm(t, dir, "", "story", "ストーリー")
+	writeGlossaryTerm(t, dir, "billing", "invoice", "請求書")
+	html := buildGlossaryHTML(t, dir)
+
+	for id, href := range map[string]string{"story": "term/story.html", "billing/invoice": "term/billing/invoice.html"} {
+		if row := rowOf(t, html, `id="`+id+`"`); !strings.Contains(row, `href="`+href+`"`) {
+			t.Errorf("the row of %s does not lead to %s:\n%s", id, href, row)
+		}
+	}
+}
+
+// rowOf returns the table row carrying the given id attribute.
+func rowOf(t *testing.T, html, id string) string {
+	t.Helper()
+	start := strings.Index(html, "<tr "+id)
+	if start < 0 {
+		t.Fatalf("no row with %s", id)
+	}
+	end := strings.Index(html[start:], "</tr>")
+	if end < 0 {
+		t.Fatalf("row with %s is not closed", id)
+	}
+	return html[start : start+end]
+}

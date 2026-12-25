@@ -15,19 +15,19 @@ func TestResolveTermCardLinksResolvedTerm(t *testing.T) {
 	}
 
 	b := Builder{UbiquitousDir: dir}
-	card := b.resolveTermCard("story-map")
+	card := b.resolveTermCard("story-map", "../")
 
 	if card.Name != "Story Map" {
 		t.Fatalf("got name %q, want Story Map", card.Name)
 	}
-	if card.Href != "../ubiquitous.html#story-map" {
+	if card.Href != "../term/story-map.html" {
 		t.Fatalf("got href %q", card.Href)
 	}
 }
 
 func TestResolveTermCardUnresolvedRendersPlainCard(t *testing.T) {
 	b := Builder{UbiquitousDir: t.TempDir()}
-	card := b.resolveTermCard("missing")
+	card := b.resolveTermCard("missing", "../")
 
 	if card.Name != "missing" {
 		t.Fatalf("got name %q, want the key as fallback", card.Name)
@@ -51,7 +51,7 @@ func TestResolveTermCardResolvesScopedReference(t *testing.T) {
 	}
 
 	b := Builder{UbiquitousDir: dir}
-	card := b.resolveTermCard("billing/invoice")
+	card := b.resolveTermCard("billing/invoice", "../")
 
 	if card.Name != "請求書" {
 		t.Fatalf("got name %q, want 請求書", card.Name)
@@ -59,7 +59,7 @@ func TestResolveTermCardResolvesScopedReference(t *testing.T) {
 	if card.Ctx != "billing" {
 		t.Fatalf("got ctx %q, want billing", card.Ctx)
 	}
-	if card.Href != "../ubiquitous.html#billing/invoice" {
+	if card.Href != "../term/billing/invoice.html" {
 		t.Fatalf("got href %q", card.Href)
 	}
 }
@@ -76,7 +76,7 @@ func TestResolveTermCardBareKeyDoesNotFallBackToAScopedTerm(t *testing.T) {
 	}
 
 	b := Builder{UbiquitousDir: dir}
-	card := b.resolveTermCard("invoice")
+	card := b.resolveTermCard("invoice", "../")
 
 	if card.Href != "" {
 		t.Fatalf("a bare key resolved to the scoped term at %q", card.Href)
@@ -96,7 +96,7 @@ func TestResolveTermCardRejectsReferenceEscapingTheDirectory(t *testing.T) {
 	}
 
 	b := Builder{UbiquitousDir: dir}
-	card := b.resolveTermCard("../secret")
+	card := b.resolveTermCard("../secret", "../")
 
 	if card.Href != "" || card.Name != "../secret" {
 		t.Fatalf("got (%q, %q), want the reference rendered as a plain card", card.Name, card.Href)
@@ -116,7 +116,7 @@ func TestStoryMapViewResolvesReferencedTerms(t *testing.T) {
 		t.Fatalf("got %d term cards, want 2", len(view.StoryMap.Ubiquitous))
 	}
 	if view.StoryMap.Ubiquitous[0].Href == "" {
-		t.Fatal("expected the resolved term to link to the glossary")
+		t.Fatal("expected the resolved term to link to its page")
 	}
 	if view.StoryMap.Ubiquitous[1].Href != "" {
 		t.Fatal("expected the unresolved term to render without a link")

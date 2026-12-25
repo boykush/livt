@@ -33,12 +33,12 @@ func render(b Builder, src, sourceDir, prefix string) string {
 	return string(b.markdown(src, sourceDir, prefix))
 }
 
-// livt:automates livt://mapping/link-artifacts-from-body-text/rule/R-01/example/EX-01
-// A livt URI written as a link's destination becomes a link to its row.
+// livt:automates livt://mapping/link-artifacts-from-body-text/rule/R-01/example/EX-03
+// A livt URI written as a link's destination becomes a link to its page.
 func TestMarkdownLinksALivtURIToItsPage(t *testing.T) {
 	b := linkRepo(t)
 	got := render(b, "[オポチュニティ](livt://ubiquitous/opportunity)", b.UbiquitousDir, "")
-	if want := `<a href="ubiquitous.html#opportunity">オポチュニティ</a>`; !strings.Contains(got, want) {
+	if want := `<a href="term/opportunity.html">オポチュニティ</a>`; !strings.Contains(got, want) {
 		t.Errorf("got %s, want it to contain %s", got, want)
 	}
 }
@@ -59,8 +59,8 @@ func TestMarkdownLinksARuleURIToItsSticky(t *testing.T) {
 func TestMarkdownNamesAnEmptyLinkAfterItsTarget(t *testing.T) {
 	b := linkRepo(t)
 	cases := map[string]string{
-		"[](livt://ubiquitous/opportunity)":                   `<a href="ubiquitous.html#opportunity">オポチュニティ</a>`,
-		"[](livt://ubiquitous/billing/invoice)":               `<a href="ubiquitous.html#billing/invoice">請求書</a>`,
+		"[](livt://ubiquitous/opportunity)":                   `<a href="term/opportunity.html">オポチュニティ</a>`,
+		"[](livt://ubiquitous/billing/invoice)":               `<a href="term/billing/invoice.html">請求書</a>`,
 		"[](livt://mapping/checkout/rule/R-01)":               `<a href="mapping/checkout.html#rule-R-01">在庫がなければ買えない</a>`,
 		"[](livt://story/checkout)":                           `<a href="story/checkout.html">購入する</a>`,
 		"[](livt://mapping/checkout/rule/R-01/example/EX-01)": `<a href="mapping/checkout.html#rule-R-01-example-EX-01">在庫0なら買えない</a>`,
@@ -72,26 +72,26 @@ func TestMarkdownNamesAnEmptyLinkAfterItsTarget(t *testing.T) {
 	}
 }
 
-// livt:automates livt://mapping/link-artifacts-from-body-text/rule/R-03/example/EX-01
+// livt:automates livt://mapping/link-artifacts-from-body-text/rule/R-03/example/EX-03
 // A path from the livt repository's root lands where the term's URI does.
 func TestMarkdownLinksARootPathLikeItsURI(t *testing.T) {
 	b := linkRepo(t)
 	got := render(b, "[オポチュニティ](/ubiquitous/opportunity.md)", b.StoriesDir, "")
-	if want := `<a href="ubiquitous.html#opportunity">オポチュニティ</a>`; !strings.Contains(got, want) {
+	if want := `<a href="term/opportunity.html">オポチュニティ</a>`; !strings.Contains(got, want) {
 		t.Errorf("got %s, want it to contain %s", got, want)
 	}
 }
 
-// livt:automates livt://mapping/link-artifacts-from-body-text/rule/R-03/example/EX-02
+// livt:automates livt://mapping/link-artifacts-from-body-text/rule/R-03/example/EX-04
 // A path relative to the file the body is in lands there too.
 func TestMarkdownLinksARelativePathLikeItsURI(t *testing.T) {
 	b := linkRepo(t)
 	got := render(b, "[オポチュニティ](../ubiquitous/opportunity.md)", b.StoriesDir, "")
-	if want := `<a href="ubiquitous.html#opportunity">オポチュニティ</a>`; !strings.Contains(got, want) {
+	if want := `<a href="term/opportunity.html">オポチュニティ</a>`; !strings.Contains(got, want) {
 		t.Errorf("got %s, want it to contain %s", got, want)
 	}
 	got = render(b, "[請求書](../../ubiquitous/billing/invoice.md)", filepath.Join(b.StoriesDir, "billing"), "")
-	if want := `<a href="ubiquitous.html#billing/invoice">請求書</a>`; !strings.Contains(got, want) {
+	if want := `<a href="term/billing/invoice.html">請求書</a>`; !strings.Contains(got, want) {
 		t.Errorf("got %s, want it to contain %s", got, want)
 	}
 }
@@ -144,7 +144,7 @@ func TestBuildGlossaryRendersDefinitionsAsMarkdown(t *testing.T) {
 		t.Fatal(err)
 	}
 	html := string(out)
-	for _, want := range []string{"<strong>価値</strong>", `<a href="ubiquitous.html#opportunity">オポチュニティ</a>`} {
+	for _, want := range []string{"<strong>価値</strong>", `<a href="term/opportunity.html">オポチュニティ</a>`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("glossary lacks %s", want)
 		}
