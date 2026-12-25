@@ -39,7 +39,17 @@ A glossary is a single source of truth, and what has one home is an explanation,
 - **An overlap is one purpose served twice.** If *order* and *order number* both explain that a number is never used again, one of them is doing the other's work. Keep it with the term it explains, here *order number*. Left in both, it gets changed in one place and stays wrong in the other
 - **Terms may point at each other.** Two terms that meet in the product often need each other to be understood, and links both ways are fine: `[{name}](livt://ubiquitous/{term-key})`. A definition that says nothing but "see the other" explains nothing
 - **Read the neighbours before you write.** Read every definition the new one links to, and every one that mentions the word, and ask of each sentence whether its purpose is already served there
-- **A rule has its home elsewhere.** It lives in its story's example mapping, or in the code that keeps it. A definition says what a word means; what must hold is a rule, and collecting rules in a term is how a glossary goes out of date
+- **A rule has its home elsewhere.** See below
+
+## When a Definition Starts to Carry a Rule
+
+Definitions rarely get long by explaining a word. They get long by collecting rules about how the thing behaves, one at a time, with nothing to say when to stop and nothing to notice when one stops being true.
+
+When a sentence says what must hold rather than what the word means, take it out of the definition:
+
+- **A rule one story decided** stays in that story's example mapping. When it is not on file yet, `change-rule` records it
+- **A rule about the term itself, whatever the story,** is left to the code that keeps it. Marked there with the term's livt URI, it is listed by livt under the term, so a reader still finds it from the definition, in the words of the code that holds it true. The livt-codification plugin has how a rule is marked
+- **A rule no code keeps yet** is not made true by the glossary saying so. Tell the user, and let the team decide whether it is a rule
 
 ## Writing It
 
