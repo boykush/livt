@@ -1,0 +1,10 @@
+{
+  "name": "livt-design",
+  "version": "7.3.0",
+  "description": "Design rules, the rules kept at one interface a product is used through: a skill for adding one to the livt repository with care, only once a decision has really recurred and the team has agreed to that rule, and a skill for pointing at a design rule from the component, story or test in an implementation repository that has to do with it",
+  "author": {
+    "name": "boykush",
+    "email": "boykush315@gmail.com"
+  },
+  "repository": "https://github.com/boykush/livt"
+}

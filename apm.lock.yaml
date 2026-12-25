@@ -180,7 +180,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:c01e81dc99502fc5e855b02c32782d12770019ac21f9cc4be72b055cbc9109d7
+  content_hash: sha256:ce56e3d4e8cf3bfe338b9703e577f6b79e9beb89244d90d30ec3d19383ea83f3
 - kind: project-relative
   target: claude
   value: .claude/skills/preview-changes
@@ -324,7 +324,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:c01e81dc99502fc5e855b02c32782d12770019ac21f9cc4be72b055cbc9109d7
+  content_hash: sha256:ce56e3d4e8cf3bfe338b9703e577f6b79e9beb89244d90d30ec3d19383ea83f3
 - kind: project-relative
   target: codex
   value: .agents/skills/preview-changes
@@ -459,7 +459,7 @@ local_deployed_files:
 - .claude/skills/render-site
 - .claude/skills/render-site/SKILL.md
 local_deployed_file_hashes:
-  .agents/skills/enrich-release-notes/SKILL.md: sha256:c01e81dc99502fc5e855b02c32782d12770019ac21f9cc4be72b055cbc9109d7
+  .agents/skills/enrich-release-notes/SKILL.md: sha256:ce56e3d4e8cf3bfe338b9703e577f6b79e9beb89244d90d30ec3d19383ea83f3
   .agents/skills/render-site/SKILL.md: sha256:aca688ea2f49e8b4145e746d8c42c829cca03e10be7a2beb6ec925efa632be06
-  .claude/skills/enrich-release-notes/SKILL.md: sha256:c01e81dc99502fc5e855b02c32782d12770019ac21f9cc4be72b055cbc9109d7
+  .claude/skills/enrich-release-notes/SKILL.md: sha256:ce56e3d4e8cf3bfe338b9703e577f6b79e9beb89244d90d30ec3d19383ea83f3
   .claude/skills/render-site/SKILL.md: sha256:aca688ea2f49e8b4145e746d8c42c829cca03e10be7a2beb6ec925efa632be06

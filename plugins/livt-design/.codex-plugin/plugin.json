@@ -1,0 +1,36 @@
+{
+  "name": "livt-design",
+  "version": "7.3.0",
+  "description": "Design rules, the rules kept at one interface a product is used through: a skill for adding one to the livt repository with care, only once a decision has really recurred and the team has agreed to that rule, and a skill for pointing at a design rule from the component, story or test in an implementation repository that has to do with it",
+  "author": {
+    "name": "boykush",
+    "email": "boykush315@gmail.com"
+  },
+  "homepage": "https://boykush.github.io/livt",
+  "repository": "https://github.com/boykush/livt",
+  "license": "MIT",
+  "keywords": [
+    "livt",
+    "design-system",
+    "design-rules",
+    "functional-patterns"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "livt Design",
+    "shortDescription": "Add design rules with care, and point at them from code",
+    "longDescription": "Design rules, the rules kept at one interface a product is used through: a skill for adding one to the livt repository with care, only once a decision has really recurred and the team has agreed to that rule, and a skill for pointing at a design rule from the component, story or test in an implementation repository that has to do with it",
+    "developerName": "boykush",
+    "category": "Engineering",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://boykush.github.io/livt/",
+    "defaultPrompt": [
+      "Is this decision worth a design rule?",
+      "Point at the design rule this component keeps"
+    ],
+    "screenshots": []
+  }
+}
