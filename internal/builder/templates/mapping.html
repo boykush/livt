@@ -164,6 +164,22 @@ back up into one row.
       <div class="rule-body min-w-0">
       <span class="rule-name sticky-text">{{$rule.Name}}</span>
       {{with index $.DiffMarks (ruleURI $.Mapping.StoryKey.Value $rule.ID)}}{{template "diff-mark" .}}{{end}}
+      {{/*
+      The domain rules the rule stands on, by the name the implementation gives
+      them. They stay open: only the ones the story names are here, and naming
+      one is the point. A key no report holds is shown as written, since
+      nothing here can tell a rule not yet collected from a mistyped key.
+      */}}
+      {{if $rule.DomainRules}}
+      <ul class="rule-domain-rules mt-2 flex flex-col gap-1 text-[11px] font-normal text-gray-600" title="{{t "mapping.domain-rules"}}">
+        {{range $rule.DomainRules}}{{$href := index $.DomainRuleHrefs .Key}}
+        <li class="domain-rule-ref flex items-baseline gap-1 border-l-2 border-gray-300 pl-1.5">
+          {{if .Names}}{{if $href}}<a class="underline decoration-dotted hover:text-gray-900" href="{{$href}}">{{index .Names 0}}</a>{{else}}<span>{{index .Names 0}}</span>{{end}}
+          {{else}}<span class="domain-rule-unknown font-mono text-gray-400" title="{{t "mapping.domain-rule.unknown"}}">{{.Key}}</span>{{end}}
+        </li>
+        {{end}}
+      </ul>
+      {{end}}
       {{/* No corner stamp: the chips of the tests that cite the sticky are its mark. */}}
       {{if $rule.Automations}}
       <div class="rule-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
