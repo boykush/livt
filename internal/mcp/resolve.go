@@ -21,7 +21,11 @@ type notFoundError struct{ err error }
 func (e notFoundError) Error() string        { return e.err.Error() }
 func (e notFoundError) Unwrap() error        { return e.err }
 func (e notFoundError) Is(target error) bool { return target == ErrNotFound }
-func notFound(err error) error               { return notFoundError{err} }
+
+// notFound is for the lookups in tools.go to mark what the livt repository does
+// not hold. They mark it rather than their callers, because only the lookup can
+// tell an absent file from one it could not parse.
+func notFound(err error) error { return notFoundError{err} }
 
 // Resolve returns the payload a resources/read of this URI serves. The CLI
 // resolves through here too, so the two surfaces cannot drift into different
@@ -31,31 +35,31 @@ func (s *Server) Resolve(p uri.Parsed) (any, error) {
 	case uri.KindMapping:
 		em, err := s.cfg.exampleMapping(p.StoryKey)
 		if err != nil {
-			return nil, notFound(err)
+			return nil, err
 		}
 		return exampleMappingResult{versioned: s.versioned(), Mapping: s.cfg.toExampleMappingJSON(em)}, nil
 	case uri.KindRule:
 		rule, err := s.cfg.rule(p.StoryKey, p.RuleID)
 		if err != nil {
-			return nil, notFound(err)
+			return nil, err
 		}
 		return ruleResult{versioned: s.versioned(), Rule: toRuleJSON(p.StoryKey, rule)}, nil
 	case uri.KindExample:
 		example, err := s.cfg.example(p.StoryKey, p.RuleID, p.ExampleID)
 		if err != nil {
-			return nil, notFound(err)
+			return nil, err
 		}
 		return exampleResult{versioned: s.versioned(), Example: toExampleJSON(p.StoryKey, p.RuleID, example)}, nil
 	case uri.KindQuestion:
 		question, err := s.cfg.question(p.StoryKey, p.QuestionID)
 		if err != nil {
-			return nil, notFound(err)
+			return nil, err
 		}
 		return questionResult{versioned: s.versioned(), Question: toQuestionJSON(p.StoryKey, question)}, nil
 	case uri.KindOpportunity:
 		o, err := s.cfg.opportunity(p.OpportunityKey)
 		if err != nil {
-			return nil, notFound(err)
+			return nil, err
 		}
 		// A malformed story map is a read failure, not a missing opportunity:
 		// dropping the maps would misreport it as never taken on.
@@ -67,19 +71,19 @@ func (s *Server) Resolve(p uri.Parsed) (any, error) {
 	case uri.KindOpportunityCanvas:
 		canvas, err := s.cfg.opportunityCanvas(p.OpportunityKey)
 		if err != nil {
-			return nil, notFound(err)
+			return nil, err
 		}
 		return opportunityCanvasResult{versioned: s.versioned(), Canvas: s.cfg.toOpportunityCanvasJSON(canvas)}, nil
 	case uri.KindStoryMap:
 		sm, err := s.cfg.storyMap(p.OpportunityKey)
 		if err != nil {
-			return nil, notFound(err)
+			return nil, err
 		}
 		return storyMapResult{versioned: s.versioned(), StoryMap: s.cfg.toStoryMapJSON(sm)}, nil
 	case uri.KindStory:
 		story, err := s.cfg.story(p.StoryKey)
 		if err != nil {
-			return nil, notFound(err)
+			return nil, err
 		}
 		// A malformed story map is a read failure, not a missing story: dropping
 		// the opportunities would misreport the story as unattached.
@@ -91,7 +95,7 @@ func (s *Server) Resolve(p uri.Parsed) (any, error) {
 	case uri.KindTerm:
 		term, err := s.cfg.term(uri.TermRef(p.TermCtx, p.TermKey))
 		if err != nil {
-			return nil, notFound(err)
+			return nil, err
 		}
 		return termResult{versioned: s.versioned(), Term: toTermJSON(term)}, nil
 	case uri.KindDesignRule:
@@ -134,8 +138,5 @@ func (c Config) Verify(p uri.Parsed) error {
 	default:
 		return fmt.Errorf("cannot verify livt URI kind %q", p.Kind)
 	}
-	if err != nil {
-		return notFound(err)
-	}
-	return nil
+	return err
 }

@@ -99,6 +99,7 @@ var en = Catalog{
 	"diff.field.status":         "Status",
 	"diff.field.issue":          "Automation issue",
 	"diff.field.decision-maker": "Decision-maker",
+	"diff.field.domain-rule":    "Domain rule it stands on",
 	"diff.field.superseded-by":  "Superseded by",
 	"diff.field.retired":        "Retired",
 	"diff.field.release":        "Release",
@@ -118,6 +119,7 @@ var en = Catalog{
 	"term.rules.lead":      "Rules the domain code itself promises. They live in the implementation and are read from it; nothing here is decided in the livt repository.",
 	"term.rule.unnamed":    "No line names this rule yet",
 	"term.rule.named-here": "named here",
+	"term.rule.standing":   "Rules that stand on it",
 	"term.boards":          "Boards that use it",
 	"term.boards-empty":    "No board uses this term yet.",
 

@@ -586,6 +586,19 @@ type domainRuleRow struct {
 	Key    string
 	Names  []string
 	Places []domainRulePlaceView
+	// Standing are the rules of the example mappings that name this one. Their
+	// pages are written from the root of the site, and Prefix leads there.
+	Standing []standingRule
+	Prefix   string
+}
+
+// standingRule is one rule of an example mapping that stands on a domain rule.
+// Mapping says which board it is on, since a rule's text alone need not.
+type standingRule struct {
+	Name     string
+	Mapping  string
+	Page     string
+	Proposed bool
 }
 
 // domainRulePlaceView is one line the rule was read from. Named marks the

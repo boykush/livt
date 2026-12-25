@@ -15,19 +15,21 @@
 </style>
 </head>
 <body class="bg-gray-50 min-h-screen">
-<div class="flex min-h-screen">
+<div class="md:flex min-h-screen">
 {{template "sidebar" .Sidebar}}
 <div class="flex-1 min-w-0">
-  <header class="bg-white border-b border-gray-200 px-8 py-4">
+  <header class="bg-white border-b border-gray-200 px-4 md:px-8 py-4">
     <h2 class="text-lg font-semibold text-gray-800">{{t "nav.opportunities"}}</h2>
   </header>
-  <main class="px-8 py-8 space-y-6 max-w-4xl">
+  <main class="px-4 md:px-8 py-6 md:py-8 space-y-6 max-w-4xl">
   {{with .DiffGone}}<div class="mb-4">{{template "diff-gone" .}}</div>{{end}}
   {{range .Opportunities}}
     <div class="rounded-xl border border-orange-200 bg-white shadow-sm overflow-hidden">
-      <a href="opportunity/{{.Key}}.html" class="flex items-center gap-2 px-4 py-2.5 border-b border-orange-100 bg-orange-50 hover:bg-orange-100 transition">
-        <span class="w-2.5 h-2.5 rounded-sm bg-orange-400"></span>
-        <span class="text-sm font-semibold text-orange-900">{{.Name}}</span>
+      <a href="opportunity/{{.Key}}.html" class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-orange-100 bg-orange-50 hover:bg-orange-100 transition">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-orange-400"></span>
+          <span class="text-sm font-semibold text-orange-900">{{.Name}}</span>
+        </span>
         {{/*
         How far along, without opening the opportunity. Automation is the figure
         here even though the dashboard has no meter for it: there the breakdown

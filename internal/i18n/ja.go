@@ -93,6 +93,7 @@ var ja = Catalog{
 	"diff.field.status":         "状態",
 	"diff.field.issue":          "自動化Issue",
 	"diff.field.decision-maker": "合意が要る人",
+	"diff.field.domain-rule":    "拠って立つドメインルール",
 	"diff.field.superseded-by":  "後継",
 	"diff.field.retired":        "退役",
 	"diff.field.release":        "リリース",
@@ -110,6 +111,7 @@ var ja = Catalog{
 	"term.rules.lead":      "ドメインのコードが約束しているルールです。実装にあるものを読み取って並べており、livtリポジトリで決めたものではありません。",
 	"term.rule.unnamed":    "名前を書いた行がまだありません",
 	"term.rule.named-here": "ここで名付けている",
+	"term.rule.standing":   "このドメインルールに拠って立つルール",
 	"term.boards":          "使われているボード",
 	"term.boards-empty":    "まだどのボードでも使われていません。",
 
