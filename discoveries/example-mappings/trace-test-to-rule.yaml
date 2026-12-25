@@ -135,4 +135,4 @@ ubiquitous:
   - livt-uri
   - livt-repository
   - example-mapping
-  - automation
+  - bdd/automation

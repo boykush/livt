@@ -209,4 +209,4 @@ ubiquitous:
   - example-mapping
   - livt-uri
   - livt-repository
-  - automation
+  - bdd/automation

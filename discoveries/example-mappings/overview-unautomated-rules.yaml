@@ -56,4 +56,4 @@ questions:
 ubiquitous:
   - livt-repository
   - example-mapping
-  - automation
+  - bdd/automation
