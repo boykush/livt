@@ -56,8 +56,8 @@ of the term it is about:
     // ` + codification.Marker + ` {key} "{name}" livt://ubiquitous/{term-key}
 
 Any other line points at it with the key alone, and the same key in another
-repository is the same rule. A line that names a rule and points at no term
-is collected with a warning. A rule of an example mapping is never written this
+repository is the same rule. A rule is about one term: a line that names a
+rule and points at none, or at more than one, is collected with a warning. A rule of an example mapping is never written this
 way: it is decided in the livt repository and claimed with ` + automation.Marker + `.
 
 The report carries the citations and the domain rules, and nothing else —
