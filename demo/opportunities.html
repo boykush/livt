@@ -13,59 +13,62 @@
 </style>
 </head>
 <body class="bg-gray-50 min-h-screen">
-<div class="flex min-h-screen">
+<div class="md:flex min-h-screen">
 
-<aside class="w-60 shrink-0 bg-white border-r border-gray-200 flex flex-col sticky top-0 h-screen">
-  <div class="px-5 py-4 border-b border-gray-100">
+
+<aside class="bg-white border-b md:border-b-0 md:border-r border-gray-200 md:w-60 md:shrink-0 md:flex md:flex-col md:sticky md:top-0 md:h-screen">
+  <div class="px-4 pt-3 md:px-5 md:py-4 md:border-b border-gray-100">
     <a href="index.html" class="text-xl font-bold text-gray-900 tracking-tight">livt</a>
     
-    <p class="text-[11px] text-gray-400 mt-0.5 leading-snug">Your product's living text<br>— context for AI.</p>
+    <p class="text-[11px] text-gray-400 mt-0.5 leading-snug">Your product's living text<br class="hidden md:inline"> — context for AI.</p>
   </div>
-  <nav class="flex-1 px-3 py-4 space-y-1 text-sm">
-    <a href="index.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
+  <nav class="flex flex-wrap gap-1 px-2 py-2 md:block md:flex-1 md:px-3 md:py-4 md:space-y-1 text-sm">
+    <a href="index.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
       <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>実例マッピング<span class="ml-auto text-xs text-gray-400">30</span>
     </a>
-    <a href="opportunities.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-orange-50 text-orange-900 font-medium">
+    <a href="opportunities.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg bg-orange-50 text-orange-900 font-medium">
       <span class="w-2.5 h-2.5 rounded-sm bg-orange-400"></span>オポチュニティ<span class="ml-auto text-xs text-gray-400">3</span>
     </a>
-    <a href="story-maps.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
+    <a href="story-maps.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
       <span class="w-2.5 h-2.5 rounded-sm bg-purple-400"></span>ユーザーストーリーマップ<span class="ml-auto text-xs text-gray-400">3</span>
     </a>
-    <a href="stories.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
+    <a href="stories.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
       <span class="w-2.5 h-2.5 rounded-sm bg-yellow-400"></span>ストーリー<span class="ml-auto text-xs text-gray-400">38</span>
     </a>
-    <a href="ubiquitous.html" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
+    <a href="ubiquitous.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
       <span class="w-2.5 h-2.5 rounded-sm bg-pink-400"></span>ユビキタス言語<span class="ml-auto text-xs text-gray-400">13</span>
     </a>
     
-    <a href="tasks.html" class="flex items-center gap-2.5 px-3 py-2 mt-3 rounded-lg text-gray-600 hover:bg-gray-50">
+    <a href="tasks.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 md:mt-3 rounded-lg text-gray-600 hover:bg-gray-50">
       <span class="w-2.5 h-2.5 rounded-sm border border-gray-300"></span>タスク<span class="ml-auto text-xs text-gray-400">131</span>
     </a>
   </nav>
   
-  <div class="px-3 py-3 border-t border-gray-100">
-    <a href="build.html" class="block rounded-lg px-2 py-1.5 hover:bg-gray-50">
-      <div class="flex items-baseline gap-2">
+  <div class="px-2 py-1 md:px-3 md:py-3 border-t border-gray-100">
+    <a href="build.html" class="flex items-baseline gap-2 md:block rounded-lg px-2 py-1.5 hover:bg-gray-50">
+      <div class="flex items-baseline gap-2 min-w-0">
         <span class="text-xs font-medium text-gray-600">livt</span>
         
-        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.0.0-20261225145709-2e3d88614f7e">v0.0.0-20261225145709-2e3d88614f7e</span>
+        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.0.0-20261225145804-441a2ac310fa">v0.0.0-20261225145804-441a2ac310fa</span>
       </div>
-      <div class="text-[11px] text-gray-400 font-mono mt-0.5">2e3d886 · 2026-12-25 14:58</div>
+      <div class="text-[11px] text-gray-400 font-mono md:mt-0.5 ml-auto shrink-0 whitespace-nowrap">441a2ac · 2026-12-25 14:58</div>
     </a>
   </div>
 </aside>
 
 <div class="flex-1 min-w-0">
-  <header class="bg-white border-b border-gray-200 px-8 py-4">
+  <header class="bg-white border-b border-gray-200 px-4 md:px-8 py-4">
     <h2 class="text-lg font-semibold text-gray-800">オポチュニティ</h2>
   </header>
-  <main class="px-8 py-8 space-y-6 max-w-4xl">
+  <main class="px-4 md:px-8 py-6 md:py-8 space-y-6 max-w-4xl">
   
   
     <div class="rounded-xl border border-orange-200 bg-white shadow-sm overflow-hidden">
-      <a href="opportunity/collaborative-discovery.html" class="flex items-center gap-2 px-4 py-2.5 border-b border-orange-100 bg-orange-50 hover:bg-orange-100 transition">
-        <span class="w-2.5 h-2.5 rounded-sm bg-orange-400"></span>
-        <span class="text-sm font-semibold text-orange-900">揮発するディスカバリー</span>
+      <a href="opportunity/collaborative-discovery.html" class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-orange-100 bg-orange-50 hover:bg-orange-100 transition">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-orange-400"></span>
+          <span class="text-sm font-semibold text-orange-900">揮発するディスカバリー</span>
+        </span>
         
         
         <span class="ml-auto flex items-center gap-3 font-mono text-xs">
@@ -104,9 +107,11 @@
     </div>
   
     <div class="rounded-xl border border-orange-200 bg-white shadow-sm overflow-hidden">
-      <a href="opportunity/decision-bottleneck.html" class="flex items-center gap-2 px-4 py-2.5 border-b border-orange-100 bg-orange-50 hover:bg-orange-100 transition">
-        <span class="w-2.5 h-2.5 rounded-sm bg-orange-400"></span>
-        <span class="text-sm font-semibold text-orange-900">律速する意思決定</span>
+      <a href="opportunity/decision-bottleneck.html" class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-orange-100 bg-orange-50 hover:bg-orange-100 transition">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-orange-400"></span>
+          <span class="text-sm font-semibold text-orange-900">律速する意思決定</span>
+        </span>
         
         
         <span class="ml-auto flex items-center gap-3 font-mono text-xs">
@@ -146,9 +151,11 @@
     </div>
   
     <div class="rounded-xl border border-orange-200 bg-white shadow-sm overflow-hidden">
-      <a href="opportunity/discovery-development-gap.html" class="flex items-center gap-2 px-4 py-2.5 border-b border-orange-100 bg-orange-50 hover:bg-orange-100 transition">
-        <span class="w-2.5 h-2.5 rounded-sm bg-orange-400"></span>
-        <span class="text-sm font-semibold text-orange-900">ディスカバリーと開発のギャップ</span>
+      <a href="opportunity/discovery-development-gap.html" class="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-orange-100 bg-orange-50 hover:bg-orange-100 transition">
+        <span class="flex items-baseline gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-orange-400"></span>
+          <span class="text-sm font-semibold text-orange-900">ディスカバリーと開発のギャップ</span>
+        </span>
         
         
         <span class="ml-auto flex items-center gap-3 font-mono text-xs">
