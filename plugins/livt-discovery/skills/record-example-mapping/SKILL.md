@@ -62,6 +62,8 @@ rules:
     examples:
       - id: EX-01
         name: {concrete example, as written on the board}
+  - id: R-02
+    design_rule: {interface}/{key of a design rule this rule stands in for — in place of name}
 
 questions:
   - id: Q-01
@@ -77,6 +79,7 @@ ubiquitous:
 - Keep `key:` identifiers in English; `name:`/`text:` follow the board's language.
 - `ubiquitous` lists the board's pink stickies as term references (see Ubiquitous Language below).
 - `domain_rules` is optional and most rules have none (see Domain Rules below).
+- `design_rule` takes the place of `name` on a rule that stands in for a design rule (see Design Rules below). A rule never has both.
 
 ## ID Contract
 
@@ -126,6 +129,41 @@ When the room asked "and what if one of them is retired?" and found the answer i
 - A rule already on the default branch is not rewritten because a domain rule was codified later. Its examples stay as decided.
 - Read the reports, never edit them.
 
+## Design Rules
+
+A design rule is a rule kept at one interface the product is used through, such as a GUI, an MCP server or a CLI, whatever concept is on it: "a difference is never shown by colour alone", "reading one thing that does not exist answers not found". It belongs to no story. It is written once, at `design-rules/{interface}/{key}.md`, and the site lists them all on the design rules page.
+
+When the room wrote a blue card that only says, for this story's screen, what every screen of that interface already keeps, the record is the design rule in the rule's place, not the sentence again:
+
+```yaml
+  - id: R-02
+    design_rule: gui/no-color-alone
+    examples:
+      - id: EX-01
+        name: テストのチップと自動化Issueのチップは、アイコンと形で見分けられる
+```
+
+- Write `{interface}/{key}` and no `name`: the name is written once, on the design rule, and livt shows it on the sticky. A rule with both does not parse.
+- The rule keeps its own ID, and its examples are the story's: what the design rule means on this screen, this tool or this command. Examples are optional.
+- Put a design rule there only when the room said the card is that rule. You do not swap a card for a design rule on your own reading of the two.
+- Use one that exists: look in `design-rules/` under the interface. One that is not written shows on the board as not found and `livt lint` warns about it, so a reference written ahead of the file is a visible state; an invented key is not.
+- A rule already on the default branch is not rewritten because a design rule was written later. Its name and examples stay as decided.
+
+Writing a new design rule is a decision of its own, and the room's, not a way of tidying a board. When the room made it, the file is:
+
+```markdown
+---
+name: {the rule, as one sentence that can be answered as kept or not}
+---
+
+{why the rule is there — a line or two}
+```
+
+- The interface is the folder, exactly one. A rule that holds at two interfaces is written under each, even in the same words, because what keeps it differs.
+- The key is kebab-case English and, like every ID, never changes once it is on the default branch.
+- "Easy to use" is a goal and cannot be answered as kept or not, so it is not a design rule. A rule that compares two interfaces ("the site and MCP return the same stories") is not one either: the code both share keeps it.
+- A rule about a term of the ubiquitous language that the domain code promises is a domain rule, and is written in the implementation, not here.
+
 ## Re-recording an Existing Mapping
 
 When the team reworks a board that has already been recorded, `discoveries/example-mappings/{story-key}.yaml` already holds IDs. Record onto that file — never write a fresh one over it, which would re-mint every ID:
@@ -157,6 +195,7 @@ Before the baseline commit, verify the record is complete — not whether the ma
 - Every red card is preserved as a Question — none were silently answered.
 - Every pink card appears in `ubiquitous:`, and every term whose definition the board carried has its `ubiquitous/{term-key}.md`.
 - Every `domain_rules` key is one the room named, spelled as the implementation spells it.
+- Every `design_rule` is one the room named and `design-rules/` holds, and its rule has no `name`.
 - Wording matches the board; nothing was paraphrased away.
 - Re-recording only: every ID the default branch holds still names the same card, and nothing it holds was deleted to make room.
 

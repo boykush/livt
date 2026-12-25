@@ -86,6 +86,23 @@ A key that comes back with no `names` is one no report holds yet: the rule was n
 
 You judge this and livt does not check it. A rule that names no domain rule is cited as it always was.
 
+## Design Rules
+
+A design rule is a rule kept at one interface the product is used through, whatever concept is on it. It lives in the livt repository and has a livt URI with the interface in it, `livt://design-rule/{interface}/{key}`; `list_design_rules` returns them. Read the ones of the interface before adding a screen, a tool or a command to it. Where the claim goes depends on what keeps the rule.
+
+- **A shared part keeps it for every screen** — one filter all the lists use, one function every command reports through. Cite the design rule itself, once, on the test of that part:
+
+  ```
+  // livt:automates livt://design-rule/gui/filter-keeps-its-state-in-the-url
+  ```
+
+  A story whose rule stands in for that design rule then needs no second check of the behaviour. Its test shows that the screen uses the shared part, and cites the story's rule.
+- **Each screen keeps it in its own way** — "never by colour alone" is a stamp here and an icon there. Nothing shared can be tested once, so the design rule itself is not cited. A rule of an example mapping stands in for it (its resource carries `design_rule`), with that screen's examples, and is cited like any other rule.
+
+Do not cite a design rule from a test of one screen that happens to keep it: the claim on a design rule says the rule holds wherever that part is used. A design rule with no citation is not a task, and the board does not count it as unautomated.
+
+When the same behaviour is copied on several screens instead of shared, say so in your report and recommend sharing it first. A claim per copy would read as kept until the day one copy changes.
+
 ## The Inference Stays Here
 
 Counting a rule as automated because its examples all are is a judgment, and it is yours: you make it and write it down as a citation, where a reviewer sees it in the diff. livt never makes it for you. Don't ask for the scan to infer it, and don't count a rule automated on the board's behalf.
