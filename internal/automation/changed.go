@@ -8,11 +8,12 @@ import (
 )
 
 // Changed reports whether the diff between two revisions adds or removes a
-// line holding the marker — the only change that can alter what a report
-// claims. A rename or a line that merely moved produces neither, and a deleted
+// line holding either marker — the only change that can alter what a report
+// says. A ubiquitous rule renamed where it stands changes its line too, so the
+// new name asks for a walk as a new rule would. A rename or a line that merely moved produces neither, and a deleted
 // file shows its marker lines as removals, so one question covers both.
 func Changed(root, base, head string) (bool, error) {
-	out, err := exec.Command("git", "-C", root, "diff", "--name-only", "-G", Marker, base, head).Output()
+	out, err := exec.Command("git", "-C", root, "diff", "--name-only", "-G", Marker+"|"+UbiquitousRuleMarker, base, head).Output()
 	if err != nil {
 		return false, fmt.Errorf("git diff %s %s: %w%s", base, head, err, gitMessage(err))
 	}

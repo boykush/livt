@@ -137,3 +137,34 @@ func TestUnchangedWhenTheClaimsStandStill(t *testing.T) {
 		}
 	})
 }
+
+// A ubiquitous rule is collected by the same walk as a citation, so the same
+// question decides whether the walk is worth making.
+// livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-06/example/EX-01
+func TestChangedWhenAUbiquitousRuleIsAddedOrRenamed(t *testing.T) {
+	named := func(name string) string {
+		return "package p\n\n// " + UbiquitousRuleMarker + ` no-color-alone "` + name + `"` + "\nfunc TestStamp(t *testing.T) {}\n"
+	}
+
+	t.Run("a rule is added", func(t *testing.T) {
+		root := gitRepo(t)
+		write(t, root, map[string]string{"stamp_test.go": plain})
+		base := commit(t, root)
+		write(t, root, map[string]string{"stamp_test.go": named("色だけに頼らない")})
+
+		if !changed(t, root, base, commit(t, root)) {
+			t.Error("an added ubiquitous rule did not ask for a scan")
+		}
+	})
+
+	t.Run("only its name changes", func(t *testing.T) {
+		root := gitRepo(t)
+		write(t, root, map[string]string{"stamp_test.go": named("色だけに頼らない")})
+		base := commit(t, root)
+		write(t, root, map[string]string{"stamp_test.go": named("色だけで見分けさせない")})
+
+		if !changed(t, root, base, commit(t, root)) {
+			t.Error("a renamed ubiquitous rule did not ask for a scan, so the report would keep the old name")
+		}
+	})
+}
