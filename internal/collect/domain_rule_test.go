@@ -143,21 +143,38 @@ func TestScanWarnsAboutANamingLineThatPointsAtNoTermAndStillReadsIt(t *testing.T
 }
 
 // livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-08/example/EX-01
-func TestScanReadsTheTermsADomainRulePointsAt(t *testing.T) {
+func TestScanReadsTheTermADomainRulePointsAt(t *testing.T) {
 	root := repo(t, map[string]string{"a_test.go": "" +
-		ruleLine(`closed-is-not-unfinished "閉じたものは未完了に数えない" livt://ubiquitous/retirement livt://ubiquitous/bdd/discovery`) +
-		ruleLine(`closed-is-not-unfinished livt://ubiquitous/retirement`)})
+		ruleLine(`closed-is-not-unfinished "閉じたものは未完了に数えない" livt://ubiquitous/bdd/retirement`) +
+		ruleLine(`closed-is-not-unfinished livt://ubiquitous/bdd/retirement`)})
 
 	report, warnings := scan(t, root, Options{})
 
 	if len(warnings) != 0 || len(report.DomainRules) != 2 {
 		t.Fatalf("got %+v, warnings %v", report.DomainRules, warnings)
 	}
-	if got := report.DomainRules[0].Terms; !slices.Equal(got, []string{"livt://ubiquitous/retirement", "livt://ubiquitous/bdd/discovery"}) {
+	if got := report.DomainRules[0].Terms; !slices.Equal(got, []string{"livt://ubiquitous/bdd/retirement"}) {
 		t.Errorf("naming line: got terms %v", got)
 	}
-	if got := report.DomainRules[1]; got.Name != "" || !slices.Equal(got.Terms, []string{"livt://ubiquitous/retirement"}) {
+	if got := report.DomainRules[1]; got.Name != "" || !slices.Equal(got.Terms, []string{"livt://ubiquitous/bdd/retirement"}) {
 		t.Errorf("pointing line: got %+v", got)
+	}
+}
+
+// livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-08/example/EX-05
+func TestScanWarnsAboutALineThatPointsAtTwoTermsAndReadsTheFirst(t *testing.T) {
+	root := repo(t, map[string]string{"a_test.go": ruleLine(`closed-is-not-unfinished "閉じたものは未完了に数えない" livt://ubiquitous/retirement livt://ubiquitous/bdd/discovery`)})
+
+	report, warnings := scan(t, root, Options{})
+
+	if len(report.DomainRules) != 1 {
+		t.Fatalf("got %+v, want the rule read all the same", report.DomainRules)
+	}
+	if got := report.DomainRules[0].Terms; !slices.Equal(got, []string{"livt://ubiquitous/retirement"}) {
+		t.Errorf("got terms %v, want the first alone", got)
+	}
+	if len(warnings) != 1 || !strings.Contains(warnings[0], "a_test.go:1") || !strings.Contains(warnings[0], "livt://ubiquitous/bdd/discovery") {
+		t.Errorf("want one warning naming the term left out, got %v", warnings)
 	}
 }
 
