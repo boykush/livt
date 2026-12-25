@@ -136,6 +136,10 @@ type termSummaryJSON struct {
 	// across them. A caller citing a term composes its uri from the pair.
 	Ctx  string `json:"ctx,omitempty"`
 	Name string `json:"name"`
+	// Body is the definition, as termJSON carries it. It is listed because a
+	// familiar name alone reads as already understood, and its definition here
+	// then goes unread.
+	Body string `json:"body"`
 	// URI is the term's own resource — livt://ubiquitous/{ctx}/{key} for a
 	// scoped term, livt://ubiquitous/{key} for one that holds across contexts.
 	URI string `json:"uri"`
