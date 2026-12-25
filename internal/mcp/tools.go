@@ -40,7 +40,15 @@ func (s *Server) registerTools(srv *mcpsdk.Server) {
 		Name:        "list_terms",
 		Description: "List the ubiquitous language — the team's agreed vocabulary — as every term's key, display name, and the uri of its term resource (livt://ubiquitous/{term_key}) to read the definition from. Look a word up here before naming things in code and tests, so the implementation speaks the domain's language. A term scoped to one context also carries ctx; the same key can name one term across contexts and another inside one, so the pair identifies it.",
 	}, s.listTerms)
+	mcpsdk.AddTool(srv, &mcpsdk.Tool{
+		Name:        listUbiquitousRulesTool,
+		Description: "List the ubiquitous rules — rules that appear everywhere rather than in one story, such as one every screen follows. They are not decided in the livt repository: each lives in an implementation repository, which names it on one line, and this lists what every repository's last report held. Look here before implementing something a rule elsewhere may already cover, including a rule written in another repository, such as a design system's. Each entry carries the key, its names (one, unless no line names it yet or two lines disagree), the uris of the terms it points at when it points at any, and places: every line carrying the key, with repo, file, line and url. The place marked named is the source — read the rule there. To say your code follows a rule, write " + automation.UbiquitousRuleMarker + " and the key on a comment line; the name is written only where the rule is named.",
+	}, s.listUbiquitousRules)
 }
+
+// listUbiquitousRulesTool follows the working name of the thing it lists, as
+// the marker does.
+const listUbiquitousRulesTool = "list_ubiquitous_rules"
 
 func (s *Server) listOpportunities(_ context.Context, _ *mcpsdk.CallToolRequest, _ listOpportunitiesInput) (*mcpsdk.CallToolResult, listOpportunitiesOutput, error) {
 	opportunities, err := s.cfg.opportunities()
@@ -80,6 +88,14 @@ func (s *Server) listTerms(_ context.Context, _ *mcpsdk.CallToolRequest, _ listT
 		return nil, listTermsOutput{}, err
 	}
 	return nil, listTermsOutput{versioned: s.versioned(), Terms: terms}, nil
+}
+
+func (s *Server) listUbiquitousRules(_ context.Context, _ *mcpsdk.CallToolRequest, _ listUbiquitousRulesInput) (*mcpsdk.CallToolResult, listUbiquitousRulesOutput, error) {
+	rules, err := s.cfg.ubiquitousRules()
+	if err != nil {
+		return nil, listUbiquitousRulesOutput{}, err
+	}
+	return nil, listUbiquitousRulesOutput{versioned: s.versioned(), UbiquitousRules: rules}, nil
 }
 
 func (s *Server) versioned() versioned {
@@ -453,4 +469,30 @@ func (c Config) term(ref string) (*domain.Term, error) {
 		return nil, fmt.Errorf("parse term %q: %w", ref, err)
 	}
 	return term, nil
+}
+
+// ubiquitousRules lists the rules the implementation repositories hold, as
+// their collected reports give them. With no report there are none: a livt
+// repository holds no ubiquitous rule of its own.
+func (c Config) ubiquitousRules() ([]ubiquitousRuleJSON, error) {
+	idx, err := automation.Load(c.automationsDir())
+	if err != nil {
+		return nil, fmt.Errorf("read automations: %w", err)
+	}
+	rules := idx.UbiquitousRules()
+	out := make([]ubiquitousRuleJSON, 0, len(rules))
+	for _, r := range rules {
+		row := ubiquitousRuleJSON{Key: r.Key, Names: r.Names, Terms: r.Terms, Places: make([]ubiquitousRulePlaceJSON, 0, len(r.Places))}
+		if row.Names == nil {
+			row.Names = []string{}
+		}
+		for _, p := range r.Places {
+			row.Places = append(row.Places, ubiquitousRulePlaceJSON{
+				automationJSON: automationJSON{Repo: p.Repo, Rev: p.Rev, File: p.File, Line: p.Line, URL: p.URL},
+				Named:          p.Named,
+			})
+		}
+		out = append(out, row)
+	}
+	return out, nil
 }

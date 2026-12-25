@@ -141,6 +141,39 @@ type termSummaryJSON struct {
 	URI string `json:"uri"`
 }
 
+// --- list_ubiquitous_rules tool ---
+
+type listUbiquitousRulesInput struct{}
+
+type listUbiquitousRulesOutput struct {
+	versioned
+	UbiquitousRules []ubiquitousRuleJSON `json:"ubiquitous_rules"`
+}
+
+// ubiquitousRuleJSON is one rule the implementation repositories hold, joined
+// by key across them. It is read from their reports and never decided in the
+// livt repository, so it carries no uri: the key is what another line writes
+// to point at it, and the places are where to read it.
+type ubiquitousRuleJSON struct {
+	Key string `json:"key"`
+	// Names are the names its naming lines give it. One is the ordinary
+	// case. None means every line only points at the rule, and more than one
+	// means two lines disagree; a consumer sees what the lines say.
+	Names []string `json:"names"`
+	// Terms are the uris of the terms the rule points at, each readable as a
+	// term resource. Omitted for a rule that belongs to no term.
+	Terms  []string                  `json:"terms,omitempty"`
+	Places []ubiquitousRulePlaceJSON `json:"places"`
+}
+
+// ubiquitousRulePlaceJSON is one line carrying the rule's key. Named marks the
+// line that gives the rule its name: the source to read, and the one place to
+// change it.
+type ubiquitousRulePlaceJSON struct {
+	automationJSON
+	Named bool `json:"named"`
+}
+
 // --- resource payloads ---
 
 // exampleMappingResult is the body of the livt://mapping/{story_key} resource.
