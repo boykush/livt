@@ -4,6 +4,13 @@ rules:
     examples:
       - id: EX-01
         name: 1,200円と800円の商品が入っていれば、合計は2,000円
+  - id: R-02
+    design_rule: gui/no-color-alone
+    examples:
+      - id: EX-01
+        name: 値引き後の合計は、赤い字に加えて「値引き後」のラベルで示す
+  - id: R-03
+    design_rule: gui/not-written-yet
 
 ubiquitous:
   - sales/price

@@ -2,7 +2,14 @@
   "repo": "acme/shop",
   "rev": "0f3c1ab",
   "generated_at": "2026-12-01T00:00:00Z",
-  "citations": [],
+  "citations": [
+    {
+      "livt_uri": "livt://design-rule/gui/filter-keeps-its-state-in-the-url",
+      "file": "web/components/filter.test.ts",
+      "line": 14,
+      "url": "https://github.com/acme/shop/blob/0f3c1ab/web/components/filter.test.ts#L14"
+    }
+  ],
   "domain_rules": [
     {
       "key": "price-includes-tax",
