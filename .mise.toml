@@ -71,6 +71,12 @@ description = "Build Storybook as a static site (storybook/storybook-static)"
 dir = "storybook"
 run = ["npm ci", "npm run build"]
 
+[tasks.ui-diff]
+description = "Picture the pages this branch makes look different (ui-diff/out/index.html)"
+# Not part of check, which needs no browser; CI runs it in a workflow of its own.
+dir = "ui-diff"
+run = ["npm ci", "npx playwright install chromium-headless-shell", "npm start"]
+
 [tasks.snapshot]
 description = "Dry-run the goreleaser release build locally (no publish)"
 run = "goreleaser release --snapshot --clean"
