@@ -80,6 +80,9 @@ rules:
     examples:
       - id: EX-01
         name: ルールの name の代わりに design_rule として gui/no-color-alone を書き、名前は書き写さない
+        retired: true
+        superseded_by:
+          - livt://mapping/write-design-rules-by-interface/rule/R-04/example/EX-06
       - id: EX-02
         name: その下に、そのストーリーでの具体例「テストのチップと自動化Issueのチップは、アイコンと形で見分けられる」を書く
       - id: EX-03
@@ -88,6 +91,8 @@ rules:
         name: 具体例なしでも置ける
       - id: EX-05
         name: ボードは、デザインルールの名前を付箋に示し、その説明へ導く
+      - id: EX-06
+        name: ルールの name の代わりに design_rule としてキー no-color-alone を書き、名前は書き写さない
   - id: R-05
     name: デザインルールは、それを約束できるいちばん強い場所で確かめる
     examples:
