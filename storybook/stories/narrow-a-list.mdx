@@ -12,24 +12,24 @@ livt:design-rule livt://design-rule/lists-narrow-by-opportunity
 
 # Narrow a list
 
-A bar of chips above a list. Pressing a chip leaves only the items on that value, and "All" shows every item again. The choice is kept in the page's address, so a narrowed list can be shared as a link.
+一覧の上に並ぶチップで、一覧を絞り込む。チップを押すと、その値を持つものだけが残り、「すべて」を押すと元に戻る。何で絞り込んだかはページのURLに残るので、絞り込んだ一覧をリンクで共有できる。
 
-It keeps livt's design rule `livt://design-rule/lists-narrow-by-opportunity`. The rule's wording is in `design-rules/lists-narrow-by-opportunity.yaml` and on the site's design rules page; it is not repeated here.
+守っているデザインルールは `livt://design-rule/lists-narrow-by-opportunity`。ルールの文面は `design-rules/lists-narrow-by-opportunity.yaml` と、サイトのデザインルールのページにあり、ここには書き写さない。
 
-## Where it is used
+## 使っている場所
 
-- Example mappings, stories and tasks, narrowed by opportunity
-- Ubiquitous language, narrowed by context
-- Design rules, narrowed by interface
+- 実例マッピング、ストーリー、タスク：オポチュニティで絞り込む
+- ユビキタス言語：文脈で絞り込む
+- デザインルール：インターフェースで絞り込む
 
-The bar wears the colour of what it narrows by, the same as the chip on each item below it.
+チップの色は、一覧の各項目に付いている同じ種類のチップとそろえている。
 
-## States
+## 状態
 
 <Canvas of={NarrowAList.ByOpportunity} />
 
 <Canvas of={NarrowAList.ManyValues} />
 
-## In the code
+## コードでの場所
 
-The template is `internal/builder/templates/_filter.html`. A list gives each of its items a `data-filter-values` attribute, and the bar's script shows the ones that match.
+テンプレートは `internal/builder/templates/_filter.html`。一覧の側で各項目に `data-filter-values` 属性を付けておくと、テンプレートのスクリプトが、選んだ値に合う項目だけを表示する。

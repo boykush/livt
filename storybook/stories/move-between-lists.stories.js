@@ -8,7 +8,7 @@ export default {
   parameters: { docsHeight: "560px" },
 };
 
-export const EveryKind = { args: { page: "move-between-lists/every-kind.html" } };
+export const EveryKind = { name: "すべての種類がある", args: { page: "move-between-lists/every-kind.html" } };
 // Example mappings and stories only, and no task left.
-export const SomeKinds = { args: { page: "move-between-lists/some-kinds.html" } };
-export const NothingYet = { args: { page: "move-between-lists/nothing-yet.html" } };
+export const SomeKinds = { name: "一部の種類だけがある", args: { page: "move-between-lists/some-kinds.html" } };
+export const NothingYet = { name: "まだ何もない", args: { page: "move-between-lists/nothing-yet.html" } };

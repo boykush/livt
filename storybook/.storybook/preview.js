@@ -6,9 +6,9 @@ export default {
   initialGlobals: { lang: "ja" },
   globalTypes: {
     lang: {
-      description: "Language of the site's labels",
+      description: "サイトの表示に使う言語",
       toolbar: {
-        title: "Language",
+        title: "言語",
         icon: "globe",
         items: [
           { value: "ja", title: "日本語" },
