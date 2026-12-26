@@ -286,7 +286,8 @@ func distinctOpportunityNames(perCard [][]opportunityRef, order domain.Opportuni
 
 // Sidebar is the shared navigation rendered on every hub page. Prefix is the
 // relative path back to the output root ("" for root pages); Active marks the
-// current resource type.
+// current resource type. The counts also decide which entries there are: a kind
+// of resource the livt repository holds none of is left out of the nav.
 type Sidebar struct {
 	Prefix string
 	Active string
@@ -295,13 +296,11 @@ type Sidebar struct {
 	Opportunities int
 	// Tasks is what the Tasks page lists: open questions, proposed rules, and
 	// accepted rules with no automation recorded.
-	Tasks     int
-	Mappings  int
-	StoryMaps int
-	Stories   int
-	Terms     int
-	// DesignRules counts the design rules. The nav shows its entry only when
-	// there is one: a livt repository that writes none has no page to lead to.
+	Tasks       int
+	Mappings    int
+	StoryMaps   int
+	Stories     int
+	Terms       int
 	DesignRules int
 	// LivtVersion, SpecVersion and Built are what the foot of every page says
 	// this build was made from, and the link there leads to the rest of it.
@@ -310,6 +309,11 @@ type Sidebar struct {
 	LivtVersion string
 	SpecVersion string
 	Built       string
+}
+
+// HoldsResources reports whether the nav has any kind of resource to list.
+func (s Sidebar) HoldsResources() bool {
+	return s.Mappings+s.Opportunities+s.StoryMaps+s.Stories+s.Terms+s.DesignRules > 0
 }
 
 // buildInfoView is the build page: what made this site, and the reports it

@@ -17,37 +17,51 @@ above the page instead: all of them in sight, with nothing to open first.
     <p class="text-[11px] text-gray-400 mt-0.5 leading-snug">Your product's living text<br class="hidden md:inline"> — context for AI.</p>
   </div>
   <nav class="flex flex-wrap gap-1 px-2 py-2 md:block md:flex-1 md:px-3 md:py-4 md:space-y-1 text-sm">
+    {{/*
+    A kind of resource has its entry only when the livt repository holds one,
+    so the menu says what is there to read. Its page is written either way, and
+    a link to it keeps working.
+    */}}
+    {{if .Mappings}}
     <a href="{{.Prefix}}index.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg {{if eq .Active "example-mapping"}}bg-green-50 text-green-900 font-medium{{else}}text-gray-600 hover:bg-gray-50{{end}}">
       <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>{{t "nav.example-mappings"}}<span class="ml-auto text-xs text-gray-400">{{.Mappings}}</span>
     </a>
+    {{end}}
+    {{if .Opportunities}}
     <a href="{{.Prefix}}opportunities.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg {{if eq .Active "opportunity"}}bg-orange-50 text-orange-900 font-medium{{else}}text-gray-600 hover:bg-gray-50{{end}}">
       <span class="w-2.5 h-2.5 rounded-sm bg-orange-400"></span>{{t "nav.opportunities"}}<span class="ml-auto text-xs text-gray-400">{{.Opportunities}}</span>
     </a>
+    {{end}}
+    {{if .StoryMaps}}
     <a href="{{.Prefix}}story-maps.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg {{if eq .Active "story-map"}}bg-purple-50 text-purple-900 font-medium{{else}}text-gray-600 hover:bg-gray-50{{end}}">
       <span class="w-2.5 h-2.5 rounded-sm bg-purple-400"></span>{{t "nav.story-maps"}}<span class="ml-auto text-xs text-gray-400">{{.StoryMaps}}</span>
     </a>
+    {{end}}
+    {{if .Stories}}
     <a href="{{.Prefix}}stories.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg {{if eq .Active "story"}}bg-yellow-50 text-yellow-900 font-medium{{else}}text-gray-600 hover:bg-gray-50{{end}}">
       <span class="w-2.5 h-2.5 rounded-sm bg-yellow-400"></span>{{t "nav.stories"}}<span class="ml-auto text-xs text-gray-400">{{.Stories}}</span>
     </a>
+    {{end}}
+    {{if .Terms}}
     <a href="{{.Prefix}}ubiquitous.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg {{if eq .Active "ubiquitous"}}bg-pink-50 text-pink-900 font-medium{{else}}text-gray-600 hover:bg-gray-50{{end}}">
       <span class="w-2.5 h-2.5 rounded-sm bg-pink-400"></span>{{t "nav.ubiquitous"}}<span class="ml-auto text-xs text-gray-400">{{.Terms}}</span>
     </a>
-    {{/*
-    Design rules are written by some livt repositories and not by others, so
-    the entry is there only when there is a rule to read.
-    */}}
+    {{end}}
     {{if .DesignRules}}
     <a href="{{.Prefix}}design-rules.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg {{if eq .Active "design-rule"}}bg-teal-50 text-teal-900 font-medium{{else}}text-gray-600 hover:bg-gray-50{{end}}">
       <span class="w-2.5 h-2.5 rounded-sm bg-teal-400"></span>{{t "nav.design-rules"}}<span class="ml-auto text-xs text-gray-400">{{.DesignRules}}</span>
     </a>
     {{end}}
     {{/*
-    Tasks sits below the four resource types, and carries an outline marker
-    rather than a sticky colour, because it is a view derived from the mappings
-    rather than a resource the livt repository holds.
+    Tasks is a view derived from the mappings rather than a resource the livt
+    repository holds. A line sets it apart, it carries no marker, since those
+    are the colours of the resources, and it stays at zero, which says nothing
+    is left. The line takes a row of its own on a narrow screen too, and is left
+    out when there is nothing above it to divide from.
     */}}
-    <a href="{{.Prefix}}tasks.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 md:mt-3 rounded-lg {{if eq .Active "task"}}bg-gray-100 text-gray-900 font-medium{{else}}text-gray-600 hover:bg-gray-50{{end}}">
-      <span class="w-2.5 h-2.5 rounded-sm border border-gray-300"></span>{{t "nav.tasks"}}<span class="ml-auto text-xs text-gray-400">{{.Tasks}}</span>
+    {{if .HoldsResources}}<div data-nav-divider class="w-full md:w-auto border-t border-gray-200 my-1 md:mx-3 md:!my-3"></div>{{end}}
+    <a href="{{.Prefix}}tasks.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg {{if eq .Active "task"}}bg-gray-100 text-gray-900 font-medium{{else}}text-gray-600 hover:bg-gray-50{{end}}">
+      {{t "nav.tasks"}}<span class="ml-auto text-xs text-gray-400">{{.Tasks}}</span>
     </a>
   </nav>
   {{/*
