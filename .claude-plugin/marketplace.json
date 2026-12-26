@@ -5,7 +5,7 @@
     "email": "boykush315@gmail.com"
   },
   "metadata": {
-    "description": "Claude Code plugins for livt: livt-discovery records what the conversations decide, livt-delivery carries the agreed record to the implementation and brings the result back, livt-automation lets an implementation repo's agent read the product's text over MCP and cite it, and livt-codification helps an implementation repo's agent speak the ubiquitous language in code and mark the rules that appear everywhere",
+    "description": "Claude Code plugins for livt: livt-discovery records what the conversations decide, livt-delivery carries the agreed record to the implementation and brings the result back, livt-automation lets an implementation repo's agent read the product's text over MCP and cite it, livt-codification helps an implementation repo's agent speak the ubiquitous language in code and mark the rules that appear everywhere, and livt-design adds design rules little by little and points at them from the code that has to do with them",
     "version": "7.3.0"
   },
   "plugins": [
@@ -24,6 +24,10 @@
     {
       "name": "livt-codification",
       "source": "./plugins/livt-codification"
+    },
+    {
+      "name": "livt-design",
+      "source": "./plugins/livt-design"
     }
   ],
   "renames": {
