@@ -37,6 +37,61 @@ type ruleYAML struct {
 	// DomainRules names, by key, the domain rules the rule stands on. Keys
 	// and never names: the name is written once, in the implementation.
 	DomainRules []string `yaml:"domain_rules"`
+	// DesignRules names, by key, the design rules the rule rests on. Keys and
+	// never names: the name is written once, on the design rule.
+	DesignRules []string `yaml:"design_rules"`
+}
+
+// designRules turns the keys into references, each key once and in the order
+// written.
+func (r ruleYAML) designRules() []domain.DesignRuleRef {
+	var refs []domain.DesignRuleRef
+	seen := map[string]bool{}
+	for _, key := range r.DesignRules {
+		if key == "" || seen[key] {
+			continue
+		}
+		seen[key] = true
+		refs = append(refs, domain.DesignRuleRef{Key: key})
+	}
+	return refs
+}
+
+// ResolveDesignRules gives each reference to a design rule that design rule's
+// name. One the directory does not hold stays marked not found, so a board can
+// show it as written instead of failing on a file that may arrive in the next
+// commit.
+func ResolveDesignRules(em *domain.ExampleMapping, designRulesDir string) {
+	if em == nil || designRulesDir == "" {
+		return
+	}
+	for i := range em.Rules {
+		refs := em.Rules[i].DesignRules
+		if len(refs) == 0 {
+			continue
+		}
+		// Resolved into a copy: the references may be shared with another view
+		// of the same mapping.
+		resolved := make([]domain.DesignRuleRef, len(refs))
+		copy(resolved, refs)
+		for di := range resolved {
+			dr, err := ParseDesignRule(designRulesDir, resolved[di].Key)
+			if err != nil {
+				continue
+			}
+			resolved[di].Found = true
+			resolved[di].Name = dr.Name
+		}
+		em.Rules[i].DesignRules = resolved
+	}
+}
+
+// ResolveAllDesignRules resolves every mapping's rules, as ResolveDesignRules
+// does for one.
+func ResolveAllDesignRules(mappings []*domain.ExampleMapping, designRulesDir string) {
+	for _, em := range mappings {
+		ResolveDesignRules(em, designRulesDir)
+	}
 }
 
 // domainRules turns the keys into references, each key once and in the
@@ -105,7 +160,7 @@ func ParseExampleMapping(path string) (*domain.ExampleMapping, error) {
 		for _, ex := range r.Examples {
 			examples = append(examples, domain.Example{ID: ex.ID, Name: ex.Name, Retired: ex.Retired, SupersededBy: ex.SupersededBy})
 		}
-		rules = append(rules, domain.Rule{ID: r.ID, Name: r.Name, Examples: examples, Status: status, DecisionMakers: r.DecisionMakers, Issues: r.Issues, SupersededBy: r.SupersededBy, DomainRules: r.domainRules()})
+		rules = append(rules, domain.Rule{ID: r.ID, Name: r.Name, Examples: examples, Status: status, DecisionMakers: r.DecisionMakers, Issues: r.Issues, SupersededBy: r.SupersededBy, DomainRules: r.domainRules(), DesignRules: r.designRules()})
 	}
 
 	var questions []domain.Question

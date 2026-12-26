@@ -24,6 +24,9 @@ rules:
       - id: EX-03
         name: これから書くルールは、ドメインルールの中身を繰り返す代わりに参照する
   - id: R-03
+    status: retired
+    superseded_by:
+      - livt://mapping/write-design-rules-by-interface/rule/R-12
     name: ボードは、参照したドメインルールの名前をそのルールの下に示し、書かれている場所へ導く
     examples:
       - id: EX-01

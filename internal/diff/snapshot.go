@@ -34,6 +34,9 @@ type Dirs struct {
 	// Automations holds the collected reports. Empty reads none: a reports
 	// directory the repository does not hold has no revisions to read.
 	Automations string
+	// DesignRules holds the design rules, which a rule of a mapping may take
+	// its name from. Empty reads none, and such a rule goes by its key.
+	DesignRules string
 }
 
 func (d Dirs) under(root string) Dirs {
@@ -48,6 +51,9 @@ func (d Dirs) under(root string) Dirs {
 	if d.Automations != "" {
 		rebased.Automations = filepath.Join(root, d.Automations)
 	}
+	if d.DesignRules != "" {
+		rebased.DesignRules = filepath.Join(root, d.DesignRules)
+	}
 	return rebased
 }
 
@@ -56,6 +62,9 @@ func (d Dirs) paths() []string {
 	paths := []string{d.Opportunities, d.Canvases, d.Mappings, d.Stories, d.USM, d.Ubiquitous}
 	if d.Automations != "" {
 		paths = append(paths, d.Automations)
+	}
+	if d.DesignRules != "" {
+		paths = append(paths, d.DesignRules)
 	}
 	return paths
 }
@@ -188,6 +197,9 @@ func scanMappings(s *Snapshot, dirs Dirs) error {
 	if err != nil {
 		return err
 	}
+	// A rule that points at a design rule is compared by the words it shows,
+	// so rewording the design rule shows on every rule that takes its name.
+	parser.ResolveAllDesignRules(mappings, dirs.DesignRules)
 	automations, err := loadAutomations(dirs.Automations)
 	if err != nil {
 		return err

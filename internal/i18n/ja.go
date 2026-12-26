@@ -18,6 +18,7 @@ var ja = Catalog{
 	"label.interface":         "インターフェース",
 	"empty.design-rules":      "デザインルールが見つかりません。",
 	"design-rules.references": "参照している場所",
+	"design-rules.rules":      "このルールを指している実例マッピングのルール",
 	"nav.diff":                "差分",
 
 	"build.title":        "ビルド情報",
@@ -39,6 +40,10 @@ var ja = Catalog{
 	"label.rules":                 "ルール",
 	"label.example":               "具体例",
 	"label.examples":              "具体例",
+	"mapping.arrows":              "デザインルールとドメインルールから、それを指すルールへの矢印",
+	"mapping.design-rules":        "このルールが拠って立つデザインルール",
+	"mapping.design-rule":         "デザインルール",
+	"mapping.design-rule.unknown": "このデザインルールは、まだ書かれていません",
 	"mapping.domain-rules":        "このルールが拠って立つドメインルール",
 	"mapping.domain-rule.unknown": "このドメインルールを持つレポートは、まだありません",
 	"label.question":              "疑問点",

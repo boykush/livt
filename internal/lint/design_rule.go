@@ -32,3 +32,35 @@ func DesignRules(designRulesDir string) (checked int, issues []DesignRuleIssue, 
 	}
 	return len(rules), issues, nil
 }
+
+// UnwrittenDesignRule is a rule of an example mapping that points at a design
+// rule the repository does not hold.
+type UnwrittenDesignRule struct {
+	// Mapping is the mapping's file name, RuleID the rule's id in it, and Key
+	// the design rule as the mapping wrote it.
+	Mapping string
+	RuleID  string
+	Key     string
+}
+
+// DesignRuleRefs reads every example mapping and answers with the rules that
+// point at a design rule when no such design rule is written. Closed rules
+// are left alone: what they pointed at may be gone for good.
+func DesignRuleRefs(mappingsDir, designRulesDir string) ([]UnwrittenDesignRule, error) {
+	mappings, err := parser.ParseAllExampleMappings(mappingsDir)
+	if err != nil {
+		return nil, err
+	}
+	parser.ResolveAllDesignRules(mappings, designRulesDir)
+	var unwritten []UnwrittenDesignRule
+	for _, em := range mappings {
+		for _, r := range em.Active().Rules {
+			for _, ref := range r.DesignRules {
+				if !ref.Found {
+					unwritten = append(unwritten, UnwrittenDesignRule{Mapping: em.StoryKey.Value + ".yaml", RuleID: r.ID, Key: ref.Key})
+				}
+			}
+		}
+	}
+	return unwritten, nil
+}

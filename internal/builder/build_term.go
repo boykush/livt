@@ -130,6 +130,7 @@ func (b *Builder) rulesByDomainRule() (map[string][]standingRule, error) {
 	if err != nil {
 		return nil, err
 	}
+	parser.ResolveAllDesignRules(mappings, b.DesignRulesDir)
 	standing := make(map[string][]standingRule)
 	for _, em := range mappings {
 		key := em.StoryKey.Value

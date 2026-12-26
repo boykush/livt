@@ -5,6 +5,7 @@ package builder
 
 import (
 	"bytes"
+	"fmt"
 	"html"
 	"path/filepath"
 	"regexp"
@@ -1033,5 +1034,154 @@ func TestCollectTasksCarriesDecisionMakersOfProposedRules(t *testing.T) {
 	}
 	if got := out.ProposedRules[1].DecisionMakers; len(got) != 0 {
 		t.Errorf("decision makers = %v, want none for a proposal that names nobody", got)
+	}
+}
+
+func boardWithPremises() *domain.ExampleMapping {
+	narrow := domain.DesignRuleRef{Key: "lists-narrow-by-opportunity", Name: "Lists narrow by opportunity", Found: true}
+	return &domain.ExampleMapping{
+		StoryKey: domain.StoryKey{Value: "story"},
+		Rules: []domain.Rule{
+			{ID: "R-01", Name: "Tasks narrow", DesignRules: []domain.DesignRuleRef{narrow},
+				Examples: []domain.Example{{ID: "EX-01", Name: "Only the chosen opportunity's cards stay"}}},
+			{ID: "R-02", Name: "Points at nothing"},
+			{ID: "R-03", Name: "Questions narrow", DesignRules: []domain.DesignRuleRef{narrow, {Key: "not-written"}},
+				DomainRules: []domain.DomainRuleRef{{Key: "closed-is-done", Names: []string{"A closed rule is done"}}}},
+		},
+	}
+}
+
+func renderBoardWithPremises(t *testing.T) string {
+	t.Helper()
+	var buf bytes.Buffer
+	bd := board{
+		Mapping:         boardWithPremises().Active(),
+		DomainRuleHrefs: map[string]string{"closed-is-done": "../term/rule.html#domain-rule-closed-is-done"},
+		DomainRuleTerms: map[string]string{"closed-is-done": "Rule"},
+	}
+	if err := renderMapping(&buf, i18n.En, bd, "Story", "", []termCard{{Name: "Order", Href: "../term/order.html"}}, nil, nil); err != nil {
+		t.Fatal(err)
+	}
+	return buf.String()
+}
+
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-12
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-12/example/EX-01
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-12/example/EX-02
+// What the board's rules point at stands above them, each once, as a sticky
+// with a name and no id, and an arrow runs to every rule that points at it:
+// solid from a design rule, dashed from a domain rule.
+func TestBoardJoinsWhatItsRulesPointAtByArrows(t *testing.T) {
+	html := renderBoardWithPremises(t)
+	row := strings.Index(html, `<div class="premise-row">`)
+	rules := strings.Index(html, `id="rule-R-01"`)
+	if row < 0 || row > rules {
+		t.Fatal("the board has no row of premises above its rules")
+	}
+	if got := strings.Count(html, `data-link-node="p`); got != 3 {
+		t.Errorf("premises drawn %d times, want each of the three once", got)
+	}
+	premises := html[row:strings.Index(html, `<svg class="block"`)]
+	for _, want := range []string{
+		`href="../design-rules.html#lists-narrow-by-opportunity" class="text-sm text-gray-800 hover:underline">Lists narrow by opportunity`,
+		`href="../term/rule.html#domain-rule-closed-is-done" class="text-sm text-gray-800 hover:underline">A closed rule is done`,
+		// The term a domain rule is about, and a key nothing holds as written.
+		`<span class="text-[11px] text-pink-700">Rule</span>`,
+		`premise-unknown`,
+		`>not-written</span>`,
+	} {
+		if !strings.Contains(premises, want) {
+			t.Errorf("the premises lack %q", want)
+		}
+	}
+	if strings.Contains(premises, "data-copy-link") {
+		t.Error("a premise carries an id of its own")
+	}
+	for _, want := range []string{
+		`data-from="p0" data-to="R-01"`,
+		`data-from="p0" data-to="R-03"`,
+		`data-from="p1" data-to="R-03"`,
+		`data-from="p2" data-to="R-03"`,
+	} {
+		if !strings.Contains(html, want) {
+			t.Errorf("no arrow %s", want)
+		}
+	}
+	if got := strings.Count(html, `class="board-arrow `); got != 4 {
+		t.Errorf("arrows drawn %d times, want 4", got)
+	}
+	if got := strings.Count(html, `stroke-dasharray="5 4"`); got != 1 {
+		t.Errorf("dashed arrows = %d, want only the domain rule's", got)
+	}
+}
+
+// Arrows land on the column of the rule they mean, side by side when several
+// reach one rule, and one that crosses turns in the gap between the rows.
+func TestArrowsLandOnTheirRulesColumn(t *testing.T) {
+	links := linkBoard(boardWithPremises().Active(), nil, nil)
+	if len(links.Arrows) != 4 {
+		t.Fatalf("arrows = %+v, want 4", links.Arrows)
+	}
+	// The first premise stands over the first rule, so its arrow runs straight.
+	if got := links.Arrows[0].Path; got != fmt.Sprintf("M90 0V%d", links.Height-10) {
+		t.Errorf("straight arrow = %q", got)
+	}
+	// Three arrows reach R-03, the third column: they land 20px apart around
+	// its middle, in the order of the premises they come from.
+	middle := 2*boardPitch + boardColumn/2
+	for i, a := range links.Arrows[1:] {
+		want := fmt.Sprintf("L%d %d", middle+(i-1)*arrowSpread, links.Height-2)
+		if !strings.Contains(a.Head, want) {
+			t.Errorf("arrow %d lands at %q, want %s", i, a.Head, want)
+		}
+	}
+	if links.Width != 3*boardPitch-16 {
+		t.Errorf("width = %d, want the three columns", links.Width)
+	}
+}
+
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-12/example/EX-03
+// In the list and on a narrow screen no arrow is drawn, and each rule names
+// what it rests on under itself.
+func TestRuleNamesWhatItRestsOnWhereNoArrowIsDrawn(t *testing.T) {
+	html := renderBoardWithPremises(t)
+	for _, want := range []string{
+		`.board-links { display: none; }`,
+		`html:not([data-view="list"]) .board-links { display: block; }`,
+		`html:not([data-view="list"]) .rule-premises { display: none; }`,
+		`<li class="design-rule-ref `,
+		`href="../design-rules.html#lists-narrow-by-opportunity">Lists narrow by opportunity</a>`,
+		`<span class="design-rule-unknown font-mono text-gray-400" title="This design rule is not written yet">not-written</span>`,
+		`href="../term/rule.html#domain-rule-closed-is-done">A closed rule is done</a>`,
+	} {
+		if !strings.Contains(html, want) {
+			t.Errorf("the board lacks %q", want)
+		}
+	}
+	if got := strings.Count(html, `class="rule-premises `); got != 2 {
+		t.Errorf("rules naming what they rest on = %d, want the two that point at something", got)
+	}
+}
+
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-12/example/EX-04
+// A board whose rules point at nothing has no row above them and no arrows.
+func TestBoardWhoseRulesPointAtNothingHasNoArrows(t *testing.T) {
+	if html := renderFoldedBoard(t); strings.Contains(html, `class="board-links"`) || strings.Contains(html, `class="board-arrow`) {
+		t.Error("a board whose rules point at nothing draws premises or arrows")
+	}
+}
+
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-12/example/EX-05
+// The terms are one pink sticky beside the story's.
+func TestBoardPutsTheTermsBesideTheStory(t *testing.T) {
+	html := renderBoardWithPremises(t)
+	story := strings.Index(html, `<div class="story-row `)
+	terms := strings.Index(html, `<div class="board-terms `)
+	wall := strings.Index(html, `<div class="board-wall `)
+	if story < 0 || terms < story || wall < terms {
+		t.Fatal("the terms do not stand in the story's row, above the rules")
+	}
+	if !strings.Contains(html[terms:wall], `href="../term/order.html"`) {
+		t.Error("the terms' sticky does not lead to the term")
 	}
 }

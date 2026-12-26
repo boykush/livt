@@ -33,6 +33,21 @@ board whatever the reader chose.
   .rule-card, .question-head { grid-row: 1; }
   .example-stack, .question-stack { grid-row: 2; align-self: start; display: flex; flex-direction: column; gap: 0.5rem; }
   .rule-fold, .example-count, .list-head { display: none; }
+
+  {{/*
+  What the rules rest on is a row of stickies of its own above them, joined to
+  them by arrows, as on a whiteboard. The row and the arrows keep the board's
+  columns, so an arrow lands on the rule it means. Where arrows cannot be
+  drawn, in the list and on a narrow screen, each rule names them itself.
+  */}}
+  .premise-row { display: grid; grid-auto-flow: column; grid-auto-columns: 180px; gap: 0 1rem; min-width: max-content; align-items: stretch; }
+  .board-links { display: none; }
+  .board-arrow { opacity: 0.8; }
+  .board-arrow path { stroke-width: 1.75; stroke-linejoin: round; }
+  @media (min-width: 768px) {
+    html:not([data-view="list"]) .board-links { display: block; }
+    html:not([data-view="list"]) .rule-premises { display: none; }
+  }
   .rule-fold .chevron { display: inline-block; transition: transform 0.15s; }
   .rule-fold[aria-expanded="true"] .chevron { transform: rotate(90deg); }
   html:not([data-view="list"]) [data-view-toggle="board"],
@@ -114,18 +129,73 @@ board whatever the reader chose.
     <button type="button" data-view-toggle="list" aria-pressed="false" class="text-xs text-gray-700 bg-gray-50 border border-gray-200 hover:bg-gray-100 rounded-full px-3 py-1 transition">{{t "mapping.view-list"}}</button>
   </div>
 </div>
+{{/*
+The story and the terms it speaks in stand together in the first row: both are
+known before the conversation starts. The terms are one sticky, so the row
+stays one row however many there are.
+*/}}
+<div class="story-row flex flex-wrap items-start gap-4 mb-6">
+<div class="w-[180px]">
 {{if .StoryPath}}
-<a href="{{.StoryPath}}" class="{{if and .Fade (not .Diff)}}unchanged {{end}}flex items-center justify-between bg-yellow-100 border-l-4 border-yellow-400 p-3 rounded shadow font-bold text-gray-800 w-[180px] mb-6 hover:bg-yellow-200 transition">
+<a href="{{.StoryPath}}" class="{{if and .Fade (not .Diff)}}unchanged {{end}}flex items-center justify-between bg-yellow-100 border-l-4 border-yellow-400 p-3 rounded shadow font-bold text-gray-800 hover:bg-yellow-200 transition">
   <span>{{.Name}}</span><span>&rarr;</span>
 </a>
 {{else}}
-<div class="{{if and .Fade (not .Diff)}}unchanged {{end}}bg-yellow-100 border-l-4 border-yellow-400 p-3 rounded shadow font-bold text-gray-800 w-[180px] mb-6">
+<div class="{{if and .Fade (not .Diff)}}unchanged {{end}}bg-yellow-100 border-l-4 border-yellow-400 p-3 rounded shadow font-bold text-gray-800">
   {{.Name}}
 </div>
 {{end}}
-{{with .Diff}}<div class="-mt-4 mb-6">{{template "diff-mark" .}}</div>{{end}}
+{{with .Diff}}<div class="mt-2">{{template "diff-mark" .}}</div>{{end}}
+</div>
+{{if .Ubiquitous}}
+<div class="board-terms w-[180px] bg-pink-100 border-l-4 border-pink-400 p-3 rounded shadow flex flex-col gap-0.5">
+  <div class="text-[11px] font-semibold text-pink-700">{{t "nav.ubiquitous"}}</div>
+  <ul class="flex flex-col">
+  {{range .Ubiquitous}}
+    <li>
+      {{if .Href}}<a href="{{.Href}}" class="flex flex-wrap items-baseline gap-x-2 py-0.5 text-sm text-gray-700 hover:underline">{{if .Ctx}}<span class="font-mono text-[11px] text-pink-700">{{.Ctx}}</span>{{end}}<span>{{.Name}}</span><span>&rarr;</span></a>
+      {{else}}<span class="flex flex-wrap items-baseline gap-x-2 py-0.5 text-sm text-gray-700">{{if .Ctx}}<span class="font-mono text-[11px] text-pink-700">{{.Ctx}}</span>{{end}}<span>{{.Name}}</span></span>{{end}}
+    </li>
+  {{end}}
+  </ul>
+</div>
+{{end}}
+</div>
 
-<div class="overflow-x-auto pt-3 px-3 pb-4">
+<div class="board-wall overflow-x-auto pt-3 px-3 pb-4">
+{{/*
+The design rules and domain rules this board's rules point at. A sticky here
+has no id and no examples: those are the story's rules' own. It only names what
+they rest on and leads to where it is written. The two kinds are told apart by
+label, icon and line as well as colour, and a key nothing holds is shown as
+written on a dashed sticky.
+*/}}
+{{if .Links.Premises}}
+<div class="board-links">
+  <div class="premise-row">
+  {{range .Links.Premises}}
+    <div class="premise {{if .Domain}}premise-domain{{else}}premise-design{{end}} {{if not .Name}}premise-unknown bg-gray-50 border border-dashed border-gray-300{{else if .Domain}}bg-slate-100 border-l-4 border-slate-400 shadow{{else}}bg-teal-50 border-l-4 border-teal-400 shadow{{end}} p-3 rounded flex flex-col gap-1.5 transition-opacity" data-link-node="{{.Node}}">
+      <span class="flex items-center justify-between gap-2">
+        {{if .Domain}}
+        <span class="flex items-center gap-1 text-[11px] font-semibold text-slate-600"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0"><path d="M5.5 2.5C3.5 2.5 4.5 7 2.5 8c2 1 1 5.5 3 5.5M10.5 2.5c2 0 1 4.5 3 5.5c-2 1-1 5.5-3 5.5"></path></svg>{{t "term.rules"}}</span>
+        {{if .Term}}<span class="text-[11px] text-pink-700">{{.Term}}</span>{{end}}
+        {{else}}
+        <span class="flex items-center gap-1 text-[11px] font-semibold text-teal-700"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0"><rect x="2" y="2.5" width="12" height="11" rx="1.5"></rect><path d="M2 6h12M6.5 6v7.5"></path></svg>{{t "mapping.design-rule"}}</span>
+        {{end}}
+      </span>
+      {{if not .Name}}<span class="font-mono text-xs text-gray-500 break-all" title="{{if .Domain}}{{t "mapping.domain-rule.unknown"}}{{else}}{{t "mapping.design-rule.unknown"}}{{end}}">{{.Key}}</span>
+      {{else if .Href}}<a href="{{.Href}}" class="text-sm text-gray-800 hover:underline">{{.Name}} &rarr;</a>
+      {{else}}<span class="text-sm text-gray-800" tabindex="0">{{.Name}}</span>{{end}}
+    </div>
+  {{end}}
+  </div>
+  <svg class="block" width="{{.Links.Width}}" height="{{.Links.Height}}" viewBox="0 0 {{.Links.Width}} {{.Links.Height}}" role="img" aria-label="{{t "mapping.arrows"}}">
+    {{range .Links.Arrows}}
+    <g class="board-arrow {{if .Domain}}text-slate-500{{else}}text-teal-600{{end}}" data-from="{{.From}}" data-to="{{.To}}"><path d="{{.Path}}" fill="none" stroke="currentColor"{{if .Domain}} stroke-dasharray="5 4"{{end}}></path><path d="{{.Head}}" fill="currentColor" stroke="currentColor"></path></g>
+    {{end}}
+  </svg>
+</div>
+{{end}}
 {{/*
 The list re-lays the board's own stickies instead of repeating them, so every
 anchor stays unique and a link lands on its sticky in either view. That is why
@@ -165,13 +235,26 @@ back up into one row.
       <span class="rule-name sticky-text">{{$rule.Name}}</span>
       {{with index $.DiffMarks (ruleURI $.Mapping.StoryKey.Value $rule.ID)}}{{template "diff-mark" .}}{{end}}
       {{/*
-      The domain rules the rule stands on, by the name the implementation gives
-      them. They stay open: only the ones the story names are here, and naming
-      one is the point. A key no report holds is shown as written, since
-      nothing here can tell a rule not yet collected from a mistyped key.
+      What the rule rests on, by name: the design rules, then the domain rules
+      by the name the implementation gives them. On the board the arrows say
+      this, so the names show where there are none, in the list and on a narrow
+      screen. A key nothing holds is shown as written, since nothing here can
+      tell one not yet written or collected from a mistyped key.
       */}}
+      {{if or $rule.DesignRules $rule.DomainRules}}
+      <div class="rule-premises mt-2 flex flex-col gap-1 text-[11px] font-normal text-gray-600">
+      {{if $rule.DesignRules}}
+      <ul class="rule-design-rules flex flex-col gap-1" title="{{t "mapping.design-rules"}}">
+        {{range $rule.DesignRules}}
+        <li class="design-rule-ref flex items-baseline gap-1 border-l-2 border-teal-400 pl-1.5">
+          {{if .Found}}<a class="underline decoration-dotted hover:text-gray-900" href="../{{designRulePage .Key}}">{{.Name}}</a>
+          {{else}}<span class="design-rule-unknown font-mono text-gray-400" title="{{t "mapping.design-rule.unknown"}}">{{.Key}}</span>{{end}}
+        </li>
+        {{end}}
+      </ul>
+      {{end}}
       {{if $rule.DomainRules}}
-      <ul class="rule-domain-rules mt-2 flex flex-col gap-1 text-[11px] font-normal text-gray-600" title="{{t "mapping.domain-rules"}}">
+      <ul class="rule-domain-rules flex flex-col gap-1" title="{{t "mapping.domain-rules"}}">
         {{range $rule.DomainRules}}{{$href := index $.DomainRuleHrefs .Key}}
         <li class="domain-rule-ref flex items-baseline gap-1 border-l-2 border-gray-300 pl-1.5">
           {{if .Names}}{{if $href}}<a class="underline decoration-dotted hover:text-gray-900" href="{{$href}}">{{index .Names 0}}</a>{{else}}<span>{{index .Names 0}}</span>{{end}}
@@ -179,6 +262,8 @@ back up into one row.
         </li>
         {{end}}
       </ul>
+      {{end}}
+      </div>
       {{end}}
       {{/* No corner stamp: the chips of the tests that cite the sticky are its mark. */}}
       {{if $rule.Automations}}
@@ -257,14 +342,6 @@ back up into one row.
 </div>
 </div>
 
-{{if .Ubiquitous}}
-<div class="mt-8">
-  <div class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">{{t "nav.ubiquitous"}}</div>
-  <div class="flex flex-wrap gap-2">
-  {{range .Ubiquitous}}{{template "term-card" .}}{{end}}
-  </div>
-</div>
-{{end}}
 </main>
 {{template "id-badge-script"}}
 {{/*

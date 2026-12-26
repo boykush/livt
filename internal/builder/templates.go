@@ -38,6 +38,7 @@ func funcs(lang i18n.Lang) template.FuncMap {
 		"percent":           percent,
 		"meter":             newMeterView,
 		"tasksAnchors":      tasksAnchors,
+		"designRulePage":    uri.DesignRulePage,
 		"ruleURI":           uri.Rule,
 		"exampleURI":        uri.Example,
 		"questionURI":       uri.Question,
@@ -757,6 +758,11 @@ type mappingView struct {
 	// written up, keyed by the rule's key. A key with no entry has no page to
 	// go to and is shown without a link.
 	DomainRuleHrefs map[string]string
+	// DomainRuleTerms names the term each of those domain rules is about.
+	DomainRuleTerms map[string]string
+	// Links are the design rules and domain rules the board's rules point at,
+	// as stickies of their own above the rules, with the arrows down to them.
+	Links boardLinks
 }
 
 func renderTasks(w io.Writer, lang i18n.Lang, view tasksView) error {
@@ -815,6 +821,7 @@ func renderMapping(w io.Writer, lang i18n.Lang, bd board, name, storyPath string
 		Name: name, StoryPath: storyPath, Mapping: bd.Mapping,
 		Ubiquitous: ubiquitous, Diff: diff, Ghosts: bd.Ghosts, DiffMarks: marks, Fade: bd.Fade,
 		AutomationKnown: bd.AutomationKnown, DomainRuleHrefs: bd.DomainRuleHrefs,
+		DomainRuleTerms: bd.DomainRuleTerms, Links: linkBoard(bd.Mapping, bd.DomainRuleHrefs, bd.DomainRuleTerms),
 	})
 }
 
@@ -845,6 +852,18 @@ type designRuleCard struct {
 	// at the rule. They say nothing about the rule being kept, so the page
 	// lists them and marks no rule as lacking one.
 	References []designref.Place
+	// Rules are the rules of example mappings that take their name from this
+	// design rule: where the stories say it holds.
+	Rules []namedByDesignRule
+}
+
+// namedByDesignRule is one rule of an example mapping that points at a design
+// rule.
+type namedByDesignRule struct {
+	Mapping string
+	RuleID  string
+	Name    string
+	Href    string
 }
 
 func renderDesignRules(w io.Writer, lang i18n.Lang, view designRulesView) error {

@@ -33,6 +33,9 @@ type board struct {
 	// DomainRuleHrefs leads from a domain rule the board's rules name to its
 	// place on its term's page, keyed by the rule's key.
 	DomainRuleHrefs map[string]string
+	// DomainRuleTerms names the term each of those domain rules is about, as
+	// its page names it.
+	DomainRuleTerms map[string]string
 }
 
 // boardFor builds the board for one mapping. With no diff it is the active view

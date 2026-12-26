@@ -123,6 +123,7 @@ func (b *Builder) mappingLinkName(p uri.Parsed) (string, bool) {
 	if err != nil {
 		return "", false
 	}
+	parser.ResolveDesignRules(em, b.DesignRulesDir)
 	switch p.Kind {
 	case uri.KindMapping:
 		story, err := parser.ParseStory(filepath.Join(b.StoriesDir, p.StoryKey+".md"))
