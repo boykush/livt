@@ -1,19 +1,29 @@
-import { Meta, Stories } from "@storybook/addon-docs/blocks";
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
 import { name, purpose } from "design-rule:side-menu-lists-only-what-exists";
 import * as SideMenu from "./side-menu.stories.js";
 
 <Meta of={SideMenu} />
 
+# Side menu
+
+## 状態
+
+### {SideMenu.EveryKind.name}
+
+<Canvas of={SideMenu.EveryKind} />
+
+### {SideMenu.SomeKinds.name}
+
 {/*
 livt:design-rule livt://design-rule/side-menu-lists-only-what-exists
 */}
 
-# Side menu
-
-## 目的
-
-{purpose}
+目的：{purpose}
 
 - [{name}](https://boykush.github.io/livt/demo/design-rules.html#side-menu-lists-only-what-exists)
 
-<Stories title="状態" />
+<Canvas of={SideMenu.SomeKinds} />
+
+### {SideMenu.NothingYet.name}
+
+<Canvas of={SideMenu.NothingYet} />

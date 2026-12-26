@@ -46,7 +46,7 @@ The menu has two groups, after the [Digital Agency Design System](https://design
 
 Only the classification is borrowed; the looks are livt's own. To choose between the two: a single material goes in Foundations, and anything that puts materials together, such as a sticky, is a component. Add only what is used in more than one place, and name it by its role and not by its looks: `story`, not `yellow`. The names are the language the project shares when it talks about the UI.
 
-The two groups sort by what a thing is made of. What it is for is another question, and Storybook does not answer it: the purpose and the promise of a functional pattern, in the word of Alla Kholmatova's *Design Systems*, are a [design rule](design-rules/) in livt. A component points at the design rules that concern it and does not restate them. It may point at several or at none yet, and several components may point at one rule.
+The two groups sort by what a thing is made of. What it is for is another question, and Storybook does not answer it: the purpose and the promise of a functional pattern, in the word of Alla Kholmatova's *Design Systems*, are a [design rule](design-rules/) in livt. A state of a component points at the design rules it shows and does not restate them. It may point at several or at none, and several states may point at one rule.
 
 A whole page has no story; the [demo](https://boykush.github.io/livt/demo/) and `livt serve` show those.
 
@@ -59,7 +59,7 @@ To add a component:
    export const ByOpportunity = { name: "オポチュニティで絞り込む", args: { page: "filter/by-opportunity.html" } };
    ```
 
-3. Give it a page, `storybook/stories/{component}.mdx`, with what it is for, under 目的, and its states. What it is for is the `purpose` of each design rule it points at, followed by the rule's `name` as a link. Point at a rule with a `livt:design-rule` mark, and import both from `design-rule:{key}` rather than copying the wording. Leave out what livt or the code already says.
+3. Give it a page, `storybook/stories/{component}.mdx`, with its states. A design rule belongs to a state and not to the component: beside the state that shows the rule, put a `livt:design-rule` mark, the rule's `purpose`, and its `name` as a link, both imported from `design-rule:{key}` rather than copied. A state with no design rule has only its sample. Leave out what livt or the code already says.
 
 Every story can be read in both of the site's languages from the toolbar.
 
