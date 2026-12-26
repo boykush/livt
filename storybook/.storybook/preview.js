@@ -5,16 +5,6 @@ export default {
   parameters: {
     layout: "fullscreen",
     controls: { disable: true },
-    options: {
-      // The classification is in CONTRIBUTING.md. Components are in name order.
-      storySort: {
-        order: [
-          "Foundations",
-          ["Colour", "Typography", "Icons", "Layout", "Spacing", "Corner", "Elevation", "Link text"],
-          "Components",
-        ],
-      },
-    },
   },
   initialGlobals: { lang: "ja" },
   globalTypes: {

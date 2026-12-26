@@ -53,7 +53,18 @@ function designRuleNames() {
 
 export default {
   framework: "@storybook/html-vite",
-  stories: ["../stories/*.mdx", "../stories/*.stories.js"],
+  // The classification is in CONTRIBUTING.md. Components are in name order.
+  storySorts: [
+    {
+      order: [
+        "Foundations",
+        ["Colour", "Typography", "Icons", "Layout", "Spacing", "Corner", "Elevation", "Link text"],
+        "Components",
+      ],
+      method: "alphabetical",
+    },
+  ],
+  stories: ["../stories/**/*.mdx", "../stories/*.stories.js"],
   addons: ["@storybook/addon-docs"],
   staticDirs: [{ from: "../pages", to: "/pages" }],
   core: { disableTelemetry: true },
