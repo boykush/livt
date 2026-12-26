@@ -44,7 +44,7 @@ It shows the site's pages state by state. Each story names a page that `livt bui
 To add a state, put a small livt repository in `storybook/fixtures/{name}/`, laid out as any other and holding only the files the state needs, then name it in `storybook/stories/*.stories.js`:
 
 ```js
-export const NoDomainRules = { args: { repository: "shop", page: "term/sales/discount.html" } };
+export const NoDomainRules = { name: "ドメインルールがない", args: { repository: "shop", page: "term/sales/discount.html" } };
 ```
 
 `page` is the path in the built site. The repository `livt` is the one at the root of this checkout. Every story can be read in both of the site's languages from the toolbar.
@@ -52,10 +52,12 @@ export const NoDomainRules = { args: { repository: "shop", page: "term/sales/dis
 A functional pattern, a part of the site that lets its reader do one thing, can also be shown alone, state by state. List its states in `PatternStates` in `internal/builder/patterns.go`, which runs the pattern's own template, and name them in a story with the repository `patterns`:
 
 ```js
-export const ByOpportunity = { args: { repository: "patterns", page: "narrow-a-list/by-opportunity.html" } };
+export const ByOpportunity = { name: "オポチュニティで絞り込む", args: { repository: "patterns", page: "narrow-a-list/by-opportunity.html" } };
 ```
 
 Name a pattern by what it lets the reader do, as "narrow a list", and not by what it is.
+
+What depends on the implementation is in English: a pattern's name and the group it sits in, export names, keys and file names. Writing that lives only in Storybook is in Japanese: the text of a pattern's page and each story's `name`. Storybook makes a story's link from the export name, so rewording `name` breaks no link.
 
 ## Docs
 

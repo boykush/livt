@@ -12,17 +12,17 @@ livt:design-rule livt://design-rule/side-menu-lists-only-what-exists
 
 # Move between lists
 
-The side menu: one entry for each kind of resource, with how many there are, and Tasks under a line. On a narrow screen it sits above the page instead of beside it.
+サイドメニュー。livtリソースの種類ごとに、一覧へのリンクと件数を並べ、線で区切った下にタスクを置く。狭い画面では、ページの横ではなく上に出る。
 
-It keeps livt's design rule `livt://design-rule/side-menu-lists-only-what-exists`. The rule's wording is in `design-rules/side-menu-lists-only-what-exists.yaml` and on the site's design rules page; it is not repeated here.
+守っているデザインルールは `livt://design-rule/side-menu-lists-only-what-exists`。ルールの文面は `design-rules/side-menu-lists-only-what-exists.yaml` と、サイトのデザインルールのページにあり、ここには書き写さない。
 
-Tasks is not a resource but a view of the example mappings, so the rule does not reach it: it stays in the menu at 0.
+タスクはlivtリソースではなく、実例マッピングを別の見方で並べたもの。このルールの対象ではないので、0件でもメニューに残る。
 
-## Where it is used
+## 使っている場所
 
-On every list, and on the tasks and build pages.
+すべての一覧と、タスク、ビルド情報のページ。
 
-## States
+## 状態
 
 <Canvas of={MoveBetweenLists.EveryKind} />
 
@@ -30,6 +30,6 @@ On every list, and on the tasks and build pages.
 
 <Canvas of={MoveBetweenLists.NothingYet} />
 
-## In the code
+## コードでの場所
 
-The template is `internal/builder/templates/_sidebar.html`. A list left out of the menu is still written, so a link to it keeps working.
+テンプレートは `internal/builder/templates/_sidebar.html`。メニューに出ない一覧もページは作られるので、そこへのリンクは切れない。
