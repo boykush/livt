@@ -47,6 +47,15 @@
         </td>
         <td class="block md:table-cell px-4 md:px-5 md:py-3 text-gray-700">
           <div class="prose prose-sm max-w-none leading-relaxed">{{.Definition}}</div>
+          {{if .DomainRules}}{{$path := .Path}}
+          <div class="term-domain-rules mt-3">
+            <h3 class="text-xs text-gray-500 mb-1.5">{{t "term.rules"}}</h3>
+            <ul class="space-y-1 text-sm">
+              {{range .DomainRules}}<li><a href="{{$path}}#{{.Anchor}}" class="text-blue-700 hover:text-blue-900 hover:underline">{{if .Names}}{{range $i, $name := .Names}}{{if $i}} / {{end}}{{$name}}{{end}}{{else}}<span class="font-mono text-xs break-all">{{.Key}}</span>{{end}}</a></li>
+              {{end}}
+            </ul>
+          </div>
+          {{end}}
         </td>
       </tr>
     {{end}}

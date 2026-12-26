@@ -546,6 +546,9 @@ type glossaryCard struct {
 	// Path leads to the term's own page.
 	Path       string
 	Definition template.HTML
+	// DomainRules are the rules that point at the term. The row shows their
+	// names alone; where each is written stays on the term's page.
+	DomainRules []domainRuleRow
 	// Diff is the note the row carries when the term changed between the
 	// revisions a diff build was given, nil otherwise.
 	Diff *diffMarkView
