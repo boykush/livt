@@ -1056,45 +1056,50 @@ func boardWithDesignRules() *domain.ExampleMapping {
 // livt:automates livt://mapping/write-design-rules-by-interface/rule/R-11/example/EX-01
 // livt:automates livt://mapping/write-design-rules-by-interface/rule/R-11/example/EX-02
 // livt:automates livt://mapping/write-design-rules-by-interface/rule/R-11/example/EX-03
-// The rules a design rule names are gathered after the story's own, in one
-// fold that starts closed and still says what waits inside it.
-func TestBoardFoldsTheRulesNamedByADesignRule(t *testing.T) {
+// The rules a design rule names are the story's premises: named beside the
+// story, their stickies on a board of their own that starts closed, ahead of
+// the story's own rules, and still saying what waits inside.
+func TestBoardKeepsTheRulesNamedByADesignRuleAsClosedPremises(t *testing.T) {
 	var buf bytes.Buffer
 	if err := renderMapping(&buf, i18n.En, board{Mapping: boardWithDesignRules().Active(), AutomationKnown: true}, "Story", "", nil, nil, nil); err != nil {
 		t.Fatal(err)
 	}
 	html := buf.String()
-	fold := strings.Index(html, `<details class="design-rule-fold`)
-	if fold < 0 {
-		t.Fatal("the board has no fold for the rules a design rule names")
+	panel := strings.Index(html, `<section class="premises`)
+	premises := strings.Index(html, `<div id="premise-rules" class="mapping premise-rules mb-8" hidden>`)
+	own := strings.Index(html, `id="rule-R-01"`)
+	if panel < 0 || premises < 0 {
+		t.Fatal("the board has no closed premises for the rules a design rule names")
 	}
-	if strings.Contains(html[fold:fold+80], " open") {
-		t.Error("the fold starts open on a board without a diff")
-	}
-	for _, own := range []string{`id="rule-R-01"`, `id="rule-R-03"`, `id="question-Q-01"`} {
-		if at := strings.Index(html, own); at < 0 || at > fold {
-			t.Errorf("%s is not drawn before the fold", own)
-		}
+	if !(panel < premises && premises < own) {
+		t.Error("the premises do not stand ahead of the story's own rules")
 	}
 	for _, kept := range []string{`id="rule-R-02"`, `id="rule-R-04"`, `id="rule-R-02-example-EX-01"`} {
-		if at := strings.Index(html, kept); at < fold {
-			t.Errorf("%s is not drawn inside the fold", kept)
+		if at := strings.Index(html, kept); at < premises || at > own {
+			t.Errorf("%s is not drawn among the premises", kept)
 		}
+	}
+	for _, mine := range []string{`id="rule-R-03"`, `id="question-Q-01"`} {
+		if at := strings.Index(html, mine); at < own {
+			t.Errorf("%s is not drawn on the story's own board", mine)
+		}
+	}
+	if strings.Count(html, `id="rule-R-02"`) != 1 {
+		t.Error("a premise rule is drawn more than once")
 	}
 	// The list's heading stands over the story's own rules only.
 	if !strings.Contains(html, `<span class="rule-count text-xs text-gray-400">2</span>`) {
 		t.Error("the rules heading does not count the two rules listed under it")
 	}
-	if strings.Count(html, `id="rule-R-02"`) != 1 {
-		t.Error("a folded rule is drawn more than once")
-	}
 	for _, want := range []string{
-		`<span class="design-rule-fold-count font-normal text-gray-400">2</span>`,
+		`<span class="premises-count text-xs text-gray-400">2</span>`,
 		`proposed 1</span>`,
 		`Not automated 1</span>`,
+		`href="../design-rules.html#lists-narrow-by-opportunity"`,
+		`aria-expanded="false" aria-controls="premise-rules"`,
 	} {
 		if !strings.Contains(html, want) {
-			t.Errorf("the closed fold does not say %q", want)
+			t.Errorf("the panel does not say %q", want)
 		}
 	}
 }
@@ -1102,8 +1107,8 @@ func TestBoardFoldsTheRulesNamedByADesignRule(t *testing.T) {
 // livt:automates livt://mapping/write-design-rules-by-interface/rule/R-11/example/EX-05
 // A board whose rules all carry their own name has no fold to open.
 func TestBoardWithoutDesignRulesHasNoFold(t *testing.T) {
-	if strings.Contains(renderFoldedBoard(t), "<details") {
-		t.Error("a board with no rule named by a design rule shows a fold")
+	if html := renderFoldedBoard(t); strings.Contains(html, `class="premises`) || strings.Contains(html, `id="premise-rules"`) {
+		t.Error("a board with no rule named by a design rule shows premises")
 	}
 }
 
@@ -1115,8 +1120,9 @@ func TestFoldOpensWhenTheDiffChangedSomethingInside(t *testing.T) {
 	if err := renderMapping(&buf, i18n.En, board{Mapping: boardWithDesignRules().Active()}, "Story", "", nil, nil, marks); err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(buf.String(), `<details class="design-rule-fold mt-6" open>`) {
-		t.Error("the fold stays closed over a changed rule")
+	html := buf.String()
+	if !strings.Contains(html, `<div id="premise-rules" class="mapping premise-rules mb-8">`) || !strings.Contains(html, `aria-expanded="true" aria-controls="premise-rules"`) {
+		t.Error("the premises stay closed over a changed rule")
 	}
 }
 
@@ -1129,7 +1135,7 @@ func TestBoardOpensTheFoldForALinkAimedInsideIt(t *testing.T) {
 		t.Fatal(err)
 	}
 	html := buf.String()
-	for _, want := range []string{`target.closest("details.design-rule-fold")`, `kept.open = true`, `addEventListener("hashchange", reveal)`} {
+	for _, want := range []string{`target.closest(".premise-rules")`, `showPremises(true)`, `addEventListener("hashchange", reveal)`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("the board's script lacks %q", want)
 		}

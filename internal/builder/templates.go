@@ -758,8 +758,9 @@ type mappingView struct {
 	// written up, keyed by the rule's key. A key with no entry has no page to
 	// go to and is shown without a link.
 	DomainRuleHrefs map[string]string
-	// Passes is the rules drawn in turn: the story's own first, then, when any
-	// rule is named by a design rule, those, which the board keeps folded.
+	// Passes is the rules drawn in turn: when any rule is named by a design
+	// rule, those first, as the premises the board keeps closed, then the
+	// story's own.
 	Passes []bool
 	// Fold is what the folded section says while it is closed.
 	Fold designRuleFold
@@ -809,9 +810,20 @@ func foldDesignRules(bd board, marks map[string]*diffMarkView) (passes []bool, f
 		}
 	}
 	if fold.Rules > 0 {
-		passes = append(passes, true)
+		passes = []bool{true, false}
 	}
 	return passes, fold
+}
+
+// PremiseName is the name a premise is listed by on the panel: its design
+// rule's, which the rule that places it carries as its own.
+func (v mappingView) PremiseName(key string) string {
+	for _, r := range v.Mapping.Rules {
+		if r.DesignRule != nil && r.DesignRule.Key == key {
+			return r.Name
+		}
+	}
+	return key
 }
 
 func renderTasks(w io.Writer, lang i18n.Lang, view tasksView) error {

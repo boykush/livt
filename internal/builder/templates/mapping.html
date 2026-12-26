@@ -33,10 +33,9 @@ board whatever the reader chose.
   .rule-card, .question-head { grid-row: 1; }
   .example-stack, .question-stack { grid-row: 2; align-self: start; display: flex; flex-direction: column; gap: 0.5rem; }
   .rule-fold, .example-count, .list-head { display: none; }
-  .design-rule-fold > summary { list-style: none; }
-  .design-rule-fold > summary::-webkit-details-marker { display: none; }
-  .design-rule-fold .fold-chevron { display: inline-block; transition: transform 0.15s; }
-  .design-rule-fold[open] .fold-chevron { transform: rotate(90deg); }
+  .premise-rules[hidden] { display: none; }
+  .premises .fold-chevron { display: inline-block; transition: transform 0.15s; }
+  .premises-toggle[aria-expanded="true"] .fold-chevron { transform: rotate(90deg); }
   .rule-fold .chevron { display: inline-block; transition: transform 0.15s; }
   .rule-fold[aria-expanded="true"] .chevron { transform: rotate(90deg); }
   html:not([data-view="list"]) [data-view-toggle="board"],
@@ -118,6 +117,8 @@ board whatever the reader chose.
     <button type="button" data-view-toggle="list" aria-pressed="false" class="text-xs text-gray-700 bg-gray-50 border border-gray-200 hover:bg-gray-100 rounded-full px-3 py-1 transition">{{t "mapping.view-list"}}</button>
   </div>
 </div>
+<div class="story-row flex flex-wrap items-start gap-x-6">
+<div>
 {{if .StoryPath}}
 <a href="{{.StoryPath}}" class="{{if and .Fade (not .Diff)}}unchanged {{end}}flex items-center justify-between bg-yellow-100 border-l-4 border-yellow-400 p-3 rounded shadow font-bold text-gray-800 w-[180px] mb-6 hover:bg-yellow-200 transition">
   <span>{{.Name}}</span><span>&rarr;</span>
@@ -128,6 +129,42 @@ board whatever the reader chose.
 </div>
 {{end}}
 {{with .Diff}}<div class="-mt-4 mb-6">{{template "diff-mark" .}}</div>{{end}}
+</div>
+{{/*
+What a story takes as known beforehand stands beside it, in the story's row:
+the terms it speaks in and the design rules it places. Both are lighter than
+the story's own rules below and always on screen. A design rule is named here
+and leads to where it is written; the rules that place it, with this story's
+examples, are a board of their own that stays closed until asked for.
+*/}}
+{{if .Ubiquitous}}
+<div class="premise-terms mb-6 max-w-xl">
+  <div class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">{{t "nav.ubiquitous"}}</div>
+  <div class="flex flex-wrap gap-2">
+  {{range .Ubiquitous}}{{template "term-card" .}}{{end}}
+  </div>
+</div>
+{{end}}
+{{if .Fold.Rules}}
+<section class="premises mb-6 max-w-xl" aria-labelledby="premises-label">
+  <div class="flex flex-wrap items-center gap-2 mb-2">
+    <span id="premises-label" class="text-xs font-semibold uppercase tracking-wide text-gray-400">{{t "mapping.premises"}}</span>
+    <span class="premises-count text-xs text-gray-400">{{.Fold.Rules}}</span>
+    {{if .Fold.Proposed}}<span class="premises-proposed rounded-full border border-dashed border-blue-400 bg-white text-blue-500 text-[10px] px-1.5 py-0.5">{{t "mapping.proposed-badge"}} {{.Fold.Proposed}}</span>{{end}}
+    {{if .Fold.Unautomated}}<span class="premises-unautomated rounded-full border border-gray-300 bg-white text-gray-600 text-[10px] px-1.5 py-0.5">{{t "mapping.fold.unautomated"}} {{.Fold.Unautomated}}</span>{{end}}
+    <button type="button" data-premises-toggle aria-expanded="{{if .Fold.Open}}true{{else}}false{{end}}" aria-controls="premise-rules" class="premises-toggle inline-flex items-center gap-1 text-xs text-gray-700 bg-gray-50 border border-gray-200 hover:bg-gray-100 rounded-full px-3 py-1 transition">
+      <span class="fold-chevron" aria-hidden="true">&#9656;</span>{{t "mapping.premises.toggle"}}
+    </button>
+  </div>
+  <div class="premises-names flex flex-wrap gap-2">
+    {{range .Mapping.Rules}}{{with .DesignRule}}
+    {{if .Found}}<a href="../{{designRulePage .Key}}" class="inline-flex items-center gap-2 bg-blue-50 border-l-4 border-blue-300 px-3 py-2 rounded shadow-sm text-sm text-gray-700 hover:bg-blue-100 transition"><span>{{$.PremiseName .Key}}</span><span>&rarr;</span></a>
+    {{else}}<span class="inline-flex items-center bg-gray-50 border border-dashed border-gray-300 px-3 py-2 rounded text-sm font-mono text-gray-500" title="{{t "mapping.design-rule.unknown"}}">{{.Key}}</span>{{end}}
+    {{end}}{{end}}
+  </div>
+</section>
+{{end}}
+</div>
 
 <div class="overflow-x-auto pt-3 px-3 pb-4">
 {{/*
@@ -136,33 +173,25 @@ anchor stays unique and a link lands on its sticky in either view. That is why
 a rule nests its examples here, and the board's grid is what lines the rules
 back up into one row.
 */}}
-<div class="mapping">
-{{/* The heading counts the rules listed under it; the folded ones are counted on their own heading. */}}
-{{if .OwnRules}}
-<div class="list-head items-baseline gap-2">
-  <span class="w-2.5 h-2.5 rounded-sm bg-blue-400"></span>
-  <h2 class="text-sm font-semibold text-gray-800">{{t "label.rules"}}</h2>
-  <span class="rule-count text-xs text-gray-400">{{.OwnRules}}</span>
-</div>
-{{end}}
 {{/*
-The rules a design rule names are drawn after the story's own, gathered in one
-fold that starts closed: they say what holds wherever that design rule applies,
-so the story's own rules are what the board shows first. The fold is a board of
-its own, laid out as the one above it, and its summary keeps saying what waits
-inside while it is closed.
+The rules a design rule names are the story's premises: what holds wherever
+that design rule applies, taken as given here. They stand beside the story,
+named on the panel above, and their stickies are a board of their own that
+stays closed until asked for, so the board below shows the story's own rules.
 */}}
 {{range $folded := .Passes}}
 {{if $folded}}
-<details class="design-rule-fold mt-6"{{if $.Fold.Open}} open{{end}}>
-  <summary class="cursor-pointer select-none inline-flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wide text-gray-500 hover:text-gray-700">
-    <span class="fold-chevron" aria-hidden="true">&#9656;</span>
-    <span>{{t "mapping.design-rules"}}</span>
-    <span class="design-rule-fold-count font-normal text-gray-400">{{$.Fold.Rules}}</span>
-    {{if $.Fold.Proposed}}<span class="design-rule-fold-proposed normal-case tracking-normal rounded-full border border-dashed border-blue-400 bg-white text-blue-500 text-[10px] px-1.5 py-0.5">{{t "mapping.proposed-badge"}} {{$.Fold.Proposed}}</span>{{end}}
-    {{if $.Fold.Unautomated}}<span class="design-rule-fold-unautomated normal-case tracking-normal rounded-full border border-gray-300 bg-white text-gray-600 text-[10px] px-1.5 py-0.5">{{t "mapping.fold.unautomated"}} {{$.Fold.Unautomated}}</span>{{end}}
-  </summary>
-  <div class="mapping mt-3">
+<div id="premise-rules" class="mapping premise-rules mb-8"{{if not $.Fold.Open}} hidden{{end}}>
+{{else}}
+<div class="mapping">
+{{/* The heading counts the rules listed under it; the premises are counted on their own panel. */}}
+{{if $.OwnRules}}
+<div class="list-head items-baseline gap-2">
+  <span class="w-2.5 h-2.5 rounded-sm bg-blue-400"></span>
+  <h2 class="text-sm font-semibold text-gray-800">{{t "label.rules"}}</h2>
+  <span class="rule-count text-xs text-gray-400">{{$.OwnRules}}</span>
+</div>
+{{end}}
 {{end}}
 {{range $i, $rule := $.Mapping.Rules}}{{if eq $rule.NamedByDesignRule $folded}}
   <div class="rule-group" data-rule-group{{if $rule.Examples}} data-foldable{{end}}>
@@ -267,8 +296,7 @@ inside while it is closed.
   </div>
 {{end}}{{end}}
 {{if $folded}}
-  </div>
-</details>
+</div>
 {{else}}
 {{if $.Mapping.Questions}}
   <div class="question-group">
@@ -298,14 +326,6 @@ inside while it is closed.
 {{end}}
 </div>
 
-{{if .Ubiquitous}}
-<div class="mt-8">
-  <div class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">{{t "nav.ubiquitous"}}</div>
-  <div class="flex flex-wrap gap-2">
-  {{range .Ubiquitous}}{{template "term-card" .}}{{end}}
-  </div>
-</div>
-{{end}}
 </main>
 {{template "id-badge-script"}}
 {{/*
@@ -335,17 +355,30 @@ in their browser and follows them to the next mapping. Folding is per visit.
     group.querySelector("[data-fold]").setAttribute("aria-expanded", String(open));
   }
 
+  var premisesToggle = document.querySelector("[data-premises-toggle]");
+
+  function showPremises(open) {
+    document.getElementById("premise-rules").hidden = !open;
+    premisesToggle.setAttribute("aria-expanded", String(open));
+  }
+
+  if (premisesToggle) {
+    premisesToggle.addEventListener("click", function () {
+      showPremises(premisesToggle.getAttribute("aria-expanded") !== "true");
+    });
+  }
+
   // The browser cannot scroll to an example folded out of sight, so a link
   // aimed at one opens its rule before landing.
   function reveal() {
     var id = location.hash.slice(1);
     try { id = decodeURIComponent(id); } catch (e) {}
     var target = id && document.getElementById(id);
-    // A sticky inside the closed fold of design rules has no place on screen
-    // either, so the fold opens for it first.
-    var kept = target && target.closest("details.design-rule-fold");
-    if (kept && !kept.open) {
-      kept.open = true;
+    // A sticky among the closed premises has no place on screen either, so
+    // they open for it first.
+    var premises = target && target.closest(".premise-rules");
+    if (premises && premises.hidden) {
+      showPremises(true);
       target.scrollIntoView();
     }
     var group = target && target.closest(".example-stack") && target.closest("[data-foldable]");
