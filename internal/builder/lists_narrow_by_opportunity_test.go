@@ -27,9 +27,8 @@ var listOfWhatAnOpportunityContains = map[uri.Kind]string{
 
 // The rule is about every list of livt resources an opportunity contains, so
 // it is held over every kind a livt URI names: a kind added later has to say
-// here whether it has such a list, and that list has to narrow.
-//
-// livt:design-rule livt://design-rule/gui/lists-narrow-by-opportunity
+// here whether it has such a list, and that list has to narrow. The filter
+// bar itself points at the design rule; this test only checks it is there.
 func TestEveryListOfWhatAnOpportunityContainsNarrowsByOpportunity(t *testing.T) {
 	b := filledBuilder(t)
 	if err := b.Build(); err != nil {
