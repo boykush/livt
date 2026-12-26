@@ -46,7 +46,7 @@ The menu has two groups, after the [Digital Agency Design System](https://design
 
 Only the classification is borrowed; the looks are livt's own. To choose between the two: a single material goes in Foundations, and anything that puts materials together, such as a sticky, is a component. Add only what is used in more than one place, and name it by its role and not by its looks: `story`, not `yellow`. The names are the language the project shares when it talks about the UI.
 
-What to write follows Alla Kholmatova's *Design Systems*. Foundations hold the materials of its perceptual patterns: a name, a value and how it is used. A functional pattern is kept in two places, so that neither repeats the other: its form is the component here, and its purpose and what it promises are a [design rule](design-rules/) in livt. A component refers to the rules it keeps. It may refer to several or to none yet, and several components may refer to one rule.
+The two groups sort by what a thing is made of. What it is for is another question, and Storybook does not answer it: the purpose and the promise of a functional pattern, in the word of Alla Kholmatova's *Design Systems*, are a [design rule](design-rules/) in livt. A component points at the design rules that concern it and does not restate them. It may point at several or at none yet, and several components may point at one rule.
 
 A whole page has no story; the [demo](https://boykush.github.io/livt/demo/) and `livt serve` show those.
 
@@ -59,7 +59,7 @@ To add a component:
    export const ByOpportunity = { name: "オポチュニティで絞り込む", args: { page: "filter/by-opportunity.html" } };
    ```
 
-3. Give it a page, `storybook/stories/{component}.mdx`, with the design rules it keeps and its states. Refer to a rule with a `livt:design-rule` mark, and show it by its name, imported from `design-rule:{key}`, rather than copying its wording. Leave out what livt or the code already says.
+3. Give it a page, `storybook/stories/{component}.mdx`, with a list of the design rules it points at, under デザインルール, and its states. Point at a rule with a `livt:design-rule` mark, and list it by its name, imported from `design-rule:{key}`, rather than copying its wording. Leave out what livt or the code already says.
 
 Every story can be read in both of the site's languages from the toolbar.
 
