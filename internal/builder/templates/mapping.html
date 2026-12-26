@@ -105,6 +105,7 @@ board whatever the reader chose.
     <a href="../index.html" class="text-sm text-gray-400 hover:text-gray-600">&larr; {{t "nav.example-mappings"}}</a>
     <span class="text-gray-300">|</span>
     <span class="text-xl font-bold text-gray-900 tracking-tight">livt</span>
+    {{template "copy-page-url" (copyPageURL (print "../" (mappingPage .Mapping.StoryKey.Value)) .Mapping.StoryKey.Value)}}
   </div>
 </header>
 

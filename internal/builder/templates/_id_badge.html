@@ -1,27 +1,68 @@
+{{define "copy-url"}}
+{{/*
+The one control that copies a livt resource's deployed URL: its key or ID with a
+copy icon, wherever the resource is shown. Its dot (.) is a copyURL. It is a
+link to the resource, so where the browser gives a page no clipboard a click
+leads there and the address bar holds the URL. The padding, taken back by the
+margin, gives a finger more to hit than the small text without moving anything
+around it, and z-20 keeps it above the link a card stretches over itself.
+*/}}
+<a href="{{.Href}}" data-copy-link title="{{t "badge.copy-link"}}" aria-label="{{t "badge.copy-link"}}: {{.Label}}"
+   class="{{if not .Sticky}}relative {{end}}z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none {{.Class}}"><span data-copy-idle class="{{if .Page}}max-sm:hidden {{end}}{{if or .Page .Sticky}}truncate{{else}}break-all{{end}}">{{.Label}}</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
+{{end}}
+
+{{define "copy-page-url"}}
+{{/*
+The same control for a board that is a page of its own, in the bar at the top,
+since the board itself has no place that shows its key. A phone's bar has room
+for the icon alone.
+*/}}
+<span class="text-gray-300 max-sm:hidden">|</span>
+{{template "copy-url" .}}
+{{end}}
+
 {{define "id-badge"}}
 {{/*
-A sticky's own ID, bottom-right, doubling as a one-click copy of its deployed
-URL. The "#" sigil is what makes it read as clickable while nothing is hovered:
-a bare "R-01" is only a label, and a touch device never hovers. It stays
-monochrome and tinted to its sticky because a dense board carries 30-40 of
-these, and a full-colour mark on each would outshout the tints themselves.
+A sticky's own ID, bottom-right, copying the sticky's URL. It stays monochrome
+and tinted to its sticky because a dense board carries 30-40 of these, and a
+full-colour mark on each would outshout the tints themselves.
 */}}
-<a href="#{{.Anchor}}" data-copy-link title="{{t "badge.copy-link"}}"
-   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal {{.Tint}} hover:underline cursor-pointer select-none">#{{.Label}}</a>
+{{template "copy-url" .CopyURL}}
 {{end}}
 
 {{define "id-badge-script"}}
 <script>
-  document.querySelectorAll('a[data-copy-link]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      if (!navigator.clipboard) return;
-      var url = location.href.split('#')[0] + a.getAttribute('href');
-      navigator.clipboard.writeText(url).then(function () {
-        var label = a.textContent;
-        a.textContent = {{t "badge.copied"}};
-        setTimeout(function () { a.textContent = label; }, 1200);
+  (function () {
+    var links = document.querySelectorAll('a[data-copy-link]');
+    if (!links.length || !navigator.clipboard) return;
+    var copied = {{t "badge.copied"}};
+    // Tells a screen reader what the changed label tells the eye.
+    var status = document.createElement('div');
+    status.setAttribute('role', 'status');
+    status.className = 'sr-only';
+    document.body.appendChild(status);
+    links.forEach(function (a) {
+      var idle = a.querySelectorAll('[data-copy-idle]');
+      var done = document.createElement('span');
+      done.className = 'whitespace-nowrap';
+      done.textContent = copied;
+      var timer;
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        navigator.clipboard.writeText(a.href).then(function () {
+          idle.forEach(function (el) { el.style.display = 'none'; });
+          a.appendChild(done);
+          status.textContent = copied;
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            done.remove();
+            idle.forEach(function (el) { el.style.display = ''; });
+            status.textContent = '';
+          }, 1200);
+        }, function () { location.href = a.href; });
       });
     });
-  });
+  })();
 </script>
 {{end}}

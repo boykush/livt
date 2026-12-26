@@ -27,7 +27,7 @@
       <p class="font-medium text-gray-900">{{.Name}}</p>
       <div class="mt-1 flex flex-wrap items-center gap-2">
         {{range .Interfaces}}<span class="design-rule-interface text-[11px] text-teal-700 bg-teal-50 border border-teal-200 rounded-full px-2 py-0.5">{{.}}</span>{{end}}
-        <span class="text-xs font-mono text-teal-700 break-all">{{.Key}}</span>
+        {{template "copy-url" (copyURL (designRulePage .Key) .Key "text-xs text-teal-700")}}
       </div>
       {{if .Purpose}}<p class="design-rule-purpose mt-3 text-sm text-gray-600">{{.Purpose}}</p>{{end}}
       {{if .Behaviors}}
@@ -68,5 +68,6 @@
 </div>
 </div>
 {{template "filter-script"}}
+{{template "id-badge-script"}}
 </body>
 </html>

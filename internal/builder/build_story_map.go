@@ -224,6 +224,7 @@ type storyMapViewReleaseRow struct {
 }
 
 type storyMapViewData struct {
+	Key             string
 	Name            string
 	Opportunity     *opportunityRef
 	Activities      []storyMapViewActivity
@@ -263,6 +264,7 @@ func (b *Builder) toStoryMapView(sm *domain.StoryMap, opportunity *opportunityRe
 
 	return storyMapView{
 		StoryMap: storyMapViewData{
+			Key:             sm.OpportunityKey.Value,
 			Name:            sm.DisplayName(),
 			Opportunity:     opportunity,
 			Activities:      activities,
