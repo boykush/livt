@@ -1,0 +1,12 @@
+{
+  "name": "livt-ui-diff",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node ui-diff.js"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1",
+    "pngjs": "7.0.0"
+  }
+}

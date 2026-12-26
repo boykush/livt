@@ -59,6 +59,18 @@ Name a pattern by what it lets the reader do, as "narrow a list", and not by wha
 
 What depends on the implementation is in English: a pattern's name and the group it sits in, export names, keys and file names. Writing that lives only in Storybook is in Japanese: the text of a pattern's page and each story's `name`. Storybook makes a story's link from the export name, so rewording `name` breaks no link.
 
+## UI diff
+
+A pull request that changes livt's code gets a comment picturing each page that looks different, before and after, and a link to the whole report. To see the same before pushing:
+
+```bash
+mise run ui-diff    # writes ui-diff/out/index.html
+```
+
+It renders this repository's own site, and the states Storybook lists, with the livt of the merge base and with yours, at the width of a desktop and of a phone, in Japanese. Both read the livt repository as your branch has it, so what differs is the look and not what the pages say. A state that neither the site nor Storybook shows is not compared: add it to Storybook to have it pictured from then on.
+
+The comment never fails a check. A pull request from a fork gets no comment, since its token cannot write one: the report is the `ui-diff` artifact of the workflow's run.
+
 ## Docs
 
 The documentation site is plain HTML in `docs/site/`, in English and in Japanese, and Pages publishes it as it is. It says why livt exists and when it fits. Every other detail has a home of its own, beside what it describes; [Reference](docs/content/en/reference.md) says where.
