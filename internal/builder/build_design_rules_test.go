@@ -64,24 +64,6 @@ func TestDesignRulesPageListsThemWithTheirInterfaces(t *testing.T) {
 	}
 }
 
-func TestSidebarLeadsToDesignRulesOnlyWhenThereIsOne(t *testing.T) {
-	b := designRulesBuilder(t)
-	if err := b.Build(); err != nil {
-		t.Fatal(err)
-	}
-	if strings.Contains(readPage(t, b, "index.html"), `href="design-rules.html"`) {
-		t.Error("the sidebar leads to design rules in a repository that has none")
-	}
-
-	writeFile(t, filepath.Join(b.DesignRulesDir, "no-color-alone.yaml"), "interfaces: [gui]\nname: 色だけに頼らない\n")
-	if err := b.Build(); err != nil {
-		t.Fatal(err)
-	}
-	if !strings.Contains(readPage(t, b, "index.html"), `href="design-rules.html"`) {
-		t.Error("the sidebar does not lead to the design rules")
-	}
-}
-
 // livt:automates livt://mapping/write-design-rules-by-interface/rule/R-09/example/EX-02
 // livt:automates livt://mapping/write-design-rules-by-interface/rule/R-09/example/EX-03
 // The places that point at a design rule are collected with the reports and

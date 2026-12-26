@@ -23,6 +23,9 @@ func TestPatternStatesAreWrittenFromTheSitesOwnTemplates(t *testing.T) {
 			if state.Pattern == "narrow-a-list" && !strings.Contains(string(html), "data-filter-bar") {
 				t.Errorf("%s/%s (%s): the filter bar is not on the page", state.Pattern, state.State, lang)
 			}
+			if state.Pattern == "move-between-lists" && !strings.Contains(string(html), "tasks.html") {
+				t.Errorf("%s/%s (%s): the side menu is not on the page", state.Pattern, state.State, lang)
+			}
 		}
 	}
 }

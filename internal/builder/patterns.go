@@ -33,6 +33,9 @@ func PatternStates() []PatternState {
 			"discovery-development-gap", "onboarding", "billing", "search", "notifications",
 			"team-management", "import-and-export", "audit-log", "single-sign-on", "mobile",
 		}),
+		moveBetweenLists("every-kind", Sidebar{Mappings: 24, Opportunities: 3, StoryMaps: 3, Stories: 31, Terms: 14, DesignRules: 2, Tasks: 8}),
+		moveBetweenLists("some-kinds", Sidebar{Mappings: 2, Stories: 5}),
+		moveBetweenLists("nothing-yet", Sidebar{}),
 	}
 }
 
@@ -59,6 +62,21 @@ func narrowAList(state, param, label string, values []string) PatternState {
 				template.HTMLEscapeString(filterValuesJSON(on)), template.HTMLEscapeString(name))
 		}
 		if err := set.ExecuteTemplate(&buf, "filter-script", nil); err != nil {
+			return "", err
+		}
+		return template.HTML(buf.String()), nil
+	}}
+}
+
+// moveBetweenLists shows the side menu of a livt repository holding what sb
+// counts.
+func moveBetweenLists(state string, sb Sidebar) PatternState {
+	// The lists are not written beside the page, so a link stays on it.
+	sb.Prefix = "#"
+	sb.LivtVersion, sb.Built = "v0.0.0", "2026-01-01 00:00 UTC"
+	return PatternState{Pattern: "move-between-lists", State: state, render: func(set *template.Template, _ i18n.Catalog) (template.HTML, error) {
+		var buf bytes.Buffer
+		if err := set.ExecuteTemplate(&buf, "sidebar", sb); err != nil {
 			return "", err
 		}
 		return template.HTML(buf.String()), nil
