@@ -86,8 +86,11 @@
     
     
 
-<a href="#rule-R-01" data-copy-link title="リンクをコピー"
-   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-blue-400/70 hover:text-blue-600 hover:underline cursor-pointer select-none">#R-01</a>
+
+
+<a href="#rule-R-01" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: R-01"
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-400/70 hover:text-blue-600"><span data-copy-idle class="truncate">R-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
+
 
     
     <span title="まだ合意されていない提案" class="proposed-badge absolute -top-2 left-2 rounded-full border border-dashed border-blue-400 bg-white text-blue-500 text-[10px] font-semibold px-1.5 py-0.5 select-none">提案中</span>
@@ -109,17 +112,38 @@
 </div>
 </div>
 <script>
-  document.querySelectorAll('a[data-copy-link]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      if (!navigator.clipboard) return;
-      var url = location.href.split('#')[0] + a.getAttribute('href');
-      navigator.clipboard.writeText(url).then(function () {
-        var label = a.textContent;
-        a.textContent = "✓ コピーしました";
-        setTimeout(function () { a.textContent = label; }, 1200);
+  (function () {
+    var links = document.querySelectorAll('a[data-copy-link]');
+    if (!links.length || !navigator.clipboard) return;
+    var copied = "✓ コピーしました";
+    
+    var status = document.createElement('div');
+    status.setAttribute('role', 'status');
+    status.className = 'sr-only';
+    document.body.appendChild(status);
+    links.forEach(function (a) {
+      var idle = a.querySelectorAll('[data-copy-idle]');
+      var done = document.createElement('span');
+      done.className = 'whitespace-nowrap';
+      done.textContent = copied;
+      var timer;
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        navigator.clipboard.writeText(a.href).then(function () {
+          idle.forEach(function (el) { el.style.display = 'none'; });
+          a.appendChild(done);
+          status.textContent = copied;
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            done.remove();
+            idle.forEach(function (el) { el.style.display = ''; });
+            status.textContent = '';
+          }, 1200);
+        }, function () { location.href = a.href; });
       });
     });
-  });
+  })();
 </script>
 
 

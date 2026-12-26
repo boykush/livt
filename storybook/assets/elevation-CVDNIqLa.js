@@ -1,4 +1,4 @@
-import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as a,P as e,b as r,o,s}from"./blocks-C8iKo4gV.js";import{n as i,t}from"./sample-DrzV1qE4.js";function c(n){let a={h1:`h1`,p:`p`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Elevation`}),`
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as a,P as e,b as r,o,s}from"./blocks-BZ5_vAy7.js";import{n as i,t}from"./sample-Cw1Om4XI.js";function c(n){let a={h1:`h1`,p:`p`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Elevation`}),`
 `,u.jsx(a.h1,{id:`elevation`,children:`Elevation`}),`
 `,u.jsx(a.p,{children:`付箋には影を付けて浮かせ、一覧の行は影を付けずに線で囲んでいる。`}),`
 `,u.jsx(t,{html:`

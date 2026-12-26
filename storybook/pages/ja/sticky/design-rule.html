@@ -87,17 +87,38 @@
 </div>
 </div>
 <script>
-  document.querySelectorAll('a[data-copy-link]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      if (!navigator.clipboard) return;
-      var url = location.href.split('#')[0] + a.getAttribute('href');
-      navigator.clipboard.writeText(url).then(function () {
-        var label = a.textContent;
-        a.textContent = "✓ コピーしました";
-        setTimeout(function () { a.textContent = label; }, 1200);
+  (function () {
+    var links = document.querySelectorAll('a[data-copy-link]');
+    if (!links.length || !navigator.clipboard) return;
+    var copied = "✓ コピーしました";
+    
+    var status = document.createElement('div');
+    status.setAttribute('role', 'status');
+    status.className = 'sr-only';
+    document.body.appendChild(status);
+    links.forEach(function (a) {
+      var idle = a.querySelectorAll('[data-copy-idle]');
+      var done = document.createElement('span');
+      done.className = 'whitespace-nowrap';
+      done.textContent = copied;
+      var timer;
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        navigator.clipboard.writeText(a.href).then(function () {
+          idle.forEach(function (el) { el.style.display = 'none'; });
+          a.appendChild(done);
+          status.textContent = copied;
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            done.remove();
+            idle.forEach(function (el) { el.style.display = ''; });
+            status.textContent = '';
+          }, 1200);
+        }, function () { location.href = a.href; });
       });
     });
-  });
+  })();
 </script>
 
 
