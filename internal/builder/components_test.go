@@ -1,0 +1,31 @@
+package builder
+
+import (
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"github.com/boykush/livt/internal/i18n"
+)
+
+func TestComponentStatesAreWrittenFromTheSitesOwnTemplates(t *testing.T) {
+	for _, lang := range i18n.Langs {
+		dir := t.TempDir()
+		if err := WriteComponentStates(dir, lang); err != nil {
+			t.Fatal(err)
+		}
+		for _, state := range ComponentStates() {
+			html, err := os.ReadFile(filepath.Join(dir, state.Component, state.State+".html"))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if state.Component == "filter" && !strings.Contains(string(html), "data-filter-bar") {
+				t.Errorf("%s/%s (%s): the filter bar is not on the page", state.Component, state.State, lang)
+			}
+			if state.Component == "side-menu" && !strings.Contains(string(html), "tasks.html") {
+				t.Errorf("%s/%s (%s): the side menu is not on the page", state.Component, state.State, lang)
+			}
+		}
+	}
+}

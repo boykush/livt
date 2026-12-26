@@ -39,25 +39,31 @@ mise run storybook    # http://localhost:6006
 
 The Storybook of `main` is published at <https://boykush.github.io/livt/storybook/>.
 
-It shows the site's pages state by state. Each story names a page that `livt build` wrote, so what it shows is the real template: editing one, or a fixture, builds the pages again and reloads the story.
+The menu has two groups, after the [Digital Agency Design System](https://design.digital.go.jp/dads/). The groups are settled; what goes in them is added over time.
 
-To add a state, put a small livt repository in `storybook/fixtures/{name}/`, laid out as any other and holding only the files the state needs, then name it in `storybook/stories/*.stories.js`:
+- **Foundations** — the materials every component is made from: Colour, Typography, Icons, Layout, Spacing, Corner, Elevation, Link text. Each has a page in `storybook/stories/foundations/` with a few samples of what the site uses today. They repeat the templates' class names, so a change to one is owed in the other until the values have a home of their own.
+- **Components** — the parts the site's pages share, in one flat list: Filter, Side menu.
 
-```js
-export const NoDomainRules = { name: "ドメインルールがない", args: { repository: "shop", page: "term/sales/discount.html" } };
-```
+Only the classification is borrowed; the looks are livt's own. To choose between the two: a single material goes in Foundations, and anything that puts materials together, such as a sticky, is a component. Add only what is used in more than one place, and name it by its role and not by its looks: `story`, not `yellow`. The names are the language the project shares when it talks about the UI.
 
-`page` is the path in the built site. The repository `livt` is the one at the root of this checkout. Every story can be read in both of the site's languages from the toolbar.
+The two groups sort by what a thing is made of. What it is for is another question, and Storybook does not answer it: the purpose and the promise of a functional pattern, in the word of Alla Kholmatova's *Design Systems*, are a [design rule](design-rules/) in livt. A state of a component points at the design rules it shows and does not restate them. It may point at several or at none, and several states may point at one rule.
 
-A functional pattern, a part of the site that lets its reader do one thing, can also be shown alone, state by state. List its states in `PatternStates` in `internal/builder/patterns.go`, which runs the pattern's own template, and name them in a story with the repository `patterns`:
+A whole page has no story; the [demo](https://boykush.github.io/livt/demo/) and `livt serve` show those.
 
-```js
-export const ByOpportunity = { name: "オポチュニティで絞り込む", args: { repository: "patterns", page: "narrow-a-list/by-opportunity.html" } };
-```
+To add a component:
 
-Name a pattern by what it lets the reader do, as "narrow a list", and not by what it is.
+1. List its states in `ComponentStates` in `internal/builder/components.go`, which runs the component's own template. Editing the template then reloads the story.
+2. Name the states in `storybook/stories/{component}.stories.js`. `page` is `{component}/{state}.html`:
 
-What depends on the implementation is in English: a pattern's name and the group it sits in, export names, keys and file names. Writing that lives only in Storybook is in Japanese: the text of a pattern's page and each story's `name`. Storybook makes a story's link from the export name, so rewording `name` breaks no link.
+   ```js
+   export const ByOpportunity = { name: "オポチュニティで絞り込む", args: { page: "filter/by-opportunity.html" } };
+   ```
+
+3. Give it a page, `storybook/stories/{component}.mdx`, with its states. A design rule belongs to a state and not to the component: beside the state that shows the rule, put a `livt:design-rule` mark, the rule's `purpose`, and its `name` as a link, both imported from `design-rule:{key}` rather than copied. A state with no design rule has only its sample. Leave out what livt or the code already says.
+
+Every story can be read in both of the site's languages from the toolbar.
+
+What depends on the implementation is in English: a component's name and the group it sits in, export names, keys and file names. Writing that lives only in Storybook is in Japanese: the text of a component's page and each story's `name`. Storybook makes a story's link from the export name, so rewording `name` breaks no link.
 
 ## UI diff
 
