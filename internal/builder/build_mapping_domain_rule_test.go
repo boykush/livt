@@ -8,8 +8,7 @@ import (
 	"github.com/boykush/livt/internal/codification"
 )
 
-// livt:automates livt://mapping/point-at-domain-rules-from-example-mappings/rule/R-03/example/EX-01
-// livt:automates livt://mapping/point-at-domain-rules-from-example-mappings/rule/R-03/example/EX-02
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-12/example/EX-04
 // livt:automates livt://mapping/point-at-domain-rules-from-example-mappings/rule/R-04/example/EX-01
 func TestBuildMappingShowsTheDomainRulesARuleNamesUnderIt(t *testing.T) {
 	b := emptyDirsBuilder(t)

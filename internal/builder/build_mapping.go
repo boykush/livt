@@ -74,10 +74,10 @@ func (b *Builder) buildMappings() ([]mappingTile, taskSet, map[string]mappingTal
 		}
 
 		ubiquitous := b.resolveTermCards(em.Ubiquitous, "../")
-		b.nameDomainRules(ubiquitous, em.Ubiquitous, domainRules, "../")
 
 		outPath := filepath.Join(b.OutDir, "mapping", em.StoryKey.Value+".html")
-		if err := b.buildMapping(outPath, em, name, storyPath, ubiquitous, b.automationKnown, b.domainRuleHrefs(em, domainRules, "../")); err != nil {
+		hrefs, terms := b.domainRuleHrefs(em, domainRules, "../")
+		if err := b.buildMapping(outPath, em, name, storyPath, ubiquitous, b.automationKnown, hrefs, terms); err != nil {
 			return nil, taskSet{}, nil, err
 		}
 		fmt.Printf("  %s\n", strings.TrimPrefix(outPath, b.OutDir+"/"))
@@ -192,9 +192,10 @@ func (b *Builder) resolveStoryName(key domain.StoryKey) string {
 // domainRuleHrefs says where each domain rule the board's rules name is
 // written up: its place on the page of the term it is about. A rule no report
 // holds, one about no term, and one whose term has no page get no entry, and
-// the board shows them without a link.
-func (b *Builder) domainRuleHrefs(em *domain.ExampleMapping, rules *codification.Index, prefix string) map[string]string {
-	hrefs := map[string]string{}
+// the board shows them without a link. terms names the term each one is
+// about, as that term's page names it.
+func (b *Builder) domainRuleHrefs(em *domain.ExampleMapping, rules *codification.Index, prefix string) (hrefs, terms map[string]string) {
+	hrefs, terms = map[string]string{}, map[string]string{}
 	for _, r := range em.Rules {
 		for _, ref := range r.DomainRules {
 			rule, ok := rules.Rule(ref.Key)
@@ -210,14 +211,15 @@ func (b *Builder) domainRuleHrefs(em *domain.ExampleMapping, rules *codification
 					continue
 				}
 				hrefs[ref.Key] = prefix + uri.TermPage(p.TermCtx, p.TermKey) + "#" + domainRuleAnchor(ref.Key)
+				terms[ref.Key] = b.resolveTermCard(uri.TermRef(p.TermCtx, p.TermKey), prefix).Name
 				break
 			}
 		}
 	}
-	return hrefs
+	return hrefs, terms
 }
 
-func (b *Builder) buildMapping(path string, em *domain.ExampleMapping, name, storyPath string, ubiquitous []termCard, known bool, domainRuleHrefs map[string]string) error {
+func (b *Builder) buildMapping(path string, em *domain.ExampleMapping, name, storyPath string, ubiquitous []termCard, known bool, domainRuleHrefs, domainRuleTerms map[string]string) error {
 	f, err := os.Create(path)
 	if err != nil {
 		return err
@@ -226,6 +228,7 @@ func (b *Builder) buildMapping(path string, em *domain.ExampleMapping, name, sto
 	// The board is one level down, so the diff it points back to is too.
 	bd := b.boardFor(em, known)
 	bd.DomainRuleHrefs = domainRuleHrefs
+	bd.DomainRuleTerms = domainRuleTerms
 	return renderMapping(f, b.Lang, bd, name, storyPath, ubiquitous,
 		b.diffMark("../", uri.Mapping(em.StoryKey.Value)), b.diffMarks("../"))
 }

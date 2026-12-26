@@ -30,19 +30,21 @@ type Rule struct {
 	// them nor restates them, and its own examples say only what the story
 	// adds on top.
 	DomainRules []DomainRuleRef
-	// DesignRule is the design rule that says what this rule says, when the
-	// mapping points at one instead of writing a name of its own. Name is then
-	// the design rule's, read from where it is written and never copied into
-	// the mapping; the id, the examples and everything else stay this story's.
-	DesignRule *DesignRuleRef
+	// DesignRules are the design rules this rule rests on, named by key as the
+	// mapping writes them. The rule keeps its own name, id and examples: those
+	// say what this story must meet, and the design rule says why it is so
+	// wherever its interfaces are used.
+	DesignRules []DesignRuleRef
 }
 
-// DesignRuleRef names, by key, the design rule a rule of an example mapping
-// takes its name from. Found says whether the livt repository holds that
-// design rule: until it is looked up, and when it is not there, the rule's
-// name is the key as written.
+// DesignRuleRef names a design rule from a rule of an example mapping. Key is
+// what the mapping wrote. Name is the design rule's own, read from where it is
+// written and never copied into the mapping. Found says whether the livt
+// repository holds that design rule: until it is looked up, and when it is not
+// there, only the key is known.
 type DesignRuleRef struct {
 	Key   string
+	Name  string
 	Found bool
 }
 
@@ -62,10 +64,6 @@ type DomainRuleRef struct {
 //
 // livt:domain-rule rule-is-automated-when-a-test-cites-it "ルールが自動化済みかは、それを引用しているテストがあるかで決まる" livt://ubiquitous/bdd/automation
 func (r Rule) Automated() bool { return len(r.Automations) > 0 }
-
-// NamedByDesignRule reports whether the rule takes its name from a design
-// rule instead of carrying one of its own.
-func (r Rule) NamedByDesignRule() bool { return r.DesignRule != nil }
 
 // Proposed reports whether the rule is still waiting to be agreed — the one
 // standing the board, the Tasks page and the sidebar counts all branch on.

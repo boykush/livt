@@ -33,8 +33,8 @@ func DesignRules(designRulesDir string) (checked int, issues []DesignRuleIssue, 
 	return len(rules), issues, nil
 }
 
-// UnwrittenDesignRule is a rule of an example mapping named by a design rule
-// the repository does not hold.
+// UnwrittenDesignRule is a rule of an example mapping that points at a design
+// rule the repository does not hold.
 type UnwrittenDesignRule struct {
 	// Mapping is the mapping's file name, RuleID the rule's id in it, and Key
 	// the design rule as the mapping wrote it.
@@ -55,8 +55,10 @@ func DesignRuleRefs(mappingsDir, designRulesDir string) ([]UnwrittenDesignRule, 
 	var unwritten []UnwrittenDesignRule
 	for _, em := range mappings {
 		for _, r := range em.Active().Rules {
-			if r.DesignRule != nil && !r.DesignRule.Found {
-				unwritten = append(unwritten, UnwrittenDesignRule{Mapping: em.StoryKey.Value + ".yaml", RuleID: r.ID, Key: r.DesignRule.Key})
+			for _, ref := range r.DesignRules {
+				if !ref.Found {
+					unwritten = append(unwritten, UnwrittenDesignRule{Mapping: em.StoryKey.Value + ".yaml", RuleID: r.ID, Key: ref.Key})
+				}
 			}
 		}
 	}

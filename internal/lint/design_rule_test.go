@@ -26,11 +26,17 @@ func TestDesignRuleRefsReportsOnlyLiveRulesWhoseDesignRuleIsNotWritten(t *testin
 	write(filepath.Join(designRules, "lists-narrow.yaml"), "interfaces: [gui]\nname: Lists narrow\npurpose: Read less.\n")
 	write(filepath.Join(mappings, "tasks.yaml"), `rules:
   - id: R-01
-    design_rule: lists-narrow
+    name: 何かのルール
+    design_rules:
+      - lists-narrow
   - id: R-02
-    design_rule: mistyped
+    name: 何かのルール
+    design_rules:
+      - mistyped
   - id: R-03
-    design_rule: gone
+    name: 何かのルール
+    design_rules:
+      - gone
     status: retired
 `)
 

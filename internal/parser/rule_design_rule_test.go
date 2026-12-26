@@ -3,7 +3,6 @@ package parser
 import (
 	"os"
 	"path/filepath"
-	"strings"
 	"testing"
 )
 
@@ -16,65 +15,36 @@ func writeMapping(t *testing.T, body string) string {
 	return path
 }
 
-// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-04
-// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-04/example/EX-03
-// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-04/example/EX-06
-// A rule may point at a design rule in place of a name. Its name is then the
-// design rule's, read from where it is written; the id and the examples stay
-// the mapping's.
-func TestRuleTakesItsNameFromTheDesignRuleItPointsAt(t *testing.T) {
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-11
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-11/example/EX-02
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-11/example/EX-03
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-11/example/EX-04
+// A rule points at the design rules it rests on by key. It keeps its own name,
+// id and examples; each design rule's name is read from where it is written.
+func TestRulePointsAtTheDesignRulesItRestsOn(t *testing.T) {
 	rules := t.TempDir()
 	if err := os.WriteFile(filepath.Join(rules, "lists-narrow.yaml"), []byte("interfaces: [gui]\nname: 一覧は絞り込みできる\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	em, err := ParseExampleMapping(writeMapping(t, "rules:\n  - id: R-01\n    design_rule: lists-narrow\n    examples:\n      - id: EX-01\n        name: 選ぶと絞り込まれる\n"))
+	em, err := ParseExampleMapping(writeMapping(t, "rules:\n  - id: R-01\n    name: タスクは絞り込める\n    design_rules:\n      - lists-narrow\n      - not-written\n      - lists-narrow\n    examples:\n      - id: EX-01\n        name: 選ぶと絞り込まれる\n"))
 	if err != nil {
 		t.Fatal(err)
-	}
-
-	// Until it is looked up, the rule goes by the key as written.
-	if r := em.Rules[0]; r.Name != "lists-narrow" || r.DesignRule == nil || r.DesignRule.Found {
-		t.Fatalf("before resolving: %+v %+v", r, r.DesignRule)
 	}
 	ResolveDesignRules(em, rules)
 	r := em.Rules[0]
-	if r.Name != "一覧は絞り込みできる" || !r.DesignRule.Found || r.ID != "R-01" || len(r.Examples) != 1 {
-		t.Errorf("got %+v %+v", r, r.DesignRule)
+	if r.Name != "タスクは絞り込める" || r.ID != "R-01" || len(r.Examples) != 1 {
+		t.Errorf("the rule lost what is its own: %+v", r)
 	}
-}
-
-// A design rule the repository does not hold is no error: the rule keeps the
-// key as its name and stays marked, as a file that may arrive in the next
-// commit.
-func TestRuleKeepsTheKeyWhenItsDesignRuleIsNotWritten(t *testing.T) {
-	em, err := ParseExampleMapping(writeMapping(t, "rules:\n  - id: R-01\n    design_rule: not-written\n"))
-	if err != nil {
-		t.Fatal(err)
+	// Each key once, in the order written.
+	if len(r.DesignRules) != 2 {
+		t.Fatalf("design rules = %+v, want two", r.DesignRules)
 	}
-	ResolveDesignRules(em, t.TempDir())
-	if r := em.Rules[0]; r.Name != "not-written" || r.DesignRule.Found {
-		t.Errorf("got %+v %+v", r, r.DesignRule)
+	if got := r.DesignRules[0]; got.Key != "lists-narrow" || got.Name != "一覧は絞り込みできる" || !got.Found {
+		t.Errorf("got %+v, want the design rule's name read from its file", got)
 	}
-}
-
-// The name is written once, on the design rule. A rule with both is refused
-// rather than one of the two being dropped in silence.
-func TestRuleWithBothANameAndADesignRuleIsRefused(t *testing.T) {
-	_, err := ParseExampleMapping(writeMapping(t, "rules:\n  - id: R-01\n    name: 一覧は絞り込める\n    design_rule: lists-narrow\n"))
-	if err == nil || !strings.Contains(err.Error(), "both name and design_rule") {
-		t.Fatalf("got %v", err)
-	}
-}
-
-// A rule says what it is with a name or a design rule; one with neither is
-// refused instead of standing on the board as an empty sticky.
-func TestRuleWithNeitherNameNorDesignRuleIsRefused(t *testing.T) {
-	dir := t.TempDir()
-	path := filepath.Join(dir, "story.yaml")
-	if err := os.WriteFile(path, []byte("rules:\n  - id: R-01\n"), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	if _, err := ParseExampleMapping(path); err == nil || !strings.Contains(err.Error(), "neither name nor design_rule") {
-		t.Errorf("err = %v, want the rule refused for having neither", err)
+	// A design rule the repository does not hold is no error: it stays marked,
+	// as a file that may arrive in the next commit.
+	if got := r.DesignRules[1]; got.Key != "not-written" || got.Name != "" || got.Found {
+		t.Errorf("got %+v, want the key alone and not found", got)
 	}
 }

@@ -101,22 +101,25 @@ func TestDesignRulesPageListsThePlacesThatPointAtARule(t *testing.T) {
 	}
 }
 
-// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-04/example/EX-05
-// A rule of an example mapping that points at a design rule shows that design
-// rule's name on its board and leads to it, and the design rule's place lists
-// the rule back.
-func TestBoardNamesARuleByItsDesignRuleAndTheDesignRuleListsItBack(t *testing.T) {
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-11/example/EX-01
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-11/example/EX-05
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-11/example/EX-06
+// A rule of an example mapping that points at a design rule keeps its own name
+// on the board, which names the design rule and leads to it, and the design
+// rule's place lists the rule back.
+func TestBoardNamesTheDesignRuleARulePointsAtAndTheDesignRuleListsItBack(t *testing.T) {
 	b := designRulesBuilder(t)
 	writeFile(t, filepath.Join(b.DesignRulesDir, "lists-narrow.yaml"), "interfaces: [gui]\nname: 一覧は絞り込みできる\n")
 	writeFile(t, filepath.Join(b.MappingsDir, "checkout.yaml"),
-		"rules:\n  - id: R-01\n    design_rule: lists-narrow\n    examples:\n      - id: EX-01\n        name: 選ぶと絞り込まれる\n"+
-			"  - id: R-02\n    design_rule: not-written\n")
+		"rules:\n  - id: R-01\n    name: 注文は絞り込める\n    design_rules:\n      - lists-narrow\n    examples:\n      - id: EX-01\n        name: 選ぶと絞り込まれる\n"+
+			"  - id: R-02\n    name: まだ書かれていないものを指す\n    design_rules:\n      - not-written\n")
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
 
 	board := readPage(t, b, "mapping/checkout.html")
 	for _, want := range []string{
+		"注文は絞り込める",
 		"一覧は絞り込みできる",
 		`href="../design-rules.html#lists-narrow"`,
 		"選ぶと絞り込まれる",
@@ -131,6 +134,6 @@ func TestBoardNamesARuleByItsDesignRuleAndTheDesignRuleListsItBack(t *testing.T)
 
 	rules := readPage(t, b, "design-rules.html")
 	if !strings.Contains(rules, `href="mapping/checkout.html#rule-R-01"`) {
-		t.Error("the design rule does not list the rule named by it")
+		t.Error("the design rule does not list the rule that points at it")
 	}
 }

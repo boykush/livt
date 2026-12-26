@@ -37,54 +37,52 @@ type ruleYAML struct {
 	// DomainRules names, by key, the domain rules the rule stands on. Keys
 	// and never names: the name is written once, in the implementation.
 	DomainRules []string `yaml:"domain_rules"`
-	// DesignRule names, by key, the design rule that says what this rule
-	// says. The rule then writes no name of its own.
-	DesignRule string `yaml:"design_rule"`
+	// DesignRules names, by key, the design rules the rule rests on. Keys and
+	// never names: the name is written once, on the design rule.
+	DesignRules []string `yaml:"design_rules"`
 }
 
-// designRule reads the design rule a rule takes its name from, and the name
-// the rule goes by until that design rule is looked up: the key as written.
-// Both a name and a design rule is refused rather than one being dropped in
-// silence: the name is written once, on the design rule, and a second wording
-// here would be the copy the reference is there to avoid.
-func (r ruleYAML) designRule() (name string, ref *domain.DesignRuleRef, err error) {
-	if r.DesignRule == "" {
-		if strings.TrimSpace(r.Name) == "" {
-			return "", nil, fmt.Errorf("rule %q: has neither name nor design_rule; a rule says what it is with one of them", r.ID)
+// designRules turns the keys into references, each key once and in the order
+// written.
+func (r ruleYAML) designRules() []domain.DesignRuleRef {
+	var refs []domain.DesignRuleRef
+	seen := map[string]bool{}
+	for _, key := range r.DesignRules {
+		if key == "" || seen[key] {
+			continue
 		}
-		return r.Name, nil, nil
+		seen[key] = true
+		refs = append(refs, domain.DesignRuleRef{Key: key})
 	}
-	if r.Name != "" {
-		return "", nil, fmt.Errorf("rule %q: has both name and design_rule; the name is written on the design rule only", r.ID)
-	}
-	return r.DesignRule, &domain.DesignRuleRef{Key: r.DesignRule}, nil
+	return refs
 }
 
-// ResolveDesignRules gives each rule that points at a design rule that design
-// rule's name. One the directory does not hold keeps the key as its name and
-// stays marked not found, so a board can show it as written instead of failing
-// on a file that may arrive in the next commit.
+// ResolveDesignRules gives each reference to a design rule that design rule's
+// name. One the directory does not hold stays marked not found, so a board can
+// show it as written instead of failing on a file that may arrive in the next
+// commit.
 func ResolveDesignRules(em *domain.ExampleMapping, designRulesDir string) {
 	if em == nil || designRulesDir == "" {
 		return
 	}
 	for i := range em.Rules {
-		r := &em.Rules[i]
-		if r.DesignRule == nil {
+		refs := em.Rules[i].DesignRules
+		if len(refs) == 0 {
 			continue
 		}
-		dr, err := ParseDesignRule(designRulesDir, r.DesignRule.Key)
-		if err != nil {
-			continue
-		}
-		// Resolved into a copy: the reference may be shared with another view
+		// Resolved into a copy: the references may be shared with another view
 		// of the same mapping.
-		ref := *r.DesignRule
-		ref.Found = true
-		r.DesignRule = &ref
-		if dr.Name != "" {
-			r.Name = dr.Name
+		resolved := make([]domain.DesignRuleRef, len(refs))
+		copy(resolved, refs)
+		for di := range resolved {
+			dr, err := ParseDesignRule(designRulesDir, resolved[di].Key)
+			if err != nil {
+				continue
+			}
+			resolved[di].Found = true
+			resolved[di].Name = dr.Name
 		}
+		em.Rules[i].DesignRules = resolved
 	}
 }
 
@@ -162,11 +160,7 @@ func ParseExampleMapping(path string) (*domain.ExampleMapping, error) {
 		for _, ex := range r.Examples {
 			examples = append(examples, domain.Example{ID: ex.ID, Name: ex.Name, Retired: ex.Retired, SupersededBy: ex.SupersededBy})
 		}
-		name, designRule, err := r.designRule()
-		if err != nil {
-			return nil, err
-		}
-		rules = append(rules, domain.Rule{ID: r.ID, Name: name, DesignRule: designRule, Examples: examples, Status: status, DecisionMakers: r.DecisionMakers, Issues: r.Issues, SupersededBy: r.SupersededBy, DomainRules: r.domainRules()})
+		rules = append(rules, domain.Rule{ID: r.ID, Name: r.Name, Examples: examples, Status: status, DecisionMakers: r.DecisionMakers, Issues: r.Issues, SupersededBy: r.SupersededBy, DomainRules: r.domainRules(), DesignRules: r.designRules()})
 	}
 
 	var questions []domain.Question

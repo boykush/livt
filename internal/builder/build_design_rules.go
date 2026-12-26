@@ -65,8 +65,8 @@ func (b *Builder) buildDesignRules() error {
 	return nil
 }
 
-// rulesNamedByDesignRule reads which rules of which mappings take their name
-// from each design rule, keyed by the design rule's key. Only live rules
+// rulesNamedByDesignRule reads which rules of which mappings point at each
+// design rule, keyed by the design rule's key. Only live rules
 // count: a rule that closed is off its board, and a link could not land on it.
 func (b *Builder) rulesNamedByDesignRule() (map[string][]namedByDesignRule, error) {
 	mappings, err := parser.ParseAllExampleMappings(b.MappingsDir)
@@ -78,10 +78,9 @@ func (b *Builder) rulesNamedByDesignRule() (map[string][]namedByDesignRule, erro
 		key := em.StoryKey.Value
 		name := em.DisplayName(parser.FindStoryByKey(b.StoriesDir, em.StoryKey))
 		for _, r := range em.Active().Rules {
-			if r.DesignRule == nil {
-				continue
+			for _, ref := range r.DesignRules {
+				named[ref.Key] = append(named[ref.Key], namedByDesignRule{Mapping: name, RuleID: r.ID, Name: r.Name, Href: uri.RulePage(key, r.ID)})
 			}
-			named[r.DesignRule.Key] = append(named[r.DesignRule.Key], namedByDesignRule{Mapping: name, RuleID: r.ID, Href: uri.RulePage(key, r.ID)})
 		}
 	}
 	return named, nil

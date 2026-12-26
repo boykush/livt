@@ -5,6 +5,7 @@ package builder
 
 import (
 	"bytes"
+	"fmt"
 	"html"
 	"path/filepath"
 	"regexp"
@@ -1036,158 +1037,173 @@ func TestCollectTasksCarriesDecisionMakersOfProposedRules(t *testing.T) {
 	}
 }
 
-func boardWithDesignRules() *domain.ExampleMapping {
-	found := &domain.DesignRuleRef{Key: "lists-narrow-by-opportunity", Found: true}
+func boardWithPremises() *domain.ExampleMapping {
+	narrow := domain.DesignRuleRef{Key: "lists-narrow-by-opportunity", Name: "Lists narrow by opportunity", Found: true}
 	return &domain.ExampleMapping{
 		StoryKey: domain.StoryKey{Value: "story"},
 		Rules: []domain.Rule{
-			{ID: "R-01", Name: "The story's own rule"},
-			{ID: "R-02", Name: "A list narrows by opportunity", DesignRule: found,
+			{ID: "R-01", Name: "Tasks narrow", DesignRules: []domain.DesignRuleRef{narrow},
 				Examples: []domain.Example{{ID: "EX-01", Name: "Only the chosen opportunity's cards stay"}}},
-			{ID: "R-03", Name: "The story's second rule"},
-			{ID: "R-04", Name: "Newest first", DesignRule: &domain.DesignRuleRef{Key: "newest-first", Found: true},
-				Status: domain.RuleProposed},
+			{ID: "R-02", Name: "Points at nothing"},
+			{ID: "R-03", Name: "Questions narrow", DesignRules: []domain.DesignRuleRef{narrow, {Key: "not-written"}},
+				DomainRules: []domain.DomainRuleRef{{Key: "closed-is-done", Names: []string{"A closed rule is done"}}}},
 		},
-		Questions: []domain.Question{{ID: "Q-01", Text: "An open question"}},
 	}
 }
 
-// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-11
-// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-11/example/EX-01
-// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-11/example/EX-02
-// The rules a design rule names stand on the panel beside the board, each
-// leading to its design rule with its examples closed under it, and the board
-// keeps the story's own rules.
-func TestBoardPutsTheRulesNamedByADesignRuleOnThePanel(t *testing.T) {
+func renderBoardWithPremises(t *testing.T) string {
+	t.Helper()
 	var buf bytes.Buffer
-	if err := renderMapping(&buf, i18n.En, board{Mapping: boardWithDesignRules().Active(), AutomationKnown: true}, "Story", "", nil, nil, nil); err != nil {
+	bd := board{
+		Mapping:         boardWithPremises().Active(),
+		DomainRuleHrefs: map[string]string{"closed-is-done": "../term/rule.html#domain-rule-closed-is-done"},
+		DomainRuleTerms: map[string]string{"closed-is-done": "Rule"},
+	}
+	if err := renderMapping(&buf, i18n.En, bd, "Story", "", []termCard{{Name: "Order", Href: "../term/order.html"}}, nil, nil); err != nil {
 		t.Fatal(err)
 	}
-	html := buf.String()
-	panel := strings.Index(html, `<aside id="premises"`)
-	board := strings.Index(html, `<main `)
-	if panel < 0 || board < panel {
-		t.Fatal("the board has no panel ahead of it for the rules a design rule names")
+	return buf.String()
+}
+
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-12
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-12/example/EX-01
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-12/example/EX-02
+// What the board's rules point at stands above them, each once, as a sticky
+// with a name and no id, and an arrow runs to every rule that points at it:
+// solid from a design rule, dashed from a domain rule.
+func TestBoardJoinsWhatItsRulesPointAtByArrows(t *testing.T) {
+	html := renderBoardWithPremises(t)
+	row := strings.Index(html, `<div class="premise-row">`)
+	rules := strings.Index(html, `id="rule-R-01"`)
+	if row < 0 || row > rules {
+		t.Fatal("the board has no row of premises above its rules")
 	}
-	for _, kept := range []string{`id="rule-R-02"`, `id="rule-R-04"`, `id="rule-R-02-example-EX-01"`} {
-		if at := strings.Index(html, kept); at < panel || at > board {
-			t.Errorf("%s is not drawn on the panel", kept)
-		}
-		if strings.Count(html, kept) != 1 {
-			t.Errorf("%s is drawn more than once", kept)
+	if got := strings.Count(html, `data-link-node="p`); got != 3 {
+		t.Errorf("premises drawn %d times, want each of the three once", got)
+	}
+	premises := html[row:strings.Index(html, `<svg class="block"`)]
+	for _, want := range []string{
+		`href="../design-rules.html#lists-narrow-by-opportunity" class="text-sm text-gray-800 hover:underline">Lists narrow by opportunity`,
+		`href="../term/rule.html#domain-rule-closed-is-done" class="text-sm text-gray-800 hover:underline">A closed rule is done`,
+		// The term a domain rule is about, and a key nothing holds as written.
+		`<span class="text-[11px] text-pink-700">Rule</span>`,
+		`premise-unknown`,
+		`>not-written</span>`,
+	} {
+		if !strings.Contains(premises, want) {
+			t.Errorf("the premises lack %q", want)
 		}
 	}
-	for _, mine := range []string{`id="rule-R-01"`, `id="rule-R-03"`, `id="question-Q-01"`} {
-		if at := strings.Index(html, mine); at < board {
-			t.Errorf("%s is not drawn on the story's own board", mine)
-		}
-	}
-	// The list's heading stands over the story's own rules only.
-	if !strings.Contains(html, `<span class="rule-count text-xs text-gray-400">2</span>`) {
-		t.Error("the rules heading does not count the two rules listed under it")
+	if strings.Contains(premises, "data-copy-link") {
+		t.Error("a premise carries an id of its own")
 	}
 	for _, want := range []string{
-		`href="../design-rules.html#lists-narrow-by-opportunity"`,
-		`aria-expanded="false" aria-controls="premise-examples-1"`,
-		`<div id="premise-examples-1" class="premise-examples pl-3 flex flex-col gap-2" hidden>`,
-		`Examples 1</button>`,
+		`data-from="p0" data-to="R-01"`,
+		`data-from="p0" data-to="R-03"`,
+		`data-from="p1" data-to="R-03"`,
+		`data-from="p2" data-to="R-03"`,
 	} {
 		if !strings.Contains(html, want) {
-			t.Errorf("the panel does not say %q", want)
+			t.Errorf("no arrow %s", want)
 		}
+	}
+	if got := strings.Count(html, `class="board-arrow `); got != 4 {
+		t.Errorf("arrows drawn %d times, want 4", got)
+	}
+	if got := strings.Count(html, `stroke-dasharray="5 4"`); got != 1 {
+		t.Errorf("dashed arrows = %d, want only the domain rule's", got)
 	}
 }
 
-// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-11/example/EX-03
-// On a narrow screen the panel is one row above the board, closed, that says
-// how many terms and design rules wait in it.
-func TestPanelIsOneClosedRowOnANarrowScreen(t *testing.T) {
-	var buf bytes.Buffer
-	terms := []termCard{{Name: "Order", Href: "../term/order.html"}}
-	if err := renderMapping(&buf, i18n.En, board{Mapping: boardWithDesignRules().Active()}, "Story", "", terms, nil, nil); err != nil {
-		t.Fatal(err)
+// Arrows land on the column of the rule they mean, side by side when several
+// reach one rule, and one that crosses turns in the gap between the rows.
+func TestArrowsLandOnTheirRulesColumn(t *testing.T) {
+	links := linkBoard(boardWithPremises().Active(), nil, nil)
+	if len(links.Arrows) != 4 {
+		t.Fatalf("arrows = %+v, want 4", links.Arrows)
 	}
-	html := buf.String()
+	// The first premise stands over the first rule, so its arrow runs straight.
+	if got := links.Arrows[0].Path; got != fmt.Sprintf("M90 0V%d", links.Height-10) {
+		t.Errorf("straight arrow = %q", got)
+	}
+	// Three arrows reach R-03, the third column: they land 20px apart around
+	// its middle, in the order of the premises they come from.
+	middle := 2*boardPitch + boardColumn/2
+	for i, a := range links.Arrows[1:] {
+		want := fmt.Sprintf("L%d %d", middle+(i-1)*arrowSpread, links.Height-2)
+		if !strings.Contains(a.Head, want) {
+			t.Errorf("arrow %d lands at %q, want %s", i, a.Head, want)
+		}
+	}
+	if links.Width != 3*boardPitch-16 {
+		t.Errorf("width = %d, want the three columns", links.Width)
+	}
+}
+
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-12/example/EX-03
+// Pointing at a sticky an arrow touches, or reaching it with the keyboard,
+// keeps what is joined to it and steps the rest back.
+func TestBoardKeepsWhatIsJoinedToTheStickyPointedAt(t *testing.T) {
+	html := renderBoardWithPremises(t)
 	for _, want := range []string{
-		`<aside id="premises" class="premises `,
-		`data-premises-toggle aria-expanded="false" aria-controls="premises-body"`,
-		`<span class="premises-terms-count font-semibold">1</span>`,
-		`<span class="premises-count font-semibold">2</span>`,
-		`.premises:not([data-open]) .premises-body { display: none; }`,
+		`data-rule-group data-foldable data-link-node="R-01"`,
+		`data-rule-group data-link-node="R-03"`,
+		`["mouseover", "focusin"]`,
+		`.board-wall[data-pointing] .board-arrow.joined { opacity: 1; }`,
+		`.board-wall[data-pointing] .rule-group:not(.joined) > * { opacity: 0.4; }`,
 	} {
 		if !strings.Contains(html, want) {
-			t.Errorf("the panel lacks %q", want)
+			t.Errorf("the board lacks %q", want)
 		}
 	}
-}
-
-// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-11/example/EX-05
-// A board with neither a term nor a rule named by a design rule has no panel.
-func TestBoardWithoutTermsOrDesignRulesHasNoPanel(t *testing.T) {
-	if html := renderFoldedBoard(t); strings.Contains(html, `id="premises"`) {
-		t.Error("a board with nothing known beforehand shows a panel")
+	// A rule that points at nothing has no arrow to keep.
+	if strings.Contains(html, `data-link-node="R-02"`) {
+		t.Error("a rule that points at nothing takes part in pointing")
 	}
 }
 
-// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-11/example/EX-06
-// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-11/example/EX-07
-// The terms are one pink sticky on the panel, and a term's domain rules wait
-// under it behind a count, opening to their names.
-func TestPanelListsTermsWithTheirDomainRulesBehindACount(t *testing.T) {
-	terms := []termCard{
-		{Name: "Price", Href: "../term/price.html", DomainRules: []termDomainRule{
-			{Name: "A price is never below zero", Href: "../term/price.html#domain-rule-price-not-negative"},
-			{Name: "Tax is rounded down", Href: "../term/price.html#domain-rule-tax-rounds-down"},
-		}},
-		{Name: "Cart", Href: "../term/cart.html"},
-	}
-	var buf bytes.Buffer
-	if err := renderMapping(&buf, i18n.En, board{Mapping: (&domain.ExampleMapping{StoryKey: domain.StoryKey{Value: "story"}, Rules: []domain.Rule{{ID: "R-01", Name: "Own"}}}).Active()}, "Story", "", terms, nil, nil); err != nil {
-		t.Fatal(err)
-	}
-	html := buf.String()
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-12/example/EX-04
+// In the list and on a narrow screen no arrow is drawn, and each rule names
+// what it rests on under itself.
+func TestRuleNamesWhatItRestsOnWhereNoArrowIsDrawn(t *testing.T) {
+	html := renderBoardWithPremises(t)
 	for _, want := range []string{
-		`class="premise-terms bg-pink-100`,
-		`aria-expanded="false" aria-controls="term-domain-rules-0"`,
-		`Domain rules 2</button>`,
-		`<ul id="term-domain-rules-0" class="premise-examples flex flex-col gap-1 py-1" hidden>`,
-		`href="../term/price.html#domain-rule-price-not-negative">A price is never below zero</a>`,
+		`.board-links { display: none; }`,
+		`html:not([data-view="list"]) .board-links { display: block; }`,
+		`html:not([data-view="list"]) .rule-premises { display: none; }`,
+		`<li class="design-rule-ref `,
+		`href="../design-rules.html#lists-narrow-by-opportunity">Lists narrow by opportunity</a>`,
+		`<span class="design-rule-unknown font-mono text-gray-400" title="This design rule is not written yet">not-written</span>`,
+		`href="../term/rule.html#domain-rule-closed-is-done">A closed rule is done</a>`,
 	} {
 		if !strings.Contains(html, want) {
-			t.Errorf("the panel lacks %q", want)
+			t.Errorf("the board lacks %q", want)
 		}
 	}
-	if strings.Contains(html, `aria-controls="term-domain-rules-1"`) {
-		t.Error("a term with no domain rule offers to open some")
+	if got := strings.Count(html, `class="rule-premises `); got != 2 {
+		t.Errorf("rules naming what they rest on = %d, want the two that point at something", got)
 	}
 }
 
-// On a board built with a diff, a change among a placed rule's examples opens
-// them, since closed examples would hide what the diff is there to show.
-func TestExamplesOpenWhenTheDiffChangedOne(t *testing.T) {
-	marks := map[string]*diffMarkView{"livt://mapping/story/rule/R-02/example/EX-01": {}}
-	var buf bytes.Buffer
-	if err := renderMapping(&buf, i18n.En, board{Mapping: boardWithDesignRules().Active()}, "Story", "", nil, nil, marks); err != nil {
-		t.Fatal(err)
-	}
-	html := buf.String()
-	if !strings.Contains(html, `<div id="premise-examples-1" class="premise-examples pl-3 flex flex-col gap-2">`) || !strings.Contains(html, `aria-expanded="true" aria-controls="premise-examples-1"`) {
-		t.Error("the examples stay closed over a changed one")
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-12/example/EX-05
+// A board whose rules point at nothing has no row above them and no arrows.
+func TestBoardWhoseRulesPointAtNothingHasNoArrows(t *testing.T) {
+	if html := renderFoldedBoard(t); strings.Contains(html, `class="board-links"`) || strings.Contains(html, `class="board-arrow`) {
+		t.Error("a board whose rules point at nothing draws premises or arrows")
 	}
 }
 
-// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-11/example/EX-04
-// A link aimed at an example closed on the panel opens it before landing, as
-// it opens a rule's examples in the list.
-func TestBoardOpensThePanelForALinkAimedInsideIt(t *testing.T) {
-	var buf bytes.Buffer
-	if err := renderMapping(&buf, i18n.En, board{Mapping: boardWithDesignRules().Active()}, "Story", "", nil, nil, nil); err != nil {
-		t.Fatal(err)
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-12/example/EX-06
+// The terms are one pink sticky beside the story's.
+func TestBoardPutsTheTermsBesideTheStory(t *testing.T) {
+	html := renderBoardWithPremises(t)
+	story := strings.Index(html, `<div class="story-row `)
+	terms := strings.Index(html, `<div class="board-terms `)
+	wall := strings.Index(html, `<div class="board-wall `)
+	if story < 0 || terms < story || wall < terms {
+		t.Fatal("the terms do not stand in the story's row, above the rules")
 	}
-	html := buf.String()
-	for _, want := range []string{`target.closest(".premise-examples")`, `openPremise(`, `showPremises(true)`, `addEventListener("hashchange", reveal)`} {
-		if !strings.Contains(html, want) {
-			t.Errorf("the board's script lacks %q", want)
-		}
+	if !strings.Contains(html[terms:wall], `href="../term/order.html"`) {
+		t.Error("the terms' sticky does not lead to the term")
 	}
 }

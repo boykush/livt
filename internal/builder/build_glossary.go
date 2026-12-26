@@ -2,7 +2,6 @@ package builder
 
 import (
 	"fmt"
-	"github.com/boykush/livt/internal/codification"
 	"os"
 	"path/filepath"
 	"strings"
@@ -84,32 +83,6 @@ func (b *Builder) resolveTermCards(refs []string, prefix string) []termCard {
 		cards = append(cards, b.resolveTermCard(ref, prefix))
 	}
 	return cards
-}
-
-// nameDomainRules puts under each term the domain rules the implementation
-// keeps for it, so a board can show them as known beforehand without the
-// mapping writing anything: which rules a term has is read from the reports.
-// cards are the ones resolveTermCards made from refs, in the same order.
-func (b *Builder) nameDomainRules(cards []termCard, refs []string, rules *codification.Index, prefix string) {
-	for i, ref := range refs {
-		if i >= len(cards) || cards[i].Href == "" {
-			continue
-		}
-		ctx, key, ok := uri.SplitTermRef(ref)
-		if !ok {
-			continue
-		}
-		for _, r := range rules.For(uri.Term(ctx, key)) {
-			name := r.Key
-			if len(r.Names) > 0 {
-				name = r.Names[0]
-			}
-			cards[i].DomainRules = append(cards[i].DomainRules, termDomainRule{
-				Name: name,
-				Href: prefix + uri.TermPage(ctx, key) + "#" + domainRuleAnchor(r.Key),
-			})
-		}
-	}
 }
 
 // resolveTermCard resolves one reference — "{ctx}/{term-key}" or "{term-key}".

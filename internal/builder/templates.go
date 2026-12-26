@@ -732,16 +732,6 @@ type termCard struct {
 	Name string
 	Ctx  string
 	Href string
-	// DomainRules are the rules the implementation keeps for the term, named
-	// as its page names them. Only the board's panel fills and reads them.
-	DomainRules []termDomainRule
-}
-
-// termDomainRule is one domain rule under its term on a board's panel: its name
-// and its place on the term's page.
-type termDomainRule struct {
-	Name string
-	Href string
 }
 
 type mappingView struct {
@@ -768,39 +758,11 @@ type mappingView struct {
 	// written up, keyed by the rule's key. A key with no entry has no page to
 	// go to and is shown without a link.
 	DomainRuleHrefs map[string]string
-	// Placed counts the rules a design rule names. They stand on the panel
-	// beside the board, with the terms, as what the story takes as known.
-	Placed int
-	// OpenExamples names the placed rules whose examples start open, by rule
-	// ID: on a board built with a diff that changed something under them,
-	// where closed examples would hide the change.
-	OpenExamples map[string]bool
-	// OwnRules counts the story's own rules, which is what the list's heading
-	// stands over.
-	OwnRules int
-}
-
-// placedRules counts the rules a design rule names, and finds the ones whose
-// examples a diff touched.
-func placedRules(bd board, marks map[string]*diffMarkView) (placed int, open map[string]bool) {
-	open = map[string]bool{}
-	if bd.Mapping == nil {
-		return 0, open
-	}
-	key := bd.Mapping.StoryKey.Value
-	for _, r := range bd.Mapping.Rules {
-		if !r.NamedByDesignRule() {
-			continue
-		}
-		placed++
-		for _, ex := range r.Examples {
-			exURI := uri.Example(key, r.ID, ex.ID)
-			if marks[exURI] != nil || bd.Ghosts[exURI] {
-				open[r.ID] = true
-			}
-		}
-	}
-	return placed, open
+	// DomainRuleTerms names the term each of those domain rules is about.
+	DomainRuleTerms map[string]string
+	// Links are the design rules and domain rules the board's rules point at,
+	// as stickies of their own above the rules, with the arrows down to them.
+	Links boardLinks
 }
 
 func renderTasks(w io.Writer, lang i18n.Lang, view tasksView) error {
@@ -855,16 +817,11 @@ func renderStory(w io.Writer, lang i18n.Lang, story *domain.Story, body template
 // sticky is off the wall, whichever kind it is, so the board shows what the
 // team has agreed today.
 func renderMapping(w io.Writer, lang i18n.Lang, bd board, name, storyPath string, ubiquitous []termCard, diff *diffMarkView, marks map[string]*diffMarkView) error {
-	placed, open := placedRules(bd, marks)
-	ownRules := 0
-	if bd.Mapping != nil {
-		ownRules = len(bd.Mapping.Rules) - placed
-	}
 	return templates(lang).ExecuteTemplate(w, "mapping.html", mappingView{
 		Name: name, StoryPath: storyPath, Mapping: bd.Mapping,
 		Ubiquitous: ubiquitous, Diff: diff, Ghosts: bd.Ghosts, DiffMarks: marks, Fade: bd.Fade,
 		AutomationKnown: bd.AutomationKnown, DomainRuleHrefs: bd.DomainRuleHrefs,
-		Placed: placed, OpenExamples: open, OwnRules: ownRules,
+		DomainRuleTerms: bd.DomainRuleTerms, Links: linkBoard(bd.Mapping, bd.DomainRuleHrefs, bd.DomainRuleTerms),
 	})
 }
 
@@ -900,10 +857,12 @@ type designRuleCard struct {
 	Rules []namedByDesignRule
 }
 
-// namedByDesignRule is one rule of an example mapping named by a design rule.
+// namedByDesignRule is one rule of an example mapping that points at a design
+// rule.
 type namedByDesignRule struct {
 	Mapping string
 	RuleID  string
+	Name    string
 	Href    string
 }
 

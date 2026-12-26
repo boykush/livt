@@ -15,7 +15,7 @@ var en = Catalog{
 	"label.interface":         "Interface",
 	"empty.design-rules":      "No design rules found.",
 	"design-rules.references": "Referred to from",
-	"design-rules.rules":      "Rules of example mappings this rule says",
+	"design-rules.rules":      "Rules of example mappings that point at this rule",
 	"nav.diff":                "Diff",
 
 	// What this build was made from. Not a nav entry beside the resource
@@ -42,7 +42,8 @@ var en = Catalog{
 	"label.rules":                 "Rules",
 	"label.example":               "Example",
 	"label.examples":              "Examples",
-	"mapping.premises":            "Ubiquitous language and design rules",
+	"mapping.arrows":              "Arrows from design rules and domain rules to the rules that point at them",
+	"mapping.design-rules":        "Design rules this rule rests on",
 	"mapping.design-rule":         "Design rule",
 	"mapping.design-rule.unknown": "This design rule is not written yet",
 	"mapping.domain-rules":        "Domain rules this rule stands on",
