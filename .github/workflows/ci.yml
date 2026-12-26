@@ -82,7 +82,7 @@ jobs:
         with:
           install_args: go node
 
-      # Builds every page of every fixture, so a template or an input format a
-      # fixture no longer fits fails here.
+      # Renders every state of every pattern, so a template that no longer fits
+      # its states fails here.
       - name: Build Storybook
         run: mise run storybook-build

@@ -4,7 +4,6 @@
 // move-between-lists.mdx.
 export default {
   title: "Functional patterns/Move between lists",
-  args: { repository: "patterns" },
   parameters: { docsHeight: "560px" },
 };
 

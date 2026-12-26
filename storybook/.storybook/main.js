@@ -1,9 +1,8 @@
 import { join, sep } from "node:path";
-import { fixtures, pages, render, root } from "./render.js";
+import { pages, render, root } from "./render.js";
 
-// What a page is made from. The livt repository at the root is left out: it is
-// here for its volume, and `livt serve` is the way to follow an edit to it.
-const sources = [join(root, "internal"), fixtures];
+// What a page is made from.
+const source = join(root, "internal");
 
 // The npm scripts render once before Storybook starts; this renders again when a
 // source is edited.
@@ -13,10 +12,10 @@ function livtPages() {
     // One reload once every page is written, rather than Vite's own on each.
     config: () => ({ server: { watch: { ignored: [`${pages}/**`] } } }),
     configureServer(server) {
-      server.watcher.add(sources);
+      server.watcher.add(source);
       let pending;
       server.watcher.on("all", (_event, path) => {
-        if (!sources.some((source) => path.startsWith(source + sep))) return;
+        if (!path.startsWith(source + sep)) return;
         clearTimeout(pending);
         pending = setTimeout(() => {
           try {

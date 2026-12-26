@@ -39,23 +39,22 @@ mise run storybook    # http://localhost:6006
 
 The Storybook of `main` is published at <https://boykush.github.io/livt/storybook/>.
 
-It shows the site's pages state by state. Each story names a page that `livt build` wrote, so what it shows is the real template: editing one, or a fixture, builds the pages again and reloads the story.
+It shows the parts of the site that livt's [design rules](design-rules/) apply to, and grows with the rules: a part joins when a rule applies to it. A whole page has no story; the [demo](https://boykush.github.io/livt/demo/) and `livt serve` show those. A rule about something no single part shows, such as an order that data is read in, is pointed at from the code that keeps it instead.
 
-To add a state, put a small livt repository in `storybook/fixtures/{name}/`, laid out as any other and holding only the files the state needs, then name it in `storybook/stories/*.stories.js`:
+The menu groups parts as Alla Kholmatova's *Design Systems* does. Each one so far is a **functional pattern**, a part that lets its reader do one thing. Name a pattern by what it lets the reader do, as "narrow a list", and not by what it is.
 
-```js
-export const NoDomainRules = { name: "ドメインルールがない", args: { repository: "shop", page: "term/sales/discount.html" } };
-```
+To add a pattern:
 
-`page` is the path in the built site. The repository `livt` is the one at the root of this checkout. Every story can be read in both of the site's languages from the toolbar.
+1. List its states in `PatternStates` in `internal/builder/patterns.go`, which runs the pattern's own template. Editing the template then reloads the story.
+2. Name the states in `storybook/stories/{pattern}.stories.js`. `page` is `{pattern}/{state}.html`:
 
-A functional pattern, a part of the site that lets its reader do one thing, can also be shown alone, state by state. List its states in `PatternStates` in `internal/builder/patterns.go`, which runs the pattern's own template, and name them in a story with the repository `patterns`:
+   ```js
+   export const ByOpportunity = { name: "オポチュニティで絞り込む", args: { page: "narrow-a-list/by-opportunity.html" } };
+   ```
 
-```js
-export const ByOpportunity = { name: "オポチュニティで絞り込む", args: { repository: "patterns", page: "narrow-a-list/by-opportunity.html" } };
-```
+3. Write what it is for in `storybook/stories/{pattern}.mdx`, and point at the design rule from there with `livt:design-rule`.
 
-Name a pattern by what it lets the reader do, as "narrow a list", and not by what it is.
+Every story can be read in both of the site's languages from the toolbar.
 
 What depends on the implementation is in English: a pattern's name and the group it sits in, export names, keys and file names. Writing that lives only in Storybook is in Japanese: the text of a pattern's page and each story's `name`. Storybook makes a story's link from the export name, so rewording `name` breaks no link.
 

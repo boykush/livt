@@ -1,5 +1,0 @@
-interfaces: [gui]
-name: 商品の一覧は、カテゴリで絞り込みできる
-purpose: 探している種類の商品だけを見られるようにする。
-behaviors:
-  - 絞り込み状態をURLで共有できる
