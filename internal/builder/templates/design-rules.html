@@ -17,16 +17,16 @@
   {{template "filter" (filter "interface" (t "label.interface") .Interfaces)}}
   {{if .Rules}}
   {{/*
-  One list, in interface order, narrowed by the same filter the other lists
-  use. Each rule says its interface in words on a chip, so the list reads the
-  same with the filter off and the colour gone.
+  One list, in key order, narrowed by the same filter the other lists use. Each
+  rule says its interfaces in words, a chip for each, so the list reads the same
+  with the filter off and the colour gone.
   */}}
   <ul class="space-y-3">
   {{range .Rules}}
-    <li id="{{.Anchor}}" data-filter-values="{{interfaceValues .Interface}}" class="design-rule scroll-mt-4 target:ring-2 target:ring-teal-400 bg-white rounded-lg border border-gray-200 border-l-4 border-l-teal-400 px-5 py-4">
+    <li id="{{.Key}}" data-filter-values="{{interfaceValues .Interfaces}}" class="design-rule scroll-mt-4 target:ring-2 target:ring-teal-400 bg-white rounded-lg border border-gray-200 border-l-4 border-l-teal-400 px-5 py-4">
       <p class="font-medium text-gray-900">{{.Name}}</p>
       <div class="mt-1 flex flex-wrap items-center gap-2">
-        <span class="design-rule-interface text-[11px] text-teal-700 bg-teal-50 border border-teal-200 rounded-full px-2 py-0.5">{{.Interface}}</span>
+        {{range .Interfaces}}<span class="design-rule-interface text-[11px] text-teal-700 bg-teal-50 border border-teal-200 rounded-full px-2 py-0.5">{{.}}</span>{{end}}
         <span class="text-xs font-mono text-teal-700 break-all">{{.Key}}</span>
       </div>
       {{if .Purpose}}<p class="design-rule-purpose mt-3 text-sm text-gray-600">{{.Purpose}}</p>{{end}}

@@ -47,9 +47,9 @@ A domain rule is the other thing a comment can hold: a rule the domain code itse
 
 A rule of an example mapping can name the domain rules it stands on; they come back with the rule as domain_rules, by key and name. A claim on such a rule says more than that the outcome is right: it says the behaviour goes through those domain rules. Claim it when the code under test reaches the domain code, or the result of an API backed by it, and the test's data makes the domain rule matter, such as one retired item among five. Add that data first when it is missing. When the judgement is copied in place, do not claim, even if the outcome is right: the rule then stays unautomated, which is true. Leave the cases the domain rule tells apart to the domain's own unit tests.
 
-A design rule is a rule kept at one interface the product is used through, such as a GUI, an MCP server or a CLI, whatever concept is on it. It is written in the livt repository, as a sentence that can be answered as kept or not, and has a livt URI with the interface in it; ` + listDesignRulesTool + ` returns them all. Read the ones of the interface you are working on before adding a screen, a tool or a command to it. Code that has to do with a design rule can point at it, in a component, a story of a component catalogue or a test, whichever suits the rule:
+A design rule is a rule kept at an interface the product is used through, such as a GUI, an MCP server or a CLI, whatever concept is on it. It is written in the livt repository, as a sentence that can be answered as kept or not, and has a livt URI; one rule can be kept at several interfaces. ` + listDesignRulesTool + ` returns them all, each with its interfaces. Read the ones of the interface you are working on before adding a screen, a tool or a command to it. Code that has to do with a design rule can point at it, in a component, a story of a component catalogue or a test, whichever suits the rule:
 
-    reference: // ` + designref.Marker + ` livt://design-rule/{interface}/{design_rule_key}
+    reference: // ` + designref.Marker + ` livt://design-rule/{design_rule_key}
 
 A reference is collected and listed with the design rule. It is not automation and claims nothing about the rule being kept, so ` + automation.Marker + ` never takes a design rule.
 

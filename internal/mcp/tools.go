@@ -48,7 +48,7 @@ func (s *Server) registerTools(srv *mcpsdk.Server) {
 	}, s.listDomainRules)
 	mcpsdk.AddTool(srv, &mcpsdk.Tool{
 		Name:        listDesignRulesTool,
-		Description: "List the design rules — rules kept at one interface the product is used through (a GUI, an MCP server, a CLI), whatever concept is on it. They are written in the livt repository, each under exactly one interface, and belong to no story. Each entry carries the interface, the key, the name, which is the rule's statement, and the uri of its design rule resource (livt://design-rule/{interface}/{design_rule_key}) to read the reason from. Pass interface to list one interface's rules; an interface with no rules gives an empty list. Look here before adding a screen, a tool or a command, so it keeps what the rest of that interface keeps.",
+		Description: "List the design rules — rules kept at an interface the product is used through (a GUI, an MCP server, a CLI), whatever concept is on it. They are written in the livt repository, each with the interfaces it is kept at, one or more, and belong to no story. Each entry carries the interfaces, the key, the name, which is the rule's statement, and the uri of its design rule resource (livt://design-rule/{design_rule_key}) to read the reason from. Pass interface to list the rules kept at it, including those it shares with other interfaces; an interface with no rules gives an empty list. Look here before adding a screen, a tool or a command, so it keeps what the rest of that interface keeps.",
 	}, s.listDesignRules)
 }
 
@@ -431,8 +431,8 @@ func (c Config) terms() ([]termSummaryJSON, error) {
 	return out, nil
 }
 
-// designRules lists the design rules, by interface and then by key. An empty
-// iface lists every interface's; a missing design rules directory yields an
+// designRules lists the design rules kept at an interface, by key. An empty
+// iface lists every rule; a missing design rules directory yields an
 // empty list, not an error.
 func (c Config) designRules(iface string) ([]designRuleSummaryJSON, error) {
 	all, err := parser.ParseAllDesignRules(c.designRulesDir())
@@ -441,26 +441,25 @@ func (c Config) designRules(iface string) ([]designRuleSummaryJSON, error) {
 	}
 	out := make([]designRuleSummaryJSON, 0, len(all))
 	for _, r := range all {
-		if iface != "" && r.Interface != iface {
+		if iface != "" && !r.KeptAt(iface) {
 			continue
 		}
-		out = append(out, designRuleSummaryJSON{Interface: r.Interface, Key: r.Key, Name: r.Name, URI: uri.DesignRule(r.Interface, r.Key)})
+		out = append(out, designRuleSummaryJSON{Interfaces: r.Interfaces, Key: r.Key, Name: r.Name, URI: uri.DesignRule(r.Key)})
 	}
 	return out, nil
 }
 
-// designRule loads the design rule of one interface by key.
-func (c Config) designRule(iface, key string) (*domain.DesignRule, error) {
-	ref := uri.DesignRuleRef(iface, key)
-	if !uri.ValidSegment(iface) || !uri.ValidSegment(key) {
-		return nil, fmt.Errorf("design rule %q not found", ref)
+// designRule loads a design rule by key.
+func (c Config) designRule(key string) (*domain.DesignRule, error) {
+	if !uri.ValidSegment(key) {
+		return nil, fmt.Errorf("design rule %q not found", key)
 	}
-	rule, err := parser.ParseDesignRule(c.designRulesDir(), iface, key)
+	rule, err := parser.ParseDesignRule(c.designRulesDir(), key)
 	if errors.Is(err, fs.ErrNotExist) {
-		return nil, fmt.Errorf("design rule %q not found", ref)
+		return nil, fmt.Errorf("design rule %q not found", key)
 	}
 	if err != nil {
-		return nil, fmt.Errorf("parse design rule %q: %w", ref, err)
+		return nil, fmt.Errorf("parse design rule %q: %w", key, err)
 	}
 	return rule, nil
 }

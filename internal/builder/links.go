@@ -79,7 +79,7 @@ func (b *Builder) linkName(p uri.Parsed) (string, bool) {
 		}
 		return orKey(t.Name, t.Key), true
 	case uri.KindDesignRule:
-		r, err := parser.ParseDesignRule(b.DesignRulesDir, p.Interface, p.DesignRuleKey)
+		r, err := parser.ParseDesignRule(b.DesignRulesDir, p.DesignRuleKey)
 		if err != nil {
 			return "", false
 		}

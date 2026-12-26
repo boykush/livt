@@ -1,10 +1,14 @@
 package parser
 
 import (
+	"errors"
+	"io/fs"
 	"os"
 	"path/filepath"
-	"strings"
+	"reflect"
 	"testing"
+
+	"github.com/boykush/livt/internal/domain"
 )
 
 func writeDesignRule(t *testing.T, dir, rel, content string) {
@@ -19,72 +23,55 @@ func writeDesignRule(t *testing.T, dir, rel, content string) {
 }
 
 // livt:automates livt://mapping/write-design-rules-by-interface/rule/R-01
-func TestParseAllDesignRulesReadsThemByInterface(t *testing.T) {
+func TestParseAllDesignRulesReadsOneFromEachFile(t *testing.T) {
 	dir := t.TempDir()
-	writeDesignRule(t, dir, "gui.yaml", `- key: lists-narrow-by-opportunity
-  name: 一覧はオポチュニティで絞り込みできる
-  purpose: 取り組んでいるオポチュニティの分だけを読めるようにする。
-  behaviors:
-    - 絞り込み状態をURLで共有できる
-- key: back-to-the-sticky
-  name: 付箋に戻る
-- name: キーなし
-- key: lists-narrow-by-opportunity
-  name: 同じキー
+	writeDesignRule(t, dir, "newest-first.yaml", "interfaces: [gui, mcp]\nname: 新しい順に並ぶ\n")
+	writeDesignRule(t, dir, "lists-narrow-by-opportunity.yaml", `interfaces:
+  - gui
+name: 一覧はオポチュニティで絞り込みできる
+purpose: 取り組んでいるオポチュニティの分だけを読めるようにする。
+behaviors:
+  - 絞り込み状態をURLで共有できる
 `)
-	writeDesignRule(t, dir, "mcp.yaml", "- key: read-by-livt-uri\n  name: livt URI で読む\n")
-	writeDesignRule(t, dir, "admin-gui.yaml", "- key: lists-narrow-by-opportunity\n  name: 一覧はオポチュニティで絞り込みできる\n")
-	// A file below an interface is not read: an interface is one file.
-	writeDesignRule(t, dir, "gui/nested.yaml", "- key: nested\n  name: 深すぎる\n")
+	// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-12
+	// A file below the directory is not read.
+	writeDesignRule(t, dir, "gui/nested.yaml", "interfaces: [gui]\nname: 深すぎる\n")
 
 	rules, err := ParseAllDesignRules(dir)
 	if err != nil {
 		t.Fatal(err)
 	}
-	var got []string
-	for _, r := range rules {
-		got = append(got, r.Interface+"/"+r.Key)
+	want := []*domain.DesignRule{
+		// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-10
+		// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-11
+		{
+			Key: "lists-narrow-by-opportunity", Interfaces: []string{"gui"},
+			Name:      "一覧はオポチュニティで絞り込みできる",
+			Purpose:   "取り組んでいるオポチュニティの分だけを読めるようにする。",
+			Behaviors: []string{"絞り込み状態をURLで共有できる"},
+		},
+		// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-10
+		{Key: "newest-first", Interfaces: []string{"gui", "mcp"}, Name: "新しい順に並ぶ"},
 	}
-	// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-09
-	// By interface, then in the order the file lists them.
-	want := []string{"admin-gui/lists-narrow-by-opportunity", "gui/lists-narrow-by-opportunity", "gui/back-to-the-sticky", "mcp/read-by-livt-uri"}
-	if strings.Join(got, " ") != strings.Join(want, " ") {
-		t.Fatalf("rules = %v, want %v", got, want)
-	}
-	// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-08
-	// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-10
-	if r := rules[1]; r.Name != "一覧はオポチュニティで絞り込みできる" || r.Purpose != "取り組んでいるオポチュニティの分だけを読めるようにする。" ||
-		len(r.Behaviors) != 1 || r.Behaviors[0] != "絞り込み状態をURLで共有できる" {
-		t.Errorf("gui/lists-narrow-by-opportunity = %+v, want its name, purpose and behavior", r)
-	}
-
-	// An entry with no key, or with a key its file already used, is read past
-	// and named by its position.
-	stray, err := DesignRulesWithoutKey(dir)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if strings.Join(stray, "|") != "gui.yaml: entry 3|gui.yaml: entry 4" {
-		t.Errorf("entries without a key = %v, want the third and fourth of gui.yaml", stray)
+	if !reflect.DeepEqual(rules, want) {
+		t.Errorf("rules = %+v, want %+v", rules, want)
 	}
 }
 
 func TestParseAllDesignRulesReadsNothingFromAnUnsetDirectory(t *testing.T) {
-	// The working directory has subdirectories holding Markdown; an unset
-	// directory must not read them as interfaces.
+	// An unset directory must not read the working directory in its place.
 	rules, err := ParseAllDesignRules("")
 	if err != nil || len(rules) != 0 {
 		t.Errorf("rules = %v, err = %v, want none", rules, err)
 	}
 }
 
-func TestParseDesignRuleRefusesAReferenceThatLeavesTheDirectory(t *testing.T) {
+func TestParseDesignRuleRefusesAKeyThatLeavesTheDirectory(t *testing.T) {
 	dir := t.TempDir()
-	writeDesignRule(t, dir, "gui.yaml", "- key: no-color-alone\n  name: 色だけに頼らない\n")
-	if _, err := ParseDesignRule(dir, "..", "no-color-alone"); err == nil {
-		t.Error("an interface of .. was read")
-	}
-	if _, err := ParseDesignRule(dir, "gui", "../gui/no-color-alone"); err == nil {
-		t.Error("a key holding a path was read")
+	writeDesignRule(t, dir, "no-color-alone.yaml", "name: 色だけに頼らない\n")
+	for _, key := range []string{"..", "../no-color-alone", "gui/no-color-alone"} {
+		if _, err := ParseDesignRule(filepath.Join(dir, "design-rules"), key); err == nil || errors.Is(err, fs.ErrNotExist) {
+			t.Errorf("%s: err = %v, want the key refused", key, err)
+		}
 	}
 }

@@ -149,7 +149,7 @@ type termSummaryJSON struct {
 // --- list_design_rules tool ---
 
 type listDesignRulesInput struct {
-	Interface string `json:"interface,omitempty" jsonschema:"only the design rules of this interface, such as gui, mcp or cli; omit for every interface"`
+	Interface string `json:"interface,omitempty" jsonschema:"only the design rules kept at this interface, such as gui, mcp or cli; omit for every interface"`
 }
 
 type listDesignRulesOutput struct {
@@ -160,11 +160,10 @@ type listDesignRulesOutput struct {
 // designRuleSummaryJSON is one design rule in a list: enough to know what it
 // says and where to read why.
 type designRuleSummaryJSON struct {
-	Interface string `json:"interface"`
-	Key       string `json:"key"`
-	Name      string `json:"name"`
-	// URI is the rule's own resource,
-	// livt://design-rule/{interface}/{design_rule_key}.
+	Interfaces []string `json:"interfaces,omitempty"`
+	Key        string   `json:"key"`
+	Name       string   `json:"name"`
+	// URI is the rule's own resource, livt://design-rule/{design_rule_key}.
 	URI string `json:"uri"`
 }
 
@@ -174,12 +173,12 @@ type designRuleResult struct {
 	DesignRule designRuleJSON `json:"design_rule"`
 }
 
-// designRuleJSON is a design rule read whole. Interface and Key together
-// identify it: the same key under two interfaces is two rules.
+// designRuleJSON is a design rule read whole. Key identifies it,
+// and Interfaces are the ones it is kept at.
 type designRuleJSON struct {
-	Interface string `json:"interface"`
-	Key       string `json:"key"`
-	URI       string `json:"uri"`
+	Interfaces []string `json:"interfaces,omitempty"`
+	Key        string   `json:"key"`
+	URI        string   `json:"uri"`
 	// Name is the rule itself, and Purpose why it is there.
 	Name    string `json:"name"`
 	Purpose string `json:"purpose,omitempty"`
@@ -202,7 +201,7 @@ type placeJSON struct {
 }
 
 func toDesignRuleJSON(r *domain.DesignRule, references []designref.Place) designRuleJSON {
-	out := designRuleJSON{Interface: r.Interface, Key: r.Key, URI: uri.DesignRule(r.Interface, r.Key), Name: r.Name, Purpose: r.Purpose, Behaviors: r.Behaviors}
+	out := designRuleJSON{Interfaces: r.Interfaces, Key: r.Key, URI: uri.DesignRule(r.Key), Name: r.Name, Purpose: r.Purpose, Behaviors: r.Behaviors}
 	for _, p := range references {
 		out.References = append(out.References, placeJSON{Repo: p.Repo, Rev: p.Rev, File: p.File, Line: p.Line, URL: p.URL})
 	}

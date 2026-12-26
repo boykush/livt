@@ -1,3 +1,0 @@
-- key: unknown-id-is-not-found
-  name: IDで1つを読むとき、存在しなければ not found を返す
-  purpose: ないものを、空の結果と取り違えないようにする。

@@ -64,7 +64,7 @@ way: it is decided in the livt repository and claimed with ` + automation.Marker
 The walk also collects the lines that point at a design rule, in a component,
 a story of a component catalogue or a test:
 
-    // ` + designref.Marker + ` livt://design-rule/{interface}/{design_rule_key}
+    // ` + designref.Marker + ` livt://design-rule/{design_rule_key}
 
 Such a line is a reference and no claim: it says the place has to do with the
 rule, and nothing about the rule being kept. ` + automation.Marker + ` does not

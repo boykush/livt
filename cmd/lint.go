@@ -74,8 +74,8 @@ func lintRepository(out io.Writer, root string) error {
 	return lintDesignRules(out, root)
 }
 
-// lintDesignRules reports the design rule files livt reads past or reads
-// short. A repository that writes no design rule hears nothing about them.
+// lintDesignRules reports what the design rule files leave out. A repository
+// that writes no design rule hears nothing about them.
 func lintDesignRules(out io.Writer, root string) error {
 	const designRulesDir = "design-rules"
 	checked, issues, err := lint.DesignRules(filepath.Join(root, designRulesDir))
@@ -84,10 +84,10 @@ func lintDesignRules(out io.Writer, root string) error {
 	}
 	for _, i := range issues {
 		path := filepath.ToSlash(filepath.Join(designRulesDir, i.Path))
-		switch {
-		case i.NoKey:
-			fmt.Fprintf(out, "warning: %s: not read as a design rule, because it has no key of its own; give it a key of lowercase words joined by hyphens\n", path)
-		case i.NoName:
+		if i.NoInterface {
+			fmt.Fprintf(out, "warning: %s: the design rule has no interface; write the ones it is kept at as interfaces\n", path)
+		}
+		if i.NoName {
 			fmt.Fprintf(out, "warning: %s: the design rule has no name; write the rule itself as name\n", path)
 		}
 	}

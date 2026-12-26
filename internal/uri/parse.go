@@ -26,7 +26,6 @@ type Parsed struct {
 	OpportunityKey string // opportunity, opportunity canvas, story map
 	TermKey        string // term
 	TermCtx        string // term, empty when the term holds across contexts
-	Interface      string // design rule
 	DesignRuleKey  string // design rule
 }
 
@@ -66,7 +65,7 @@ func (p Parsed) String() string {
 	case KindTerm:
 		return Term(p.TermCtx, p.TermKey)
 	case KindDesignRule:
-		return DesignRule(p.Interface, p.DesignRuleKey)
+		return DesignRule(p.DesignRuleKey)
 	}
 	return ""
 }

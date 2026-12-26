@@ -67,20 +67,13 @@ func TermPage(ctx, termKey string) string {
 	return "term/" + TermRef(ctx, termKey) + ".html"
 }
 
-// DesignRulesPage is the page every design rule is on, gathered by interface.
+// DesignRulesPage is the page every design rule is on.
 const DesignRulesPage = "design-rules.html"
 
 // DesignRulePage is where DesignRule lands: the rule's place on the page that
-// lists the design rules by interface.
-func DesignRulePage(iface, key string) string {
-	return DesignRulesPage + "#" + DesignRuleAnchor(iface, key)
-}
-
-// DesignRuleAnchor is the id of a design rule on that page. It is the rule's
-// reference verbatim, interface included, as a term's row is: one key under
-// two interfaces is two rules on the same page.
-func DesignRuleAnchor(iface, key string) string {
-	return DesignRuleRef(iface, key)
+// lists the design rules, whose id there is the rule's key.
+func DesignRulePage(key string) string {
+	return DesignRulesPage + "#" + key
 }
 
 // TermAnchor is the id of a term's row in the glossary table. The term's livt

@@ -18,13 +18,14 @@ func designRulesBuilder(t *testing.T) Builder {
 	return b
 }
 
-// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-07/example/EX-02
-func TestDesignRulesPageListsThemByInterface(t *testing.T) {
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-07/example/EX-06
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-10/example/EX-01
+func TestDesignRulesPageListsThemWithTheirInterfaces(t *testing.T) {
 	b := designRulesBuilder(t)
-	writeFile(t, filepath.Join(b.DesignRulesDir, "gui.yaml"),
-		"- key: no-color-alone\n  name: 色だけに頼らない\n  purpose: 色の見分けがつかなくても読めるようにする\n  behaviors:\n    - 状態は言葉でも示す\n")
-	writeFile(t, filepath.Join(b.DesignRulesDir, "mcp.yaml"),
-		"- key: reading-an-unknown-key-is-not-found\n  name: 存在しなければ not found を返す\n")
+	writeFile(t, filepath.Join(b.DesignRulesDir, "no-color-alone.yaml"),
+		"interfaces: [gui]\nname: 色だけに頼らない\npurpose: 色の見分けがつかなくても読めるようにする\nbehaviors:\n  - 状態は言葉でも示す\n")
+	writeFile(t, filepath.Join(b.DesignRulesDir, "newest-first.yaml"),
+		"interfaces: [mcp, gui]\nname: 新しい順に並ぶ\n")
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
@@ -32,18 +33,18 @@ func TestDesignRulesPageListsThemByInterface(t *testing.T) {
 
 	for _, want := range []string{
 		// Each rule has its place, which is where its livt URI lands.
-		`id="gui/no-color-alone"`,
-		`id="mcp/reading-an-unknown-key-is-not-found"`,
+		`id="no-color-alone"`,
+		`id="newest-first"`,
 		"色だけに頼らない",
 		"色の見分けがつかなくても読めるようにする",
 		// Its behaviors are listed under it.
 		"<li>状態は言葉でも示す</li>",
-		"livt://design-rule/gui/no-color-alone",
-		// The list narrows by interface with the filter the other lists use.
+		"livt://design-rule/no-color-alone",
+		// The list narrows by interface with the filter the other lists use,
+		// and a rule with two interfaces stays under either.
 		`data-filter-param="interface"`,
-		`data-filter-value="gui"`,
-		`data-filter-value="mcp"`,
 		`data-filter-values="[&#34;gui&#34;]"`,
+		`data-filter-values="[&#34;mcp&#34;,&#34;gui&#34;]"`,
 		// It stacks under the sidebar on a narrow screen, as the other lists do.
 		`<div class="md:flex `,
 	} {
@@ -51,12 +52,15 @@ func TestDesignRulesPageListsThemByInterface(t *testing.T) {
 			t.Errorf("design-rules.html lacks %s", want)
 		}
 	}
-	if gui, mcp := strings.Index(html, `id="gui/no-color-alone"`), strings.Index(html, `id="mcp/reading`); gui > mcp {
-		t.Error("gui's rule comes after mcp's, want interface order")
+	// The filter offers an interface once, however many rules are kept at it.
+	for _, iface := range []string{"gui", "mcp"} {
+		if n := strings.Count(html, `data-filter-value="`+iface+`"`); n != 1 {
+			t.Errorf("the filter offers %s %d times, want once", iface, n)
+		}
 	}
-	// The interface is said in words on each rule, not by colour alone.
-	if !strings.Contains(html, `design-rule-interface`) {
-		t.Error("a rule does not say its interface")
+	// A rule says each of its interfaces in words, not by colour alone.
+	if n := strings.Count(html, `class="design-rule-interface `); n != 3 {
+		t.Errorf("%d interfaces are said on the rules, want one and two", n)
 	}
 }
 
@@ -69,7 +73,7 @@ func TestSidebarLeadsToDesignRulesOnlyWhenThereIsOne(t *testing.T) {
 		t.Error("the sidebar leads to design rules in a repository that has none")
 	}
 
-	writeFile(t, filepath.Join(b.DesignRulesDir, "gui.yaml"), "- key: no-color-alone\n  name: 色だけに頼らない\n")
+	writeFile(t, filepath.Join(b.DesignRulesDir, "no-color-alone.yaml"), "interfaces: [gui]\nname: 色だけに頼らない\n")
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
@@ -86,10 +90,10 @@ func TestSidebarLeadsToDesignRulesOnlyWhenThereIsOne(t *testing.T) {
 // or without.
 func TestDesignRulesPageListsThePlacesThatPointAtARule(t *testing.T) {
 	b := designRulesBuilder(t)
-	writeFile(t, filepath.Join(b.DesignRulesDir, "gui.yaml"),
-		"- key: no-color-alone\n  name: 色だけに頼らない\n- key: another\n  name: もう1つ\n")
+	writeFile(t, filepath.Join(b.DesignRulesDir, "no-color-alone.yaml"), "interfaces: [gui]\nname: 色だけに頼らない\n")
+	writeFile(t, filepath.Join(b.DesignRulesDir, "another.yaml"), "interfaces: [gui]\nname: もう1つ\n")
 	data, err := json.Marshal(collect.Report{Repo: "acme/web", Rev: "abc", Citations: []automation.Citation{}, DesignRuleReferences: []designref.Reference{
-		{URI: "livt://design-rule/gui/no-color-alone", File: "src/Badge.stories.js", Line: 3, URL: "https://example.com/Badge.stories.js#L3"},
+		{URI: "livt://design-rule/no-color-alone", File: "src/Badge.stories.js", Line: 3, URL: "https://example.com/Badge.stories.js#L3"},
 	}})
 	if err != nil {
 		t.Fatal(err)
