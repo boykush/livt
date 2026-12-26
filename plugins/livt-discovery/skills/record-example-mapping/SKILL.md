@@ -77,7 +77,7 @@ ubiquitous:
 - Keep `key:` identifiers in English; `name:`/`text:` follow the board's language.
 - `ubiquitous` lists the board's pink stickies as term references (see Ubiquitous Language below).
 - `domain_rules` is optional and most rules have none (see Domain Rules below).
-- `design_rule` stands in place of a rule's `name` when the room placed a design rule there (see Design Rules below).
+- `design_rules` is optional and most rules have none (see Design Rules below).
 
 ## ID Contract
 
@@ -131,21 +131,23 @@ When the room asked "and what if one of them is retired?" and found the answer i
 
 A design rule is a rule the product keeps at an interface (GUI, MCP, CLI), whatever the story. It is written once in the livt repository, under `design-rules/{key}.yaml`, and `list_design_rules` returns them all.
 
-When the room put a design rule in a rule's place instead of wording the same rule again, the record is its **key** in place of the name:
+When the room said a rule rests on a design rule, the rule points at it by **key**, beside its own name:
 
 ```yaml
   - id: R-03
-    design_rule: {key of the design rule the room placed here}
+    name: {the rule, as written on the board}
+    design_rules:
+      - {key of the design rule the room named}
     examples:
       - id: EX-01
-        name: {what it means in this story, as written on the board}
+        name: {as written on the board}
 ```
 
-- Write `design_rule` or `name`, never both and never neither: the name is written once, on the design rule, and the board reads it from there.
-- The rule keeps its own ID and its own examples, which say what the design rule means in this story. Examples are optional.
-- Place one only when the room did. Do not turn a rule into a design rule on your own reading, and do not write a new design rule from here: that is `write-design-rule` in `livt-design`, and it asks a person first.
+- The rule keeps its own name, ID and examples. The design rule's name is not copied: the board reads it from the design rule.
+- A rule can point at several design rules, and several rules at the same one.
+- Point only where the room did. Do not add a reference on your own reading, and do not write a new design rule from here: that is `write-design-rule` in `livt-design`, and it asks a person first.
 - Use a key that exists. One the repository does not hold stays on the board marked as not written, and `livt lint` warns about it.
-- The board shows the design rule on the panel to its left, with the terms, as what the story takes as known beforehand; its examples open under it there.
+- The board puts each design rule and domain rule its rules point at above them, as a sticky with only a name, and draws an arrow to every rule that points at it.
 
 ## Re-recording an Existing Mapping
 
@@ -178,7 +180,7 @@ Before the baseline commit, verify the record is complete — not whether the ma
 - Every red card is preserved as a Question — none were silently answered.
 - Every pink card appears in `ubiquitous:`, and every term whose definition the board carried has its `ubiquitous/{term-key}.md`.
 - Every `domain_rules` key is one the room named, spelled as the implementation spells it.
-- Every `design_rule` key is one the room placed, on a rule that has no `name`.
+- Every `design_rules` key is one the room named, on a rule that keeps its own `name`.
 - Wording matches the board; nothing was paraphrased away.
 - Re-recording only: every ID the default branch holds still names the same card, and nothing it holds was deleted to make room.
 
