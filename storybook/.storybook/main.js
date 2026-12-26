@@ -34,7 +34,8 @@ function livtPages() {
 
 export default {
   framework: "@storybook/html-vite",
-  stories: ["../stories/*.stories.js"],
+  stories: ["../stories/*.mdx", "../stories/*.stories.js"],
+  addons: ["@storybook/addon-docs"],
   staticDirs: [{ from: "../pages", to: "/pages" }],
   core: { disableTelemetry: true },
   viteFinal: (config) => ({ ...config, plugins: [...(config.plugins ?? []), livtPages()] }),

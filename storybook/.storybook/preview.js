@@ -18,11 +18,14 @@ export default {
       },
     },
   },
-  render: ({ repository, page }, { globals }) => {
+  render: ({ repository, page }, { globals, viewMode }) => {
     const frame = document.createElement("iframe");
     frame.src = `pages/${globals.lang}/${repository}/${page}`;
     frame.title = page;
-    frame.style.cssText = "display:block;width:100%;height:100vh;border:0";
+    // On a documentation page a story sits among text, so it gets a fixed
+    // height instead of the whole window.
+    const height = viewMode === "docs" ? "320px" : "100vh";
+    frame.style.cssText = `display:block;width:100%;height:${height};border:0`;
     return frame;
   },
 };
