@@ -75,10 +75,14 @@ func sideMenuState(state string, sb Sidebar) ComponentState {
 	sb.Prefix = "#"
 	sb.LivtVersion, sb.Built = "v0.0.0", "2026-01-01 00:00 UTC"
 	return ComponentState{Component: "side-menu", State: state, render: func(set *template.Template, _ i18n.Catalog) (template.HTML, error) {
+		// The menu is as tall as the window and sits at its edge, so it gives
+		// up the page's padding, which would push its foot out of sight.
 		var buf bytes.Buffer
+		buf.WriteString(`<div class="-mx-4 md:-mx-8 -my-6 md:-my-8">`)
 		if err := set.ExecuteTemplate(&buf, "sidebar", sb); err != nil {
 			return "", err
 		}
+		buf.WriteString(`</div>`)
 		return template.HTML(buf.String()), nil
 	}}
 }
