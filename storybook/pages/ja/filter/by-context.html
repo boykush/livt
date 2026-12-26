@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>livt - filter / by-context</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+<main class="px-4 md:px-8 py-6 md:py-8 max-w-3xl">
+
+
+
+<style>
+  .filter-chip { cursor: pointer; }
+  [data-filter-bar] .filter-chip[aria-pressed="true"] { background-color: #db2777; border-color: #db2777; color: #fff; }
+</style>
+<div class="mb-6 flex items-center gap-2 flex-wrap" data-filter-bar data-filter-param="context">
+  <span class="text-xs font-semibold uppercase tracking-wide text-gray-400 mr-1">文脈</span>
+  <button type="button" data-filter-value="" aria-pressed="true"
+    class="filter-chip text-xs text-pink-700 bg-pink-50 border border-pink-200 hover:bg-pink-100 rounded-full px-3 py-1 transition">すべて</button>
+  
+  <button type="button" data-filter-value="bdd" aria-pressed="false"
+    class="filter-chip text-xs text-pink-700 bg-pink-50 border border-pink-200 hover:bg-pink-100 rounded-full px-3 py-1 transition">bdd</button>
+  
+  <button type="button" data-filter-value="sales" aria-pressed="false"
+    class="filter-chip text-xs text-pink-700 bg-pink-50 border border-pink-200 hover:bg-pink-100 rounded-full px-3 py-1 transition">sales</button>
+  
+</div>
+
+<div data-filter-values="[&#34;bdd&#34;]" class="bg-white rounded-lg border border-gray-200 px-5 py-4 mb-3 text-sm text-gray-700">bdd</div><div data-filter-values="[&#34;sales&#34;]" class="bg-white rounded-lg border border-gray-200 px-5 py-4 mb-3 text-sm text-gray-700">sales</div><div data-filter-values="[]" class="bg-white rounded-lg border border-gray-200 px-5 py-4 mb-3 text-sm text-gray-700">—</div>
+
+<script>
+(function () {
+  var bar = document.querySelector('[data-filter-bar]');
+  if (!bar) return;
+  var cards = document.querySelectorAll('[data-filter-values]');
+  var chips = bar.querySelectorAll('[data-filter-value]');
+  var PARAM = bar.getAttribute('data-filter-param') || 'filter';
+
+  function valuesOf(card) {
+    try { return JSON.parse(card.getAttribute('data-filter-values') || '[]'); }
+    catch (e) { return []; }
+  }
+
+  function apply(selected) {
+    cards.forEach(function (card) {
+      var show = !selected || valuesOf(card).indexOf(selected) !== -1;
+      card.style.display = show ? '' : 'none';
+    });
+    chips.forEach(function (chip) {
+      var on = (chip.getAttribute('data-filter-value') || '') === selected;
+      chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    
+    
+    
+    
+    
+    document.querySelectorAll('[data-filter-scope]').forEach(function (scope) {
+      var scoped = scope.querySelectorAll('[data-filter-values]');
+      var shown = 0;
+      scoped.forEach(function (card) { if (card.style.display !== 'none') shown++; });
+      var count = scope.querySelector('[data-filter-count]');
+      if (count) count.textContent = shown;
+      var empty = scope.querySelector('[data-filter-empty]');
+      if (empty) empty.style.display = (shown === 0 && scoped.length > 0) ? '' : 'none';
+    });
+  }
+
+  function fromURL() {
+    return new URLSearchParams(location.search).get(PARAM) || '';
+  }
+
+  function toURL(selected) {
+    var params = new URLSearchParams(location.search);
+    if (selected) params.set(PARAM, selected);
+    else params.delete(PARAM);
+    var qs = params.toString();
+    history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var value = chip.getAttribute('data-filter-value') || '';
+      apply(value);
+      toURL(value);
+    });
+  });
+
+  apply(fromURL());
+})();
+</script>
+
+</main>
+</body>
+</html>
