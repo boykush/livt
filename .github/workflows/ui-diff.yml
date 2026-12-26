@@ -1,0 +1,147 @@
+name: UI diff
+
+# A change to a template reads as markup. This pictures the pages it makes look
+# different, before and after, in a comment on the pull request.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+    paths:
+      # The templates and assets the pages are made from, beside the Go code.
+      - "internal/**"
+      - "**.go"
+      - "go.mod"
+      - "go.sum"
+      - "ui-diff/**"
+      - ".github/workflows/ui-diff.yml"
+      - ".github/workflows/publish-pages.yml"
+
+permissions: {}
+
+# A newer push makes the pictures in progress stale, and so does closing.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  # Runs for a fork's pull request too, whose report stays an artifact: the jobs
+  # below need a token that can write, and a fork's cannot.
+  compare:
+    name: compare
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read # checkout
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
+    steps:
+      # The head rather than the merge commit, so the pictures are of a revision
+      # the pull request lists. The full history is for finding the merge base.
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: go node
+
+      # With its dependencies, which bring the fonts Japanese is drawn in.
+      - name: Install the browser
+        working-directory: ui-diff
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium-headless-shell
+
+      - name: Compare the pages
+        id: compare
+        working-directory: ui-diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          node ui-diff.js "$BASE" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ -f out/comment.md ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Upload the report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ui-diff
+          path: ui-diff/out
+          if-no-files-found: error
+          overwrite: true # re-running every job uploads it again
+          retention-days: 14
+
+  # A job of its own, so the token that can write never runs the pull request's
+  # code. Without a change it takes down what an earlier push published.
+  publish:
+    needs: compare
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: write # push to gh-pages
+    uses: $/.github/workflows/publish-pages.yml
+    with:
+      artifact: ${{ needs.compare.outputs.changed == 'true' && 'ui-diff' || '' }}
+      pr: ${{ github.event.pull_request.number }}
+      kind: ui
+
+  remove:
+    if: github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: write # push to gh-pages
+    uses: $/.github/workflows/publish-pages.yml
+    with:
+      pr: ${{ github.event.pull_request.number }}
+      kind: ui
+
+  # One comment edited in place. A pull request that never changed how a page
+  # looks gets none. Closing leaves it as it is: its pictures are read from the
+  # commit that published them, so they outlive the report.
+  comment:
+    name: comment
+    needs: [compare, publish]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: read # the site's URL
+      pull-requests: write # the comment
+    steps:
+      - name: Download the comment
+        if: needs.compare.outputs.changed == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ui-diff
+          path: ${{ runner.temp }}/ui-diff
+
+      - name: Show the pull request its UI diff
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          CHANGED: ${{ needs.compare.outputs.changed }}
+          PUBLISHED: ${{ needs.publish.outputs.path }}
+          COMMIT: ${{ needs.publish.outputs.commit }}
+          COMMENT: ${{ runner.temp }}/ui-diff/comment.md
+        run: |
+          set -euo pipefail
+          marker='<!-- ui-diff -->'
+          if [ "$CHANGED" = true ]; then
+            site=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url)
+            # Pages takes a minute to serve a new report, and GitHub remembers
+            # an image it could not load, so the pictures come from the commit.
+            text=$(sed \
+              -e "s|{{report}}|${site%/}/$PUBLISHED|g" \
+              -e "s|{{images}}|https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$COMMIT/$PUBLISHED|g" \
+              "$COMMENT")
+          else
+            text="**UI diff**: no page looks different as of $HEAD_SHA."
+          fi
+          body=$(printf '%s\n%s' "$marker" "$text")
+          id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/comments" \
+            | jq -rs --arg marker "$marker" \
+                'add | map(select(.user.login == "github-actions[bot]" and (.body | startswith($marker)))) | first | .id // empty')
+          if [ -n "$id" ]; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$body" > /dev/null
+          elif [ "$CHANGED" = true ]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -f body="$body" > /dev/null
+          fi

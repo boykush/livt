@@ -1,10 +1,11 @@
 name: Publish to gh-pages
 
-# gh-pages is the whole Pages site: the main site at its root, and a preview
-# of each open pull request under pr/{number}/. No two writers share a
-# directory, so they never conflict, only race — and a push that loses the
-# race is laid again over the one that won, since a shared concurrency group
-# would cancel whichever writer was left queued.
+# gh-pages is the whole Pages site: the main site at its root, and what each
+# open pull request publishes under {kind}/{number}/: pr/ for its diff preview,
+# ui/ for its UI diff. No two writers share a directory, so they never conflict,
+# only race — and a push that loses the race is laid again over the one that
+# won, since a shared concurrency group would cancel whichever writer was left
+# queued.
 on:
   workflow_call:
     inputs:
@@ -16,10 +17,17 @@ on:
         description: Pull request the preview belongs to; empty publishes the main site
         type: string
         default: ""
+      kind:
+        description: Which of a pull request's previews this is, pr or ui
+        type: string
+        default: pr
     outputs:
       path:
         description: Directory the site landed in, relative to the root of the Pages site
         value: ${{ jobs.push.outputs.path }}
+      commit:
+        description: Commit of gh-pages holding the site, which keeps its files readable after a later push
+        value: ${{ jobs.push.outputs.commit }}
 
 permissions: {}
 
@@ -31,6 +39,7 @@ jobs:
       contents: write # push to gh-pages
     outputs:
       path: ${{ steps.push.outputs.path }}
+      commit: ${{ steps.push.outputs.commit }}
     steps:
       - name: Download the site
         if: inputs.artifact != ''
@@ -44,13 +53,14 @@ jobs:
         env:
           ARTIFACT: ${{ inputs.artifact }}
           PR: ${{ inputs.pr }}
+          KIND: ${{ inputs.kind }}
           SITE: ${{ runner.temp }}/site
           REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
           if [ -n "$PR" ]; then
-            path="pr/$PR"
+            path="$KIND/$PR"
             if [ -n "$ARTIFACT" ]; then subject="Publish $path"; else subject="Remove $path"; fi
           elif [ -n "$ARTIFACT" ]; then
             path=""
@@ -77,7 +87,7 @@ jobs:
             fi
             if [ -z "$path" ]; then
               # The previews outlive any one deploy of the main site.
-              find . -mindepth 1 -maxdepth 1 ! -name .git ! -name pr -exec rm -rf {} +
+              find . -mindepth 1 -maxdepth 1 ! -name .git ! -name pr ! -name ui -exec rm -rf {} +
               cp -R "$SITE/." .
             else
               rm -rf "$path"
@@ -90,10 +100,12 @@ jobs:
             if [ -n "$ARTIFACT" ]; then touch .nojekyll; fi
             git add --all
             if git diff --cached --quiet; then
+              echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
               exit 0
             fi
             git commit --quiet --message "$subject" --message "Pushed by $RUN_URL."
             if git push --quiet "$REMOTE" HEAD:refs/heads/gh-pages; then
+              echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
               exit 0
             fi
           done
