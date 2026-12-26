@@ -1141,28 +1141,6 @@ func TestArrowsLandOnTheirRulesColumn(t *testing.T) {
 }
 
 // livt:automates livt://mapping/write-design-rules-by-interface/rule/R-12/example/EX-03
-// Pointing at a sticky an arrow touches, or reaching it with the keyboard,
-// keeps what is joined to it and steps the rest back.
-func TestBoardKeepsWhatIsJoinedToTheStickyPointedAt(t *testing.T) {
-	html := renderBoardWithPremises(t)
-	for _, want := range []string{
-		`data-rule-group data-foldable data-link-node="R-01"`,
-		`data-rule-group data-link-node="R-03"`,
-		`["mouseover", "focusin"]`,
-		`.board-wall[data-pointing] .board-arrow.joined { opacity: 1; }`,
-		`.board-wall[data-pointing] .rule-group:not(.joined) > * { opacity: 0.4; }`,
-	} {
-		if !strings.Contains(html, want) {
-			t.Errorf("the board lacks %q", want)
-		}
-	}
-	// A rule that points at nothing has no arrow to keep.
-	if strings.Contains(html, `data-link-node="R-02"`) {
-		t.Error("a rule that points at nothing takes part in pointing")
-	}
-}
-
-// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-12/example/EX-04
 // In the list and on a narrow screen no arrow is drawn, and each rule names
 // what it rests on under itself.
 func TestRuleNamesWhatItRestsOnWhereNoArrowIsDrawn(t *testing.T) {
@@ -1185,7 +1163,7 @@ func TestRuleNamesWhatItRestsOnWhereNoArrowIsDrawn(t *testing.T) {
 	}
 }
 
-// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-12/example/EX-05
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-12/example/EX-04
 // A board whose rules point at nothing has no row above them and no arrows.
 func TestBoardWhoseRulesPointAtNothingHasNoArrows(t *testing.T) {
 	if html := renderFoldedBoard(t); strings.Contains(html, `class="board-links"`) || strings.Contains(html, `class="board-arrow`) {
@@ -1193,7 +1171,7 @@ func TestBoardWhoseRulesPointAtNothingHasNoArrows(t *testing.T) {
 	}
 }
 
-// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-12/example/EX-06
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-12/example/EX-05
 // The terms are one pink sticky beside the story's.
 func TestBoardPutsTheTermsBesideTheStory(t *testing.T) {
 	html := renderBoardWithPremises(t)

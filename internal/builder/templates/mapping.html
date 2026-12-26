@@ -42,21 +42,12 @@ board whatever the reader chose.
   */}}
   .premise-row { display: grid; grid-auto-flow: column; grid-auto-columns: 180px; gap: 0 1rem; min-width: max-content; align-items: stretch; }
   .board-links { display: none; }
-  .board-arrow { opacity: 0.5; transition: opacity 0.15s; }
+  .board-arrow { opacity: 0.8; }
   .board-arrow path { stroke-width: 1.75; stroke-linejoin: round; }
   @media (min-width: 768px) {
     html:not([data-view="list"]) .board-links { display: block; }
     html:not([data-view="list"]) .rule-premises { display: none; }
   }
-  {{/*
-  Pointing at a sticky, or reaching it with the keyboard, keeps what it is
-  joined to and steps the rest back, as a board built with a diff does with
-  what did not change.
-  */}}
-  .board-wall[data-pointing] .board-arrow { opacity: 0.15; }
-  .board-wall[data-pointing] .board-arrow.joined { opacity: 1; }
-  .board-wall[data-pointing] .premise:not(.joined),
-  .board-wall[data-pointing] .rule-group:not(.joined) > * { opacity: 0.4; }
   .rule-fold .chevron { display: inline-block; transition: transform 0.15s; }
   .rule-fold[aria-expanded="true"] .chevron { transform: rotate(90deg); }
   html:not([data-view="list"]) [data-view-toggle="board"],
@@ -220,7 +211,7 @@ back up into one row.
 </div>
 {{end}}
 {{range $i, $rule := .Mapping.Rules}}
-  <div class="rule-group" data-rule-group{{if $rule.Examples}} data-foldable{{end}}{{if or $rule.DesignRules $rule.DomainRules}} data-link-node="{{$rule.ID}}"{{end}}>
+  <div class="rule-group" data-rule-group{{if $rule.Examples}} data-foldable{{end}}>
     {{/* A proposed rule is drawn pale, dashed and unpinned, and stamped as well,
     so telling it from an agreed one never rests on colour alone. */}}
     {{$ruleGhost := index $.Ghosts (ruleURI $.Mapping.StoryKey.Value $rule.ID)}}
@@ -408,38 +399,6 @@ in their browser and follows them to the next mapping. Folding is per visit.
       fold(group, !group.hasAttribute("data-open"));
     });
   });
-
-  // Pointing at a sticky that an arrow touches keeps the arrows and stickies
-  // joined to it and steps the rest back. The same holds while the keyboard
-  // is inside it.
-  var wall = document.querySelector(".board-wall");
-  var arrows = wall ? wall.querySelectorAll(".board-arrow") : [];
-
-  function point(node) {
-    wall.querySelectorAll(".joined").forEach(function (el) { el.classList.remove("joined"); });
-    if (!node) { wall.removeAttribute("data-pointing"); return; }
-    var id = node.getAttribute("data-link-node");
-    var joined = {};
-    joined[id] = true;
-    arrows.forEach(function (a) {
-      var from = a.getAttribute("data-from"), to = a.getAttribute("data-to");
-      if (from !== id && to !== id) return;
-      a.classList.add("joined");
-      joined[from] = joined[to] = true;
-    });
-    wall.querySelectorAll("[data-link-node]").forEach(function (el) {
-      if (joined[el.getAttribute("data-link-node")]) el.classList.add("joined");
-    });
-    wall.setAttribute("data-pointing", "");
-  }
-
-  if (arrows.length) {
-    ["mouseover", "focusin"].forEach(function (type) {
-      wall.addEventListener(type, function (e) { point(e.target.closest("[data-link-node]")); });
-    });
-    wall.addEventListener("mouseleave", function () { point(null); });
-    wall.addEventListener("focusout", function () { point(null); });
-  }
 
   window.addEventListener("hashchange", reveal);
   show(listing() ? "list" : "board");
