@@ -9,6 +9,7 @@ import (
 
 	"github.com/boykush/livt/internal/automation"
 	"github.com/boykush/livt/internal/codification"
+	"github.com/boykush/livt/internal/designref"
 )
 
 // The marker is spelled through the constant so these fixtures are not read as
@@ -170,4 +171,17 @@ func TestChangedWhenADomainRuleIsAddedOrRenamed(t *testing.T) {
 			t.Error("a renamed domain rule did not ask for a scan, so the report would keep the old name")
 		}
 	})
+}
+
+// A design rule's page lists the places that point at it, so a new place has
+// to reach the report too.
+func TestChangedWhenADesignRuleIsPointedAt(t *testing.T) {
+	root := gitRepo(t)
+	write(t, root, map[string]string{"list_test.go": plain})
+	base := commit(t, root)
+	write(t, root, map[string]string{"list_test.go": "package p\n\n// " + designref.Marker + " livt://design-rule/newest-first\nfunc TestCard(t *testing.T) {}\n"})
+
+	if !changed(t, root, base, commit(t, root)) {
+		t.Error("a new reference to a design rule did not ask for a scan")
+	}
 }

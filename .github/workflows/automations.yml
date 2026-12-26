@@ -32,6 +32,16 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Setup mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: go
+
+      # The livt in this checkout, as in automations-notify: the site is built
+      # from main too, so the report holds what the site can already show.
+      - name: Build livt
+        run: go build -o "$RUNNER_TEMP/livt-source/livt" .
+
       # GITHUB_TOKEN cannot open the pull request — and where the setting lets
       # it, the pull request it opens starts no workflow, so the checks the
       # ruleset requires never report and it can never merge. Scoped to this
@@ -55,6 +65,7 @@ jobs:
           repository: ${{ github.event.client_payload.repository }}
           rev: ${{ github.event.client_payload.rev }}
           token: ${{ steps.app-token.outputs.token }}
+          livt-path: ${{ runner.temp }}/livt-source/livt
 
   # A report is the machine's own record of what the tests cite, and its pull
   # request is read on the diff preview if anyone wants to. Waiting for a person

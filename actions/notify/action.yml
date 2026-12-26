@@ -15,6 +15,10 @@ inputs:
     description: The livt release to install, e.g. v0.16.0. It has to carry `livt automations changed`, which the gate below runs
     required: false
     default: latest
+  livt-path:
+    description: A livt binary already on the runner, to run in place of a release. livt-version is not read then
+    required: false
+    default: ""
 
 outputs:
   dispatched:
@@ -32,8 +36,13 @@ runs:
       env:
         GH_TOKEN: ${{ github.token }}
         VERSION: ${{ inputs.livt-version }}
+        LIVT_PATH: ${{ inputs.livt-path }}
       run: |
         set -euo pipefail
+        if [ -n "$LIVT_PATH" ]; then
+          install -m 755 "$LIVT_PATH" "$RUNNER_TEMP/livt"
+          exit 0
+        fi
         case "$(uname -s)" in
           Linux) os=linux ;;
           Darwin) os=darwin ;;
