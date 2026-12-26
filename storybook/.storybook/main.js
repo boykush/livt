@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { join, sep } from "node:path";
 import { pages, render, root } from "./render.js";
 
@@ -31,11 +32,30 @@ function livtPages() {
   };
 }
 
+// Gives a pattern's page the name of the design rule it keeps, as
+// `import rule from "design-rule:{key}"`, so the wording stays in
+// design-rules/{key}.yaml alone. A key with no file fails the build.
+function designRuleNames() {
+  const prefix = "design-rule:";
+  return {
+    name: "livt-design-rule-names",
+    resolveId: (id) => (id.startsWith(prefix) ? `\0${id}` : undefined),
+    load(id) {
+      if (!id.startsWith(`\0${prefix}`)) return;
+      const file = join(root, "design-rules", `${id.slice(prefix.length + 1)}.yaml`);
+      this.addWatchFile(file);
+      const name = readFileSync(file, "utf8").match(/^name: *([^\s"'|>].*)$/m)?.[1].trim();
+      if (!name) throw new Error(`${file}: no name on one unquoted line`);
+      return `export default ${JSON.stringify(name)};`;
+    },
+  };
+}
+
 export default {
   framework: "@storybook/html-vite",
   stories: ["../stories/*.mdx", "../stories/*.stories.js"],
   addons: ["@storybook/addon-docs"],
   staticDirs: [{ from: "../pages", to: "/pages" }],
   core: { disableTelemetry: true },
-  viteFinal: (config) => ({ ...config, plugins: [...(config.plugins ?? []), livtPages()] }),
+  viteFinal: (config) => ({ ...config, plugins: [...(config.plugins ?? []), livtPages(), designRuleNames()] }),
 };

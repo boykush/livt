@@ -1,4 +1,5 @@
 import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import rule from "design-rule:side-menu-lists-only-what-exists";
 import * as MoveBetweenLists from "./move-between-lists.stories.js";
 
 <Meta of={MoveBetweenLists} />
@@ -14,7 +15,7 @@ livt:design-rule livt://design-rule/side-menu-lists-only-what-exists
 
 サイドメニュー。livtリソースの種類ごとに、一覧へのリンクと件数を並べ、線で区切った下にタスクを置く。狭い画面では、ページの横ではなく上に出る。
 
-守っているデザインルールは `livt://design-rule/side-menu-lists-only-what-exists`。ルールの文面は `design-rules/side-menu-lists-only-what-exists.yaml` と、サイトのデザインルールのページにあり、ここには書き写さない。
+守っているデザインルール：[{rule}](https://boykush.github.io/livt/demo/design-rules.html#side-menu-lists-only-what-exists)
 
 タスクはlivtリソースではなく、実例マッピングを別の見方で並べたもの。このルールの対象ではないので、0件でもメニューに残る。
 

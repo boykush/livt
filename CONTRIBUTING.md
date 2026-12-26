@@ -52,7 +52,7 @@ To add a pattern:
    export const ByOpportunity = { name: "オポチュニティで絞り込む", args: { page: "narrow-a-list/by-opportunity.html" } };
    ```
 
-3. Write what it is for in `storybook/stories/{pattern}.mdx`, and point at the design rule from there with `livt:design-rule`.
+3. Write what it is for in `storybook/stories/{pattern}.mdx`, and point at the design rule from there with `livt:design-rule`. Show the rule by its name, imported from `design-rule:{key}`, rather than copying its wording.
 
 Every story can be read in both of the site's languages from the toolbar.
 
