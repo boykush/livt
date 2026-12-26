@@ -34,13 +34,13 @@ jobs:
     outputs:
       changed: ${{ steps.compare.outputs.changed }}
     steps:
-      # The head rather than the merge commit, so the pictures are of a revision
-      # the pull request lists. The full history is for finding the merge base.
+      # The merge commit, which has the script even where the branch left main
+      # before the script came. Its first parent is main as it is now, so the
+      # comparison is what merging does to the site.
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 0
+          fetch-depth: 2
           persist-credentials: false
 
       - name: Setup mise
@@ -58,10 +58,8 @@ jobs:
       - name: Compare the pages
         id: compare
         working-directory: ui-diff
-        env:
-          BASE: ${{ github.event.pull_request.base.sha }}
         run: |
-          node ui-diff.js "$BASE" | tee -a "$GITHUB_STEP_SUMMARY"
+          node ui-diff.js HEAD^1 | tee -a "$GITHUB_STEP_SUMMARY"
           if [ -f out/comment.md ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
 
       - name: Upload the report
