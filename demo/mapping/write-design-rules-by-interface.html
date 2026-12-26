@@ -128,7 +128,7 @@
       
       
       <div class="rule-body min-w-0">
-      <span class="rule-name sticky-text">デザインルールは、livtリポジトリに、インターフェースごとに書く</span>
+      <span class="rule-name sticky-text">デザインルールは、livtリポジトリに、守るインターフェースを示して書く</span>
       
       
       
@@ -150,22 +150,6 @@
     </div>
     
     <div id="examples-0" class="example-stack">
-    
-    
-    
-    <div id="rule-R-01-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
-
-<a href="#rule-R-01-example-EX-02" data-copy-link title="リンクをコピー"
-   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-02</a>
-
-      <div class="example-body min-w-0">
-      <span class="sticky-text">このリポジトリのインターフェースは gui、mcp、cli で、mcp/reading-an-unknown-key-is-not-found「キーやURIで1つを読むとき、存在しなければ not found を返す」のように書く</span>
-      
-      
-      
-      </div>
-    </div>
     
     
     
@@ -217,55 +201,6 @@
     
     
     
-    <div id="rule-R-01-example-EX-08" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
-
-<a href="#rule-R-01-example-EX-08" data-copy-link title="リンクをコピー"
-   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-08</a>
-
-      <div class="example-body min-w-0">
-      <span class="sticky-text">design-rules/gui.yaml に、キー lists-narrow-by-opportunity と、名前（ルールそのものの文）と、目的（1文）を書く</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
-
-<a href="https://github.com/boykush/livt/blob/2b706b151a66aabc0915ec62b7e300cca4150c65/internal/parser/design_rule_test.go#L54" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: design_rule_test.go:54</span></a>
-
-      </div>
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-01-example-EX-09" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
-
-<a href="#rule-R-01-example-EX-09" data-copy-link title="リンクをコピー"
-   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-09</a>
-
-      <div class="example-body min-w-0">
-      <span class="sticky-text">インターフェースはファイルの名前（gui.yaml なら gui）で、定義のページを持たない。フォルダの下に置いたファイルは読まない</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
-
-<a href="https://github.com/boykush/livt/blob/2b706b151a66aabc0915ec62b7e300cca4150c65/internal/parser/design_rule_test.go#L48" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: design_rule_test.go:48</span></a>
-
-
-<a href="https://github.com/boykush/livt/blob/2b706b151a66aabc0915ec62b7e300cca4150c65/internal/uri/design_rule_test.go#L23" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: design_rule_test.go:23</span></a>
-
-      </div>
-      
-      </div>
-    </div>
-    
-    
-    
     <div id="rule-R-01-example-EX-10" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
       
 
@@ -287,51 +222,16 @@
       </div>
     </div>
     
-    </div>
-    
-  </div>
-
-  <div class="rule-group" data-rule-group data-foldable>
     
     
-    <div id="rule-R-02" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
-      
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-1" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
-      
+    <div id="rule-R-01-example-EX-11" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
       
 
-<a href="#rule-R-02" data-copy-link title="リンクをコピー"
-   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-blue-400/70 hover:text-blue-600 hover:underline cursor-pointer select-none">#R-02</a>
-
-      
-      
-      <div class="rule-body min-w-0">
-      <span class="rule-name sticky-text">2つのインターフェースで成り立つ決まりは、インターフェースごとに書く</span>
-      
-      
-      
-      
-      
-      
-      
-      </div>
-      
-      <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>3</span>
-      
-    </div>
-    
-    <div id="examples-1" class="example-stack">
-    
-    
-    
-    <div id="rule-R-02-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
-
-<a href="#rule-R-02-example-EX-01" data-copy-link title="リンクをコピー"
-   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-01</a>
+<a href="#rule-R-01-example-EX-11" data-copy-link title="リンクをコピー"
+   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-11</a>
 
       <div class="example-body min-w-0">
-      <span class="sticky-text">gui/filter-keeps-its-state-in-the-url「絞り込みはURLに残り、解除すると全件に戻る」と mcp/lists-filter-by-opportunity-key「一覧はオポチュニティのキーで絞り込める」は、別のルールである</span>
+      <span class="sticky-text">design-rules/lists-narrow-by-opportunity.yaml に、インターフェース（interfaces に gui）と、名前（ルールそのものの文）と、目的（1文）を書く。1つのファイルに1つのルールを書き、ファイルの名前がキーになる</span>
       
       
       
@@ -340,14 +240,14 @@
     
     
     
-    <div id="rule-R-02-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+    <div id="rule-R-01-example-EX-12" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
       
 
-<a href="#rule-R-02-example-EX-02" data-copy-link title="リンクをコピー"
-   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-02</a>
+<a href="#rule-R-01-example-EX-12" data-copy-link title="リンクをコピー"
+   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-12</a>
 
       <div class="example-body min-w-0">
-      <span class="sticky-text">同じ文面になってもよく、「違いを色だけに頼って示さない」は gui にも cli にも書ける</span>
+      <span class="sticky-text">インターフェースは1つ以上要り、定義のページを持たない。フォルダの下に置いたファイルは読まない</span>
       
       
       
@@ -356,14 +256,14 @@
     
     
     
-    <div id="rule-R-02-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+    <div id="rule-R-01-example-EX-13" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
       
 
-<a href="#rule-R-02-example-EX-03" data-copy-link title="リンクをコピー"
-   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-03</a>
+<a href="#rule-R-01-example-EX-13" data-copy-link title="リンクをコピー"
+   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-13</a>
 
       <div class="example-body min-w-0">
-      <span class="sticky-text">「サイトでもMCPでも、同じオポチュニティは同じストーリーを返す」のようにインターフェース同士を比べる決まりは、デザインルールではなく、ドメインか共有のコードが持つ</span>
+      <span class="sticky-text">このリポジトリのインターフェースは gui、mcp、cli で、「キーやURIで1つを読むとき、存在しなければ not found を返す」は mcp のルールとして書く</span>
       
       
       
@@ -379,7 +279,7 @@
     
     <div id="rule-R-03" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
       
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-2" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
+      <button type="button" data-fold aria-expanded="false" aria-controls="examples-1" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
       
       
 
@@ -403,7 +303,7 @@
       
     </div>
     
-    <div id="examples-2" class="example-stack">
+    <div id="examples-1" class="example-stack">
     
     
     
@@ -446,7 +346,7 @@
     
     <div id="rule-R-04" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
       
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-3" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
+      <button type="button" data-fold aria-expanded="false" aria-controls="examples-2" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
       
       
 
@@ -470,23 +370,7 @@
       
     </div>
     
-    <div id="examples-3" class="example-stack">
-    
-    
-    
-    <div id="rule-R-04-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
-
-<a href="#rule-R-04-example-EX-01" data-copy-link title="リンクをコピー"
-   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-01</a>
-
-      <div class="example-body min-w-0">
-      <span class="sticky-text">ルールの name の代わりに design_rule として gui/no-color-alone を書き、名前は書き写さない</span>
-      
-      
-      
-      </div>
-    </div>
+    <div id="examples-2" class="example-stack">
     
     
     
@@ -552,6 +436,22 @@
       </div>
     </div>
     
+    
+    
+    <div id="rule-R-04-example-EX-06" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+      
+
+<a href="#rule-R-04-example-EX-06" data-copy-link title="リンクをコピー"
+   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-06</a>
+
+      <div class="example-body min-w-0">
+      <span class="sticky-text">ルールの name の代わりに design_rule としてキー no-color-alone を書き、名前は書き写さない</span>
+      
+      
+      
+      </div>
+    </div>
+    
     </div>
     
   </div>
@@ -561,7 +461,7 @@
     
     <div id="rule-R-05" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
       
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-4" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
+      <button type="button" data-fold aria-expanded="false" aria-controls="examples-3" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
       
       
 
@@ -585,7 +485,7 @@
       
     </div>
     
-    <div id="examples-4" class="example-stack">
+    <div id="examples-3" class="example-stack">
     
     
     
@@ -644,7 +544,7 @@
     
     <div id="rule-R-06" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
       
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-5" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
+      <button type="button" data-fold aria-expanded="false" aria-controls="examples-4" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
       
       
 
@@ -668,7 +568,7 @@
       
     </div>
     
-    <div id="examples-5" class="example-stack">
+    <div id="examples-4" class="example-stack">
     
     
     
@@ -711,7 +611,7 @@
     
     <div id="rule-R-07" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
       
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-6" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
+      <button type="button" data-fold aria-expanded="false" aria-controls="examples-5" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
       
       
 
@@ -735,30 +635,7 @@
       
     </div>
     
-    <div id="examples-6" class="example-stack">
-    
-    
-    
-    <div id="rule-R-07-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
-
-<a href="#rule-R-07-example-EX-02" data-copy-link title="リンクをコピー"
-   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-02</a>
-
-      <div class="example-body min-w-0">
-      <span class="sticky-text">サイトには、インターフェースごとにデザインルールが並ぶページがあり、URIはそのルールの場所に着地する</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
-
-<a href="https://github.com/boykush/livt/blob/2b706b151a66aabc0915ec62b7e300cca4150c65/internal/builder/build_design_rules_test.go#L21" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: build_design_rules_test.go:21</span></a>
-
-      </div>
-      
-      </div>
-    </div>
+    <div id="examples-5" class="example-stack">
     
     
     
@@ -788,46 +665,48 @@
     
     
     
-    <div id="rule-R-07-example-EX-04" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+    <div id="rule-R-07-example-EX-06" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
       
 
-<a href="#rule-R-07-example-EX-04" data-copy-link title="リンクをコピー"
-   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-04</a>
+<a href="#rule-R-07-example-EX-06" data-copy-link title="リンクをコピー"
+   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-06</a>
 
       <div class="example-body min-w-0">
-      <span class="sticky-text">存在しないインターフェースやキーのURIは not found を返す</span>
+      <span class="sticky-text">サイトには、デザインルールが並び、インターフェースで絞り込めるページがあり、URIはそのルールの場所に着地する</span>
       
       
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
-
-<a href="https://github.com/boykush/livt/blob/2b706b151a66aabc0915ec62b7e300cca4150c65/internal/mcp/design_rules_test.go#L102" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: design_rules_test.go:102</span></a>
-
-      </div>
       
       </div>
     </div>
     
     
     
-    <div id="rule-R-07-example-EX-05" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+    <div id="rule-R-07-example-EX-07" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
       
 
-<a href="#rule-R-07-example-EX-05" data-copy-link title="リンクをコピー"
-   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-05</a>
+<a href="#rule-R-07-example-EX-07" data-copy-link title="リンクをコピー"
+   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-07</a>
 
       <div class="example-body min-w-0">
-      <span class="sticky-text">design-rules/gui.yaml の lists-narrow-by-opportunity は livt://design-rule/gui/lists-narrow-by-opportunity で指せる</span>
+      <span class="sticky-text">design-rules/lists-narrow-by-opportunity.yaml は livt://design-rule/lists-narrow-by-opportunity で指せる</span>
       
       
       
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
-
-<a href="https://github.com/boykush/livt/blob/2b706b151a66aabc0915ec62b7e300cca4150c65/internal/uri/design_rule_test.go#L5" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: design_rule_test.go:5</span></a>
-
       </div>
+    </div>
+    
+    
+    
+    <div id="rule-R-07-example-EX-08" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+      
+
+<a href="#rule-R-07-example-EX-08" data-copy-link title="リンクをコピー"
+   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-08</a>
+
+      <div class="example-body min-w-0">
+      <span class="sticky-text">存在しないキーのURIは not found を返す</span>
+      
+      
       
       </div>
     </div>
@@ -841,7 +720,7 @@
     
     <div id="rule-R-09" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
       
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-7" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
+      <button type="button" data-fold aria-expanded="false" aria-controls="examples-6" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
       
       
 
@@ -865,7 +744,7 @@
       
     </div>
     
-    <div id="examples-7" class="example-stack">
+    <div id="examples-6" class="example-stack">
     
     
     
@@ -978,6 +857,105 @@
 <a href="https://github.com/boykush/livt/blob/2b706b151a66aabc0915ec62b7e300cca4150c65/internal/mcp/design_rules_test.go#L123" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: design_rules_test.go:123</span></a>
 
       </div>
+      
+      </div>
+    </div>
+    
+    </div>
+    
+  </div>
+
+  <div class="rule-group" data-rule-group data-foldable>
+    
+    
+    <div id="rule-R-10" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+      
+      <button type="button" data-fold aria-expanded="false" aria-controls="examples-7" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
+      
+      
+
+<a href="#rule-R-10" data-copy-link title="リンクをコピー"
+   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-blue-400/70 hover:text-blue-600 hover:underline cursor-pointer select-none">#R-10</a>
+
+      
+      
+      <div class="rule-body min-w-0">
+      <span class="rule-name sticky-text">2つのインターフェースで守る決まりは、1つのデザインルールに両方のインターフェースを書く</span>
+      
+      
+      
+      
+      
+      
+      
+      </div>
+      
+      <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>4</span>
+      
+    </div>
+    
+    <div id="examples-7" class="example-stack">
+    
+    
+    
+    <div id="rule-R-10-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+      
+
+<a href="#rule-R-10-example-EX-01" data-copy-link title="リンクをコピー"
+   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-01</a>
+
+      <div class="example-body min-w-0">
+      <span class="sticky-text">「オポチュニティは、どこに並ぶときも、追加した日の新しい順に並ぶ」は、gui と mcp を書いた1つのルールで、どちらのインターフェースで絞り込んでも出る</span>
+      
+      
+      
+      </div>
+    </div>
+    
+    
+    
+    <div id="rule-R-10-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+      
+
+<a href="#rule-R-10-example-EX-02" data-copy-link title="リンクをコピー"
+   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-02</a>
+
+      <div class="example-body min-w-0">
+      <span class="sticky-text">インターフェースを足しても、キーと livt URI は変わらない</span>
+      
+      
+      
+      </div>
+    </div>
+    
+    
+    
+    <div id="rule-R-10-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+      
+
+<a href="#rule-R-10-example-EX-03" data-copy-link title="リンクをコピー"
+   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-03</a>
+
+      <div class="example-body min-w-0">
+      <span class="sticky-text">ふるまいには、書いたインターフェースのすべてで守ることだけを書く。「絞り込み状態をURLで共有できる」は mcp では成り立たないので、それを持つルールには gui だけを書く</span>
+      
+      
+      
+      </div>
+    </div>
+    
+    
+    
+    <div id="rule-R-10-example-EX-04" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+      
+
+<a href="#rule-R-10-example-EX-04" data-copy-link title="リンクをコピー"
+   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-04</a>
+
+      <div class="example-body min-w-0">
+      <span class="sticky-text">「サイトでもMCPでも、同じオポチュニティは同じストーリーを返す」のようにインターフェース同士を比べる決まりは、デザインルールではなく、ドメインか共有のコードが持つ</span>
+      
+      
       
       </div>
     </div>

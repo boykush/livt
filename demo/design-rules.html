@@ -49,9 +49,9 @@
       <div class="flex items-baseline gap-2 min-w-0">
         <span class="text-xs font-medium text-gray-600">livt</span>
         
-        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.0.0-20261226093601-91d34327adbb">v0.0.0-20261226093601-91d34327adbb</span>
+        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.0.0-20261226093829-58e4cadae11c">v0.0.0-20261226093829-58e4cadae11c</span>
       </div>
-      <div class="text-[11px] text-gray-400 font-mono md:mt-0.5 ml-auto shrink-0 whitespace-nowrap">91d3432 · 2026-12-26 09:36</div>
+      <div class="text-[11px] text-gray-400 font-mono md:mt-0.5 ml-auto shrink-0 whitespace-nowrap">58e4cad · 2026-12-26 09:38</div>
     </a>
   </div>
 </aside>
@@ -76,6 +76,9 @@
   <button type="button" data-filter-value="gui" aria-pressed="false"
     class="filter-chip text-xs text-teal-700 bg-teal-50 border border-teal-200 hover:bg-teal-100 rounded-full px-3 py-1 transition">gui</button>
   
+  <button type="button" data-filter-value="mcp" aria-pressed="false"
+    class="filter-chip text-xs text-teal-700 bg-teal-50 border border-teal-200 hover:bg-teal-100 rounded-full px-3 py-1 transition">mcp</button>
+  
 </div>
 
 
@@ -83,7 +86,7 @@
   
   <ul class="space-y-3">
   
-    <li id="gui/lists-narrow-by-opportunity" data-filter-values="[&#34;gui&#34;]" class="design-rule scroll-mt-4 target:ring-2 target:ring-teal-400 bg-white rounded-lg border border-gray-200 border-l-4 border-l-teal-400 px-5 py-4">
+    <li id="lists-narrow-by-opportunity" data-filter-values="[&#34;gui&#34;]" class="design-rule scroll-mt-4 target:ring-2 target:ring-teal-400 bg-white rounded-lg border border-gray-200 border-l-4 border-l-teal-400 px-5 py-4">
       <p class="font-medium text-gray-900">オポチュニティに含まれるlivtリソースの一覧は、オポチュニティで絞り込みできる</p>
       <div class="mt-1 flex flex-wrap items-center gap-2">
         <span class="design-rule-interface text-[11px] text-teal-700 bg-teal-50 border border-teal-200 rounded-full px-2 py-0.5">gui</span>
@@ -96,19 +99,19 @@
       </ul>
       
       
-      <p class="mt-3 text-[11px] font-mono text-gray-400 break-all select-all">livt://design-rule/gui/lists-narrow-by-opportunity</p>
+      <p class="mt-3 text-[11px] font-mono text-gray-400 break-all select-all">livt://design-rule/lists-narrow-by-opportunity</p>
     </li>
   
-    <li id="gui/opportunities-newest-first" data-filter-values="[&#34;gui&#34;]" class="design-rule scroll-mt-4 target:ring-2 target:ring-teal-400 bg-white rounded-lg border border-gray-200 border-l-4 border-l-teal-400 px-5 py-4">
+    <li id="opportunities-newest-first" data-filter-values="[&#34;gui&#34;,&#34;mcp&#34;]" class="design-rule scroll-mt-4 target:ring-2 target:ring-teal-400 bg-white rounded-lg border border-gray-200 border-l-4 border-l-teal-400 px-5 py-4">
       <p class="font-medium text-gray-900">オポチュニティは、どこに並ぶときも、追加した日の新しい順に並ぶ</p>
       <div class="mt-1 flex flex-wrap items-center gap-2">
-        <span class="design-rule-interface text-[11px] text-teal-700 bg-teal-50 border border-teal-200 rounded-full px-2 py-0.5">gui</span>
+        <span class="design-rule-interface text-[11px] text-teal-700 bg-teal-50 border border-teal-200 rounded-full px-2 py-0.5">gui</span><span class="design-rule-interface text-[11px] text-teal-700 bg-teal-50 border border-teal-200 rounded-full px-2 py-0.5">mcp</span>
         <span class="text-xs font-mono text-teal-700 break-all">opportunities-newest-first</span>
       </div>
-      <p class="design-rule-purpose mt-3 text-sm text-gray-600">新しく加わったオポチュニティから先に読め、どの画面でも同じ順で探せるようにする。</p>
+      <p class="design-rule-purpose mt-3 text-sm text-gray-600">新しく加わったオポチュニティから先に読め、どこでも同じ順で探せるようにする。</p>
       
       
-      <p class="mt-3 text-[11px] font-mono text-gray-400 break-all select-all">livt://design-rule/gui/opportunities-newest-first</p>
+      <p class="mt-3 text-[11px] font-mono text-gray-400 break-all select-all">livt://design-rule/opportunities-newest-first</p>
     </li>
   
   </ul>
