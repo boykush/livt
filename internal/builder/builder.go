@@ -94,6 +94,7 @@ func (b *Builder) diffDirs() diff.Dirs {
 		Stories:       b.StoriesDir,
 		USM:           b.USMDir,
 		Ubiquitous:    b.UbiquitousDir,
+		DesignRules:   b.DesignRulesDir,
 	}
 	// --reports can name a directory outside the livt repository, and git has
 	// no revisions of one to read, so the diff leaves such reports out.

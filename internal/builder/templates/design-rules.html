@@ -48,6 +48,15 @@
         </div>
       </div>
       {{end}}
+      {{if .Rules}}
+      {{/* The rules of example mappings that take their name from this rule. */}}
+      <div class="design-rule-rules mt-3">
+        <p class="text-[11px] text-gray-500">{{t "design-rules.rules"}}</p>
+        <ul class="mt-1 space-y-0.5 text-xs">
+          {{range .Rules}}<li><a href="{{.Href}}" class="text-gray-700 hover:underline">{{.Mapping}} <span class="font-mono text-[10px] text-gray-400">{{.RuleID}}</span></a></li>{{end}}
+        </ul>
+      </div>
+      {{end}}
       <p class="mt-3 text-[11px] font-mono text-gray-400 break-all select-all">{{.URI}}</p>
     </li>
   {{end}}

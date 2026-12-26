@@ -33,6 +33,10 @@ board whatever the reader chose.
   .rule-card, .question-head { grid-row: 1; }
   .example-stack, .question-stack { grid-row: 2; align-self: start; display: flex; flex-direction: column; gap: 0.5rem; }
   .rule-fold, .example-count, .list-head { display: none; }
+  .design-rule-fold > summary { list-style: none; }
+  .design-rule-fold > summary::-webkit-details-marker { display: none; }
+  .design-rule-fold .fold-chevron { display: inline-block; transition: transform 0.15s; }
+  .design-rule-fold[open] .fold-chevron { transform: rotate(90deg); }
   .rule-fold .chevron { display: inline-block; transition: transform 0.15s; }
   .rule-fold[aria-expanded="true"] .chevron { transform: rotate(90deg); }
   html:not([data-view="list"]) [data-view-toggle="board"],
@@ -140,7 +144,26 @@ back up into one row.
   <span class="text-xs text-gray-400">{{len .Mapping.Rules}}</span>
 </div>
 {{end}}
-{{range $i, $rule := .Mapping.Rules}}
+{{/*
+The rules a design rule names are drawn after the story's own, gathered in one
+fold that starts closed: they say what holds wherever that design rule applies,
+so the story's own rules are what the board shows first. The fold is a board of
+its own, laid out as the one above it, and its summary keeps saying what waits
+inside while it is closed.
+*/}}
+{{range $folded := .Passes}}
+{{if $folded}}
+<details class="design-rule-fold mt-6"{{if $.Fold.Open}} open{{end}}>
+  <summary class="cursor-pointer select-none inline-flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wide text-gray-500 hover:text-gray-700">
+    <span class="fold-chevron" aria-hidden="true">&#9656;</span>
+    <span>{{t "mapping.design-rules"}}</span>
+    <span class="design-rule-fold-count font-normal text-gray-400">{{$.Fold.Rules}}</span>
+    {{if $.Fold.Proposed}}<span class="design-rule-fold-proposed normal-case tracking-normal rounded-full border border-dashed border-blue-400 bg-white text-blue-500 text-[10px] px-1.5 py-0.5">{{t "mapping.proposed-badge"}} {{$.Fold.Proposed}}</span>{{end}}
+    {{if $.Fold.Unautomated}}<span class="design-rule-fold-unautomated normal-case tracking-normal rounded-full border border-gray-300 bg-white text-gray-600 text-[10px] px-1.5 py-0.5">{{t "mapping.fold.unautomated"}} {{$.Fold.Unautomated}}</span>{{end}}
+  </summary>
+  <div class="mapping mt-3">
+{{end}}
+{{range $i, $rule := $.Mapping.Rules}}{{if eq $rule.NamedByDesignRule $folded}}
   <div class="rule-group" data-rule-group{{if $rule.Examples}} data-foldable{{end}}>
     {{/* A proposed rule is drawn pale, dashed and unpinned, and stamped as well,
     so telling it from an agreed one never rests on colour alone. */}}
@@ -170,6 +193,17 @@ back up into one row.
       one is the point. A key no report holds is shown as written, since
       nothing here can tell a rule not yet collected from a mistyped key.
       */}}
+      {{/*
+      A rule named by a design rule says so in words and leads to where the
+      design rule is written; its name above is that design rule's. One the
+      repository does not hold is shown by its key and marked, in words too.
+      */}}
+      {{with $rule.DesignRule}}
+      <div class="rule-design-rule mt-2 text-[11px] font-normal">
+        {{if .Found}}<a class="inline-flex items-center gap-1 text-teal-700 bg-teal-50 border border-teal-200 rounded-full px-2 py-0.5 hover:bg-teal-100" href="../{{designRulePage .Key}}">{{t "mapping.design-rule"}}</a>
+        {{else}}<span class="design-rule-unknown inline-flex items-center gap-1 text-gray-500 bg-gray-50 border border-dashed border-gray-300 rounded-full px-2 py-0.5">{{t "mapping.design-rule.unknown"}}</span>{{end}}
+      </div>
+      {{end}}
       {{if $rule.DomainRules}}
       <ul class="rule-domain-rules mt-2 flex flex-col gap-1 text-[11px] font-normal text-gray-600" title="{{t "mapping.domain-rules"}}">
         {{range $rule.DomainRules}}{{$href := index $.DomainRuleHrefs .Key}}
@@ -230,19 +264,23 @@ back up into one row.
     </div>
     {{end}}
   </div>
-{{end}}
-{{if .Mapping.Questions}}
+{{end}}{{end}}
+{{if $folded}}
+  </div>
+</details>
+{{else}}
+{{if $.Mapping.Questions}}
   <div class="question-group">
     <div class="list-head items-baseline gap-2">
       <span class="w-2.5 h-2.5 rounded-sm bg-red-400"></span>
       <h2 class="text-sm font-semibold text-gray-800">{{t "label.questions"}}</h2>
-      <span class="text-xs text-gray-400">{{len .Mapping.Questions}}</span>
+      <span class="text-xs text-gray-400">{{len $.Mapping.Questions}}</span>
     </div>
     <div class="question-head bg-red-50 border-l-4 border-red-300 p-3 rounded text-xs font-semibold text-red-400 uppercase tracking-wide">
       {{t "label.questions"}}
     </div>
     <div class="question-stack">
-    {{range .Mapping.Questions}}
+    {{range $.Mapping.Questions}}
     {{/* Keyed questions get an anchor so the Tasks page can link to the sticky. */}}
     {{$qGhost := index $.Ghosts (questionURI $.Mapping.StoryKey.Value .ID)}}
     <div{{if .ID}} id="{{questionAnchor .ID}}"{{end}} class="question-card relative {{if and $.Fade (not (index $.DiffMarks (questionURI $.Mapping.StoryKey.Value .ID)))}}unchanged {{end}}{{if $qGhost}}ghost bg-red-50 border-red-300 border-dashed text-gray-500{{else}}bg-red-100 border-red-400 shadow text-gray-700{{end}} border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
@@ -255,6 +293,8 @@ back up into one row.
   </div>
 {{end}}
 </div>
+{{end}}
+{{end}}
 </div>
 
 {{if .Ubiquitous}}
@@ -300,6 +340,13 @@ in their browser and follows them to the next mapping. Folding is per visit.
     var id = location.hash.slice(1);
     try { id = decodeURIComponent(id); } catch (e) {}
     var target = id && document.getElementById(id);
+    // A sticky inside the closed fold of design rules has no place on screen
+    // either, so the fold opens for it first.
+    var kept = target && target.closest("details.design-rule-fold");
+    if (kept && !kept.open) {
+      kept.open = true;
+      target.scrollIntoView();
+    }
     var group = target && target.closest(".example-stack") && target.closest("[data-foldable]");
     if (!group || group.hasAttribute("data-open")) return;
     fold(group, true);

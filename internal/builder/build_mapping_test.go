@@ -1035,3 +1035,99 @@ func TestCollectTasksCarriesDecisionMakersOfProposedRules(t *testing.T) {
 		t.Errorf("decision makers = %v, want none for a proposal that names nobody", got)
 	}
 }
+
+func boardWithDesignRules() *domain.ExampleMapping {
+	found := &domain.DesignRuleRef{Key: "lists-narrow-by-opportunity", Found: true}
+	return &domain.ExampleMapping{
+		StoryKey: domain.StoryKey{Value: "story"},
+		Rules: []domain.Rule{
+			{ID: "R-01", Name: "The story's own rule"},
+			{ID: "R-02", Name: "A list narrows by opportunity", DesignRule: found,
+				Examples: []domain.Example{{ID: "EX-01", Name: "Only the chosen opportunity's cards stay"}}},
+			{ID: "R-03", Name: "The story's second rule"},
+			{ID: "R-04", Name: "Newest first", DesignRule: &domain.DesignRuleRef{Key: "newest-first", Found: true},
+				Status: domain.RuleProposed},
+		},
+		Questions: []domain.Question{{ID: "Q-01", Text: "An open question"}},
+	}
+}
+
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-11
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-11/example/EX-01
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-11/example/EX-02
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-11/example/EX-03
+// The rules a design rule names are gathered after the story's own, in one
+// fold that starts closed and still says what waits inside it.
+func TestBoardFoldsTheRulesNamedByADesignRule(t *testing.T) {
+	var buf bytes.Buffer
+	if err := renderMapping(&buf, i18n.En, board{Mapping: boardWithDesignRules().Active(), AutomationKnown: true}, "Story", "", nil, nil, nil); err != nil {
+		t.Fatal(err)
+	}
+	html := buf.String()
+	fold := strings.Index(html, `<details class="design-rule-fold`)
+	if fold < 0 {
+		t.Fatal("the board has no fold for the rules a design rule names")
+	}
+	if strings.Contains(html[fold:fold+80], " open") {
+		t.Error("the fold starts open on a board without a diff")
+	}
+	for _, own := range []string{`id="rule-R-01"`, `id="rule-R-03"`, `id="question-Q-01"`} {
+		if at := strings.Index(html, own); at < 0 || at > fold {
+			t.Errorf("%s is not drawn before the fold", own)
+		}
+	}
+	for _, kept := range []string{`id="rule-R-02"`, `id="rule-R-04"`, `id="rule-R-02-example-EX-01"`} {
+		if at := strings.Index(html, kept); at < fold {
+			t.Errorf("%s is not drawn inside the fold", kept)
+		}
+	}
+	if strings.Count(html, `id="rule-R-02"`) != 1 {
+		t.Error("a folded rule is drawn more than once")
+	}
+	for _, want := range []string{
+		`<span class="design-rule-fold-count font-normal text-gray-400">2</span>`,
+		`proposed 1</span>`,
+		`Not automated 1</span>`,
+	} {
+		if !strings.Contains(html, want) {
+			t.Errorf("the closed fold does not say %q", want)
+		}
+	}
+}
+
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-11/example/EX-05
+// A board whose rules all carry their own name has no fold to open.
+func TestBoardWithoutDesignRulesHasNoFold(t *testing.T) {
+	if strings.Contains(renderFoldedBoard(t), "<details") {
+		t.Error("a board with no rule named by a design rule shows a fold")
+	}
+}
+
+// On a board built with a diff, a change inside the fold opens it, since a
+// closed fold would hide what the diff is there to show.
+func TestFoldOpensWhenTheDiffChangedSomethingInside(t *testing.T) {
+	marks := map[string]*diffMarkView{"livt://mapping/story/rule/R-02": {}}
+	var buf bytes.Buffer
+	if err := renderMapping(&buf, i18n.En, board{Mapping: boardWithDesignRules().Active()}, "Story", "", nil, nil, marks); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(buf.String(), `<details class="design-rule-fold mt-6" open>`) {
+		t.Error("the fold stays closed over a changed rule")
+	}
+}
+
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-11/example/EX-04
+// A link aimed at a sticky inside the closed fold opens the fold before
+// landing, as it opens a rule's examples in the list.
+func TestBoardOpensTheFoldForALinkAimedInsideIt(t *testing.T) {
+	var buf bytes.Buffer
+	if err := renderMapping(&buf, i18n.En, board{Mapping: boardWithDesignRules().Active()}, "Story", "", nil, nil, nil); err != nil {
+		t.Fatal(err)
+	}
+	html := buf.String()
+	for _, want := range []string{`target.closest("details.design-rule-fold")`, `kept.open = true`, `addEventListener("hashchange", reveal)`} {
+		if !strings.Contains(html, want) {
+			t.Errorf("the board's script lacks %q", want)
+		}
+	}
+}

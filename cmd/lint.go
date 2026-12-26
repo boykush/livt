@@ -91,7 +91,16 @@ func lintDesignRules(out io.Writer, root string) error {
 			fmt.Fprintf(out, "warning: %s: the design rule has no name; write the rule itself as name\n", path)
 		}
 	}
-	if len(issues) == 0 && checked > 0 {
+	mappingsDir := filepath.Join("discoveries", "example-mappings")
+	unwritten, err := lint.DesignRuleRefs(filepath.Join(root, mappingsDir), filepath.Join(root, designRulesDir))
+	if err != nil {
+		return err
+	}
+	for _, u := range unwritten {
+		fmt.Fprintf(out, "warning: %s: rule %s points at the design rule %s, which is not written; add %s/%s.yaml or correct the key\n",
+			filepath.ToSlash(filepath.Join(mappingsDir, u.Mapping)), u.RuleID, u.Key, designRulesDir, u.Key)
+	}
+	if len(issues) == 0 && len(unwritten) == 0 && checked > 0 {
 		fmt.Fprintf(out, "ok: %d design rule(s) checked\n", checked)
 	}
 	return nil

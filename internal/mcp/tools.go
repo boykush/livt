@@ -144,6 +144,7 @@ func (c Config) exampleMapping(storyKey string) (*domain.ExampleMapping, error) 
 	if err != nil {
 		return nil, fmt.Errorf("parse example mapping for story %q: %w", storyKey, err)
 	}
+	parser.ResolveDesignRules(em, c.designRulesDir())
 	reports, err := collect.Load(c.automationsDir())
 	if err != nil {
 		return nil, fmt.Errorf("read automations: %w", err)

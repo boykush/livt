@@ -25,6 +25,10 @@ func (b *Builder) buildDesignRules() error {
 		return err
 	}
 	references := reports.DesignRuleReferences()
+	named, err := b.rulesNamedByDesignRule()
+	if err != nil {
+		return err
+	}
 
 	view := designRulesView{}
 	for _, r := range rules {
@@ -36,6 +40,7 @@ func (b *Builder) buildDesignRules() error {
 			Purpose:    r.Purpose,
 			Behaviors:  r.Behaviors,
 			References: references.For(uri.DesignRule(r.Key)),
+			Rules:      named[r.Key],
 		})
 		view.Interfaces = append(view.Interfaces, r.Interfaces...)
 	}
@@ -58,4 +63,26 @@ func (b *Builder) buildDesignRules() error {
 	}
 	fmt.Printf("  %s\n", uri.DesignRulesPage)
 	return nil
+}
+
+// rulesNamedByDesignRule reads which rules of which mappings take their name
+// from each design rule, keyed by the design rule's key. Only live rules
+// count: a rule that closed is off its board, and a link could not land on it.
+func (b *Builder) rulesNamedByDesignRule() (map[string][]namedByDesignRule, error) {
+	mappings, err := parser.ParseAllExampleMappings(b.MappingsDir)
+	if err != nil {
+		return nil, err
+	}
+	named := make(map[string][]namedByDesignRule)
+	for _, em := range mappings {
+		key := em.StoryKey.Value
+		name := em.DisplayName(parser.FindStoryByKey(b.StoriesDir, em.StoryKey))
+		for _, r := range em.Active().Rules {
+			if r.DesignRule == nil {
+				continue
+			}
+			named[r.DesignRule.Key] = append(named[r.DesignRule.Key], namedByDesignRule{Mapping: name, RuleID: r.ID, Href: uri.RulePage(key, r.ID)})
+		}
+	}
+	return named, nil
 }

@@ -100,3 +100,37 @@ func TestDesignRulesPageListsThePlacesThatPointAtARule(t *testing.T) {
 		}
 	}
 }
+
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-04/example/EX-05
+// A rule of an example mapping that points at a design rule shows that design
+// rule's name on its board and leads to it, and the design rule's place lists
+// the rule back.
+func TestBoardNamesARuleByItsDesignRuleAndTheDesignRuleListsItBack(t *testing.T) {
+	b := designRulesBuilder(t)
+	writeFile(t, filepath.Join(b.DesignRulesDir, "lists-narrow.yaml"), "interfaces: [gui]\nname: 一覧は絞り込みできる\n")
+	writeFile(t, filepath.Join(b.MappingsDir, "checkout.yaml"),
+		"rules:\n  - id: R-01\n    design_rule: lists-narrow\n    examples:\n      - id: EX-01\n        name: 選ぶと絞り込まれる\n"+
+			"  - id: R-02\n    design_rule: not-written\n")
+	if err := b.Build(); err != nil {
+		t.Fatal(err)
+	}
+
+	board := readPage(t, b, "mapping/checkout.html")
+	for _, want := range []string{
+		"一覧は絞り込みできる",
+		`href="../design-rules.html#lists-narrow"`,
+		"選ぶと絞り込まれる",
+		// One the repository does not hold is shown by its key and marked.
+		"not-written",
+		"design-rule-unknown",
+	} {
+		if !strings.Contains(board, want) {
+			t.Errorf("the board lacks %q", want)
+		}
+	}
+
+	rules := readPage(t, b, "design-rules.html")
+	if !strings.Contains(rules, `href="mapping/checkout.html#rule-R-01"`) {
+		t.Error("the design rule does not list the rule named by it")
+	}
+}

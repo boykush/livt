@@ -38,6 +38,7 @@ func funcs(lang i18n.Lang) template.FuncMap {
 		"percent":           percent,
 		"meter":             newMeterView,
 		"tasksAnchors":      tasksAnchors,
+		"designRulePage":    uri.DesignRulePage,
 		"ruleURI":           uri.Rule,
 		"exampleURI":        uri.Example,
 		"questionURI":       uri.Question,
@@ -757,6 +758,57 @@ type mappingView struct {
 	// written up, keyed by the rule's key. A key with no entry has no page to
 	// go to and is shown without a link.
 	DomainRuleHrefs map[string]string
+	// Passes is the rules drawn in turn: the story's own first, then, when any
+	// rule is named by a design rule, those, which the board keeps folded.
+	Passes []bool
+	// Fold is what the folded section says while it is closed.
+	Fold designRuleFold
+}
+
+// designRuleFold sums up the rules a board keeps folded because a design rule
+// names them, so a closed fold still says what waits inside it.
+type designRuleFold struct {
+	Rules int
+	// Proposed and Unautomated count as the Tasks page does; Unautomated stays
+	// zero on a board nothing has spoken about.
+	Proposed    int
+	Unautomated int
+	// Open starts the fold open: on a board built with a diff that changed
+	// something inside, where a closed fold would hide the change.
+	Open bool
+}
+
+func foldDesignRules(bd board, marks map[string]*diffMarkView) (passes []bool, fold designRuleFold) {
+	passes = []bool{false}
+	if bd.Mapping == nil {
+		return passes, fold
+	}
+	key := bd.Mapping.StoryKey.Value
+	for _, r := range bd.Mapping.Rules {
+		if !r.NamedByDesignRule() {
+			continue
+		}
+		fold.Rules++
+		if r.Proposed() {
+			fold.Proposed++
+		} else if bd.AutomationKnown && !r.Automated() {
+			fold.Unautomated++
+		}
+		ruleURI := uri.Rule(key, r.ID)
+		if marks[ruleURI] != nil || bd.Ghosts[ruleURI] {
+			fold.Open = true
+		}
+		for _, ex := range r.Examples {
+			exURI := uri.Example(key, r.ID, ex.ID)
+			if marks[exURI] != nil || bd.Ghosts[exURI] {
+				fold.Open = true
+			}
+		}
+	}
+	if fold.Rules > 0 {
+		passes = append(passes, true)
+	}
+	return passes, fold
 }
 
 func renderTasks(w io.Writer, lang i18n.Lang, view tasksView) error {
@@ -811,10 +863,12 @@ func renderStory(w io.Writer, lang i18n.Lang, story *domain.Story, body template
 // sticky is off the wall, whichever kind it is, so the board shows what the
 // team has agreed today.
 func renderMapping(w io.Writer, lang i18n.Lang, bd board, name, storyPath string, ubiquitous []termCard, diff *diffMarkView, marks map[string]*diffMarkView) error {
+	passes, fold := foldDesignRules(bd, marks)
 	return templates(lang).ExecuteTemplate(w, "mapping.html", mappingView{
 		Name: name, StoryPath: storyPath, Mapping: bd.Mapping,
 		Ubiquitous: ubiquitous, Diff: diff, Ghosts: bd.Ghosts, DiffMarks: marks, Fade: bd.Fade,
 		AutomationKnown: bd.AutomationKnown, DomainRuleHrefs: bd.DomainRuleHrefs,
+		Passes: passes, Fold: fold,
 	})
 }
 
@@ -845,6 +899,16 @@ type designRuleCard struct {
 	// at the rule. They say nothing about the rule being kept, so the page
 	// lists them and marks no rule as lacking one.
 	References []designref.Place
+	// Rules are the rules of example mappings that take their name from this
+	// design rule: where the stories say it holds.
+	Rules []namedByDesignRule
+}
+
+// namedByDesignRule is one rule of an example mapping named by a design rule.
+type namedByDesignRule struct {
+	Mapping string
+	RuleID  string
+	Href    string
 }
 
 func renderDesignRules(w io.Writer, lang i18n.Lang, view designRulesView) error {
