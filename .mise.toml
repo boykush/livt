@@ -61,7 +61,7 @@ done
 '''
 
 [tasks.storybook]
-description = "Browse the site's pages in Storybook, state by state"
+description = "Browse the site's UI components in Storybook, state by state"
 dir = "storybook"
 run = ["npm ci", "npm run dev"]
 

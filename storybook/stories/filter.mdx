@@ -1,0 +1,33 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import { name, purpose } from "design-rule:lists-narrow-by-opportunity";
+import * as Filter from "./filter.stories.js";
+
+<Meta of={Filter} />
+
+# Filter
+
+## 状態
+
+### {Filter.ByOpportunity.name}
+
+{/*
+livt:design-rule livt://design-rule/lists-narrow-by-opportunity
+*/}
+
+目的：{purpose}
+
+- [{name}](https://boykush.github.io/livt/demo/design-rules.html#lists-narrow-by-opportunity)
+
+<Canvas of={Filter.ByOpportunity} />
+
+### {Filter.ByContext.name}
+
+<Canvas of={Filter.ByContext} />
+
+### {Filter.ByInterface.name}
+
+<Canvas of={Filter.ByInterface} />
+
+### {Filter.ManyValues.name}
+
+<Canvas of={Filter.ManyValues} />

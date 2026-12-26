@@ -1,0 +1,17 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Sample } from "../../.storybook/sample.js";
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+文字の大きさと太さで、見出し、本文、補足を分ける。キーは等幅で書く。
+
+<Sample html={`
+<div class="space-y-3">
+  <div class="flex items-center gap-4"><span class="w-64 text-lg font-semibold text-gray-800">ページの見出し</span><code class="text-xs font-mono text-gray-500">text-lg font-semibold</code></div>
+  <div class="flex items-center gap-4"><span class="w-64 text-sm text-gray-700">本文</span><code class="text-xs font-mono text-gray-500">text-sm</code></div>
+  <div class="flex items-center gap-4"><span class="w-64 text-xs text-gray-400">件数などの補足</span><code class="text-xs font-mono text-gray-500">text-xs</code></div>
+  <div class="flex items-center gap-4"><span class="w-64 text-xs font-mono text-gray-500">discovery-development-gap</span><code class="text-xs font-mono text-gray-500">text-xs font-mono</code></div>
+</div>
+`} />

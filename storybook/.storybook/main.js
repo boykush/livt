@@ -1,9 +1,9 @@
+import { readFileSync } from "node:fs";
 import { join, sep } from "node:path";
-import { fixtures, pages, render, root } from "./render.js";
+import { pages, render, root } from "./render.js";
 
-// What a page is made from. The livt repository at the root is left out: it is
-// here for its volume, and `livt serve` is the way to follow an edit to it.
-const sources = [join(root, "internal"), fixtures];
+// What a page is made from.
+const source = join(root, "internal");
 
 // The npm scripts render once before Storybook starts; this renders again when a
 // source is edited.
@@ -13,10 +13,10 @@ function livtPages() {
     // One reload once every page is written, rather than Vite's own on each.
     config: () => ({ server: { watch: { ignored: [`${pages}/**`] } } }),
     configureServer(server) {
-      server.watcher.add(sources);
+      server.watcher.add(source);
       let pending;
       server.watcher.on("all", (_event, path) => {
-        if (!sources.some((source) => path.startsWith(source + sep))) return;
+        if (!path.startsWith(source + sep)) return;
         clearTimeout(pending);
         pending = setTimeout(() => {
           try {
@@ -32,11 +32,45 @@ function livtPages() {
   };
 }
 
+// Gives a component's page the wording of a design rule it points at, as
+// `import { name, purpose } from "design-rule:{key}"`, so the wording stays in
+// design-rules/{key}.yaml alone. A key with no file fails the build.
+function designRules() {
+  const prefix = "design-rule:";
+  return {
+    name: "livt-design-rules",
+    resolveId: (id) => (id.startsWith(prefix) ? `\0${id}` : undefined),
+    load(id) {
+      if (!id.startsWith(`\0${prefix}`)) return;
+      const file = join(root, "design-rules", `${id.slice(prefix.length + 1)}.yaml`);
+      this.addWatchFile(file);
+      const yaml = readFileSync(file, "utf8");
+      const field = (key) => {
+        const value = yaml.match(new RegExp(`^${key}: *([^\\s"'|>].*)$`, "m"))?.[1].trim();
+        if (!value) throw new Error(`${file}: no ${key} on one unquoted line`);
+        return value;
+      };
+      return ["name", "purpose"].map((key) => `export const ${key} = ${JSON.stringify(field(key))};`).join("\n");
+    },
+  };
+}
+
 export default {
   framework: "@storybook/html-vite",
-  stories: ["../stories/*.mdx", "../stories/*.stories.js"],
+  // The classification is in CONTRIBUTING.md. Components are in name order.
+  storySorts: [
+    {
+      order: [
+        "Foundations",
+        ["Colour", "Typography", "Icons", "Layout", "Spacing", "Corner", "Elevation", "Link text"],
+        "Components",
+      ],
+      method: "alphabetical",
+    },
+  ],
+  stories: ["../stories/**/*.mdx", "../stories/*.stories.js"],
   addons: ["@storybook/addon-docs"],
   staticDirs: [{ from: "../pages", to: "/pages" }],
   core: { disableTelemetry: true },
-  viteFinal: (config) => ({ ...config, plugins: [...(config.plugins ?? []), livtPages()] }),
+  viteFinal: (config) => ({ ...config, plugins: [...(config.plugins ?? []), livtPages(), designRules()] }),
 };
