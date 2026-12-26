@@ -1,0 +1,35 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as NarrowAList from "./narrow-a-list.stories.js";
+
+<Meta of={NarrowAList} />
+
+{/*
+This page is where the pattern points at the design rule it keeps. The rule
+itself is written in the livt repository, in design-rules/gui.yaml.
+
+livt:design-rule livt://design-rule/gui/lists-narrow-by-opportunity
+*/}
+
+# Narrow a list
+
+A bar of chips above a list. Pressing a chip leaves only the items on that value, and "All" shows every item again. The choice is kept in the page's address, so a narrowed list can be shared as a link.
+
+It keeps livt's design rule `livt://design-rule/gui/lists-narrow-by-opportunity`. The rule's wording is in `design-rules/gui.yaml` and on the site's design rules page; it is not repeated here.
+
+## Where it is used
+
+- Example mappings, stories and tasks, narrowed by opportunity
+- Ubiquitous language, narrowed by context
+- Design rules, narrowed by interface
+
+The bar wears the colour of what it narrows by, the same as the chip on each item below it.
+
+## States
+
+<Canvas of={NarrowAList.ByOpportunity} />
+
+<Canvas of={NarrowAList.ManyValues} />
+
+## In the code
+
+The template is `internal/builder/templates/_filter.html`. A list gives each of its items a `data-filter-values` attribute, and the bar's script shows the ones that match.
