@@ -1,4 +1,4 @@
-// Renders the pages the stories show: one per state of each pattern, written by
+// Renders the pages the stories show: one per state of each component, written by
 // internal/storybook from the site's own templates. The stories hold no markup
 // of their own, so they cannot drift from the templates.
 import { execFileSync } from "node:child_process";

@@ -39,24 +39,24 @@ mise run storybook    # http://localhost:6006
 
 The Storybook of `main` is published at <https://boykush.github.io/livt/storybook/>.
 
-It shows the parts of the site that livt's [design rules](design-rules/) apply to, and grows with the rules: a part joins when a rule applies to it. A whole page has no story; the [demo](https://boykush.github.io/livt/demo/) and `livt serve` show those. A rule about something no single part shows, such as an order that data is read in, is pointed at from the code that keeps it instead.
+It lists the site's UI components, the parts its pages share. Their names are the language the project shares when it talks about the UI, so a component is named as the part it is: "Filter", "Side menu". What a component has to keep is not written here. That is a functional pattern, in the word of Alla Kholmatova's *Design Systems*, and livt holds it as a [design rule](design-rules/); a component refers to the rules it keeps. It may refer to several or to none yet, and several components may refer to one rule.
 
-The menu groups parts as Alla Kholmatova's *Design Systems* does. Each one so far is a **functional pattern**, a part that lets its reader do one thing. Name a pattern by what it lets the reader do, as "narrow a list", and not by what it is.
+A whole page has no story; the [demo](https://boykush.github.io/livt/demo/) and `livt serve` show those.
 
-To add a pattern:
+To add a component:
 
-1. List its states in `PatternStates` in `internal/builder/patterns.go`, which runs the pattern's own template. Editing the template then reloads the story.
-2. Name the states in `storybook/stories/{pattern}.stories.js`. `page` is `{pattern}/{state}.html`:
+1. List its states in `ComponentStates` in `internal/builder/components.go`, which runs the component's own template. Editing the template then reloads the story.
+2. Name the states in `storybook/stories/{component}.stories.js`. `page` is `{component}/{state}.html`:
 
    ```js
-   export const ByOpportunity = { name: "オポチュニティで絞り込む", args: { page: "narrow-a-list/by-opportunity.html" } };
+   export const ByOpportunity = { name: "オポチュニティで絞り込む", args: { page: "filter/by-opportunity.html" } };
    ```
 
-3. Write what it is for in `storybook/stories/{pattern}.mdx`, and point at the design rule from there with `livt:design-rule`. Show the rule by its name, imported from `design-rule:{key}`, rather than copying its wording.
+3. Give it a page, `storybook/stories/{component}.mdx`, with the design rules it keeps and its states. Refer to a rule with a `livt:design-rule` mark, and show it by its name, imported from `design-rule:{key}`, rather than copying its wording. Leave out what livt or the code already says.
 
 Every story can be read in both of the site's languages from the toolbar.
 
-What depends on the implementation is in English: a pattern's name and the group it sits in, export names, keys and file names. Writing that lives only in Storybook is in Japanese: the text of a pattern's page and each story's `name`. Storybook makes a story's link from the export name, so rewording `name` breaks no link.
+What depends on the implementation is in English: a component's name and the group it sits in, export names, keys and file names. Writing that lives only in Storybook is in Japanese: the text of a component's page and each story's `name`. Storybook makes a story's link from the export name, so rewording `name` breaks no link.
 
 ## Docs
 

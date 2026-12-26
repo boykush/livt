@@ -32,7 +32,7 @@ function livtPages() {
   };
 }
 
-// Gives a pattern's page the name of the design rule it keeps, as
+// Gives a component's page the name of the design rule it keeps, as
 // `import rule from "design-rule:{key}"`, so the wording stays in
 // design-rules/{key}.yaml alone. A key with no file fails the build.
 function designRuleNames() {
