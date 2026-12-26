@@ -183,7 +183,7 @@ When reviewing a design system or answering a question:
 
 ## In livt
 
-livt keeps **design rules**: rules a product keeps at one interface it is used through, such as a GUI, an MCP server or a CLI. They are written in the livt repository, in `design-rules/{interface}.yaml`.
+livt keeps **design rules**: rules a product keeps at an interface it is used through, such as a GUI, an MCP server or a CLI. They are written in the livt repository, one file for each, in `design-rules/{key}.yaml`.
 
 A design rule draws on the functional pattern and is not the same thing. A pattern is a part with a purpose; a design rule is one sentence that is kept or not. This skill's reading of how they meet:
 

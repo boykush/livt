@@ -1,7 +1,7 @@
 {
   "name": "livt-design",
   "version": "7.3.0",
-  "description": "Design rules, the rules kept at one interface a product is used through: a skill for adding one to the livt repository little by little, from a decision that has really recurred and after asking the person, a skill for pointing at a design rule from the component, story or test in an implementation repository that has to do with it, and an expert on design systems to consult, grounded in Alla Kholmatova's book",
+  "description": "Design rules, the rules kept at an interface a product is used through: a skill for adding one to the livt repository little by little, from a decision that has really recurred and after asking the person, a skill for pointing at a design rule from the component, story or test in an implementation repository that has to do with it, and an expert on design systems to consult, grounded in Alla Kholmatova's book",
   "author": {
     "name": "boykush",
     "email": "boykush315@gmail.com"
