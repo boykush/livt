@@ -60,9 +60,9 @@
       <div class="flex items-baseline gap-2 min-w-0">
         <span class="text-xs font-medium text-gray-600">livt</span>
         
-        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.0.0-20261226143655-c7e221bffc2c">v0.0.0-20261226143655-c7e221bffc2c</span>
+        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.0.0-20261226143958-f7182277f5b5">v0.0.0-20261226143958-f7182277f5b5</span>
       </div>
-      <div class="text-[11px] text-gray-400 font-mono md:mt-0.5 ml-auto shrink-0 whitespace-nowrap">c7e221b · 2026-12-26 14:37</div>
+      <div class="text-[11px] text-gray-400 font-mono md:mt-0.5 ml-auto shrink-0 whitespace-nowrap">f718227 · 2026-12-26 14:40</div>
     </a>
   </div>
 </aside>
@@ -336,6 +336,14 @@
           <div class="prose prose-sm max-w-none leading-relaxed"><p>チームが決めたルールを、<a href="term/implementation-repository.html">実装リポジトリ</a>のテストで確かめられるようにすること。</p>
 </div>
           
+          <div class="term-domain-rules mt-3">
+            <h3 class="text-xs text-gray-500 mb-1.5">ドメインルール</h3>
+            <ul class="space-y-1 text-sm">
+              <li><a href="term/bdd/automation.html#domain-rule-rule-is-automated-when-a-test-cites-it" class="text-blue-700 hover:text-blue-900 hover:underline">ルールが自動化済みかは、それを引用しているテストがあるかで決まる</a></li>
+              
+            </ul>
+          </div>
+          
         </td>
       </tr>
     
@@ -400,6 +408,15 @@
         <td class="block md:table-cell px-4 md:px-5 md:py-3 text-gray-700">
           <div class="prose prose-sm max-w-none leading-relaxed"><p>ストーリーの望ましい振る舞いについて、実例マッピングで決めたこと。</p>
 </div>
+          
+          <div class="term-domain-rules mt-3">
+            <h3 class="text-xs text-gray-500 mb-1.5">ドメインルール</h3>
+            <ul class="space-y-1 text-sm">
+              <li><a href="term/bdd/rule.html#domain-rule-closed-rule-is-not-unfinished" class="text-blue-700 hover:text-blue-900 hover:underline">却下や退役になったルールは、もう未完了に数えない</a></li>
+              <li><a href="term/bdd/rule.html#domain-rule-rule-without-status-is-agreed" class="text-blue-700 hover:text-blue-900 hover:underline">状態を書いていないルールは、合意済みとして読む</a></li>
+              
+            </ul>
+          </div>
           
         </td>
       </tr>
