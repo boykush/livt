@@ -26,7 +26,7 @@ func funcs(lang i18n.Lang) template.FuncMap {
 		"filter":            newFilterView,
 		"opportunityValues": opportunityValuesJSON,
 		"contextValues":     contextValuesJSON,
-		"interfaceValues":   interfaceValuesJSON,
+		"interfaceValues":   filterValuesJSON,
 		"ruleAnchor":        uri.RuleAnchor,
 		"exampleAnchor":     uri.ExampleAnchor,
 		"questionAnchor":    uri.QuestionAnchor,
@@ -253,12 +253,6 @@ func contextValuesJSON(ctx string) string {
 		return filterValuesJSON(nil)
 	}
 	return filterValuesJSON([]string{ctx})
-}
-
-// interfaceValuesJSON is the filter hook for a design rule: the one interface
-// it is kept at.
-func interfaceValuesJSON(iface string) string {
-	return filterValuesJSON([]string{iface})
 }
 
 // rootRelativeOpportunities rebases refs whose Path is relative to the story/
@@ -834,13 +828,12 @@ type designRulesView struct {
 
 // designRuleCard is one design rule as the page shows it.
 type designRuleCard struct {
-	Anchor    string
-	Interface string
-	Key       string
-	Name      string
-	URI       string
-	Purpose   string
-	Behaviors []string
+	Key        string
+	Interfaces []string
+	Name       string
+	URI        string
+	Purpose    string
+	Behaviors  []string
 	// References are the places in implementation repositories that point
 	// at the rule. They say nothing about the rule being kept, so the page
 	// lists them and marks no rule as lacking one.

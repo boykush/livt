@@ -10,7 +10,7 @@ import (
 
 // The marker is spelled through the constant, so a fixture is not read as a
 // reference of livt's own when livt scans itself.
-const filterRule = "livt://design-rule/gui/lists-narrow-by-opportunity"
+const filterRule = "livt://design-rule/lists-narrow-by-opportunity"
 
 // livt:automates livt://mapping/write-design-rules-by-interface/rule/R-09/example/EX-01
 // A reference stands wherever suits the rule: a story of a component
@@ -49,7 +49,7 @@ func TestScanWarnsAboutAReferenceThatIsNotToADesignRule(t *testing.T) {
 		"a_test.go": "package p\n\n// " + designref.Marker + " livt://story/some-story\n",
 		"b_test.go": "package p\n\n// " + designref.Marker + "\n",
 		// A template shows the shape and points at nothing.
-		"README.md": "    // " + designref.Marker + " livt://design-rule/{interface}/{design_rule_key}\n",
+		"README.md": "    // " + designref.Marker + " livt://design-rule/{design_rule_key}\n",
 	})
 
 	report, warnings := scan(t, root, Options{})

@@ -5,7 +5,7 @@ description: Point at a design rule from an implementation repository with the l
 
 You **point at design rules** from the code that has to do with them.
 
-A design rule is a rule the product keeps at one interface it is used through, such as a GUI, an MCP server or a CLI. It is written in the livt repository. A comment line in the implementation says "this place has to do with that rule", livt collects those lines, and the rule's page lists them.
+A design rule is a rule the product keeps at an interface it is used through, such as a GUI, an MCP server or a CLI. It is written in the livt repository. A comment line in the implementation says "this place has to do with that rule", livt collects those lines, and the rule's page lists them.
 
 ## Language
 
@@ -20,7 +20,7 @@ This skill is written in English for maintainability — English is not the lang
 ## The Mark
 
 ```
-// livt:design-rule livt://design-rule/{interface}/{design_rule_key}
+// livt:design-rule livt://design-rule/{design_rule_key}
 ```
 
 - One livt URI of a design rule follows the marker, and nothing else. A line that points at anything else is warned about and left out.
@@ -40,7 +40,7 @@ A test that checks a design rule still points at it with `livt:design-rule`.
 
 ## Before Building: Read the Interface's Rules
 
-Before adding a screen, a tool or a command, call `list_design_rules` on the livt MCP server with the interface you are working on, and read the rules: each has a `name`, a `purpose`, and where it has them, `behaviors`. Build so that they hold. If the server has no such tool or none is connected, say in your report that the rules were not read.
+Before adding a screen, a tool or a command, call `list_design_rules` on the livt MCP server with the interface you are working on, and read the rules: each has its `interfaces`, a `name`, a `purpose`, and where it has them, `behaviors`. Build so that they hold. If the server has no such tool or none is connected, say in your report that the rules were not read.
 
 ## Where the Line Goes
 
@@ -56,6 +56,7 @@ Put it where a reader would look to see the rule applied. Which place that is de
 - Prefer the place that keeps the rule for many over each of its users. Code that only uses a shared component which keeps the rule needs no line.
 - One line per place is enough. Put it in the comment directly above what it is about.
 - Several places may point at one rule. That is the point of collecting them.
+- A rule kept at several interfaces is still one rule. Code they share needs one line, not one for each interface.
 
 ## When the Code Does Not Keep the Rule
 

@@ -100,7 +100,7 @@ func (s *Server) Resolve(p uri.Parsed) (any, error) {
 		}
 		return termResult{versioned: s.versioned(), Term: toTermJSON(term)}, nil
 	case uri.KindDesignRule:
-		rule, err := s.cfg.designRule(p.Interface, p.DesignRuleKey)
+		rule, err := s.cfg.designRule(p.DesignRuleKey)
 		if err != nil {
 			return nil, notFound(err)
 		}
@@ -108,7 +108,7 @@ func (s *Server) Resolve(p uri.Parsed) (any, error) {
 		if err != nil {
 			return nil, fmt.Errorf("read reports: %w", err)
 		}
-		references := reports.DesignRuleReferences().For(uri.DesignRule(rule.Interface, rule.Key))
+		references := reports.DesignRuleReferences().For(uri.DesignRule(rule.Key))
 		return designRuleResult{versioned: s.versioned(), DesignRule: toDesignRuleJSON(rule, references)}, nil
 	}
 	return nil, fmt.Errorf("cannot resolve livt URI kind %q", p.Kind)
@@ -140,7 +140,7 @@ func (c Config) Verify(p uri.Parsed) error {
 	case uri.KindTerm:
 		_, err = c.term(uri.TermRef(p.TermCtx, p.TermKey))
 	case uri.KindDesignRule:
-		_, err = c.designRule(p.Interface, p.DesignRuleKey)
+		_, err = c.designRule(p.DesignRuleKey)
 	default:
 		return fmt.Errorf("cannot verify livt URI kind %q", p.Kind)
 	}

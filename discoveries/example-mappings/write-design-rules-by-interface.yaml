@@ -1,6 +1,6 @@
 rules:
   - id: R-01
-    name: デザインルールは、livtリポジトリに、インターフェースごとに書く
+    name: デザインルールは、livtリポジトリに、守るインターフェースを示して書く
     examples:
       - id: EX-01
         name: design-rules/gui/no-color-alone.md に、名前「違いを色だけに頼って示さない」と説明を書く
@@ -10,6 +10,9 @@ rules:
           - livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-10
       - id: EX-02
         name: このリポジトリのインターフェースは gui、mcp、cli で、mcp/reading-an-unknown-key-is-not-found「キーやURIで1つを読むとき、存在しなければ not found を返す」のように書く
+        retired: true
+        superseded_by:
+          - livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-13
       - id: EX-03
         name: インターフェースはちょうど1つ要り、design-rules/ の直下には書けない
         retired: true
@@ -28,19 +31,43 @@ rules:
         name: 用語にもインターフェースにも紐づかない決まりは、UXの原則か内部の決まりで、ドメインルールにもデザインルールにも書かない
       - id: EX-08
         name: design-rules/gui.yaml に、キー lists-narrow-by-opportunity と、名前（ルールそのものの文）と、目的（1文）を書く
+        retired: true
+        superseded_by:
+          - livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-11
       - id: EX-09
         name: インターフェースはファイルの名前（gui.yaml なら gui）で、定義のページを持たない。フォルダの下に置いたファイルは読まない
+        retired: true
+        superseded_by:
+          - livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-12
       - id: EX-10
         name: 説明の本文は持たない。どこでも同じように守ることは、ふるまいとして、ユーザーの側から書いた文を並べて添えられる（「絞り込み状態をURLで共有できる」）
+      - id: EX-11
+        name: design-rules/lists-narrow-by-opportunity.yaml に、インターフェース（interfaces に gui）と、名前（ルールそのものの文）と、目的（1文）を書く。1つのファイルに1つのルールを書き、ファイルの名前がキーになる
+      - id: EX-12
+        name: インターフェースは1つ以上要り、定義のページを持たない。フォルダの下に置いたファイルは読まない
+      - id: EX-13
+        name: このリポジトリのインターフェースは gui、mcp、cli で、「キーやURIで1つを読むとき、存在しなければ not found を返す」は mcp のルールとして書く
   - id: R-02
     name: 2つのインターフェースで成り立つ決まりは、インターフェースごとに書く
+    status: retired
+    superseded_by:
+      - livt://mapping/write-design-rules-by-interface/rule/R-10
     examples:
       - id: EX-01
         name: gui/filter-keeps-its-state-in-the-url「絞り込みはURLに残り、解除すると全件に戻る」と mcp/lists-filter-by-opportunity-key「一覧はオポチュニティのキーで絞り込める」は、別のルールである
+        retired: true
+        superseded_by:
+          - livt://mapping/write-design-rules-by-interface/rule/R-10/example/EX-03
       - id: EX-02
         name: 同じ文面になってもよく、「違いを色だけに頼って示さない」は gui にも cli にも書ける
+        retired: true
+        superseded_by:
+          - livt://mapping/write-design-rules-by-interface/rule/R-10/example/EX-01
       - id: EX-03
         name: 「サイトでもMCPでも、同じオポチュニティは同じストーリーを返す」のようにインターフェース同士を比べる決まりは、デザインルールではなく、ドメインか共有のコードが持つ
+        retired: true
+        superseded_by:
+          - livt://mapping/write-design-rules-by-interface/rule/R-10/example/EX-04
   - id: R-03
     name: デザインルールは、守られているかいないかを答えられる文で書く
     examples:
@@ -53,6 +80,9 @@ rules:
     examples:
       - id: EX-01
         name: ルールの name の代わりに design_rule として gui/no-color-alone を書き、名前は書き写さない
+        retired: true
+        superseded_by:
+          - livt://mapping/write-design-rules-by-interface/rule/R-04/example/EX-06
       - id: EX-02
         name: その下に、そのストーリーでの具体例「テストのチップと自動化Issueのチップは、アイコンと形で見分けられる」を書く
       - id: EX-03
@@ -61,6 +91,8 @@ rules:
         name: 具体例なしでも置ける
       - id: EX-05
         name: ボードは、デザインルールの名前を付箋に示し、その説明へ導く
+      - id: EX-06
+        name: ルールの name の代わりに design_rule としてキー no-color-alone を書き、名前は書き写さない
   - id: R-05
     name: デザインルールは、それを約束できるいちばん強い場所で確かめる
     examples:
@@ -87,12 +119,27 @@ rules:
           - livt://mapping/write-design-rules-by-interface/rule/R-07/example/EX-05
       - id: EX-02
         name: サイトには、インターフェースごとにデザインルールが並ぶページがあり、URIはそのルールの場所に着地する
+        retired: true
+        superseded_by:
+          - livt://mapping/write-design-rules-by-interface/rule/R-07/example/EX-06
       - id: EX-03
         name: MCPでは、URIのリソースとして1つを読め、一覧のツールで全部を引ける
       - id: EX-04
         name: 存在しないインターフェースやキーのURIは not found を返す
+        retired: true
+        superseded_by:
+          - livt://mapping/write-design-rules-by-interface/rule/R-07/example/EX-08
       - id: EX-05
         name: design-rules/gui.yaml の lists-narrow-by-opportunity は livt://design-rule/gui/lists-narrow-by-opportunity で指せる
+        retired: true
+        superseded_by:
+          - livt://mapping/write-design-rules-by-interface/rule/R-07/example/EX-07
+      - id: EX-06
+        name: サイトには、デザインルールが並び、インターフェースで絞り込めるページがあり、URIはそのルールの場所に着地する
+      - id: EX-07
+        name: design-rules/lists-narrow-by-opportunity.yaml は livt://design-rule/lists-narrow-by-opportunity で指せる
+      - id: EX-08
+        name: 存在しないキーのURIは not found を返す
   - id: R-08
     name: テストはデザインルールそのものを引用でき、引用はデザインルールのページに出る
     status: retired
@@ -118,6 +165,17 @@ rules:
         name: 自動化の印（livt:automates）にデザインルールのlivt URIを書くと、集められずに警告が出る
       - id: EX-05
         name: MCPでデザインルールを読むと、参照している場所も返る
+  - id: R-10
+    name: 2つのインターフェースで守る決まりは、1つのデザインルールに両方のインターフェースを書く
+    examples:
+      - id: EX-01
+        name: 「オポチュニティは、どこに並ぶときも、追加した日の新しい順に並ぶ」は、gui と mcp を書いた1つのルールで、どちらのインターフェースで絞り込んでも出る
+      - id: EX-02
+        name: インターフェースを足しても、キーと livt URI は変わらない
+      - id: EX-03
+        name: ふるまいには、書いたインターフェースのすべてで守ることだけを書く。「絞り込み状態をURLで共有できる」は mcp では成り立たないので、それを持つルールには gui だけを書く
+      - id: EX-04
+        name: 「サイトでもMCPでも、同じオポチュニティは同じストーリーを返す」のようにインターフェース同士を比べる決まりは、デザインルールではなく、ドメインか共有のコードが持つ
 questions:
   - id: Q-01
     text: 新しい画面がデザインルールを置かなかったとき、どう気づくか（全ページを通すテストを1つ持つ手がある）

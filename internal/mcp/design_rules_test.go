@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -19,15 +20,14 @@ func newDesignRuleTestServer(t *testing.T) *Server {
 	t.Helper()
 	s := newTestServer(t)
 	dir := filepath.Join(s.cfg.Root, "design-rules")
-	writeFile(t, filepath.Join(dir, "gui.yaml"), `- key: filter-keeps-its-state-in-the-url
-  name: 絞り込みの状態はURLに残る
-- key: no-color-alone
-  name: 色だけに頼らない
-  purpose: 色の見分けがつかなくても読めるようにする
-  behaviors:
-    - 状態は言葉でも示す
+	writeFile(t, filepath.Join(dir, "newest-first.yaml"), "interfaces: [gui, mcp]\nname: 新しい順に並ぶ\n")
+	writeFile(t, filepath.Join(dir, "no-color-alone.yaml"), `interfaces: [gui]
+name: 色だけに頼らない
+purpose: 色の見分けがつかなくても読めるようにする
+behaviors:
+  - 状態は言葉でも示す
 `)
-	writeFile(t, filepath.Join(dir, "mcp.yaml"), "- key: reading-an-unknown-key-is-not-found\n  name: キーやURIで1つを読むとき、存在しなければ not found を返す\n")
+	writeFile(t, filepath.Join(dir, "unknown-key-is-not-found.yaml"), "interfaces: [mcp]\nname: キーやURIで1つを読むとき、存在しなければ not found を返す\n")
 	return s
 }
 
@@ -66,17 +66,28 @@ func TestListDesignRulesListsEveryInterfaceOrOne(t *testing.T) {
 		t.Fatalf("design rules = %+v, want all three", all.DesignRules)
 	}
 	first := all.DesignRules[0]
-	if first.Interface != "gui" || first.Key != "filter-keeps-its-state-in-the-url" ||
-		first.Name != "絞り込みの状態はURLに残る" || first.URI != "livt://design-rule/gui/filter-keeps-its-state-in-the-url" {
-		t.Errorf("first = %+v, want gui's first rule with its name and uri", first)
+	if !slices.Equal(first.Interfaces, []string{"gui", "mcp"}) || first.Key != "newest-first" ||
+		first.Name != "新しい順に並ぶ" || first.URI != "livt://design-rule/newest-first" {
+		t.Errorf("first = %+v, want the first rule with its interfaces, name and uri", first)
 	}
 	if !strings.Contains(instructions, listDesignRulesTool) {
 		t.Errorf("instructions do not name %s", listDesignRulesTool)
 	}
 
-	one, _ := callListDesignRules(t, s, map[string]any{"interface": "mcp"})
-	if len(one.DesignRules) != 1 || one.DesignRules[0].Interface != "mcp" {
-		t.Errorf("mcp's design rules = %+v, want its one rule", one.DesignRules)
+	// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-10/example/EX-01
+	// A rule kept at two interfaces is in the list of each.
+	for iface, want := range map[string][]string{
+		"gui": {"newest-first", "no-color-alone"},
+		"mcp": {"newest-first", "unknown-key-is-not-found"},
+	} {
+		one, _ := callListDesignRules(t, s, map[string]any{"interface": iface})
+		var got []string
+		for _, r := range one.DesignRules {
+			got = append(got, r.Key)
+		}
+		if !slices.Equal(got, want) {
+			t.Errorf("%s's design rules = %v, want %v", iface, got, want)
+		}
 	}
 
 	// An interface nobody wrote a rule for is a list with nothing in it, as a
@@ -90,23 +101,22 @@ func TestListDesignRulesListsEveryInterfaceOrOne(t *testing.T) {
 // livt:automates livt://mapping/write-design-rules-by-interface/rule/R-07/example/EX-03
 func TestReadDesignRuleReturnsItsNameAndReason(t *testing.T) {
 	s := newDesignRuleTestServer(t)
-	got := readResource[designRuleResult](t, s.reader(uri.KindDesignRule), "livt://design-rule/gui/no-color-alone")
+	got := readResource[designRuleResult](t, s.reader(uri.KindDesignRule), "livt://design-rule/no-color-alone")
 	r := got.DesignRule
-	if r.Interface != "gui" || r.Key != "no-color-alone" || r.Name != "色だけに頼らない" ||
+	if !slices.Equal(r.Interfaces, []string{"gui"}) || r.Key != "no-color-alone" || r.Name != "色だけに頼らない" ||
 		r.Purpose != "色の見分けがつかなくても読めるようにする" ||
-		len(r.Behaviors) != 1 || r.Behaviors[0] != "状態は言葉でも示す" || r.URI != "livt://design-rule/gui/no-color-alone" {
+		len(r.Behaviors) != 1 || r.Behaviors[0] != "状態は言葉でも示す" || r.URI != "livt://design-rule/no-color-alone" {
 		t.Errorf("design rule = %+v", r)
 	}
 }
 
-// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-07/example/EX-04
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-07/example/EX-08
 func TestReadDesignRuleNotFound(t *testing.T) {
 	s := newDesignRuleTestServer(t)
 	for _, raw := range []string{
-		"livt://design-rule/gui/no-such-rule",
-		"livt://design-rule/cli/no-color-alone",
-		// The key exists, under another interface.
-		"livt://design-rule/mcp/no-color-alone",
+		"livt://design-rule/no-such-rule",
+		// The key exists; an interface is no part of the address.
+		"livt://design-rule/gui/no-color-alone",
 	} {
 		_, err := s.reader(uri.KindDesignRule)(context.Background(), readReq(raw))
 		if err == nil {
@@ -124,18 +134,18 @@ func TestReadDesignRuleNotFound(t *testing.T) {
 func TestReadDesignRuleReturnsThePlacesThatPointAtIt(t *testing.T) {
 	s := newDesignRuleTestServer(t)
 	data, err := json.Marshal(collect.Report{Repo: "acme/web", Rev: "abc", Citations: []automation.Citation{}, DesignRuleReferences: []designref.Reference{
-		{URI: "livt://design-rule/gui/no-color-alone", File: "src/Badge.stories.js", Line: 3},
+		{URI: "livt://design-rule/no-color-alone", File: "src/Badge.stories.js", Line: 3},
 	}})
 	if err != nil {
 		t.Fatal(err)
 	}
 	writeFile(t, filepath.Join(s.cfg.Root, "automations", "acme-web.json"), string(data))
 
-	got := readResource[designRuleResult](t, s.reader(uri.KindDesignRule), "livt://design-rule/gui/no-color-alone").DesignRule
+	got := readResource[designRuleResult](t, s.reader(uri.KindDesignRule), "livt://design-rule/no-color-alone").DesignRule
 	if len(got.References) != 1 || got.References[0].Repo != "acme/web" || got.References[0].File != "src/Badge.stories.js" || got.References[0].Line != 3 {
 		t.Errorf("references = %+v, want the one reported", got.References)
 	}
-	other := readResource[designRuleResult](t, s.reader(uri.KindDesignRule), "livt://design-rule/gui/filter-keeps-its-state-in-the-url").DesignRule
+	other := readResource[designRuleResult](t, s.reader(uri.KindDesignRule), "livt://design-rule/newest-first").DesignRule
 	if len(other.References) != 0 {
 		t.Errorf("references = %+v, want none for a rule nothing points at", other.References)
 	}

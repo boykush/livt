@@ -31,10 +31,10 @@ const (
 	// term shapes both stand: a context is optional, so a term that holds across
 	// contexts keeps the address it had before contexts existed.
 	ScopedTermTemplate = "livt://ubiquitous/{ctx}/{term_key}"
-	// DesignRuleTemplate addresses a design rule. The interface is part of the
-	// address and not a label on it: a design rule is kept at exactly one
-	// interface, and the same key under two interfaces names two rules.
-	DesignRuleTemplate = "livt://design-rule/{interface}/{design_rule_key}"
+	// DesignRuleTemplate addresses a design rule. The interfaces it is
+	// kept at are labels on it and not part of the address, so a rule that comes
+	// to be kept at one more interface stays where it is.
+	DesignRuleTemplate = "livt://design-rule/{design_rule_key}"
 )
 
 const (
@@ -241,35 +241,18 @@ func ParseTerm(s string) (ctx, termKey string, ok bool) {
 	return SplitTermRef(ref)
 }
 
-// DesignRule builds the URI for the design rule of one interface.
-func DesignRule(iface, key string) string {
-	return designRulePrefix + DesignRuleRef(iface, key)
+// DesignRule builds the URI for a design rule.
+func DesignRule(key string) string {
+	return designRulePrefix + key
 }
 
-// DesignRuleRef is how a design rule is named where a single string is wanted:
-// the tail of its URI, and what a rule of an example mapping writes to put the
-// design rule in its place.
-func DesignRuleRef(iface, key string) string {
-	return iface + "/" + key
-}
-
-// SplitDesignRuleRef takes a design rule reference apart. A design rule always
-// has an interface, so a reference of one segment names nothing.
-func SplitDesignRuleRef(ref string) (iface, key string, ok bool) {
-	iface, key, found := strings.Cut(ref, "/")
-	if !found || !ValidSegment(iface) || !ValidSegment(key) {
-		return "", "", false
+// ParseDesignRule extracts the key from a design rule URI.
+func ParseDesignRule(s string) (key string, ok bool) {
+	key, found := strings.CutPrefix(s, designRulePrefix)
+	if !found || !ValidSegment(key) {
+		return "", false
 	}
-	return iface, key, true
-}
-
-// ParseDesignRule extracts the interface and key from a design rule URI.
-func ParseDesignRule(s string) (iface, key string, ok bool) {
-	ref, found := strings.CutPrefix(s, designRulePrefix)
-	if !found {
-		return "", "", false
-	}
-	return SplitDesignRuleRef(ref)
+	return key, true
 }
 
 // ValidSegment guards externally-supplied URI/key segments so they resolve to a

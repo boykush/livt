@@ -124,19 +124,21 @@ func TestLintTreatsLengthAsAPromptNotAnError(t *testing.T) {
 	})
 }
 
-func TestLintWarnsAboutADesignRuleReadPastOrReadShort(t *testing.T) {
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-01/example/EX-12
+func TestLintWarnsAboutWhatADesignRuleLeavesOut(t *testing.T) {
 	root := t.TempDir()
-	writeTo(t, filepath.Join(root, "design-rules", "gui.yaml"), `- name: キーなし
-- key: unnamed
-  purpose: 名前がない
-- key: in-order
-  name: そろっている
-`)
+	for file, content := range map[string]string{
+		"nowhere.yaml":  "name: どこで守るか書いていない\n",
+		"unnamed.yaml":  "interfaces: [gui]\npurpose: 名前がない\n",
+		"in-order.yaml": "interfaces: [gui, mcp]\nname: そろっている\n",
+	} {
+		writeTo(t, filepath.Join(root, "design-rules", file), content)
+	}
 
 	out := lintOutput(t, root)
 	for _, want := range []string{
-		"warning: design-rules/gui.yaml: entry 1: not read as a design rule, because it has no key of its own",
-		"warning: design-rules/gui.yaml: unnamed: the design rule has no name",
+		"warning: design-rules/nowhere.yaml: the design rule has no interface",
+		"warning: design-rules/unnamed.yaml: the design rule has no name",
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("output = %q, want %q in it", out, want)

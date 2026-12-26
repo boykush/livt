@@ -115,10 +115,10 @@ var Shapes = []Shape{
 	{
 		Template: DesignRuleTemplate, Kind: KindDesignRule,
 		parse: func(s string) (Parsed, bool) {
-			iface, key, ok := ParseDesignRule(s)
-			return Parsed{Kind: KindDesignRule, Interface: iface, DesignRuleKey: key}, ok
+			key, ok := ParseDesignRule(s)
+			return Parsed{Kind: KindDesignRule, DesignRuleKey: key}, ok
 		},
-		page: func(p Parsed) string { return DesignRulePage(p.Interface, p.DesignRuleKey) },
+		page: func(p Parsed) string { return DesignRulePage(p.DesignRuleKey) },
 	},
 }
 

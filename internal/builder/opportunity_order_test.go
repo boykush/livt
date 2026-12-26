@@ -11,7 +11,7 @@ import (
 // mapping keys sort the other way round, so a list that took its order from the
 // cards on it, or from the file names, fails here.
 //
-// livt:design-rule livt://design-rule/gui/opportunities-newest-first
+// livt:design-rule livt://design-rule/opportunities-newest-first
 func TestEveryListOfOpportunitiesIsNewestFirst(t *testing.T) {
 	b := outDirsBuilder(t)
 	for key, added := range map[string]string{"a-old": "added: 2026-08-01\n", "b-new": "added: 2026-09-01\n", "c-undated": ""} {

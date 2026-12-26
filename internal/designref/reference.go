@@ -59,6 +59,6 @@ func Read(text string) (pointed string, warning string) {
 
 // IsDesignRule reports whether a livt URI names a design rule.
 func IsDesignRule(raw string) bool {
-	_, _, ok := uri.ParseDesignRule(raw)
+	_, ok := uri.ParseDesignRule(raw)
 	return ok
 }

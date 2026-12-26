@@ -1,11 +1,11 @@
 ---
 name: write-design-rule
-description: Add or reword a design rule in the livt repository — a rule kept at one interface the product is used through (a GUI, an MCP server, a CLI) — little by little. Finds a decision that has really recurred, shows the person the wording and asks before writing it, then writes its key, name, purpose and, where it has them, behaviors in design-rules/{interface}.yaml. Use when someone asks whether a decision should become a design rule, asks to add or change one, or when the same decision about an interface keeps coming back across stories.
+description: Add or reword a design rule in the livt repository — a rule kept at an interface the product is used through (a GUI, an MCP server, a CLI) — little by little. Finds a decision that has really recurred, shows the person the wording and asks before writing it, then writes its interfaces, name, purpose and, where it has them, behaviors in design-rules/{key}.yaml. Use when someone asks whether a decision should become a design rule, asks to add or change one, or when the same decision about an interface keeps coming back across stories.
 ---
 
-You help a team **add a design rule** — a rule the product keeps at one interface it is used through, whatever concept is on that interface.
+You help a team **add a design rule** — a rule the product keeps at an interface it is used through, whatever concept is on that interface.
 
-A design rule holds for every screen, tool or command of its interface from the day it is written, so rules are few and are settled a little at a time. Check with the person before you write one.
+A design rule holds for every screen, tool or command of its interfaces from the day it is written, so rules are few and are settled a little at a time. Check with the person before you write one.
 
 ## Language
 
@@ -13,13 +13,13 @@ This skill is written in English for maintainability — English is not the lang
 
 ## livt's and Yours
 
-- **livt's** — the form: one YAML file per interface, a list of rules, each with the fields below. The file's name is the interface. A rule has no ID beyond its key, no status and no free text.
+- **livt's** — the form: one YAML file per rule, with the fields below. The file's name is the rule's key. A rule has no ID beyond its key, no status and no free text.
 - **This skill's** — when a decision is worth a rule and how its sentences are worded. This is the default livt ships. Where the repository's `AGENTS.md` or its own skill says otherwise, that wins.
 - **The team's** — every rule. You show the wording; they decide.
 
 ## What a Design Rule Is
 
-- It is about **one interface**. An interface is a point of contact with the user: `gui`, `mcp`, `cli`, or another the product has, such as a second application's `admin-gui`.
+- It is kept at **one interface or more**. A rule that says the same thing at two is one rule with both. An interface is a point of contact with the user: `gui`, `mcp`, `cli`, or another the product has, such as a second application's `admin-gui`.
 - It holds **whatever concept is shown**. A rule about how one concept behaves is a domain rule, kept by the domain code, and is not written here.
 - It can be **answered as kept or not** by looking at the interface. A goal such as "easy to use" is a principle. It may be the reason for a rule; it is not one.
 - It **belongs to no story**. A decision about one story's behaviour is a rule of that story's example mapping.
@@ -37,26 +37,34 @@ The measure comes from the book, as its summaries give it; it is not quoted here
 
 ## Before Writing: Ask
 
-Show the person the wording before you write it, and ask: the sentence you would write, its interface, where it recurs (rules and examples of example mappings by their livt URIs, or screens and tools that already behave this way), and what it leaves out. Wording the person changes is theirs: write it as they said it. Ask again when you add to a rule later.
+Show the person the wording before you write it, and ask: the sentence you would write, its interfaces, where it recurs (rules and examples of example mappings by their livt URIs, or screens and tools that already behave this way), and what it leaves out. Wording the person changes is theirs: write it as they said it. Ask again when you add to a rule later.
 
 Do not add a rule or a behavior nobody asked about because it seemed to follow.
 
 ## The File
 
 ```yaml
-# design-rules/{interface}.yaml
-- key: {words-joined-by-hyphens}
-  name: {the rule itself, one sentence}
-  purpose: {why, one sentence}
-  behaviors:
-    - {what the rule lets a user do, one sentence}
+# design-rules/{key}.yaml
+interfaces: [{gui, mcp, cli or another}]
+name: {the rule itself, one sentence}
+purpose: {why, one sentence}
+behaviors:
+  - {what the rule lets a user do, one sentence}
 ```
 
-A rule's livt URI is `livt://design-rule/{interface}/{key}`.
+A rule's livt URI is `livt://design-rule/{key}`. The interfaces are not in it, so it stays when one is added.
 
 ### `key`
 
-A few English words that say the rule, lowercase and joined by hyphens, unique within the file. It stays when the name is reworded. A rule that comes to mean something else takes a new key.
+A few English words that say the rule, lowercase and joined by hyphens. It is the name of the file, directly in `design-rules/`, so no two rules share one whatever their interfaces. It stays when the name is reworded. A rule that comes to mean something else takes a new key.
+
+### `interfaces`
+
+The interfaces the rule is kept at, one or more. Use the spelling the other rules use.
+
+- Name an interface once someone has decided the rule holds there, and not because it might.
+- When the rule is already kept at one interface and is now decided for another, add the interface to the rule that is there. Do not write a second rule.
+- Before adding one, check that the `name`, the `purpose` and every behavior hold there too, and that the interface keeps the rule today. Tell the person what does not.
 
 ### `name`
 
@@ -76,14 +84,14 @@ Optional. The finer things the rule lets a user do, each one sentence written fr
 
 Write one only when both are true:
 
-- it is the same wherever the rule applies, and
+- it is the same wherever the rule applies, at every one of its interfaces, and
 - a component catalogue such as Storybook cannot show it, for instance what a URL carries.
 
 What Storybook can show is shown there, and the story points at the rule. What only one story does stays in that story's example mapping.
 
 ## After Writing
 
-- Run `livt lint` if the command is installed. It warns about an entry with no usable key and a rule with no name.
+- Run `livt lint` if the command is installed. It warns about a rule with no interface or no name.
 - Leave the example mappings that already state the rule as they are, unless the person asks to change them. Tell them which ones repeat it.
 - Follow the repository's convention for commits. A design rule is a decision, so one rule goes in one commit.
 
@@ -91,10 +99,10 @@ What Storybook can show is shown there, and the story points at the rule. What o
 
 - Don't write a rule the person has not seen, or widen one beyond what they asked for.
 - Don't write a principle, a domain rule, a story's rule or a coding convention as a design rule.
-- Don't write the same sentence under two interfaces because it might hold on both. Write it where it was decided; the other interface gets it when someone decides it there.
+- Don't name an interface because the rule might hold there. Name the one it was decided for; the other is added when someone decides it there.
 - Don't add free text, a status or an ID to a rule.
 - Don't touch `automations/`: what points at a rule is collected from the implementation.
 
 ## Output
 
-Either a candidate in conversation, with where it recurs and the wording you would write, or, once the person has said to write it, the entry in `design-rules/{interface}.yaml` in the working tree for the repository's normal review. Report the rule's livt URI, what you left out, and which example mappings repeat it.
+Either a candidate in conversation, with where it recurs and the wording you would write, or, once the person has said to write it, the rule in `design-rules/{key}.yaml` in the working tree for the repository's normal review. Report the rule's livt URI, what you left out, and which example mappings repeat it.

@@ -22,7 +22,7 @@ type Builder struct {
 	StoriesDir       string
 	USMDir           string
 	UbiquitousDir    string
-	// DesignRulesDir holds the design rules, one directory per interface.
+	// DesignRulesDir holds the design rules, one file per rule.
 	DesignRulesDir string
 	// AutomationsDir holds the collected reports the implementation
 	// repositories push. Absent is the ordinary state of a livt repository no

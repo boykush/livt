@@ -68,9 +68,9 @@ func Write(t *testing.T, root string) {
 			"questions:\n" +
 			"  - id: Q-01\n" +
 			"    text: 質問1\n",
-		"ubiquitous/story.md":     "---\nname: ストーリー\n---\n\nどの文脈でも通じる定義\n",
-		"ubiquitous/bdd/story.md": "---\nname: ストーリー\n---\n\nBDD の文脈での定義\n",
-		"design-rules/gui.yaml":   "- key: no-color-alone\n  name: 色だけに頼らない\n  purpose: 色の見分けがつかなくても読めるようにする\n",
+		"ubiquitous/story.md":              "---\nname: ストーリー\n---\n\nどの文脈でも通じる定義\n",
+		"ubiquitous/bdd/story.md":          "---\nname: ストーリー\n---\n\nBDD の文脈での定義\n",
+		"design-rules/no-color-alone.yaml": "interfaces: [gui]\nname: 色だけに頼らない\npurpose: 色の見分けがつかなくても読めるようにする\n",
 	}
 	for rel, content := range files {
 		path := filepath.Join(root, filepath.FromSlash(rel))

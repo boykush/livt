@@ -27,7 +27,7 @@ func NewOpportunityOrder(opportunities []*Opportunity) OpportunityOrder {
 
 // Compare is negative when a is listed before b.
 //
-// livt:design-rule livt://design-rule/gui/opportunities-newest-first
+// livt:design-rule livt://design-rule/opportunities-newest-first
 func (o OpportunityOrder) Compare(a, b OpportunityKey) int {
 	// A missing key reads as the zero time, which is before any date.
 	return cmp.Or(o[b].Compare(o[a]), cmp.Compare(a.Value, b.Value))
