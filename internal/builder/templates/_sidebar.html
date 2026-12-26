@@ -54,14 +54,14 @@ above the page instead: all of them in sight, with nothing to open first.
     {{end}}
     {{/*
     Tasks is a view derived from the mappings rather than a resource the livt
-    repository holds. A line sets it apart, it carries an outline marker rather
-    than a sticky colour, and it stays at zero, which says nothing is left. The
-    line takes a row of its own on a narrow screen too, and is left out when
-    there is nothing above it to divide from.
+    repository holds. A line sets it apart, it carries no marker, since those
+    are the colours of the resources, and it stays at zero, which says nothing
+    is left. The line takes a row of its own on a narrow screen too, and is left
+    out when there is nothing above it to divide from.
     */}}
     {{if .HoldsResources}}<div data-nav-divider class="w-full md:w-auto border-t border-gray-200 my-1 md:mx-3 md:!my-3"></div>{{end}}
     <a href="{{.Prefix}}tasks.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg {{if eq .Active "task"}}bg-gray-100 text-gray-900 font-medium{{else}}text-gray-600 hover:bg-gray-50{{end}}">
-      <span class="w-2.5 h-2.5 rounded-sm border border-gray-300"></span>{{t "nav.tasks"}}<span class="ml-auto text-xs text-gray-400">{{.Tasks}}</span>
+      {{t "nav.tasks"}}<span class="ml-auto text-xs text-gray-400">{{.Tasks}}</span>
     </a>
   </nav>
   {{/*
