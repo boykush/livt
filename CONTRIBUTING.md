@@ -39,7 +39,14 @@ mise run storybook    # http://localhost:6006
 
 The Storybook of `main` is published at <https://boykush.github.io/livt/storybook/>.
 
-It lists the site's UI components, the parts its pages share. Their names are the language the project shares when it talks about the UI, so a component is named as the part it is: "Filter", "Side menu". What a component has to keep is not written here. That is a functional pattern, in the word of Alla Kholmatova's *Design Systems*, and livt holds it as a [design rule](design-rules/); a component refers to the rules it keeps. It may refer to several or to none yet, and several components may refer to one rule.
+The menu has two groups, after the [Digital Agency Design System](https://design.digital.go.jp/dads/). The groups are settled; what goes in them is added over time, and a group with nothing in it yet is not in the menu.
+
+- **Foundations** — the materials every component is made from: Colour, Typography, Icons, Layout, Spacing, Corner, Elevation, Link text.
+- **Components** — the parts the site's pages share, in one flat list: Filter, Side menu.
+
+Only the classification is borrowed; the looks are livt's own. To choose between the two: a single material goes in Foundations, and anything that puts materials together, such as a sticky, is a component. Add only what is used in more than one place, and name it by its role and not by its looks: `story`, not `yellow`. The names are the language the project shares when it talks about the UI.
+
+What to write follows Alla Kholmatova's *Design Systems*. Foundations hold the materials of its perceptual patterns: a name, a value and how it is used. A functional pattern is kept in two places, so that neither repeats the other: its form is the component here, and its purpose and what it promises are a [design rule](design-rules/) in livt. A component refers to the rules it keeps. It may refer to several or to none yet, and several components may refer to one rule.
 
 A whole page has no story; the [demo](https://boykush.github.io/livt/demo/) and `livt serve` show those.
 

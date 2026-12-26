@@ -1,7 +1,20 @@
 // Every story is one state of a component, on a page render.js wrote. A page is a whole document with its own scripts,
 // so it goes in a frame rather than into the story's DOM.
 export default {
-  parameters: { layout: "fullscreen", controls: { disable: true } },
+  parameters: {
+    layout: "fullscreen",
+    controls: { disable: true },
+    options: {
+      // The classification is in CONTRIBUTING.md. Components are in name order.
+      storySort: {
+        order: [
+          "Foundations",
+          ["Colour", "Typography", "Icons", "Layout", "Spacing", "Corner", "Elevation", "Link text"],
+          "Components",
+        ],
+      },
+    },
+  },
   initialGlobals: { lang: "ja" },
   globalTypes: {
     lang: {
