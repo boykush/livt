@@ -1,11 +1,11 @@
 ---
 name: point-at-design-rules
-description: Point at a design rule from an implementation repository with the livt:design-rule mark — in the Storybook story, the component or the test that has to do with the rule, whichever suits it — so livt can list where the rule is applied. A reference, not automation. Use while building or changing a screen, tool or command that a design rule of its interface covers, or when asked where a design rule is applied.
+description: Point at a design rule from an implementation repository with the livt:design-rule mark — once, in the definition of the design component that keeps the rule, such as its page in Storybook, or in the shared code when no component does — so livt can list where the rule is kept. A reference, not automation. Use while building or changing a screen, tool or command that a design rule of its interface covers, or when asked where a design rule is applied.
 ---
 
-You **point at design rules** from the code that has to do with them.
+You **point at design rules** from the one place that keeps them for the rest.
 
-A design rule is a rule the product keeps at an interface it is used through, such as a GUI, an MCP server or a CLI. It is written in the livt repository. A comment line in the implementation says "this place has to do with that rule", livt collects those lines, and the rule's page lists them.
+A design rule is a rule the product keeps at an interface it is used through, such as a GUI, an MCP server or a CLI. It is written in the livt repository. A comment line in the implementation says "this is what keeps that rule", livt collects those lines, and the rule's page lists them.
 
 ## Language
 
@@ -29,14 +29,16 @@ This skill is written in English for maintainability — English is not the lang
 
 ## A Reference Is Not Automation
 
-A reference says the place has to do with the rule. It does not claim the rule is kept, livt gives a design rule no automation status, and a rule nothing points at is not marked as missing anything.
+A reference leads a reader from the rule to the part that is there to keep it. It does not claim the rule is kept, so more of them prove nothing more, and livt gives a design rule no automation status. A rule nothing points at has no gap to fill: don't look for somewhere to put a line.
+
+This is where it differs most from a test's citation. Tests pile up on a rule of an example mapping, each automating a part of it. A design rule draws on a functional pattern, a part repeated across the product and defined once, and the definition is the place to point from.
 
 So the two marks never mix:
 
 - `livt:automates` takes a rule or an example of an example mapping, and claims a test automates it. It does not take a design rule; livt leaves such a line out with a warning.
 - `livt:design-rule` takes a design rule, and claims nothing.
 
-A test that checks a design rule still points at it with `livt:design-rule`.
+A test that checks a design rule does not cite it with `livt:automates` either. If a test is the only place that shows the rule, it points with `livt:design-rule`.
 
 ## Before Building: Read the Interface's Rules
 
@@ -44,18 +46,19 @@ Before adding a screen, a tool or a command, call `list_design_rules` on the liv
 
 ## Where the Line Goes
 
-Put it where a reader would look to see the rule applied. Which place that is depends on the rule:
+One line, in the definition of the design component that keeps the rule. A line on every place that shows the rule grows with the product, and the rule's page fills with places that all say the same.
 
 | The rule is kept by | Point from |
 |---|---|
-| A shared component every screen uses | That component, or its story in the component catalogue (Storybook) |
-| Behaviour a story of the catalogue shows | That story |
-| Behaviour the catalogue cannot show, such as what a URL carries | The code that does it, or the test that checks it |
-| Each screen, tool or command, in its own way | Each of those places |
+| A design component | Its definition in the component catalogue, such as its documentation page in Storybook. Without a catalogue, the component's own code |
+| One state of a component and not the others | That state, in the same definition |
+| No component, such as an order or what a tool returns | The shared code that keeps it for every place |
+| Each screen, tool or command, in its own way | Each of those places, until they share something |
 
-- Prefer the place that keeps the rule for many over each of its users. Code that only uses a shared component which keeps the rule needs no line.
-- One line per place is enough. Put it in the comment directly above what it is about.
-- Several places may point at one rule. That is the point of collecting them.
+- What only uses the component needs no line: not a screen, and not a larger component made with it.
+- A test needs no line when the component or the code it checks has one.
+- Two components that each keep the rule in their own way have a line each. If they keep it the same way, tell the user the part may be worth sharing; don't extract it for the line's sake.
+- Put the line in the comment directly above what it is about.
 - A rule kept at several interfaces is still one rule. Code they share needs one line, not one for each interface.
 
 ## When the Code Does Not Keep the Rule
@@ -69,7 +72,7 @@ Do not write a rule from here, and do not point at one that only nearly fits. If
 ## What NOT to Do
 
 - Don't put a design rule's URI on a `livt:automates` line, or a mapping rule's URI on a `livt:design-rule` line.
-- Don't mark every use of a shared component.
+- Don't mark every use of a shared component, or every state of one that keeps the rule in all of them.
 - Don't describe the rule in the comment. Its name is in the livt repository, and a copy goes stale.
 - Don't edit the livt repository's `automations/` reports: they are collected from the code.
 - Don't change code only to have somewhere to put a line.

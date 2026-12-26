@@ -24,7 +24,7 @@ This skill is written in English for maintainability — English is not the lang
 - It can be **answered as kept or not** by looking at the interface. A goal such as "easy to use" is a principle. It may be the reason for a rule; it is not one.
 - It **belongs to no story**. A decision about one story's behaviour is a rule of that story's example mapping.
 
-It draws on the functional pattern of Alla Kholmatova's "Design Systems" and is not the same thing. A functional pattern is a concrete part of the interface together with its purpose, and what it enables stays the same while its looks change. A design rule holds the purpose and the promise that is kept. The part itself, its name and its looks are the component catalogue's, not livt's.
+It draws on the functional pattern of Alla Kholmatova's "Design Systems" and is not the same thing. A functional pattern is a concrete part of the interface together with its purpose, and what it enables stays the same while its looks change. A design rule holds the purpose and the promise that is kept. The part itself, its name and its looks are the component catalogue's, not livt's. The part is repeated across the product and defined once, so the rule is pointed at once, from that definition (`point-at-design-rules`).
 
 ## When to Add One, and How Carefully
 
@@ -87,7 +87,7 @@ Write one only when both are true:
 - it is the same wherever the rule applies, at every one of its interfaces, and
 - a component catalogue such as Storybook cannot show it, for instance what a URL carries.
 
-What Storybook can show is shown there, and the story points at the rule. What only one story does stays in that story's example mapping.
+What Storybook can show is shown there, and the definition of the component that keeps the rule points at it. What only one story does stays in that story's example mapping.
 
 ## After Writing
 

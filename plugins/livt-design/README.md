@@ -1,6 +1,6 @@
 # livt-design
 
-Skills for **design rules**: the rules a product keeps at an interface it is used through, such as a GUI, an MCP server or a CLI, whatever concept is on it. A design rule belongs to no story. It is written in the livt repository, and the code that has to do with it points at it.
+Skills for **design rules**: the rules a product keeps at an interface it is used through, such as a GUI, an MCP server or a CLI, whatever concept is on it. A design rule belongs to no story. It is written in the livt repository, and the design component that keeps it points at it.
 
 Noticing a decision that recurs, settling its wording, writing it, and pointing at it from a component is one activity, so both ends of it are in this plugin.
 
@@ -11,7 +11,7 @@ This plugin is installed on both sides. Each skill that writes is used on one:
 | Skill | Used in | What it changes |
 |---|---|---|
 | `write-design-rule` | the livt repository | `design-rules/{key}.yaml` |
-| `point-at-design-rules` | an implementation repository | comment lines in components, stories and tests |
+| `point-at-design-rules` | an implementation repository | one comment line per rule, in the component's definition or the shared code |
 | `design-system-expert` | either | nothing; it is asked for advice |
 
 It is apart from the skills of BDD. A design rule is not a rule of an example mapping, pointing at one is not automation, and nothing here touches `livt:automates`. In an implementation repository, [livt-automation](../livt-automation/README.md) connects the livt MCP server the design rules are read from, so install it too.
@@ -26,7 +26,7 @@ It is apart from the skills of BDD. A design rule is not a rule of an example ma
 ## Skills
 
 - **`/write-design-rule`** — add or reword a design rule in the livt repository. It looks for a decision that has really recurred, shows the wording and asks before writing it. A rule may start with a name and a purpose and grow later. Needs a livt that reads `design-rules/{key}.yaml`.
-- **`/point-at-design-rules`** — point at a design rule from the Storybook story, the component or the test that has to do with it, whichever suits the rule. Needs a livt that collects the mark.
+- **`/point-at-design-rules`** — point at a design rule once, from the definition of the design component that keeps it, such as its page in Storybook, or from the shared code when no component does. Needs a livt that collects the mark.
 - **`/design-system-expert`** — consult on principles, functional and perceptual patterns, naming, how strict a system should be, and when a pattern earns its place. It says which of its advice rests on the author's own text and which on readers' summaries of the book.
 
 ## Install
