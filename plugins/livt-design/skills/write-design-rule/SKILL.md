@@ -24,7 +24,7 @@ This skill is written in English for maintainability — English is not the lang
 - It can be **answered as kept or not** by looking at the interface. A goal such as "easy to use" is a principle. It may be the reason for a rule; it is not one.
 - It **belongs to no story**. A decision about one story's behaviour is a rule of that story's example mapping.
 
-The idea is the functional pattern of Alla Kholmatova's "Design Systems": a pattern is named for what it lets a user do, it has a purpose, and what it enables stays the same while its looks change. Names of UI parts are the component catalogue's, not livt's.
+It draws on the functional pattern of Alla Kholmatova's "Design Systems" and is not the same thing. A functional pattern is a concrete part of the interface together with its purpose, and what it enables stays the same while its looks change. A design rule holds the purpose and the promise that is kept. The part itself, its name and its looks are the component catalogue's, not livt's.
 
 ## When to Add One, and How Carefully
 
