@@ -6,12 +6,13 @@ Noticing a decision that recurs, settling its wording, writing it, and pointing 
 
 ## Where it sits
 
-This plugin is installed on both sides, and each skill is used on one:
+This plugin is installed on both sides. Each skill that writes is used on one:
 
 | Skill | Used in | What it changes |
 |---|---|---|
 | `write-design-rule` | the livt repository | `design-rules/{interface}.yaml` |
 | `point-at-design-rules` | an implementation repository | comment lines in components, stories and tests |
+| `design-system-expert` | either | nothing; it is asked for advice |
 
 It is apart from the skills of BDD. A design rule is not a rule of an example mapping, pointing at one is not automation, and nothing here touches `livt:automates`. In an implementation repository, [livt-automation](../livt-automation/README.md) connects the livt MCP server the design rules are read from, so install it too.
 
@@ -26,6 +27,7 @@ It is apart from the skills of BDD. A design rule is not a rule of an example ma
 
 - **`/write-design-rule`** — add or reword a design rule in the livt repository. It looks for a decision that has really recurred, shows the wording and asks before writing it. A rule may start with a name and a purpose and grow later. Needs a livt that reads `design-rules/{interface}.yaml`.
 - **`/point-at-design-rules`** — point at a design rule from the Storybook story, the component or the test that has to do with it, whichever suits the rule. Needs a livt that collects the mark.
+- **`/design-system-expert`** — consult on principles, functional and perceptual patterns, naming, how strict a system should be, and when a pattern earns its place. It says which of its advice rests on the author's own text and which on readers' summaries of the book.
 
 ## Install
 
