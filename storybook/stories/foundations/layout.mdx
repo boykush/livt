@@ -5,11 +5,11 @@ import { Sample } from "../../.storybook/sample.js";
 
 # Layout
 
-一覧のページは、サイドメニューと中身の2列に分ける。768px より狭い画面では、サイドメニューが上に移る。
+一覧のページは、サイドメニューと中身の2列に分ける。768px より狭い画面では、サイドメニューが上に移る。見本は、広い画面のときの形。
 
-<Sample height={180} html={`
-<div class="md:flex border border-gray-200 text-sm text-gray-700">
-  <div class="md:w-60 md:shrink-0 bg-white border-b md:border-b-0 md:border-r border-gray-200 p-4">サイドメニュー<br><code class="text-xs font-mono text-gray-500">md:w-60</code></div>
-  <div class="flex-1 min-w-0 px-4 md:px-8 py-6 md:py-8">中身<br><code class="text-xs font-mono text-gray-500">flex-1 px-4 md:px-8 py-6 md:py-8</code></div>
+<Sample html={`
+<div class="flex border border-gray-200 text-sm text-gray-700">
+  <div class="w-60 shrink-0 bg-white border-r border-gray-200 p-4">サイドメニュー<br><code class="text-xs font-mono text-gray-500">md:w-60</code></div>
+  <div class="flex-1 min-w-0 px-8 py-8">中身<br><code class="text-xs font-mono text-gray-500">flex-1 px-4 md:px-8 py-6 md:py-8</code></div>
 </div>
 `} />
