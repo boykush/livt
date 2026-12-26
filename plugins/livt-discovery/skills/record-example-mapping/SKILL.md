@@ -77,6 +77,7 @@ ubiquitous:
 - Keep `key:` identifiers in English; `name:`/`text:` follow the board's language.
 - `ubiquitous` lists the board's pink stickies as term references (see Ubiquitous Language below).
 - `domain_rules` is optional and most rules have none (see Domain Rules below).
+- `design_rule` stands in place of a rule's `name` when the room placed a design rule there (see Design Rules below).
 
 ## ID Contract
 
@@ -126,6 +127,26 @@ When the room asked "and what if one of them is retired?" and found the answer i
 - A rule already on the default branch is not rewritten because a domain rule was codified later. Its examples stay as decided.
 - Read the reports, never edit them.
 
+## Design Rules
+
+A design rule is a rule the product keeps at an interface (GUI, MCP, CLI), whatever the story. It is written once in the livt repository, under `design-rules/{key}.yaml`, and `list_design_rules` returns them all.
+
+When the room put a design rule in a rule's place instead of wording the same rule again, the record is its **key** in place of the name:
+
+```yaml
+  - id: R-03
+    design_rule: {key of the design rule the room placed here}
+    examples:
+      - id: EX-01
+        name: {what it means in this story, as written on the board}
+```
+
+- Write `design_rule` or `name`, never both and never neither: the name is written once, on the design rule, and the board reads it from there.
+- The rule keeps its own ID and its own examples, which say what the design rule means in this story. Examples are optional.
+- Place one only when the room did. Do not turn a rule into a design rule on your own reading, and do not write a new design rule from here: that is `write-design-rule` in `livt-design`, and it asks a person first.
+- Use a key that exists. One the repository does not hold stays on the board marked as not written, and `livt lint` warns about it.
+- The board gathers these rules after the story's own, in one fold.
+
 ## Re-recording an Existing Mapping
 
 When the team reworks a board that has already been recorded, `discoveries/example-mappings/{story-key}.yaml` already holds IDs. Record onto that file — never write a fresh one over it, which would re-mint every ID:
@@ -157,6 +178,7 @@ Before the baseline commit, verify the record is complete — not whether the ma
 - Every red card is preserved as a Question — none were silently answered.
 - Every pink card appears in `ubiquitous:`, and every term whose definition the board carried has its `ubiquitous/{term-key}.md`.
 - Every `domain_rules` key is one the room named, spelled as the implementation spells it.
+- Every `design_rule` key is one the room placed, on a rule that has no `name`.
 - Wording matches the board; nothing was paraphrased away.
 - Re-recording only: every ID the default branch holds still names the same card, and nothing it holds was deleted to make room.
 
