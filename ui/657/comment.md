@@ -8,11 +8,11 @@
 
 </details>
 
-<details open><summary><code>site/mapping/overview-unautomated-rules</code>, and 26 more like it</summary>
+<details open><summary><code>site/mapping/overview-open-questions</code>, and 26 more like it</summary>
 
 | Before | After |
 | --- | --- |
-| <img src="{{images}}/img/site--mapping--overview-unautomated-rules.wide.before.png" alt="site/mapping/overview-unautomated-rules, before"> | <img src="{{images}}/img/site--mapping--overview-unautomated-rules.wide.after.png" alt="site/mapping/overview-unautomated-rules, after"> |
+| <img src="{{images}}/img/site--mapping--overview-open-questions.wide.before.png" alt="site/mapping/overview-open-questions, before"> | <img src="{{images}}/img/site--mapping--overview-open-questions.wide.after.png" alt="site/mapping/overview-open-questions, after"> |
 
 </details>
 
