@@ -20,6 +20,9 @@ func TestComponentStatesAreWrittenFromTheSitesOwnTemplates(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
+			if (state.Component == "sticky" || state.Component == "list-item") && !strings.Contains(string(html), "border-l-4") {
+				t.Errorf("%s/%s (%s): the resource is not on the page", state.Component, state.State, lang)
+			}
 			if state.Component == "filter" && !strings.Contains(string(html), "data-filter-bar") {
 				t.Errorf("%s/%s (%s): the filter bar is not on the page", state.Component, state.State, lang)
 			}

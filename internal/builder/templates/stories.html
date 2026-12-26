@@ -17,21 +17,7 @@
   {{with .DiffGone}}<div class="mb-4">{{template "diff-gone" .}}</div>{{end}}
   {{template "filter" (filter "opportunity" (t "label.opportunity") .FilterOpportunities)}}
   {{range .Stories}}
-    {{/*
-    The card links to the story via a stretched overlay anchor so the whole
-    card stays clickable while the opportunity chips remain their own links to
-    the maps (anchors cannot nest). data-filter-values is the filter hook.
-    */}}
-    <div data-filter-values="{{opportunityValues .Opportunities}}" class="relative bg-white rounded-lg border border-gray-200 border-l-4 border-l-yellow-400 px-5 py-4 mb-3 hover:shadow-sm hover:border-l-yellow-500 transition">
-      <a href="story/{{.Key}}.html" class="absolute inset-0 z-10 rounded-lg" aria-label="{{.Name}}"></a>
-      <span class="text-base font-medium text-gray-900">{{.Name}}</span>
-      <div class="flex items-center gap-2 mt-2 flex-wrap">
-        <span class="font-mono text-xs text-gray-400 break-all">{{.Key}}</span>
-        {{range .Opportunities}}<a href="{{.Path}}" class="relative z-20 text-xs text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">{{.Name}}</a>{{end}}
-        {{if .MappingPath}}<span class="text-xs text-blue-700 bg-blue-50 border border-blue-200 rounded-full px-2 py-0.5">{{t "label.example-mapping"}}</span>{{end}}
-        {{range .Links}}<span class="text-xs text-gray-600 bg-white border border-gray-200 rounded-full px-2 py-0.5">&#128279; {{.Key}}</span>{{end}}
-      </div>
-    </div>
+    {{template "story-item" .}}
   {{else}}
     <p class="text-gray-400 text-sm">{{t "empty.stories"}}</p>
   {{end}}
