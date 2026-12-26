@@ -1,51 +1,51 @@
-**[UI diff]({{report}}/index.html)**: 98 pages look different, from b92a97cbd8dc6fb3b1d837fd05833e2b854c005a.
+**[UI diff]({{report}}/index.html)**: 110 pages look different, from 12e836d8bb607deddb3591982fde6d2ac46f717a.
 
-<details open><summary><code>site/design-rules</code></summary>
-
-| Before | After |
-| --- | --- |
-| <img src="{{images}}/img/site--design-rules.wide.before.png" alt="site/design-rules, before"> | <img src="{{images}}/img/site--design-rules.wide.after.png" alt="site/design-rules, after"> |
-
-</details>
-
-<details open><summary><code>site/index</code></summary>
+<details open><summary><code>storybook/list-item/design-rule</code></summary>
 
 | Before | After |
 | --- | --- |
-| <img src="{{images}}/img/site--index.wide.before.png" alt="site/index, before"> | <img src="{{images}}/img/site--index.wide.after.png" alt="site/index, after"> |
+| <img src="{{images}}/img/storybook--list-item--design-rule.wide.before.png" alt="storybook/list-item/design-rule, before"> | <img src="{{images}}/img/storybook--list-item--design-rule.wide.after.png" alt="storybook/list-item/design-rule, after"> |
 
 </details>
 
-<details open><summary><code>site/mapping/automate-from-master-in-impl-repos</code>, and 29 more like it</summary>
+<details open><summary><code>storybook/list-item/open-question</code></summary>
 
 | Before | After |
 | --- | --- |
-| <img src="{{images}}/img/site--mapping--automate-from-master-in-impl-repos.wide.before.png" alt="site/mapping/automate-from-master-in-impl-repos, before"> | <img src="{{images}}/img/site--mapping--automate-from-master-in-impl-repos.wide.after.png" alt="site/mapping/automate-from-master-in-impl-repos, after"> |
+| <img src="{{images}}/img/storybook--list-item--open-question.wide.before.png" alt="storybook/list-item/open-question, before"> | <img src="{{images}}/img/storybook--list-item--open-question.wide.after.png" alt="storybook/list-item/open-question, after"> |
 
 </details>
 
-<details open><summary><code>site/opportunities</code></summary>
+<details open><summary><code>storybook/list-item/proposed-rule</code></summary>
 
 | Before | After |
 | --- | --- |
-| <img src="{{images}}/img/site--opportunities.wide.before.png" alt="site/opportunities, before"> | <img src="{{images}}/img/site--opportunities.wide.after.png" alt="site/opportunities, after"> |
+| <img src="{{images}}/img/storybook--list-item--proposed-rule.wide.before.png" alt="storybook/list-item/proposed-rule, before"> | <img src="{{images}}/img/storybook--list-item--proposed-rule.wide.after.png" alt="storybook/list-item/proposed-rule, after"> |
 
 </details>
 
-<details open><summary><code>site/opportunity-canvas/collaborative-discovery</code>, and 2 more like it</summary>
+<details open><summary><code>storybook/list-item/rule-with-examples</code></summary>
 
 | Before | After |
 | --- | --- |
-| <img src="{{images}}/img/site--opportunity-canvas--collaborative-discovery.wide.before.png" alt="site/opportunity-canvas/collaborative-discovery, before"> | <img src="{{images}}/img/site--opportunity-canvas--collaborative-discovery.wide.after.png" alt="site/opportunity-canvas/collaborative-discovery, after"> |
+| <img src="{{images}}/img/storybook--list-item--rule-with-examples.wide.before.png" alt="storybook/list-item/rule-with-examples, before"> | <img src="{{images}}/img/storybook--list-item--rule-with-examples.wide.after.png" alt="storybook/list-item/rule-with-examples, after"> |
 
 </details>
 
-<details open><summary><code>site/opportunity/collaborative-discovery</code>, and 2 more like it</summary>
+<details open><summary><code>storybook/list-item/story</code></summary>
 
 | Before | After |
 | --- | --- |
-| <img src="{{images}}/img/site--opportunity--collaborative-discovery.wide.before.png" alt="site/opportunity/collaborative-discovery, before"> | <img src="{{images}}/img/site--opportunity--collaborative-discovery.wide.after.png" alt="site/opportunity/collaborative-discovery, after"> |
+| <img src="{{images}}/img/storybook--list-item--story.wide.before.png" alt="storybook/list-item/story, before"> | <img src="{{images}}/img/storybook--list-item--story.wide.after.png" alt="storybook/list-item/story, after"> |
 
 </details>
 
-9 more are pictured in [the report]({{report}}/index.html).
+<details open><summary><code>storybook/list-item/unautomated-rule</code></summary>
+
+| Before | After |
+| --- | --- |
+| <img src="{{images}}/img/storybook--list-item--unautomated-rule.wide.before.png" alt="storybook/list-item/unautomated-rule, before"> | <img src="{{images}}/img/storybook--list-item--unautomated-rule.wide.after.png" alt="storybook/list-item/unautomated-rule, after"> |
+
+</details>
+
+20 more are pictured in [the report]({{report}}/index.html).
