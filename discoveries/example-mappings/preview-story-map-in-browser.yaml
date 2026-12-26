@@ -20,6 +20,8 @@ rules:
         name: リリース未指定のストーリーは未スコープ行にまとまる
   - id: R-04
     name: ストーリーカードのリンクを容易に取得できる
+    design_rules:
+      - resource-urls-can-be-copied
     examples:
       - id: EX-01
         name: キーのあるストーリーカードに🔗のコピーリンクが付き、ワンクリックでUSMページ上のそのカードへのディープリンクがクリップボードに入る
