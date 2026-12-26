@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>livt - タスク</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+<div class="md:flex min-h-screen">
+
+
+<aside class="bg-white border-b md:border-b-0 md:border-r border-gray-200 md:w-60 md:shrink-0 md:flex md:flex-col md:sticky md:top-0 md:h-screen">
+  <div class="px-4 pt-3 md:px-5 md:py-4 md:border-b border-gray-100">
+    <a href="index.html" class="text-xl font-bold text-gray-900 tracking-tight">livt</a>
+    
+    <p class="text-[11px] text-gray-400 mt-0.5 leading-snug">Your product's living text<br class="hidden md:inline"> — context for AI.</p>
+  </div>
+  <nav class="flex flex-wrap gap-1 px-2 py-2 md:block md:flex-1 md:px-3 md:py-4 md:space-y-1 text-sm">
+    
+    
+    <a href="index.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
+      <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>実例マッピング<span class="ml-auto text-xs text-gray-400">2</span>
+    </a>
+    
+    
+    <a href="opportunities.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
+      <span class="w-2.5 h-2.5 rounded-sm bg-orange-400"></span>オポチュニティ<span class="ml-auto text-xs text-gray-400">1</span>
+    </a>
+    
+    
+    <a href="story-maps.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
+      <span class="w-2.5 h-2.5 rounded-sm bg-purple-400"></span>ユーザーストーリーマップ<span class="ml-auto text-xs text-gray-400">1</span>
+    </a>
+    
+    
+    <a href="stories.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
+      <span class="w-2.5 h-2.5 rounded-sm bg-yellow-400"></span>ストーリー<span class="ml-auto text-xs text-gray-400">1</span>
+    </a>
+    
+    
+    <a href="ubiquitous.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
+      <span class="w-2.5 h-2.5 rounded-sm bg-pink-400"></span>ユビキタス言語<span class="ml-auto text-xs text-gray-400">4</span>
+    </a>
+    
+    
+    <a href="design-rules.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
+      <span class="w-2.5 h-2.5 rounded-sm bg-teal-400"></span>デザインルール<span class="ml-auto text-xs text-gray-400">3</span>
+    </a>
+    
+    
+    <div data-nav-divider class="w-full md:w-auto border-t border-gray-200 my-1 md:mx-3 md:!my-3"></div>
+    <a href="tasks.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg bg-gray-100 text-gray-900 font-medium">
+      タスク<span class="ml-auto text-xs text-gray-400">3</span>
+    </a>
+  </nav>
+  
+  <div class="px-2 py-1 md:px-3 md:py-3 border-t border-gray-100">
+    <a href="build.html" class="flex items-baseline gap-2 md:block rounded-lg px-2 py-1.5 hover:bg-gray-50">
+      <div class="flex items-baseline gap-2 min-w-0">
+        <span class="text-xs font-medium text-gray-600">livt</span>
+        
+        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.0.0-20261226095250-4cb56a7e8fcb">v0.0.0-20261226095250-4cb56a7e8fcb</span>
+      </div>
+      <div class="text-[11px] text-gray-400 font-mono md:mt-0.5 ml-auto shrink-0 whitespace-nowrap">2026-12-26 09:53</div>
+    </a>
+  </div>
+</aside>
+
+<div class="flex-1 min-w-0">
+  <header class="bg-white border-b border-gray-200 px-4 md:px-8 py-4">
+    <h2 class="text-lg font-semibold text-gray-800">タスク</h2>
+  </header>
+  <main class="px-4 md:px-8 py-6 md:py-8 max-w-3xl">
+  
+  
+  
+
+
+<style>
+  .filter-chip { cursor: pointer; }
+  [data-filter-bar] .filter-chip[aria-pressed="true"] { background-color: #ea580c; border-color: #ea580c; color: #fff; }
+</style>
+<div class="mb-6 flex items-center gap-2 flex-wrap" data-filter-bar data-filter-param="opportunity">
+  <span class="text-xs font-semibold uppercase tracking-wide text-gray-400 mr-1">オポチュニティ</span>
+  <button type="button" data-filter-value="" aria-pressed="true"
+    class="filter-chip text-xs text-orange-700 bg-orange-50 border border-orange-200 hover:bg-orange-100 rounded-full px-3 py-1 transition">すべて</button>
+  
+  <button type="button" data-filter-value="初めての注文" aria-pressed="false"
+    class="filter-chip text-xs text-orange-700 bg-orange-50 border border-orange-200 hover:bg-orange-100 rounded-full px-3 py-1 transition">初めての注文</button>
+  
+</div>
+
+
+
+  
+  <section id="open-questions" data-filter-scope class="scroll-mt-6 mb-10">
+    <div class="flex flex-wrap items-baseline gap-2 mb-3">
+      <span class="w-2.5 h-2.5 rounded-sm bg-red-400"></span>
+      <h3 class="text-sm font-semibold text-gray-800">未解決の疑問点</h3>
+      <span data-filter-count class="text-xs text-gray-400">0</span>
+      <span class="text-xs text-gray-400 ml-1">&mdash; 会話で閉じる</span>
+    </div>
+    
+    <p class="text-gray-400 text-sm">未解決の疑問点はありません。</p>
+    
+    <p data-filter-empty style="display: none" class="text-gray-400 text-sm">このオポチュニティに未解決の疑問点はありません。</p>
+  </section>
+
+  <section id="proposed-rules" data-filter-scope class="scroll-mt-6 mb-10">
+    <div class="flex flex-wrap items-baseline gap-2 mb-3">
+      <span class="w-2.5 h-2.5 rounded-sm bg-blue-100 border border-dashed border-blue-400"></span>
+      <h3 class="text-sm font-semibold text-gray-800">提案中のルール</h3>
+      <span data-filter-count class="text-xs text-gray-400">0</span>
+      <span class="text-xs text-gray-400 ml-1">&mdash; 合意で閉じる</span>
+    </div>
+    
+    <p class="text-gray-400 text-sm">提案中のルールはありません。</p>
+    
+    <p data-filter-empty style="display: none" class="text-gray-400 text-sm">このオポチュニティに提案中のルールはありません。</p>
+  </section>
+
+  
+  <section id="unautomated-rules" data-filter-scope class="scroll-mt-6">
+    <div class="flex flex-wrap items-baseline gap-2 mb-3">
+      <span class="w-2.5 h-2.5 rounded-sm bg-blue-400"></span>
+      <h3 class="text-sm font-semibold text-gray-800">未自動化のルール</h3>
+      <span data-filter-count class="text-xs text-gray-400">3</span>
+      <span class="text-xs text-gray-400 ml-1">&mdash; テストで閉じる</span>
+    </div>
+    
+    
+
+<div data-filter-values="[]" class="relative bg-white rounded-lg border border-gray-200 border-l-4 border-l-blue-400 hover:border-l-blue-500 px-5 py-4 mb-3 hover:shadow-sm transition">
+  <a href="mapping/apply-coupon-to-the-order.html#rule-R-01" class="absolute inset-0 z-10 rounded-lg" aria-label="クーポンは1つの注文に1枚だけ使える"></a>
+  <span class="text-base text-gray-900 break-words">クーポンは1つの注文に1枚だけ使える</span>
+  <div class="flex items-center gap-2 mt-2 flex-wrap">
+    <span class="font-mono text-xs text-gray-400">R-01</span>
+    
+    <span class="text-xs text-yellow-800 bg-yellow-50 border border-yellow-200 rounded-full px-2 py-0.5">クーポンで割引を受ける</span>
+    
+    
+    
+  </div>
+</div>
+
+    
+    
+
+<div data-filter-values="[]" class="relative bg-white rounded-lg border border-gray-200 border-l-4 border-l-blue-400 hover:border-l-blue-500 px-5 py-4 mb-3 hover:shadow-sm transition">
+  <a href="mapping/apply-coupon-to-the-order.html#rule-R-02" class="absolute inset-0 z-10 rounded-lg" aria-label="割引が価格より大きいクーポンを使うと、支払いは0円になる"></a>
+  <span class="text-base text-gray-900 break-words">割引が価格より大きいクーポンを使うと、支払いは0円になる</span>
+  <div class="flex items-center gap-2 mt-2 flex-wrap">
+    <span class="font-mono text-xs text-gray-400">R-02</span>
+    
+    <span class="text-xs text-yellow-800 bg-yellow-50 border border-yellow-200 rounded-full px-2 py-0.5">クーポンで割引を受ける</span>
+    
+    
+    
+  </div>
+</div>
+
+    
+    
+
+<div data-filter-values="[&#34;初めての注文&#34;]" class="relative bg-white rounded-lg border border-gray-200 border-l-4 border-l-blue-400 hover:border-l-blue-500 px-5 py-4 mb-3 hover:shadow-sm transition">
+  <a href="mapping/confirm-total-before-ordering.html#rule-R-01" class="absolute inset-0 z-10 rounded-lg" aria-label="合計は、カートに入っている商品の価格の和になる"></a>
+  <span class="text-base text-gray-900 break-words">合計は、カートに入っている商品の価格の和になる</span>
+  <div class="flex items-center gap-2 mt-2 flex-wrap">
+    <span class="font-mono text-xs text-gray-400">R-01</span>
+    
+    <a href="story/confirm-total-before-ordering.html" class="relative z-20 text-xs text-yellow-800 bg-yellow-50 border border-yellow-200 rounded-full px-2 py-0.5 hover:bg-yellow-100 transition">注文する前に合計を確かめる</a>
+    
+    
+    <a href="opportunity/first-order.html" class="relative z-20 text-xs text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">初めての注文</a>
+  </div>
+</div>
+
+    
+    <p data-filter-empty style="display: none" class="text-gray-400 text-sm">このオポチュニティの合意済みのルールはすべて自動化されています。</p>
+  </section>
+  
+  </main>
+</div>
+</div>
+
+
+<script>
+(function () {
+  var bar = document.querySelector('[data-filter-bar]');
+  if (!bar) return;
+  var cards = document.querySelectorAll('[data-filter-values]');
+  var chips = bar.querySelectorAll('[data-filter-value]');
+  var PARAM = bar.getAttribute('data-filter-param') || 'filter';
+
+  function valuesOf(card) {
+    try { return JSON.parse(card.getAttribute('data-filter-values') || '[]'); }
+    catch (e) { return []; }
+  }
+
+  function apply(selected) {
+    cards.forEach(function (card) {
+      var show = !selected || valuesOf(card).indexOf(selected) !== -1;
+      card.style.display = show ? '' : 'none';
+    });
+    chips.forEach(function (chip) {
+      var on = (chip.getAttribute('data-filter-value') || '') === selected;
+      chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    
+    
+    
+    
+    
+    document.querySelectorAll('[data-filter-scope]').forEach(function (scope) {
+      var scoped = scope.querySelectorAll('[data-filter-values]');
+      var shown = 0;
+      scoped.forEach(function (card) { if (card.style.display !== 'none') shown++; });
+      var count = scope.querySelector('[data-filter-count]');
+      if (count) count.textContent = shown;
+      var empty = scope.querySelector('[data-filter-empty]');
+      if (empty) empty.style.display = (shown === 0 && scoped.length > 0) ? '' : 'none';
+    });
+  }
+
+  function fromURL() {
+    return new URLSearchParams(location.search).get(PARAM) || '';
+  }
+
+  function toURL(selected) {
+    var params = new URLSearchParams(location.search);
+    if (selected) params.set(PARAM, selected);
+    else params.delete(PARAM);
+    var qs = params.toString();
+    history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var value = chip.getAttribute('data-filter-value') || '';
+      apply(value);
+      toURL(value);
+    });
+  });
+
+  apply(fromURL());
+})();
+</script>
+
+</body>
+</html>
+
+
