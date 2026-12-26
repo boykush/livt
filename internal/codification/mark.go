@@ -46,7 +46,7 @@ var (
 	// that names it, then the term it is about. The name is quoted because
 	// it is prose with spaces in it, and the quotes are what keep a term URI
 	// after it from being read as its last word.
-	mark    = regexp.MustCompile(comment.Lead + regexp.QuoteMeta(Marker) + `\s+(\S+)(?:\s+"([^"]*)")?((?:\s+\S+)*)\s*$`)
+	mark    = regexp.MustCompile(comment.Lead + regexp.QuoteMeta(Marker) + `\s+(\S+)(?:\s+"([^"]*)")?((?:\s+\pL\S*)*)` + comment.Tail)
 	attempt = regexp.MustCompile(comment.Lead + regexp.QuoteMeta(Marker) + `(\s|$)`)
 
 	// key is a story key's alphabet: words of lowercase letters and digits

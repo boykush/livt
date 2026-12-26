@@ -31,7 +31,7 @@ type Reference struct {
 }
 
 var (
-	reference = regexp.MustCompile(comment.Lead + regexp.QuoteMeta(Marker) + `\s+(\S+)\s*$`)
+	reference = regexp.MustCompile(comment.Lead + regexp.QuoteMeta(Marker) + `\s+(\S+)` + comment.Tail)
 	attempt   = regexp.MustCompile(comment.Lead + regexp.QuoteMeta(Marker) + `(\s|$)`)
 )
 

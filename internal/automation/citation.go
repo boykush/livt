@@ -37,7 +37,7 @@ var (
 	// citation requires the line to hold the marker, one URI, and nothing
 	// else. A trailing "and EX-02" would otherwise be dropped in silence,
 	// which is how the old free-form citations lost half their examples.
-	citation = regexp.MustCompile(comment.Lead + regexp.QuoteMeta(Marker) + `\s+(\S+)\s*$`)
+	citation = regexp.MustCompile(comment.Lead + regexp.QuoteMeta(Marker) + `\s+(\S+)` + comment.Tail)
 	attempt  = regexp.MustCompile(comment.Lead + regexp.QuoteMeta(Marker) + `\b`)
 )
 
