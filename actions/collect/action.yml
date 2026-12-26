@@ -23,6 +23,10 @@ inputs:
     description: The livt release to install, e.g. v0.15.0
     required: false
     default: latest
+  livt-path:
+    description: A livt binary already on the runner, to run in place of a release. livt-version is not read then
+    required: false
+    default: ""
   forge:
     description: Code host to build line URLs for, github or gitlab. Only needed when the implementation repository is on a self-hosted one, which a hostname cannot identify
     required: false
@@ -34,7 +38,7 @@ inputs:
 
 outputs:
   changed:
-    description: Whether the cited livt URIs or the domain rules differ from the committed report, as true or false
+    description: Whether the cited livt URIs, the domain rules or the references to design rules differ from the committed report, as true or false
     value: ${{ steps.compare.outputs.changed }}
   report:
     description: Path the report was written to, relative to this repository
@@ -85,8 +89,13 @@ runs:
       env:
         GH_TOKEN: ${{ github.token }}
         VERSION: ${{ inputs.livt-version }}
+        LIVT_PATH: ${{ inputs.livt-path }}
       run: |
         set -euo pipefail
+        if [ -n "$LIVT_PATH" ]; then
+          install -m 755 "$LIVT_PATH" "$RUNNER_TEMP/livt"
+          exit 0
+        fi
         case "$(uname -s)" in
           Linux) os=linux ;;
           Darwin) os=darwin ;;
@@ -161,7 +170,8 @@ runs:
     # is about; jq -S and unique keep citation order and duplicates out of it.
     # A domain rule is compared by its key, name and terms: the name is
     # read from the implementation, so a rename there has to reach the report
-    # or the site goes on showing the old one.
+    # or the site goes on showing the old one. A reference to a design rule is
+    # compared with its file: where the rule is applied is all it says.
     - name: Compare the claims
       id: compare
       shell: bash
@@ -172,7 +182,8 @@ runs:
         claims() {
           jq -S '{
             citations: ([.citations[].livt_uri] | unique),
-            domain_rules: ([(.domain_rules // [])[] | {key, name: (.name // ""), terms: (.terms // [])}] | unique)
+            domain_rules: ([(.domain_rules // [])[] | {key, name: (.name // ""), terms: (.terms // [])}] | unique),
+            design_rule_references: ([(.design_rule_references // [])[] | {livt_uri, file}] | unique)
           }' "$1"
         }
         if git show "HEAD:$REPORT" > "$RUNNER_TEMP/committed.json" 2>/dev/null \
@@ -206,8 +217,8 @@ runs:
         git commit --file - <<EOF
         chore: collect automations from $REPOSITORY
 
-        The merge added or removed a livt:automates line, so $REPOSITORY was
-        read at $REV and rescanned whole. Collected by $RUN_URL.
+        What livt reads from $REPOSITORY is no longer what the report says, so
+        it was read at $REV and rescanned whole. Collected by $RUN_URL.
         EOF
         git push --force "$REMOTE" "HEAD:refs/heads/$branch"
         echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
@@ -219,8 +230,8 @@ runs:
         Collected from $REPOSITORY at $REV.
 
         $REPOSITORY reported the revision it merged, and livt read that revision
-        itself. This pull request opens only when the set of cited livt URIs
-        changed. The branch holds one report per implementation repository and
+        itself. This pull request opens only when the cited livt URIs,
+        the domain rules or the references to design rules changed. The branch holds one report per implementation repository and
         is force-updated, so a later run replaces this diff rather than stacking
         another onto it.
 

@@ -2,17 +2,24 @@ name: automations-notify
 
 # livt is its own implementation repository and takes part the way any other
 # does, through the action it ships. Merging a report does not start the cycle
-# again: the gate inside the action reads this range, finds no livt:automates
-# line in it, and sends nothing.
+# again: the gate inside the action reads this range, finds no mark
+# added or removed in it, and sends nothing.
 on:
   push:
     branches: [main]
+  # Has this repository read again as it stands. The gate looks for marks a
+  # push added or removed, so it stays shut when no mark moved and it is livt
+  # that learned to read more. A run by hand has no base, which the gate
+  # answers with true.
+  workflow_dispatch:
 
 permissions: {}
 
 jobs:
   notify:
     name: notify
+    # A run by hand can name any branch, and a report speaks for main.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read # checkout, and fetch the base the gate reads
@@ -22,6 +29,17 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Setup mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: go
+
+      # The livt in this checkout, not the released one: a mark livt has only
+      # just learned to read is tried on this repository before it is released.
+      # Every other participant leaves livt-path out and runs the release.
+      - name: Build livt
+        run: go build -o "$RUNNER_TEMP/livt-source/livt" .
 
       # GITHUB_TOKEN cannot send the dispatch: an event it signs starts no
       # workflow run, so the collector would never wake. An implementation
@@ -34,10 +52,9 @@ jobs:
           app: boykush-repo-writer
           permission-contents: write
 
-      # The released livt, not the one in this checkout: every participant runs
-      # the same build, and this repository is a participant like the others.
       - name: Notify
         uses: $/actions/notify
         with:
           livt-repository: ${{ github.repository }}
           token: ${{ steps.app-token.outputs.token }}
+          livt-path: ${{ runner.temp }}/livt-source/livt
