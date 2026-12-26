@@ -399,13 +399,18 @@ func (c Config) opportunityCanvas(opportunityKey string) (*domain.OpportunityCan
 	return canvas, nil
 }
 
-// storyMaps lists every story map with its resource URI. A missing usm
-// directory yields an empty list, not an error.
+// storyMaps lists every story map with its resource URI, in the order
+// opportunities are listed in. A missing usm directory yields an empty list, not an error.
 func (c Config) storyMaps() ([]storyMapSummaryJSON, error) {
 	all, err := parser.ParseAllStoryMaps(c.usmDir())
 	if err != nil {
 		return nil, err
 	}
+	opportunities, err := parser.ParseAllOpportunities(c.opportunitiesDir())
+	if err != nil {
+		return nil, err
+	}
+	domain.NewOpportunityOrder(opportunities).SortStoryMaps(all)
 	out := make([]storyMapSummaryJSON, 0, len(all))
 	for _, sm := range all {
 		out = append(out, toStoryMapSummaryJSON(sm))
