@@ -1,4 +1,4 @@
-**[UI diff]({{report}}/index.html)**: 29 pages look different, from 912c450c5d45f9646d55cbe7919ae30c0306f7c2.
+**[UI diff]({{report}}/index.html)**: 28 pages look different, from 912c450c5d45f9646d55cbe7919ae30c0306f7c2.
 
 <details open><summary><code>site/design-rules</code></summary>
 
@@ -8,18 +8,10 @@
 
 </details>
 
-<details open><summary><code>site/mapping/overview-open-questions</code>, and 26 more like it</summary>
+<details open><summary><code>site/mapping/overview-unautomated-rules</code>, and 26 more like it</summary>
 
 | Before | After |
 | --- | --- |
-| <img src="{{images}}/img/site--mapping--overview-open-questions.wide.before.png" alt="site/mapping/overview-open-questions, before"> | <img src="{{images}}/img/site--mapping--overview-open-questions.wide.after.png" alt="site/mapping/overview-open-questions, after"> |
-
-</details>
-
-<details open><summary><code>site/tasks</code></summary>
-
-| Before | After |
-| --- | --- |
-| <img src="{{images}}/img/site--tasks.wide.before.png" alt="site/tasks, before"> | <img src="{{images}}/img/site--tasks.wide.after.png" alt="site/tasks, after"> |
+| <img src="{{images}}/img/site--mapping--overview-unautomated-rules.wide.before.png" alt="site/mapping/overview-unautomated-rules, before"> | <img src="{{images}}/img/site--mapping--overview-unautomated-rules.wide.after.png" alt="site/mapping/overview-unautomated-rules, after"> |
 
 </details>
