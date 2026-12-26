@@ -128,38 +128,50 @@ func TestBuildTermListsTheDomainRulesThatPointAtIt(t *testing.T) {
 	}
 }
 
-// livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-02/example/EX-03
-func TestBuildGlossaryListsNoDomainRules(t *testing.T) {
-	b := buildWithRules(t, []string{"price"}, codification.Mark{
-		Key: "price-includes-tax", Name: "価格は税込みで持つ", Terms: []string{"livt://ubiquitous/price"}, File: "price.go", Line: 12,
-	})
-
-	if html := readPage(t, b, "ubiquitous.html"); strings.Contains(html, "価格は税込みで持つ") || strings.Contains(html, "price-includes-tax") {
-		t.Error("the glossary shows a domain rule")
-	}
-}
-
 // livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-04/example/EX-01
 // livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-04/example/EX-02
-// The count leads to the rules, so the place it points at has to be on the page.
-func TestBuildGlossaryCountsTheDomainRulesOfATerm(t *testing.T) {
+// livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-04/example/EX-03
+// Each name leads to its rule, so the place it points at has to be on the page.
+func TestBuildGlossaryNamesTheDomainRulesOfATerm(t *testing.T) {
 	terms := []string{"livt://ubiquitous/price"}
 	b := buildWithRules(t, []string{"price", "cart"},
-		codification.Mark{Key: "price-includes-tax", Name: "価格は税込みで持つ", Terms: terms, File: "price.go", Line: 12},
-		codification.Mark{Key: "price-includes-tax", File: "cart.go", Line: 40},
+		codification.Mark{Key: "price-includes-tax", Name: "価格は税込みで持つ", Terms: terms, File: "price.go", Line: 12, URL: "https://github.com/acme/app/blob/abc123/price.go#L12"},
 		codification.Mark{Key: "price-is-never-negative", Name: "価格は負にならない", Terms: terms, File: "price.go", Line: 30},
 	)
 
 	html := readPage(t, b, "ubiquitous.html")
-	price := rowOf(t, html, `id="price"`)
-	if !strings.Contains(price, `href="term/price.html#domain-rules"`) || !strings.Contains(price, ">Domain rules 2</a>") {
-		t.Errorf("the row does not lead to the term's two domain rules:\n%s", price)
+	price, page := rowOf(t, html, `id="price"`), termHTML(t, b, "price")
+	for key, name := range map[string]string{"price-includes-tax": "価格は税込みで持つ", "price-is-never-negative": "価格は負にならない"} {
+		if !strings.Contains(price, `href="term/price.html#domain-rule-`+key+`"`) || !strings.Contains(price, ">"+name+"</a>") {
+			t.Errorf("the row does not lead to %s by its name:\n%s", key, price)
+		}
+		if !strings.Contains(page, `id="domain-rule-`+key+`"`) {
+			t.Errorf("the term's page has no place the name of %s leads to", key)
+		}
 	}
-	if !strings.Contains(termHTML(t, b, "price"), `id="domain-rules"`) {
-		t.Error("the term's page has no place the count leads to")
+	if strings.Contains(html, "price.go") {
+		t.Error("the glossary says where a domain rule is written")
 	}
-	if cart := rowOf(t, html, `id="cart"`); strings.Contains(cart, "domain-rules") {
-		t.Errorf("a term no rule points at says something about domain rules:\n%s", cart)
+	if cart := rowOf(t, html, `id="cart"`); strings.Contains(cart, "term-domain-rules") {
+		t.Errorf("a term no rule points at has a place for domain rules:\n%s", cart)
+	}
+}
+
+// A rule nobody named, or one named two ways, is shown as its lines have it,
+// the way the term's page shows it.
+func TestBuildGlossaryShowsAnUnnamedOrTwiceNamedDomainRuleAsItIs(t *testing.T) {
+	terms := []string{"livt://ubiquitous/price"}
+	b := buildWithRules(t, []string{"price"},
+		codification.Mark{Key: "pointed-at-only", Terms: terms, File: "a.go", Line: 1},
+		codification.Mark{Key: "named-twice", Name: "価格は税込みで持つ", Terms: terms, File: "a.go", Line: 2},
+		codification.Mark{Key: "named-twice", Name: "価格は税を含めて持つ", Terms: terms, File: "b.go", Line: 3},
+	)
+
+	price := rowOf(t, readPage(t, b, "ubiquitous.html"), `id="price"`)
+	for _, want := range []string{">pointed-at-only</span>", ">価格は税込みで持つ / 価格は税を含めて持つ</a>"} {
+		if !strings.Contains(price, want) {
+			t.Errorf("the row is missing %q:\n%s", want, price)
+		}
 	}
 }
 

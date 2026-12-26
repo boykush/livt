@@ -40,14 +40,22 @@
           <div class="flex flex-wrap items-baseline gap-2"><a href="{{.Path}}" class="underline decoration-pink-300 underline-offset-4 hover:text-pink-700 hover:decoration-pink-500">{{.Name}}</a>{{with .Diff}}{{template "diff-mark" .}}{{end}}</div>
         </td>
         <td class="block md:table-cell px-4 md:px-5 pb-2 md:py-3">
-          <div class="flex flex-row flex-wrap md:flex-col items-baseline md:items-start gap-2 md:gap-1">
+          <div class="flex flex-row md:flex-col items-baseline md:items-start gap-2 md:gap-1">
             <span class="text-xs font-mono text-pink-600">{{.Key}}</span>
             {{if .Ctx}}<span class="text-[11px] text-purple-700 bg-purple-50 border border-purple-200 rounded-full px-2 py-0.5">{{.Ctx}}</span>{{end}}
-            {{if .DomainRules}}<a href="{{.Path}}#domain-rules" class="term-domain-rules text-[11px] text-slate-600 bg-slate-100 border border-slate-300 rounded-full px-2 py-0.5 hover:underline">{{t "term.rules"}} {{.DomainRules}}</a>{{end}}
           </div>
         </td>
         <td class="block md:table-cell px-4 md:px-5 md:py-3 text-gray-700">
           <div class="prose prose-sm max-w-none leading-relaxed">{{.Definition}}</div>
+          {{if .DomainRules}}{{$path := .Path}}
+          <div class="term-domain-rules mt-3">
+            <h3 class="text-xs text-gray-500 mb-1.5">{{t "term.rules"}}</h3>
+            <ul class="space-y-1 text-sm">
+              {{range .DomainRules}}<li><a href="{{$path}}#{{.Anchor}}" class="text-blue-700 hover:text-blue-900 hover:underline">{{if .Names}}{{range $i, $name := .Names}}{{if $i}} / {{end}}{{$name}}{{end}}{{else}}<span class="font-mono text-xs break-all">{{.Key}}</span>{{end}}</a></li>
+              {{end}}
+            </ul>
+          </div>
+          {{end}}
         </td>
       </tr>
     {{end}}

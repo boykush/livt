@@ -37,7 +37,7 @@ func (b *Builder) buildGlossary() error {
 			Name:        orKey(t.Name, t.Key),
 			Path:        uri.TermPage(t.Ctx, t.Key),
 			Definition:  b.markdown(t.Body, filepath.Join(b.UbiquitousDir, t.Ctx), ""),
-			DomainRules: len(rules.For(termURI)),
+			DomainRules: domainRuleRows(rules.For(termURI), nil, ""),
 			Diff:        b.diffMark("", termURI),
 		})
 		// Context-free terms offer no axis to filter on: they belong to every
