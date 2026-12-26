@@ -138,8 +138,9 @@ var automationsChangedCmd = &cobra.Command{
 
 Collecting walks every file, which is worth avoiding on a large repository,
 and only an added or removed marker line can change what a report says. That
-covers a domain rule's line as well as a citation's, and a rule renamed
-where it stands, since the name is on the line. A
+covers a domain rule's line and a reference to a design rule as well as a
+citation, and a domain rule renamed where it stands, since the name is on
+the line. A
 rename, or a line that merely moved, produces neither and answers false: a
 report is a dated snapshot, so a later commit that shifts a cited line leaves
 the link pinned to the revision the report names. A deleted test's markers
