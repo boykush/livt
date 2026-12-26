@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI diff</title>
+<style>
+body { font: 16px/1.5 system-ui, sans-serif; margin: 2rem; color: #1f2937; }
+section { border-top: 1px solid #d1d5db; margin-top: 2rem; }
+h2 { font-size: 1.1rem; overflow-wrap: anywhere; }
+h3 { font-size: .9rem; font-weight: 600; }
+.shot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+figure { margin: 0; }
+figure a { display: block; position: relative; isolation: isolate; border: 1px solid #d1d5db; }
+img { display: block; width: 100%; }
+/* One picture over the other, leaving black what the two share. */
+img + img { position: absolute; top: 0; mix-blend-mode: difference; }
+</style>
+</head>
+<body>
+<h1>UI diff</h1>
+<p>9 pages look different, from eb0ad675493c6d96bf514ad037384fc3f6cb8761.</p>
+<section>
+<h2>storybook/narrow-a-list/by-context</h2>
+<h3>wide screen</h3>
+<div class="shot"><figure><figcaption>Before</figcaption><a href="img/storybook--narrow-a-list--by-context.wide.before.png"><img loading="lazy" src="img/storybook--narrow-a-list--by-context.wide.before.png" alt=""></a></figure><figure><figcaption>After</figcaption><a href="img/storybook--narrow-a-list--by-context.wide.after.png"><img loading="lazy" src="img/storybook--narrow-a-list--by-context.wide.after.png" alt=""></a></figure><figure><figcaption>What differs</figcaption><a href="img/storybook--narrow-a-list--by-context.wide.before.png"><img loading="lazy" src="img/storybook--narrow-a-list--by-context.wide.before.png" alt=""><img loading="lazy" src="img/storybook--narrow-a-list--by-context.wide.after.png" alt=""></a></figure></div>
+
+<h3>narrow screen</h3>
+<div class="shot"><figure><figcaption>Before</figcaption><a href="img/storybook--narrow-a-list--by-context.narrow.before.png"><img loading="lazy" src="img/storybook--narrow-a-list--by-context.narrow.before.png" alt=""></a></figure><figure><figcaption>After</figcaption><a href="img/storybook--narrow-a-list--by-context.narrow.after.png"><img loading="lazy" src="img/storybook--narrow-a-list--by-context.narrow.after.png" alt=""></a></figure><figure><figcaption>What differs</figcaption><a href="img/storybook--narrow-a-list--by-context.narrow.before.png"><img loading="lazy" src="img/storybook--narrow-a-list--by-context.narrow.before.png" alt=""><img loading="lazy" src="img/storybook--narrow-a-list--by-context.narrow.after.png" alt=""></a></figure></div>
+
+
+</section>
+<section>
+<h2>storybook/narrow-a-list/by-interface</h2>
+<h3>wide screen</h3>
+<div class="shot"><figure><figcaption>Before</figcaption><a href="img/storybook--narrow-a-list--by-interface.wide.before.png"><img loading="lazy" src="img/storybook--narrow-a-list--by-interface.wide.before.png" alt=""></a></figure><figure><figcaption>After</figcaption><a href="img/storybook--narrow-a-list--by-interface.wide.after.png"><img loading="lazy" src="img/storybook--narrow-a-list--by-interface.wide.after.png" alt=""></a></figure><figure><figcaption>What differs</figcaption><a href="img/storybook--narrow-a-list--by-interface.wide.before.png"><img loading="lazy" src="img/storybook--narrow-a-list--by-interface.wide.before.png" alt=""><img loading="lazy" src="img/storybook--narrow-a-list--by-interface.wide.after.png" alt=""></a></figure></div>
+
+<h3>narrow screen</h3>
+<div class="shot"><figure><figcaption>Before</figcaption><a href="img/storybook--narrow-a-list--by-interface.narrow.before.png"><img loading="lazy" src="img/storybook--narrow-a-list--by-interface.narrow.before.png" alt=""></a></figure><figure><figcaption>After</figcaption><a href="img/storybook--narrow-a-list--by-interface.narrow.after.png"><img loading="lazy" src="img/storybook--narrow-a-list--by-interface.narrow.after.png" alt=""></a></figure><figure><figcaption>What differs</figcaption><a href="img/storybook--narrow-a-list--by-interface.narrow.before.png"><img loading="lazy" src="img/storybook--narrow-a-list--by-interface.narrow.before.png" alt=""><img loading="lazy" src="img/storybook--narrow-a-list--by-interface.narrow.after.png" alt=""></a></figure></div>
+
+
+</section>
+<section>
+<h2>storybook/narrow-a-list/by-opportunity</h2>
+<h3>wide screen</h3>
+<div class="shot"><figure><figcaption>Before</figcaption><a href="img/storybook--narrow-a-list--by-opportunity.wide.before.png"><img loading="lazy" src="img/storybook--narrow-a-list--by-opportunity.wide.before.png" alt=""></a></figure><figure><figcaption>After</figcaption><a href="img/storybook--narrow-a-list--by-opportunity.wide.after.png"><img loading="lazy" src="img/storybook--narrow-a-list--by-opportunity.wide.after.png" alt=""></a></figure><figure><figcaption>What differs</figcaption><a href="img/storybook--narrow-a-list--by-opportunity.wide.before.png"><img loading="lazy" src="img/storybook--narrow-a-list--by-opportunity.wide.before.png" alt=""><img loading="lazy" src="img/storybook--narrow-a-list--by-opportunity.wide.after.png" alt=""></a></figure></div>
+
+<h3>narrow screen</h3>
+<div class="shot"><figure><figcaption>Before</figcaption><a href="img/storybook--narrow-a-list--by-opportunity.narrow.before.png"><img loading="lazy" src="img/storybook--narrow-a-list--by-opportunity.narrow.before.png" alt=""></a></figure><figure><figcaption>After</figcaption><a href="img/storybook--narrow-a-list--by-opportunity.narrow.after.png"><img loading="lazy" src="img/storybook--narrow-a-list--by-opportunity.narrow.after.png" alt=""></a></figure><figure><figcaption>What differs</figcaption><a href="img/storybook--narrow-a-list--by-opportunity.narrow.before.png"><img loading="lazy" src="img/storybook--narrow-a-list--by-opportunity.narrow.before.png" alt=""><img loading="lazy" src="img/storybook--narrow-a-list--by-opportunity.narrow.after.png" alt=""></a></figure></div>
+
+
+</section>
+<section>
+<h2>storybook/narrow-a-list/many-values</h2>
+<h3>wide screen</h3>
+<div class="shot"><figure><figcaption>Before</figcaption><a href="img/storybook--narrow-a-list--many-values.wide.before.png"><img loading="lazy" src="img/storybook--narrow-a-list--many-values.wide.before.png" alt=""></a></figure><figure><figcaption>After</figcaption><a href="img/storybook--narrow-a-list--many-values.wide.after.png"><img loading="lazy" src="img/storybook--narrow-a-list--many-values.wide.after.png" alt=""></a></figure><figure><figcaption>What differs</figcaption><a href="img/storybook--narrow-a-list--many-values.wide.before.png"><img loading="lazy" src="img/storybook--narrow-a-list--many-values.wide.before.png" alt=""><img loading="lazy" src="img/storybook--narrow-a-list--many-values.wide.after.png" alt=""></a></figure></div>
+
+<h3>narrow screen</h3>
+<div class="shot"><figure><figcaption>Before</figcaption><a href="img/storybook--narrow-a-list--many-values.narrow.before.png"><img loading="lazy" src="img/storybook--narrow-a-list--many-values.narrow.before.png" alt=""></a></figure><figure><figcaption>After</figcaption><a href="img/storybook--narrow-a-list--many-values.narrow.after.png"><img loading="lazy" src="img/storybook--narrow-a-list--many-values.narrow.after.png" alt=""></a></figure><figure><figcaption>What differs</figcaption><a href="img/storybook--narrow-a-list--many-values.narrow.before.png"><img loading="lazy" src="img/storybook--narrow-a-list--many-values.narrow.before.png" alt=""><img loading="lazy" src="img/storybook--narrow-a-list--many-values.narrow.after.png" alt=""></a></figure></div>
+
+
+</section>
+<section>
+<h2>site/design-rules</h2>
+<h3>wide screen</h3>
+<div class="shot"><figure><figcaption>Before</figcaption><a href="img/site--design-rules.wide.before.png"><img loading="lazy" src="img/site--design-rules.wide.before.png" alt=""></a></figure><figure><figcaption>After</figcaption><a href="img/site--design-rules.wide.after.png"><img loading="lazy" src="img/site--design-rules.wide.after.png" alt=""></a></figure><figure><figcaption>What differs</figcaption><a href="img/site--design-rules.wide.before.png"><img loading="lazy" src="img/site--design-rules.wide.before.png" alt=""><img loading="lazy" src="img/site--design-rules.wide.after.png" alt=""></a></figure></div>
+
+<h3>narrow screen</h3>
+<div class="shot"><figure><figcaption>Before</figcaption><a href="img/site--design-rules.narrow.before.png"><img loading="lazy" src="img/site--design-rules.narrow.before.png" alt=""></a></figure><figure><figcaption>After</figcaption><a href="img/site--design-rules.narrow.after.png"><img loading="lazy" src="img/site--design-rules.narrow.after.png" alt=""></a></figure><figure><figcaption>What differs</figcaption><a href="img/site--design-rules.narrow.before.png"><img loading="lazy" src="img/site--design-rules.narrow.before.png" alt=""><img loading="lazy" src="img/site--design-rules.narrow.after.png" alt=""></a></figure></div>
+
+
+</section>
+<section>
+<h2>site/index</h2>
+<h3>wide screen</h3>
+<div class="shot"><figure><figcaption>Before</figcaption><a href="img/site--index.wide.before.png"><img loading="lazy" src="img/site--index.wide.before.png" alt=""></a></figure><figure><figcaption>After</figcaption><a href="img/site--index.wide.after.png"><img loading="lazy" src="img/site--index.wide.after.png" alt=""></a></figure><figure><figcaption>What differs</figcaption><a href="img/site--index.wide.before.png"><img loading="lazy" src="img/site--index.wide.before.png" alt=""><img loading="lazy" src="img/site--index.wide.after.png" alt=""></a></figure></div>
+
+<h3>narrow screen</h3>
+<div class="shot"><figure><figcaption>Before</figcaption><a href="img/site--index.narrow.before.png"><img loading="lazy" src="img/site--index.narrow.before.png" alt=""></a></figure><figure><figcaption>After</figcaption><a href="img/site--index.narrow.after.png"><img loading="lazy" src="img/site--index.narrow.after.png" alt=""></a></figure><figure><figcaption>What differs</figcaption><a href="img/site--index.narrow.before.png"><img loading="lazy" src="img/site--index.narrow.before.png" alt=""><img loading="lazy" src="img/site--index.narrow.after.png" alt=""></a></figure></div>
+
+
+</section>
+<section>
+<h2>site/stories</h2>
+<h3>wide screen</h3>
+<div class="shot"><figure><figcaption>Before</figcaption><a href="img/site--stories.wide.before.png"><img loading="lazy" src="img/site--stories.wide.before.png" alt=""></a></figure><figure><figcaption>After</figcaption><a href="img/site--stories.wide.after.png"><img loading="lazy" src="img/site--stories.wide.after.png" alt=""></a></figure><figure><figcaption>What differs</figcaption><a href="img/site--stories.wide.before.png"><img loading="lazy" src="img/site--stories.wide.before.png" alt=""><img loading="lazy" src="img/site--stories.wide.after.png" alt=""></a></figure></div>
+
+<h3>narrow screen</h3>
+<div class="shot"><figure><figcaption>Before</figcaption><a href="img/site--stories.narrow.before.png"><img loading="lazy" src="img/site--stories.narrow.before.png" alt=""></a></figure><figure><figcaption>After</figcaption><a href="img/site--stories.narrow.after.png"><img loading="lazy" src="img/site--stories.narrow.after.png" alt=""></a></figure><figure><figcaption>What differs</figcaption><a href="img/site--stories.narrow.before.png"><img loading="lazy" src="img/site--stories.narrow.before.png" alt=""><img loading="lazy" src="img/site--stories.narrow.after.png" alt=""></a></figure></div>
+
+
+</section>
+<section>
+<h2>site/tasks</h2>
+<h3>wide screen</h3>
+<div class="shot"><figure><figcaption>Before</figcaption><a href="img/site--tasks.wide.before.png"><img loading="lazy" src="img/site--tasks.wide.before.png" alt=""></a></figure><figure><figcaption>After</figcaption><a href="img/site--tasks.wide.after.png"><img loading="lazy" src="img/site--tasks.wide.after.png" alt=""></a></figure><figure><figcaption>What differs</figcaption><a href="img/site--tasks.wide.before.png"><img loading="lazy" src="img/site--tasks.wide.before.png" alt=""><img loading="lazy" src="img/site--tasks.wide.after.png" alt=""></a></figure></div>
+
+<h3>narrow screen</h3>
+<div class="shot"><figure><figcaption>Before</figcaption><a href="img/site--tasks.narrow.before.png"><img loading="lazy" src="img/site--tasks.narrow.before.png" alt=""></a></figure><figure><figcaption>After</figcaption><a href="img/site--tasks.narrow.after.png"><img loading="lazy" src="img/site--tasks.narrow.after.png" alt=""></a></figure><figure><figcaption>What differs</figcaption><a href="img/site--tasks.narrow.before.png"><img loading="lazy" src="img/site--tasks.narrow.before.png" alt=""><img loading="lazy" src="img/site--tasks.narrow.after.png" alt=""></a></figure></div>
+
+
+</section>
+<section>
+<h2>site/ubiquitous</h2>
+<h3>wide screen</h3>
+<div class="shot"><figure><figcaption>Before</figcaption><a href="img/site--ubiquitous.wide.before.png"><img loading="lazy" src="img/site--ubiquitous.wide.before.png" alt=""></a></figure><figure><figcaption>After</figcaption><a href="img/site--ubiquitous.wide.after.png"><img loading="lazy" src="img/site--ubiquitous.wide.after.png" alt=""></a></figure><figure><figcaption>What differs</figcaption><a href="img/site--ubiquitous.wide.before.png"><img loading="lazy" src="img/site--ubiquitous.wide.before.png" alt=""><img loading="lazy" src="img/site--ubiquitous.wide.after.png" alt=""></a></figure></div>
+
+<h3>narrow screen</h3>
+<div class="shot"><figure><figcaption>Before</figcaption><a href="img/site--ubiquitous.narrow.before.png"><img loading="lazy" src="img/site--ubiquitous.narrow.before.png" alt=""></a></figure><figure><figcaption>After</figcaption><a href="img/site--ubiquitous.narrow.after.png"><img loading="lazy" src="img/site--ubiquitous.narrow.after.png" alt=""></a></figure><figure><figcaption>What differs</figcaption><a href="img/site--ubiquitous.narrow.before.png"><img loading="lazy" src="img/site--ubiquitous.narrow.before.png" alt=""><img loading="lazy" src="img/site--ubiquitous.narrow.after.png" alt=""></a></figure></div>
+
+
+</section>
+
+
+</body>
+</html>
