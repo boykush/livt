@@ -13,6 +13,8 @@
     }
   } catch (e) {}
 </script>
+
+
 <style>
   .rule-card:target, .example-card:target, .question-card:target {
     box-shadow: 0 0 0 2px #fff, 0 0 0 5px #7c3aed;
@@ -77,6 +79,7 @@
   [data-view="list"] [data-open] > .example-stack { display: flex; }
   [data-view="list"] .question-stack { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.75rem; }
 </style>
+
 </head>
 <body class="bg-gray-50 min-h-screen">
 <header class="bg-white border-b border-gray-200">
@@ -135,15 +138,18 @@
 <div class="board-links">
   <div class="premise-row">
   
-    <div class="premise premise-design bg-teal-50 border-l-4 border-teal-400 shadow p-3 rounded flex flex-col gap-1.5 transition-opacity" data-link-node="p0">
-      <span class="flex items-center justify-between gap-2">
-        
-        <span class="flex items-center gap-1 text-[11px] font-semibold text-teal-700"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0"><rect x="2" y="2.5" width="12" height="11" rx="1.5"></rect><path d="M2 6h12M6.5 6v7.5"></path></svg>デザインルール</span>
-        
-      </span>
-      <a href="../design-rules.html#lists-narrow-by-opportunity" class="text-sm text-gray-800 hover:underline">オポチュニティに含まれるlivtリソースの一覧は、オポチュニティで絞り込みできる &rarr;</a>
-      
-    </div>
+    
+
+<div class="premise premise-design bg-teal-50 border-l-4 border-teal-400 shadow p-3 rounded flex flex-col gap-1.5 transition-opacity" data-link-node="p0">
+  <span class="flex items-center justify-between gap-2">
+    
+    <span class="flex items-center gap-1 text-[11px] font-semibold text-teal-700"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0"><rect x="2" y="2.5" width="12" height="11" rx="1.5"></rect><path d="M2 6h12M6.5 6v7.5"></path></svg>デザインルール</span>
+    
+  </span>
+  <a href="../design-rules.html#lists-narrow-by-opportunity" class="text-sm text-gray-800 hover:underline">オポチュニティに含まれるlivtリソースの一覧は、オポチュニティで絞り込みできる &rarr;</a>
+  
+</div>
+
   
   </div>
   <svg class="block" width="768" height="48" viewBox="0 0 768 48" role="img" aria-label="デザインルールとドメインルールから、それを指すルールへの矢印">
@@ -163,442 +169,513 @@
 </div>
 
 
-  <div class="rule-group" data-rule-group data-foldable>
+  
+
+
+<div class="rule-group" data-rule-group data-foldable>
+  
+  
+  <div id="rule-R-01" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+    
+    <button type="button" data-fold aria-expanded="false" aria-controls="examples-0" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
     
-    <div id="rule-R-01" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
-      
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-0" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
-      
-      
 
 <a href="#rule-R-01" data-copy-link title="リンクをコピー"
    class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-blue-400/70 hover:text-blue-600 hover:underline cursor-pointer select-none">#R-01</a>
 
+    
+    
+    <div class="rule-body min-w-0">
+    <span class="rule-name sticky-text">一覧はオポチュニティで絞り込める</span>
+    
+    
+    
+    <div class="rule-premises mt-2 flex flex-col gap-1 text-[11px] font-normal text-gray-600">
+    
+    <ul class="rule-design-rules flex flex-col gap-1" title="このルールが拠って立つデザインルール">
       
-      
-      <div class="rule-body min-w-0">
-      <span class="rule-name sticky-text">一覧はオポチュニティで絞り込める</span>
-      
-      
-      
-      <div class="rule-premises mt-2 flex flex-col gap-1 text-[11px] font-normal text-gray-600">
-      
-      <ul class="rule-design-rules flex flex-col gap-1" title="このルールが拠って立つデザインルール">
+      <li class="design-rule-ref flex items-baseline gap-1 border-l-2 border-teal-400 pl-1.5">
+        <a class="underline decoration-dotted hover:text-gray-900" href="../design-rules.html#lists-narrow-by-opportunity">オポチュニティに含まれるlivtリソースの一覧は、オポチュニティで絞り込みできる</a>
         
-        <li class="design-rule-ref flex items-baseline gap-1 border-l-2 border-teal-400 pl-1.5">
-          <a class="underline decoration-dotted hover:text-gray-900" href="../design-rules.html#lists-narrow-by-opportunity">オポチュニティに含まれるlivtリソースの一覧は、オポチュニティで絞り込みできる</a>
-          
-        </li>
-        
-      </ul>
+      </li>
       
+    </ul>
+    
+    
+    </div>
+    
+    
+    
+    <div class="rule-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
       
-      </div>
-      
-      
-      
-      <div class="rule-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/builder/build_index_test.go#L404" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: build_index_test.go:404</span></a>
 
-      </div>
+    </div>
+    
+    
+    
+    <div class="rule-issues mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
       
-      
-      
-      <div class="rule-issues mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
 
 <a href="https://github.com/boykush/livt/issues/76" target="_blank" rel="noopener" title="自動化Issue" class="issue-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 border border-dashed border-current text-gray-500 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.1"/><circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none"/></svg><span class="min-w-0 break-all">livt#76</span></a>
 
-      </div>
-      
-      </div>
-      
-      <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>3</span>
-      
     </div>
     
-    <div id="examples-0" class="example-stack">
+    </div>
     
+    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>3</span>
     
-    
-    <div id="rule-R-01-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  <div id="examples-0" class="example-stack">
+  
+  
+
+
+
+
+<div id="rule-R-01-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 <a href="#rule-R-01-example-EX-02" data-copy-link title="リンクをコピー"
    class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-02</a>
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">Example Mappings一覧でも同じ軸で絞り込める</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
+  <div class="example-body min-w-0">
+  <span class="sticky-text">Example Mappings一覧でも同じ軸で絞り込める</span>
+  
+  
+  
+  <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
+    
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/builder/build_index_test.go#L448" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: build_index_test.go:448</span></a>
 
-      </div>
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-01-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-01-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 <a href="#rule-R-01-example-EX-03" data-copy-link title="リンクをコピー"
    class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-03</a>
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">絞り込みを解除すると全件表示に戻る</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-01-example-EX-04" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  <div class="example-body min-w-0">
+  <span class="sticky-text">絞り込みを解除すると全件表示に戻る</span>
+  
+  
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-01-example-EX-04" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 <a href="#rule-R-01-example-EX-04" data-copy-link title="リンクをコピー"
    class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-04</a>
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">Stories一覧でオポチュニティを選ぶと、そのオポチュニティのストーリーだけが表示される</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
+  <div class="example-body min-w-0">
+  <span class="sticky-text">Stories一覧でオポチュニティを選ぶと、そのオポチュニティのストーリーだけが表示される</span>
+  
+  
+  
+  <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
+    
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/builder/build_opportunity_test.go#L739" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: build_opportunity_test.go:739</span></a>
 
-      </div>
-      
-      </div>
-    </div>
-    
-    </div>
-    
   </div>
+  
+  </div>
+</div>
 
-  <div class="rule-group" data-rule-group data-foldable>
+
+  
+  </div>
+  
+</div>
+
+
+  
+
+
+<div class="rule-group" data-rule-group data-foldable>
+  
+  
+  <div id="rule-R-02" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+    
+    <button type="button" data-fold aria-expanded="false" aria-controls="examples-1" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
     
-    <div id="rule-R-02" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
-      
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-1" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
-      
-      
 
 <a href="#rule-R-02" data-copy-link title="リンクをコピー"
    class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-blue-400/70 hover:text-blue-600 hover:underline cursor-pointer select-none">#R-02</a>
 
+    
+    
+    <div class="rule-body min-w-0">
+    <span class="rule-name sticky-text">各カードは所属オポチュニティを映す</span>
+    
+    
+    
+    
+    
+    <div class="rule-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
       
-      
-      <div class="rule-body min-w-0">
-      <span class="rule-name sticky-text">各カードは所属オポチュニティを映す</span>
-      
-      
-      
-      
-      
-      <div class="rule-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/builder/build_story_test.go#L12" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: build_story_test.go:12</span></a>
 
-      </div>
+    </div>
+    
+    
+    
+    <div class="rule-issues mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
       
-      
-      
-      <div class="rule-issues mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
 
 <a href="https://github.com/boykush/livt/issues/77" target="_blank" rel="noopener" title="自動化Issue" class="issue-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 border border-dashed border-current text-gray-500 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.1"/><circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none"/></svg><span class="min-w-0 break-all">livt#77</span></a>
 
-      </div>
-      
-      </div>
-      
-      <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>5</span>
-      
     </div>
     
-    <div id="examples-1" class="example-stack">
+    </div>
     
+    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>5</span>
     
-    
-    <div id="rule-R-02-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  <div id="examples-1" class="example-stack">
+  
+  
+
+
+
+
+<div id="rule-R-02-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 <a href="#rule-R-02-example-EX-01" data-copy-link title="リンクをコピー"
    class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-01</a>
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">ストーリーカードの汎用「Story Map」バッジは、オポチュニティ名のチップに置き換わる</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
+  <div class="example-body min-w-0">
+  <span class="sticky-text">ストーリーカードの汎用「Story Map」バッジは、オポチュニティ名のチップに置き換わる</span>
+  
+  
+  
+  <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
+    
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/builder/build_index_test.go#L327" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: build_index_test.go:327</span></a>
 
-      </div>
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-02-example-EX-04" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-02-example-EX-04" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 <a href="#rule-R-02-example-EX-04" data-copy-link title="リンクをコピー"
    class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-04</a>
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">複数のオポチュニティのストーリーは、その数だけチップを持つ</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
+  <div class="example-body min-w-0">
+  <span class="sticky-text">複数のオポチュニティのストーリーは、その数だけチップを持つ</span>
+  
+  
+  
+  <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
+    
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/builder/build_index_test.go#L355" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: build_index_test.go:355</span></a>
 
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/builder/build_story_map_test.go#L352" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: build_story_map_test.go:352</span></a>
 
-      </div>
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-02-example-EX-05" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-02-example-EX-05" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 <a href="#rule-R-02-example-EX-05" data-copy-link title="リンクをコピー"
    class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-05</a>
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">どのオポチュニティのストーリーでもないストーリーはチップを持たず、どのオポチュニティの絞り込みにも現れない</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
+  <div class="example-body min-w-0">
+  <span class="sticky-text">どのオポチュニティのストーリーでもないストーリーはチップを持たず、どのオポチュニティの絞り込みにも現れない</span>
+  
+  
+  
+  <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
+    
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/builder/build_index_test.go#L382" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: build_index_test.go:382</span></a>
 
-      </div>
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-02-example-EX-06" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-02-example-EX-06" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 <a href="#rule-R-02-example-EX-06" data-copy-link title="リンクをコピー"
    class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-06</a>
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">どのマップにも載らなくても、カードの opportunity にオポチュニティを書いたストーリーはそのチップを持つ</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
+  <div class="example-body min-w-0">
+  <span class="sticky-text">どのマップにも載らなくても、カードの opportunity にオポチュニティを書いたストーリーはそのチップを持つ</span>
+  
+  
+  
+  <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
+    
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/builder/build_opportunity_test.go#L740" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: build_opportunity_test.go:740</span></a>
 
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/domain/opportunity_stories_test.go#L3" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: opportunity_stories_test.go:3</span></a>
 
-      </div>
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-02-example-EX-07" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-02-example-EX-07" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 <a href="#rule-R-02-example-EX-07" data-copy-link title="リンクをコピー"
    class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-07</a>
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">マップに載り、カードの opportunity でも同じオポチュニティを名指すストーリーのチップは1つ</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
+  <div class="example-body min-w-0">
+  <span class="sticky-text">マップに載り、カードの opportunity でも同じオポチュニティを名指すストーリーのチップは1つ</span>
+  
+  
+  
+  <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
+    
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/builder/build_opportunity_test.go#L710" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: build_opportunity_test.go:710</span></a>
 
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/domain/opportunity_stories_test.go#L4" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: opportunity_stories_test.go:4</span></a>
 
-      </div>
-      
-      </div>
-    </div>
-    
-    </div>
-    
   </div>
+  
+  </div>
+</div>
 
-  <div class="rule-group" data-rule-group data-foldable>
+
+  
+  </div>
+  
+</div>
+
+
+  
+
+
+<div class="rule-group" data-rule-group data-foldable>
+  
+  
+  <div id="rule-R-03" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+    
+    <button type="button" data-fold aria-expanded="false" aria-controls="examples-2" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
     
-    <div id="rule-R-03" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
-      
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-2" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
-      
-      
 
 <a href="#rule-R-03" data-copy-link title="リンクをコピー"
    class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-blue-400/70 hover:text-blue-600 hover:underline cursor-pointer select-none">#R-03</a>
 
+    
+    
+    <div class="rule-body min-w-0">
+    <span class="rule-name sticky-text">絞り込みはビルド済みHTMLの中で完結する</span>
+    
+    
+    
+    
+    
+    <div class="rule-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
       
-      
-      <div class="rule-body min-w-0">
-      <span class="rule-name sticky-text">絞り込みはビルド済みHTMLの中で完結する</span>
-      
-      
-      
-      
-      
-      <div class="rule-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/builder/build_index_test.go#L425" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: build_index_test.go:425</span></a>
 
-      </div>
+    </div>
+    
+    
+    
+    <div class="rule-issues mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
       
-      
-      
-      <div class="rule-issues mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
 
 <a href="https://github.com/boykush/livt/issues/78" target="_blank" rel="noopener" title="自動化Issue" class="issue-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 border border-dashed border-current text-gray-500 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.1"/><circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none"/></svg><span class="min-w-0 break-all">livt#78</span></a>
 
-      </div>
-      
-      </div>
-      
-      <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>1</span>
-      
     </div>
     
-    <div id="examples-2" class="example-stack">
+    </div>
     
+    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>1</span>
     
-    
-    <div id="rule-R-03-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  <div id="examples-2" class="example-stack">
+  
+  
+
+
+
+
+<div id="rule-R-03-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 <a href="#rule-R-03-example-EX-01" data-copy-link title="リンクをコピー"
    class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-01</a>
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">フィルタはクライアントサイドで動き、buildはネットワークに出ない</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    </div>
-    
+  <div class="example-body min-w-0">
+  <span class="sticky-text">フィルタはクライアントサイドで動き、buildはネットワークに出ない</span>
+  
+  
+  
   </div>
+</div>
 
-  <div class="rule-group" data-rule-group data-foldable>
+
+  
+  </div>
+  
+</div>
+
+
+  
+
+
+<div class="rule-group" data-rule-group data-foldable>
+  
+  
+  <div id="rule-R-04" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+    
+    <button type="button" data-fold aria-expanded="false" aria-controls="examples-3" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
     
-    <div id="rule-R-04" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
-      
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-3" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
-      
-      
 
 <a href="#rule-R-04" data-copy-link title="リンクをコピー"
    class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-blue-400/70 hover:text-blue-600 hover:underline cursor-pointer select-none">#R-04</a>
 
+    
+    
+    <div class="rule-body min-w-0">
+    <span class="rule-name sticky-text">絞り込み状態をURLで共有できる</span>
+    
+    
+    
+    
+    
+    
+    
+    <div class="rule-issues mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
       
-      
-      <div class="rule-body min-w-0">
-      <span class="rule-name sticky-text">絞り込み状態をURLで共有できる</span>
-      
-      
-      
-      
-      
-      
-      
-      <div class="rule-issues mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
 
 <a href="https://github.com/boykush/livt/issues/79" target="_blank" rel="noopener" title="自動化Issue" class="issue-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 border border-dashed border-current text-gray-500 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.1"/><circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none"/></svg><span class="min-w-0 break-all">livt#79</span></a>
 
-      </div>
-      
-      </div>
-      
-      <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>2</span>
-      
     </div>
     
-    <div id="examples-3" class="example-stack">
+    </div>
     
+    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>2</span>
     
-    
-    <div id="rule-R-04-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  <div id="examples-3" class="example-stack">
+  
+  
+
+
+
+
+<div id="rule-R-04-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 <a href="#rule-R-04-example-EX-01" data-copy-link title="リンクをコピー"
    class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-01</a>
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">オポチュニティで絞り込むと、その状態がURLに反映される</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-04-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  <div class="example-body min-w-0">
+  <span class="sticky-text">オポチュニティで絞り込むと、その状態がURLに反映される</span>
+  
+  
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-04-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 <a href="#rule-R-04-example-EX-02" data-copy-link title="リンクをコピー"
    class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-02</a>
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">共有されたURLを開くと、同じ絞り込みが適用された一覧が表示される</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    </div>
-    
+  <div class="example-body min-w-0">
+  <span class="sticky-text">共有されたURLを開くと、同じ絞り込みが適用された一覧が表示される</span>
+  
+  
+  
   </div>
+</div>
+
+
+  
+  </div>
+  
+</div>
+
 
 
 </div>
@@ -619,6 +696,7 @@
     });
   });
 </script>
+
 
 
 <script>
@@ -678,5 +756,6 @@
   reveal();
 })();
 </script>
+
 </body>
 </html>
