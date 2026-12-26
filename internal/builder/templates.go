@@ -763,6 +763,9 @@ type mappingView struct {
 	Passes []bool
 	// Fold is what the folded section says while it is closed.
 	Fold designRuleFold
+	// OwnRules counts the rules outside the fold, which is what the list's
+	// heading stands over.
+	OwnRules int
 }
 
 // designRuleFold sums up the rules a board keeps folded because a design rule
@@ -864,11 +867,15 @@ func renderStory(w io.Writer, lang i18n.Lang, story *domain.Story, body template
 // team has agreed today.
 func renderMapping(w io.Writer, lang i18n.Lang, bd board, name, storyPath string, ubiquitous []termCard, diff *diffMarkView, marks map[string]*diffMarkView) error {
 	passes, fold := foldDesignRules(bd, marks)
+	ownRules := 0
+	if bd.Mapping != nil {
+		ownRules = len(bd.Mapping.Rules) - fold.Rules
+	}
 	return templates(lang).ExecuteTemplate(w, "mapping.html", mappingView{
 		Name: name, StoryPath: storyPath, Mapping: bd.Mapping,
 		Ubiquitous: ubiquitous, Diff: diff, Ghosts: bd.Ghosts, DiffMarks: marks, Fade: bd.Fade,
 		AutomationKnown: bd.AutomationKnown, DomainRuleHrefs: bd.DomainRuleHrefs,
-		Passes: passes, Fold: fold,
+		Passes: passes, Fold: fold, OwnRules: ownRules,
 	})
 }
 

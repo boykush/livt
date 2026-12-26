@@ -1081,6 +1081,10 @@ func TestBoardFoldsTheRulesNamedByADesignRule(t *testing.T) {
 			t.Errorf("%s is not drawn inside the fold", kept)
 		}
 	}
+	// The list's heading stands over the story's own rules only.
+	if !strings.Contains(html, `<span class="rule-count text-xs text-gray-400">2</span>`) {
+		t.Error("the rules heading does not count the two rules listed under it")
+	}
 	if strings.Count(html, `id="rule-R-02"`) != 1 {
 		t.Error("a folded rule is drawn more than once")
 	}
