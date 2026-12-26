@@ -37,6 +37,8 @@ A run is a model call billed to your account, and its answer can differ from one
 mise run storybook    # http://localhost:6006
 ```
 
+The Storybook of `main` is published at <https://boykush.github.io/livt/storybook/>.
+
 It shows the site's pages state by state. Each story names a page that `livt build` wrote, so what it shows is the real template: editing one, or a fixture, builds the pages again and reloads the story.
 
 To add a state, put a small livt repository in `storybook/fixtures/{name}/`, laid out as any other and holding only the files the state needs, then name it in `storybook/stories/*.stories.js`:
