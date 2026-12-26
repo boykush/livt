@@ -1,0 +1,3 @@
+interfaces: [gui]
+name: livtリソースは、そのURLをクリップボードにコピーできる
+purpose: 会話やIssueから、その1件を直接指せるようにする。
