@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"html/template"
 	"io"
+	"slices"
 	"strings"
 
 	"github.com/boykush/livt/internal/designref"
@@ -154,6 +155,7 @@ func issueLabel(url string) string {
 // to the story map standing in as its own opportunity. Both are relative to the
 // page doing the rendering.
 type opportunityRef struct {
+	Key  domain.OpportunityKey
 	Name string
 	Path string
 }
@@ -265,23 +267,24 @@ func interfaceValuesJSON(iface string) string {
 func rootRelativeOpportunities(refs []opportunityRef) []opportunityRef {
 	out := make([]opportunityRef, len(refs))
 	for i, r := range refs {
-		out[i] = opportunityRef{Name: r.Name, Path: strings.TrimPrefix(r.Path, "../")}
+		out[i] = opportunityRef{Key: r.Key, Name: r.Name, Path: strings.TrimPrefix(r.Path, "../")}
 	}
 	return out
 }
 
 // distinctOpportunityNames collects the unique opportunity names across a list's
-// cards in first-appearance order, so a list only offers filter axes that match
-// at least one of its cards.
-func distinctOpportunityNames(perCard [][]opportunityRef) []string {
+// cards, so a list only offers filter axes that match at least one of its
+// cards. They come in the order opportunities are listed in rather than the
+// order the cards reach them, which a card added to one list would change.
+func distinctOpportunityNames(perCard [][]opportunityRef, order domain.OpportunityOrder) []string {
+	refs := slices.Concat(perCard...)
+	slices.SortStableFunc(refs, func(a, b opportunityRef) int { return order.Compare(a.Key, b.Key) })
 	seen := make(map[string]bool)
 	var names []string
-	for _, refs := range perCard {
-		for _, r := range refs {
-			if !seen[r.Name] {
-				seen[r.Name] = true
-				names = append(names, r.Name)
-			}
+	for _, r := range refs {
+		if !seen[r.Name] {
+			seen[r.Name] = true
+			names = append(names, r.Name)
 		}
 	}
 	return names

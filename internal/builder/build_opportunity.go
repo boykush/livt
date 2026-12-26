@@ -39,9 +39,9 @@ func (b *Builder) opportunityIndex() (map[string]*domain.Opportunity, error) {
 // opportunity chip meant before opportunities became files of their own.
 func mapOpportunity(sm *domain.StoryMap, index map[string]*domain.Opportunity) opportunityRef {
 	if o, ok := index[sm.OpportunityKey.Value]; ok {
-		return opportunityRef{Name: o.DisplayName(), Path: "../" + uri.OpportunityPage(o.Key.Value)}
+		return opportunityRef{Key: sm.OpportunityKey, Name: o.DisplayName(), Path: "../" + uri.OpportunityPage(o.Key.Value)}
 	}
-	return opportunityRef{Name: sm.DisplayName(), Path: "../" + uri.StoryMapPage(sm.OpportunityKey.Value)}
+	return opportunityRef{Key: sm.OpportunityKey, Name: sm.DisplayName(), Path: "../" + uri.StoryMapPage(sm.OpportunityKey.Value)}
 }
 
 // buildOpportunities builds a page per opportunity, and returns a preview tile

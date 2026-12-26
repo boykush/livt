@@ -2,8 +2,10 @@ package builder
 
 import (
 	"fmt"
+	"maps"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/boykush/livt/internal/domain"
@@ -34,10 +36,13 @@ type storyMapBuild struct {
 // can belong to several opportunities, so each key maps to a slice in the
 // order domain.DeriveOpportunityStories gives.
 func (b *Builder) buildStoryMaps(opportunities map[string]*domain.Opportunity, stories []*domain.Story) (storyMapBuild, error) {
-	maps, err := parser.ParseAllStoryMaps(b.USMDir)
+	storyMaps, err := parser.ParseAllStoryMaps(b.USMDir)
 	if err != nil {
 		return storyMapBuild{}, err
 	}
+
+	order := domain.NewOpportunityOrder(slices.Collect(maps.Values(opportunities)))
+	order.SortStoryMaps(storyMaps)
 
 	out := storyMapBuild{
 		StoryOpportunities:   make(map[string][]opportunityRef),
@@ -45,8 +50,8 @@ func (b *Builder) buildStoryMaps(opportunities map[string]*domain.Opportunity, s
 		MapByOpportunity:     make(map[string]storyMapRef),
 		StoriesByOpportunity: make(map[string][]opportunityReleaseStories),
 	}
-	mapByKey := make(map[domain.OpportunityKey]*domain.StoryMap, len(maps))
-	for _, sm := range maps {
+	mapByKey := make(map[domain.OpportunityKey]*domain.StoryMap, len(storyMaps))
+	for _, sm := range storyMaps {
 		key := sm.OpportunityKey.Value
 		mapByKey[sm.OpportunityKey] = sm
 		ref := mapOpportunity(sm, opportunities)
@@ -86,7 +91,7 @@ func (b *Builder) buildStoryMaps(opportunities map[string]*domain.Opportunity, s
 		}
 	}
 
-	joined := domain.DeriveOpportunityStories(maps, stories)
+	joined := domain.DeriveOpportunityStories(storyMaps, stories, order)
 	for story, keys := range joined.ByStory {
 		for _, key := range keys {
 			if ref, ok := opportunityRefOf(key, mapByKey, opportunities); ok {
@@ -125,7 +130,7 @@ func opportunityRefOf(key domain.OpportunityKey, maps map[domain.OpportunityKey]
 		return mapOpportunity(sm, opportunities), true
 	}
 	if o, ok := opportunities[key.Value]; ok {
-		return opportunityRef{Name: o.DisplayName(), Path: "../" + uri.OpportunityPage(o.Key.Value)}, true
+		return opportunityRef{Key: key, Name: o.DisplayName(), Path: "../" + uri.OpportunityPage(o.Key.Value)}, true
 	}
 	return opportunityRef{}, false
 }

@@ -6,6 +6,7 @@ package domain
 import (
 	"reflect"
 	"testing"
+	"time"
 )
 
 func oneCardMap(opportunity, story, release string) *StoryMap {
@@ -27,7 +28,9 @@ func TestDeriveOpportunityStoriesJoinsBothWaysOnce(t *testing.T) {
 	}
 	maps = append(maps, oneCardMap("other", "both", ""))
 
-	got := DeriveOpportunityStories(maps, stories)
+	order := OpportunityOrder{{Value: "other"}: time.Date(2026, 8, 1, 0, 0, 0, 0, time.UTC)}
+
+	got := DeriveOpportunityStories(maps, stories, order)
 
 	wantByStory := map[StoryKey][]OpportunityKey{
 		{Value: "on-map"}:    {{Value: "mapped"}},

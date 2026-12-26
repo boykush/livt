@@ -294,7 +294,7 @@ func (c Config) storyOpportunities() (map[string][]opportunityRefJSON, error) {
 		refs[o.Key] = opportunityRefJSON{Key: key, Name: o.DisplayName(), URI: uri.Opportunity(key)}
 	}
 	index := make(map[string][]opportunityRefJSON)
-	for story, keys := range domain.DeriveOpportunityStories(maps, stories).ByStory {
+	for story, keys := range domain.DeriveOpportunityStories(maps, stories, domain.NewOpportunityOrder(opportunities)).ByStory {
 		for _, key := range keys {
 			if ref, ok := refs[key]; ok {
 				index[story.Value] = append(index[story.Value], ref)
