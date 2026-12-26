@@ -42,7 +42,7 @@ The Storybook of `main` is published at <https://boykush.github.io/livt/storyboo
 The menu has two groups, after the [Digital Agency Design System](https://design.digital.go.jp/dads/). The groups are settled; what goes in them is added over time.
 
 - **Foundations** — the materials every component is made from: Colour, Typography, Icons, Layout, Spacing, Corner, Elevation, Link text. Each has a page in `storybook/stories/foundations/` with a few samples of what the site uses today. They repeat the templates' class names, so a change to one is owed in the other until the values have a home of their own.
-- **Components** — the parts the site's pages share, in one flat list: Example mapping, Filter, Side menu.
+- **Components** — the parts the site's pages share, in one flat list: Filter, List item, Side menu, Sticky. A livt resource is shown as a list item or as a sticky, and the states of those two are the kinds of resource.
 
 Only the classification is borrowed; the looks are livt's own. To choose between the two: a single material goes in Foundations, and anything that puts materials together, such as a sticky, is a component. Add only what is used in more than one place, and name it by its role and not by its looks: `story`, not `yellow`. The names are the language the project shares when it talks about the UI.
 
