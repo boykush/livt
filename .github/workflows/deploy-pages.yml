@@ -5,16 +5,23 @@ on:
     branches: [main]
     paths:
       - "docs/**"
+      - "opportunities/**"
       - "stories/**"
       - "discoveries/**"
       - "ubiquitous/**"
+      - "design-rules/**"
       # The collect station's output. A merged report changes nothing else, so
       # without this the board goes on showing the automation status it had
       # until some unrelated push happens to rebuild it.
       - "automations/**"
+      - "livt.yaml"
+      - "storybook/**"
+      # The templates and assets the pages are made from, beside the Go code.
+      - "internal/**"
       - "**.go"
       - "go.mod"
       - "go.sum"
+      - ".mise.toml"
       - ".github/workflows/deploy-pages.yml"
       - ".github/workflows/publish-pages.yml"
   workflow_dispatch:
@@ -37,10 +44,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Setup Go
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+      - name: Setup mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
-          go-version-file: go.mod
+          install_args: go node
 
       # livt build -> /demo subpath (https://boykush.github.io/livt/demo/)
       # Built rather than `go run`: the version the site's build page names is
@@ -50,13 +57,18 @@ jobs:
           go build -o "$RUNNER_TEMP/livt" .
           "$RUNNER_TEMP/livt" build -o dist
 
+      # Storybook -> /storybook subpath (https://boykush.github.io/livt/storybook/)
+      - name: Build Storybook
+        run: mise run storybook-build
+
       # docs/site is committed HTML, published as it is: the site root
       # (https://boykush.github.io/livt/), Japanese beneath it at /ja/.
       - name: Assemble site
         run: |
-          mkdir -p _site/demo
+          mkdir -p _site/demo _site/storybook
           cp -r docs/site/. _site/
           cp -r dist/. _site/demo/
+          cp -r storybook/storybook-static/. _site/storybook/
 
       - name: Upload the site
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
