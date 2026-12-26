@@ -13,6 +13,8 @@
     }
   } catch (e) {}
 </script>
+
+
 <style>
   .rule-card:target, .example-card:target, .question-card:target {
     box-shadow: 0 0 0 2px #fff, 0 0 0 5px #7c3aed;
@@ -77,6 +79,7 @@
   [data-view="list"] [data-open] > .example-stack { display: flex; }
   [data-view="list"] .question-stack { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.75rem; }
 </style>
+
 </head>
 <body class="bg-gray-50 min-h-screen">
 <header class="bg-white border-b border-gray-200">
@@ -171,14 +174,17 @@
 </div>
 
 
-  <div class="rule-group" data-rule-group data-foldable>
+  
+
+
+<div class="rule-group" data-rule-group data-foldable>
+  
+  
+  <div id="rule-R-01" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+    
+    <button type="button" data-fold aria-expanded="false" aria-controls="examples-0" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
     
-    <div id="rule-R-01" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
-      
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-0" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
-      
-      
 
 
 
@@ -186,29 +192,32 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-400/70 hover:text-blue-600"><span data-copy-idle class="truncate">R-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      
-      
-      <div class="rule-body min-w-0">
-      <span class="rule-name sticky-text">ビルドはレポートを入力として読み、ネットワークに出ない</span>
-      
-      
-      
-      
-      
-      
-      
-      </div>
-      
-      <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>3</span>
-      
+    
+    
+    <div class="rule-body min-w-0">
+    <span class="rule-name sticky-text">ビルドはレポートを入力として読み、ネットワークに出ない</span>
+    
+    
+    
+    
+    
+    
+    
     </div>
     
-    <div id="examples-0" class="example-stack">
+    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>3</span>
     
-    
-    
-    <div id="rule-R-01-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  <div id="examples-0" class="example-stack">
+  
+  
+
+
+
+
+<div id="rule-R-01-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -216,13 +225,13 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">レポートが1つも無ければ、自動化の状況はどこにも出ない</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
+  <div class="example-body min-w-0">
+  <span class="sticky-text">レポートが1つも無ければ、自動化の状況はどこにも出ない</span>
+  
+  
+  
+  <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
+    
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/builder/build_index_test.go#L140" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: build_index_test.go:140</span></a>
 
@@ -235,15 +244,20 @@
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/builder/builder_test.go#L73" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: builder_test.go:73</span></a>
 
-      </div>
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-01-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-01-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -251,18 +265,23 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-03</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">forgeにもトラッカーにも問い合わせず、渡されたものだけから導く</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-01-example-EX-04" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  <div class="example-body min-w-0">
+  <span class="sticky-text">forgeにもトラッカーにも問い合わせず、渡されたものだけから導く</span>
+  
+  
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-01-example-EX-04" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -270,26 +289,32 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-04</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">livtリポジトリにコミットされたレポートを読むので、既定では何も渡さなくてよい</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    </div>
-    
+  <div class="example-body min-w-0">
+  <span class="sticky-text">livtリポジトリにコミットされたレポートを読むので、既定では何も渡さなくてよい</span>
+  
+  
+  
   </div>
+</div>
 
-  <div class="rule-group" data-rule-group data-foldable>
+
+  
+  </div>
+  
+</div>
+
+
+  
+
+
+<div class="rule-group" data-rule-group data-foldable>
+  
+  
+  <div id="rule-R-02" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+    
+    <button type="button" data-fold aria-expanded="false" aria-controls="examples-1" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
     
-    <div id="rule-R-02" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
-      
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-1" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
-      
-      
 
 
 
@@ -297,29 +322,32 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-400/70 hover:text-blue-600"><span data-copy-idle class="truncate">R-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      
-      
-      <div class="rule-body min-w-0">
-      <span class="rule-name sticky-text">ルールと具体例は、それぞれ自分の引用で状況が決まる</span>
-      
-      
-      
-      
-      
-      
-      
-      </div>
-      
-      <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>4</span>
-      
+    
+    
+    <div class="rule-body min-w-0">
+    <span class="rule-name sticky-text">ルールと具体例は、それぞれ自分の引用で状況が決まる</span>
+    
+    
+    
+    
+    
+    
+    
     </div>
     
-    <div id="examples-1" class="example-stack">
+    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>4</span>
     
-    
-    
-    <div id="rule-R-02-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  <div id="examples-1" class="example-stack">
+  
+  
+
+
+
+
+<div id="rule-R-02-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -327,18 +355,23 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">ルール軸の母数はルール数、具体例軸の母数は具体例数で、別々に数える</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-02-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  <div class="example-body min-w-0">
+  <span class="sticky-text">ルール軸の母数はルール数、具体例軸の母数は具体例数で、別々に数える</span>
+  
+  
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-02-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -346,18 +379,23 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">退役した項目はどちらの母数にも数えない</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-02-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  <div class="example-body min-w-0">
+  <span class="sticky-text">退役した項目はどちらの母数にも数えない</span>
+  
+  
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-02-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -365,18 +403,23 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-03</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">オポチュニティの現況はルール軸だけを追う</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-02-example-EX-04" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  <div class="example-body min-w-0">
+  <span class="sticky-text">オポチュニティの現況はルール軸だけを追う</span>
+  
+  
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-02-example-EX-04" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -384,33 +427,39 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-04</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">具体例が全て自動化されていても、ルール自身の状況は変わらない</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
+  <div class="example-body min-w-0">
+  <span class="sticky-text">具体例が全て自動化されていても、ルール自身の状況は変わらない</span>
+  
+  
+  
+  <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
+    
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/domain/rule_test.go#L17" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: rule_test.go:17</span></a>
 
-      </div>
-      
-      </div>
-    </div>
-    
-    </div>
-    
   </div>
+  
+  </div>
+</div>
 
-  <div class="rule-group" data-rule-group data-foldable>
+
+  
+  </div>
+  
+</div>
+
+
+  
+
+
+<div class="rule-group" data-rule-group data-foldable>
+  
+  
+  <div id="rule-R-03" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+    
+    <button type="button" data-fold aria-expanded="false" aria-controls="examples-2" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
     
-    <div id="rule-R-03" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
-      
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-2" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
-      
-      
 
 
 
@@ -418,29 +467,32 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-400/70 hover:text-blue-600"><span data-copy-idle class="truncate">R-03</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      
-      
-      <div class="rule-body min-w-0">
-      <span class="rule-name sticky-text">状況は引用の有無で決まり、レポートがあること自体が「見た」という宣言になる</span>
-      
-      
-      
-      
-      
-      
-      
-      </div>
-      
-      <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>4</span>
-      
+    
+    
+    <div class="rule-body min-w-0">
+    <span class="rule-name sticky-text">状況は引用の有無で決まり、レポートがあること自体が「見た」という宣言になる</span>
+    
+    
+    
+    
+    
+    
+    
     </div>
     
-    <div id="examples-2" class="example-stack">
+    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>4</span>
     
-    
-    
-    <div id="rule-R-03-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  <div id="examples-2" class="example-stack">
+  
+  
+
+
+
+
+<div id="rule-R-03-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -448,25 +500,30 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">レポートに引用があれば自動化済み</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
+  <div class="example-body min-w-0">
+  <span class="sticky-text">レポートに引用があれば自動化済み</span>
+  
+  
+  
+  <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
+    
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/domain/rule_test.go#L5" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: rule_test.go:5</span></a>
 
-      </div>
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-03-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-03-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -474,25 +531,30 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">レポートはあるが引用が無ければ未自動化</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
+  <div class="example-body min-w-0">
+  <span class="sticky-text">レポートはあるが引用が無ければ未自動化</span>
+  
+  
+  
+  <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
+    
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/domain/rule_test.go#L6" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: rule_test.go:6</span></a>
 
-      </div>
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-03-example-EX-05" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-03-example-EX-05" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -500,18 +562,23 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-05</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">来るはずだったレポートという概念を持たない（宣言が無いので、届かなかった相手を名指せない）</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-03-example-EX-04" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  <div class="example-body min-w-0">
+  <span class="sticky-text">来るはずだったレポートという概念を持たない（宣言が無いので、届かなかった相手を名指せない）</span>
+  
+  
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-03-example-EX-04" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -519,26 +586,32 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-04</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">走査する実装リポジトリは走行ごとに変わってよく、母数もそれに従って動く</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    </div>
-    
+  <div class="example-body min-w-0">
+  <span class="sticky-text">走査する実装リポジトリは走行ごとに変わってよく、母数もそれに従って動く</span>
+  
+  
+  
   </div>
+</div>
 
-  <div class="rule-group" data-rule-group data-foldable>
+
+  
+  </div>
+  
+</div>
+
+
+  
+
+
+<div class="rule-group" data-rule-group data-foldable>
+  
+  
+  <div id="rule-R-04" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+    
+    <button type="button" data-fold aria-expanded="false" aria-controls="examples-3" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
     
-    <div id="rule-R-04" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
-      
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-3" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
-      
-      
 
 
 
@@ -546,29 +619,32 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-400/70 hover:text-blue-600"><span data-copy-idle class="truncate">R-04</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      
-      
-      <div class="rule-body min-w-0">
-      <span class="rule-name sticky-text">どの実装リポジトリで自動化されたかが分かる</span>
-      
-      
-      
-      
-      
-      
-      
-      </div>
-      
-      <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>3</span>
-      
+    
+    
+    <div class="rule-body min-w-0">
+    <span class="rule-name sticky-text">どの実装リポジトリで自動化されたかが分かる</span>
+    
+    
+    
+    
+    
+    
+    
     </div>
     
-    <div id="examples-3" class="example-stack">
+    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>3</span>
     
-    
-    
-    <div id="rule-R-04-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  <div id="examples-3" class="example-stack">
+  
+  
+
+
+
+
+<div id="rule-R-04-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -576,18 +652,23 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">レポートが名乗る実装リポジトリが、そのまま自動化された場所になる</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-04-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  <div class="example-body min-w-0">
+  <span class="sticky-text">レポートが名乗る実装リポジトリが、そのまま自動化された場所になる</span>
+  
+  
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-04-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -595,18 +676,23 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">ルールごとに自動化される実装リポジトリは違ってよい</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-04-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  <div class="example-body min-w-0">
+  <span class="sticky-text">ルールごとに自動化される実装リポジトリは違ってよい</span>
+  
+  
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-04-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -614,26 +700,32 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-03</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">1つのルールが複数の実装リポジトリで自動化されることもある</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    </div>
-    
+  <div class="example-body min-w-0">
+  <span class="sticky-text">1つのルールが複数の実装リポジトリで自動化されることもある</span>
+  
+  
+  
   </div>
+</div>
 
-  <div class="rule-group" data-rule-group data-foldable>
+
+  
+  </div>
+  
+</div>
+
+
+  
+
+
+<div class="rule-group" data-rule-group data-foldable>
+  
+  
+  <div id="rule-R-05" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+    
+    <button type="button" data-fold aria-expanded="false" aria-controls="examples-4" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
     
-    <div id="rule-R-05" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
-      
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-4" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
-      
-      
 
 
 
@@ -641,29 +733,32 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-400/70 hover:text-blue-600"><span data-copy-idle class="truncate">R-05</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      
-      
-      <div class="rule-body min-w-0">
-      <span class="rule-name sticky-text">ruleのautomatedは、誰も書かなくなった後も、投影が単独でボードを支えられるまで読まれてから退役する</span>
-      
-      
-      
-      
-      
-      
-      
-      </div>
-      
-      <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>4</span>
-      
+    
+    
+    <div class="rule-body min-w-0">
+    <span class="rule-name sticky-text">ruleのautomatedは、誰も書かなくなった後も、投影が単独でボードを支えられるまで読まれてから退役する</span>
+    
+    
+    
+    
+    
+    
+    
     </div>
     
-    <div id="examples-4" class="example-stack">
+    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>4</span>
     
-    
-    
-    <div id="rule-R-05-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  <div id="examples-4" class="example-stack">
+  
+  
+
+
+
+
+<div id="rule-R-05-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -671,18 +766,23 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">投影が動いてからフラグを落とし、その間のmainはどの時点でも整合する</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-05-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  <div class="example-body min-w-0">
+  <span class="sticky-text">投影が動いてからフラグを落とし、その間のmainはどの時点でも整合する</span>
+  
+  
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-05-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -690,18 +790,23 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-03</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">YAMLスキーマとMCPペイロードの破壊的変更として、メジャーバージョンで切る</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-05-example-EX-07" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  <div class="example-body min-w-0">
+  <span class="sticky-text">YAMLスキーマとMCPペイロードの破壊的変更として、メジャーバージョンで切る</span>
+  
+  
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-05-example-EX-07" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -709,18 +814,23 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-07</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">読まれる期間はリリース数で区切らない（投影に穴が残るうちに落とすと、フォールバックだけが消えて代わりが立たない）</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-05-example-EX-08" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  <div class="example-body min-w-0">
+  <span class="sticky-text">読まれる期間はリリース数で区切らない（投影に穴が残るうちに落とすと、フォールバックだけが消えて代わりが立たない）</span>
+  
+  
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-05-example-EX-08" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -728,36 +838,42 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-08</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">automatedはもう読まれず、付けたままのruleも状況は引用だけで決まる（引用の無いフラグが残していた印はボードから消える）</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
+  <div class="example-body min-w-0">
+  <span class="sticky-text">automatedはもう読まれず、付けたままのruleも状況は引用だけで決まる（引用の無いフラグが残していた印はボードから消える）</span>
+  
+  
+  
+  <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
+    
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/builder/build_mapping_test.go#L214" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: build_mapping_test.go:214</span></a>
 
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/parser/example_mapping_test.go#L42" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: example_mapping_test.go:42</span></a>
 
-      </div>
-      
-      </div>
-    </div>
-    
-    </div>
-    
   </div>
+  
+  </div>
+</div>
 
-  <div class="rule-group" data-rule-group data-foldable>
+
+  
+  </div>
+  
+</div>
+
+
+  
+
+
+<div class="rule-group" data-rule-group data-foldable>
+  
+  
+  <div id="rule-R-06" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+    
+    <button type="button" data-fold aria-expanded="false" aria-controls="examples-5" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
     
-    <div id="rule-R-06" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
-      
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-5" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
-      
-      
 
 
 
@@ -765,29 +881,32 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-400/70 hover:text-blue-600"><span data-copy-idle class="truncate">R-06</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      
-      
-      <div class="rule-body min-w-0">
-      <span class="rule-name sticky-text">走査と投影のテストは、ドッグフーディングでは現れない形を含む</span>
-      
-      
-      
-      
-      
-      
-      
-      </div>
-      
-      <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>4</span>
-      
+    
+    
+    <div class="rule-body min-w-0">
+    <span class="rule-name sticky-text">走査と投影のテストは、ドッグフーディングでは現れない形を含む</span>
+    
+    
+    
+    
+    
+    
+    
     </div>
     
-    <div id="examples-5" class="example-stack">
+    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>4</span>
     
-    
-    
-    <div id="rule-R-06-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  <div id="examples-5" class="example-stack">
+  
+  
+
+
+
+
+<div id="rule-R-06-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -795,18 +914,23 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">複数の実装リポジトリのレポートを合わせて読む</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-06-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  <div class="example-body min-w-0">
+  <span class="sticky-text">複数の実装リポジトリのレポートを合わせて読む</span>
+  
+  
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-06-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -814,18 +938,23 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">一部の実装リポジトリにだけ引用がある</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-06-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  <div class="example-body min-w-0">
+  <span class="sticky-text">一部の実装リポジトリにだけ引用がある</span>
+  
+  
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-06-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -833,18 +962,23 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-03</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">対象のレポートが欠けている</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-06-example-EX-04" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  <div class="example-body min-w-0">
+  <span class="sticky-text">対象のレポートが欠けている</span>
+  
+  
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-06-example-EX-04" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -852,26 +986,32 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-04</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">livtリポジトリ自身が唯一の実装リポジトリなので、これらは本番のサイトには現れない</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    </div>
-    
+  <div class="example-body min-w-0">
+  <span class="sticky-text">livtリポジトリ自身が唯一の実装リポジトリなので、これらは本番のサイトには現れない</span>
+  
+  
+  
   </div>
+</div>
 
-  <div class="rule-group" data-rule-group data-foldable>
+
+  
+  </div>
+  
+</div>
+
+
+  
+
+
+<div class="rule-group" data-rule-group data-foldable>
+  
+  
+  <div id="rule-R-08" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+    
+    <button type="button" data-fold aria-expanded="false" aria-controls="examples-6" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
     
-    <div id="rule-R-08" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
-      
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-6" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
-      
-      
 
 
 
@@ -879,29 +1019,32 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-400/70 hover:text-blue-600"><span data-copy-idle class="truncate">R-08</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      
-      
-      <div class="rule-body min-w-0">
-      <span class="rule-name sticky-text">引用が古い意味を検証し続けないのは、意味が変わったルールが別のIDを取るから</span>
-      
-      
-      
-      
-      
-      
-      
-      </div>
-      
-      <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>5</span>
-      
+    
+    
+    <div class="rule-body min-w-0">
+    <span class="rule-name sticky-text">引用が古い意味を検証し続けないのは、意味が変わったルールが別のIDを取るから</span>
+    
+    
+    
+    
+    
+    
+    
     </div>
     
-    <div id="examples-6" class="example-stack">
+    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>5</span>
     
-    
-    
-    <div id="rule-R-08-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  <div id="examples-6" class="example-stack">
+  
+  
+
+
+
+
+<div id="rule-R-08-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -909,18 +1052,23 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">言い回しだけの変更ではIDが変わらず、引用はそのまま有効（結び目はlivt URIで、テストケース名を本文に追従させる必要はない）</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-08-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  <div class="example-body min-w-0">
+  <span class="sticky-text">言い回しだけの変更ではIDが変わらず、引用はそのまま有効（結び目はlivt URIで、テストケース名を本文に追従させる必要はない）</span>
+  
+  
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-08-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -928,18 +1076,23 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">意味が変わったルールは退役し、後継が新しいIDを取る（具体例を書き換えずに差し替えるのと同じ作法）</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-08-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  <div class="example-body min-w-0">
+  <span class="sticky-text">意味が変わったルールは退役し、後継が新しいIDを取る（具体例を書き換えずに差し替えるのと同じ作法）</span>
+  
+  
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-08-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -947,18 +1100,23 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-03</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">旧IDへの引用は退役したルールを指すので、ルール軸の母数から外れる</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-08-example-EX-04" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  <div class="example-body min-w-0">
+  <span class="sticky-text">旧IDへの引用は退役したルールを指すので、ルール軸の母数から外れる</span>
+  
+  
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-08-example-EX-04" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -966,18 +1124,23 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-04</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">後継は引用を持たないので、未自動化のルールとしてTasksページに並ぶ</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-08-example-EX-05" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  <div class="example-body min-w-0">
+  <span class="sticky-text">後継は引用を持たないので、未自動化のルールとしてTasksページに並ぶ</span>
+  
+  
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-08-example-EX-05" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -985,17 +1148,20 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-05</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">livtは意味が変わったかを判定しない（判断は書き手のもので、機械が代行すれば定式化のたびにボードが嘘をつく）</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    </div>
-    
+  <div class="example-body min-w-0">
+  <span class="sticky-text">livtは意味が変わったかを判定しない（判断は書き手のもので、機械が代行すれば定式化のたびにボードが嘘をつく）</span>
+  
+  
+  
   </div>
+</div>
+
+
+  
+  </div>
+  
+</div>
+
 
 
 </div>
@@ -1037,6 +1203,7 @@
     });
   })();
 </script>
+
 
 
 <script>
@@ -1096,5 +1263,6 @@
   reveal();
 })();
 </script>
+
 </body>
 </html>

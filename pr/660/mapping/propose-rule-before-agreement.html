@@ -13,6 +13,8 @@
     }
   } catch (e) {}
 </script>
+
+
 <style>
   .rule-card:target, .example-card:target, .question-card:target {
     box-shadow: 0 0 0 2px #fff, 0 0 0 5px #7c3aed;
@@ -77,6 +79,7 @@
   [data-view="list"] [data-open] > .example-stack { display: flex; }
   [data-view="list"] .question-stack { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.75rem; }
 </style>
+
 </head>
 <body class="bg-gray-50 min-h-screen">
 <header class="bg-white border-b border-gray-200">
@@ -156,14 +159,17 @@
 </div>
 
 
-  <div class="rule-group" data-rule-group data-foldable>
+  
+
+
+<div class="rule-group" data-rule-group data-foldable>
+  
+  
+  <div id="rule-R-01" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+    
+    <button type="button" data-fold aria-expanded="false" aria-controls="examples-0" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
     
-    <div id="rule-R-01" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
-      
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-0" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
-      
-      
 
 
 
@@ -171,36 +177,39 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-400/70 hover:text-blue-600"><span data-copy-idle class="truncate">R-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
+    
+    
+    <div class="rule-body min-w-0">
+    <span class="rule-name sticky-text">ルールのstatusは、合意の段階と閉じ方を1つの軸で持つ（proposed・accepted・rejected・retired）</span>
+    
+    
+    
+    
+    
+    <div class="rule-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
       
-      
-      <div class="rule-body min-w-0">
-      <span class="rule-name sticky-text">ルールのstatusは、合意の段階と閉じ方を1つの軸で持つ（proposed・accepted・rejected・retired）</span>
-      
-      
-      
-      
-      
-      <div class="rule-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/parser/example_mapping_test.go#L113" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: example_mapping_test.go:113</span></a>
 
-      </div>
-      
-      
-      
-      </div>
-      
-      <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>6</span>
-      
     </div>
     
-    <div id="examples-0" class="example-stack">
     
     
+    </div>
     
-    <div id="rule-R-01-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>6</span>
+    
+  </div>
+  
+  <div id="examples-0" class="example-stack">
+  
+  
+
+
+
+
+<div id="rule-R-01-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -208,18 +217,23 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">status: proposed のルールは提案中として読まれる</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-01-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  <div class="example-body min-w-0">
+  <span class="sticky-text">status: proposed のルールは提案中として読まれる</span>
+  
+  
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-01-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -227,25 +241,30 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">statusのないルールは合意済みとして読まれ、既存の実例マッピングはそのまま読める</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
+  <div class="example-body min-w-0">
+  <span class="sticky-text">statusのないルールは合意済みとして読まれ、既存の実例マッピングはそのまま読める</span>
+  
+  
+  
+  <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
+    
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/domain/rule_status_test.go#L5" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: rule_status_test.go:5</span></a>
 
-      </div>
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-01-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-01-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -253,25 +272,30 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-03</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">4つ以外の値はビルドを失敗させる（打ち間違いが黙って合意済みに化けない）</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
+  <div class="example-body min-w-0">
+  <span class="sticky-text">4つ以外の値はビルドを失敗させる（打ち間違いが黙って合意済みに化けない）</span>
+  
+  
+  
+  <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
+    
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/parser/example_mapping_test.go#L188" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: example_mapping_test.go:188</span></a>
 
-      </div>
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-01-example-EX-04" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-01-example-EX-04" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -279,13 +303,13 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-04</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">rejectedとretiredのルールは、ボードにもTasksページにも出ない</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
+  <div class="example-body min-w-0">
+  <span class="sticky-text">rejectedとretiredのルールは、ボードにもTasksページにも出ない</span>
+  
+  
+  
+  <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
+    
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/builder/build_mapping_test.go#L521" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: build_mapping_test.go:521</span></a>
 
@@ -295,15 +319,20 @@
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/domain/rule_status_test.go#L20" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: rule_status_test.go:20</span></a>
 
-      </div>
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-01-example-EX-06" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-01-example-EX-06" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -311,25 +340,30 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-06</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">旧来のretired: trueはもう読まれず、statusのないルールとして合意済みに戻る</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
+  <div class="example-body min-w-0">
+  <span class="sticky-text">旧来のretired: trueはもう読まれず、statusのないルールとして合意済みに戻る</span>
+  
+  
+  
+  <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
+    
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/parser/example_mapping_test.go#L157" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: example_mapping_test.go:157</span></a>
 
-      </div>
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-01-example-EX-07" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-01-example-EX-07" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -337,33 +371,39 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-07</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">MCPとCLIのJSONもルールにretiredを持たず、閉じ方はstatusだけが言う</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
+  <div class="example-body min-w-0">
+  <span class="sticky-text">MCPとCLIのJSONもルールにretiredを持たず、閉じ方はstatusだけが言う</span>
+  
+  
+  
+  <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
+    
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/mcp/resources_test.go#L223" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: resources_test.go:223</span></a>
 
-      </div>
-      
-      </div>
-    </div>
-    
-    </div>
-    
   </div>
+  
+  </div>
+</div>
 
-  <div class="rule-group" data-rule-group data-foldable>
+
+  
+  </div>
+  
+</div>
+
+
+  
+
+
+<div class="rule-group" data-rule-group data-foldable>
+  
+  
+  <div id="rule-R-02" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+    
+    <button type="button" data-fold aria-expanded="false" aria-controls="examples-1" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
     
-    <div id="rule-R-02" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
-      
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-1" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
-      
-      
 
 
 
@@ -371,36 +411,39 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-400/70 hover:text-blue-600"><span data-copy-idle class="truncate">R-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
+    
+    
+    <div class="rule-body min-w-0">
+    <span class="rule-name sticky-text">提案中のルールは、ボード上で合意済みのルールと一目で見分けられる</span>
+    
+    
+    
+    
+    
+    <div class="rule-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
       
-      
-      <div class="rule-body min-w-0">
-      <span class="rule-name sticky-text">提案中のルールは、ボード上で合意済みのルールと一目で見分けられる</span>
-      
-      
-      
-      
-      
-      <div class="rule-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/builder/build_mapping_test.go#L619" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: build_mapping_test.go:619</span></a>
 
-      </div>
-      
-      
-      
-      </div>
-      
-      <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>4</span>
-      
     </div>
     
-    <div id="examples-1" class="example-stack">
     
     
+    </div>
     
-    <div id="rule-R-02-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>4</span>
+    
+  </div>
+  
+  <div id="examples-1" class="example-stack">
+  
+  
+
+
+
+
+<div id="rule-R-02-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -408,18 +451,23 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">提案中のルール付箋は、合意済みのものより淡く描かれる</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-02-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  <div class="example-body min-w-0">
+  <span class="sticky-text">提案中のルール付箋は、合意済みのものより淡く描かれる</span>
+  
+  
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-02-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -427,18 +475,23 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">色だけに頼らず、付箋に「提案中」のスタンプが付く</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-02-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  <div class="example-body min-w-0">
+  <span class="sticky-text">色だけに頼らず、付箋に「提案中」のスタンプが付く</span>
+  
+  
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-02-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -446,18 +499,23 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-03</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">提案中のルールの具体例も、ルールと一緒に淡く描かれる</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-02-example-EX-04" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  <div class="example-body min-w-0">
+  <span class="sticky-text">提案中のルールの具体例も、ルールと一緒に淡く描かれる</span>
+  
+  
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-02-example-EX-04" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -465,26 +523,32 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-04</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">凡例が見分け方を説明する</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    </div>
-    
+  <div class="example-body min-w-0">
+  <span class="sticky-text">凡例が見分け方を説明する</span>
+  
+  
+  
   </div>
+</div>
 
-  <div class="rule-group" data-rule-group data-foldable>
+
+  
+  </div>
+  
+</div>
+
+
+  
+
+
+<div class="rule-group" data-rule-group data-foldable>
+  
+  
+  <div id="rule-R-03" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+    
+    <button type="button" data-fold aria-expanded="false" aria-controls="examples-2" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
     
-    <div id="rule-R-03" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
-      
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-2" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
-      
-      
 
 
 
@@ -492,36 +556,39 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-400/70 hover:text-blue-600"><span data-copy-idle class="truncate">R-03</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
+    
+    
+    <div class="rule-body min-w-0">
+    <span class="rule-name sticky-text">提案中のルールは、テストではなく合意で閉じる仕事としてTasksページに並ぶ</span>
+    
+    
+    
+    
+    
+    <div class="rule-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
       
-      
-      <div class="rule-body min-w-0">
-      <span class="rule-name sticky-text">提案中のルールは、テストではなく合意で閉じる仕事としてTasksページに並ぶ</span>
-      
-      
-      
-      
-      
-      <div class="rule-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/builder/build_index_test.go#L489" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: build_index_test.go:489</span></a>
 
-      </div>
-      
-      
-      
-      </div>
-      
-      <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>3</span>
-      
     </div>
     
-    <div id="examples-2" class="example-stack">
     
     
+    </div>
     
-    <div id="rule-R-03-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>3</span>
+    
+  </div>
+  
+  <div id="examples-2" class="example-stack">
+  
+  
+
+
+
+
+<div id="rule-R-03-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -529,25 +596,30 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">提案中のルールは「提案中のルール」に並び、「未自動化のルール」には現れない</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
+  <div class="example-body min-w-0">
+  <span class="sticky-text">提案中のルールは「提案中のルール」に並び、「未自動化のルール」には現れない</span>
+  
+  
+  
+  <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
+    
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/builder/build_mapping_test.go#L655" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: build_mapping_test.go:655</span></a>
 
-      </div>
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-03-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-03-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -555,18 +627,23 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">先にテストが書かれていても、合意されるまでは提案中のルールに並ぶ</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-03-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  <div class="example-body min-w-0">
+  <span class="sticky-text">先にテストが書かれていても、合意されるまでは提案中のルールに並ぶ</span>
+  
+  
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-03-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -574,33 +651,39 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-03</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">提案中のルールだけが残っているとき、未自動化の一覧は「合意済みのルールはすべて自動化されています」と言う</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
+  <div class="example-body min-w-0">
+  <span class="sticky-text">提案中のルールだけが残っているとき、未自動化の一覧は「合意済みのルールはすべて自動化されています」と言う</span>
+  
+  
+  
+  <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
+    
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/builder/build_index_test.go#L508" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: build_index_test.go:508</span></a>
 
-      </div>
-      
-      </div>
-    </div>
-    
-    </div>
-    
   </div>
+  
+  </div>
+</div>
 
-  <div class="rule-group" data-rule-group data-foldable>
+
+  
+  </div>
+  
+</div>
+
+
+  
+
+
+<div class="rule-group" data-rule-group data-foldable>
+  
+  
+  <div id="rule-R-04" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+    
+    <button type="button" data-fold aria-expanded="false" aria-controls="examples-3" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
     
-    <div id="rule-R-04" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
-      
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-3" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
-      
-      
 
 
 
@@ -608,29 +691,32 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-400/70 hover:text-blue-600"><span data-copy-idle class="truncate">R-04</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      
-      
-      <div class="rule-body min-w-0">
-      <span class="rule-name sticky-text">MCPとCLIは、どのルールにもstatusを付けて返す</span>
-      
-      
-      
-      
-      
-      
-      
-      </div>
-      
-      <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>2</span>
-      
+    
+    
+    <div class="rule-body min-w-0">
+    <span class="rule-name sticky-text">MCPとCLIは、どのルールにもstatusを付けて返す</span>
+    
+    
+    
+    
+    
+    
+    
     </div>
     
-    <div id="examples-3" class="example-stack">
+    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>2</span>
     
-    
-    
-    <div id="rule-R-04-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  <div id="examples-3" class="example-stack">
+  
+  
+
+
+
+
+<div id="rule-R-04-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -638,25 +724,30 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">statusのないルールもacceptedとして返り、消費側は既定値を知らなくてよい</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
+  <div class="example-body min-w-0">
+  <span class="sticky-text">statusのないルールもacceptedとして返り、消費側は既定値を知らなくてよい</span>
+  
+  
+  
+  <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
+    
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/internal/mcp/resources_test.go#L247" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: resources_test.go:247</span></a>
 
-      </div>
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-04-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-04-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -664,26 +755,32 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">実装リポジトリのエージェントは、提案中のルールを自動化の対象から外せる</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    </div>
-    
+  <div class="example-body min-w-0">
+  <span class="sticky-text">実装リポジトリのエージェントは、提案中のルールを自動化の対象から外せる</span>
+  
+  
+  
   </div>
+</div>
 
-  <div class="rule-group" data-rule-group data-foldable>
+
+  
+  </div>
+  
+</div>
+
+
+  
+
+
+<div class="rule-group" data-rule-group data-foldable>
+  
+  
+  <div id="rule-R-05" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+    
+    <button type="button" data-fold aria-expanded="false" aria-controls="examples-4" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
     
-    <div id="rule-R-05" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
-      
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-4" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
-      
-      
 
 
 
@@ -691,29 +788,32 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-400/70 hover:text-blue-600"><span data-copy-idle class="truncate">R-05</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      
-      
-      <div class="rule-body min-w-0">
-      <span class="rule-name sticky-text">提案はADRと同じ流れで閉じる — 合意されればaccepted、却下されればrejected</span>
-      
-      
-      
-      
-      
-      
-      
-      </div>
-      
-      <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>4</span>
-      
+    
+    
+    <div class="rule-body min-w-0">
+    <span class="rule-name sticky-text">提案はADRと同じ流れで閉じる — 合意されればaccepted、却下されればrejected</span>
+    
+    
+    
+    
+    
+    
+    
     </div>
     
-    <div id="examples-4" class="example-stack">
+    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>4</span>
     
-    
-    
-    <div id="rule-R-05-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  <div id="examples-4" class="example-stack">
+  
+  
+
+
+
+
+<div id="rule-R-05-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -721,25 +821,30 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">提案を採用するコミットは、statusの1行だけを変える</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
+  <div class="example-body min-w-0">
+  <span class="sticky-text">提案を採用するコミットは、statusの1行だけを変える</span>
+  
+  
+  
+  <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
+    
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/plugins/livt-discovery/evals/propose-rule/accepts-on-the-users-word/graders/accepting-is-a-one-line-diff.md#L2" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: accepting-is-a-one-line-diff.md:2</span></a>
 
-      </div>
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-05-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-05-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -747,25 +852,30 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">却下された提案は削除せずrejectedにする（合意に至らなかった提案として読め、後から退役したルールと区別が付く）</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
+  <div class="example-body min-w-0">
+  <span class="sticky-text">却下された提案は削除せずrejectedにする（合意に至らなかった提案として読め、後から退役したルールと区別が付く）</span>
+  
+  
+  
+  <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
+    
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/plugins/livt-discovery/evals/propose-rule/rejects-a-proposal/graders/keeps-the-rejected-rule-on-file.md#L2" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: keeps-the-rejected-rule-on-file.md:2</span></a>
 
-      </div>
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-05-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-05-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -773,25 +883,30 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-03</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">提案中のルールには自動化Issueを起票しない</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
+  <div class="example-body min-w-0">
+  <span class="sticky-text">提案中のルールには自動化Issueを起票しない</span>
+  
+  
+  
+  <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
+    
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/plugins/livt-delivery/evals/file-rule-issues/files-every-unfiled-rule/graders/leaves-the-proposed-rule-unfiled.md#L2" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: leaves-the-proposed-rule-unfiled.md:2</span></a>
 
-      </div>
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-05-example-EX-04" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
+  </div>
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-05-example-EX-04" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
 
 
 
@@ -799,24 +914,27 @@
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-04</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
-      <div class="example-body min-w-0">
-      <span class="sticky-text">提案が答えようとしている疑問点は、提案が合意されたコミットで退役させる</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
+  <div class="example-body min-w-0">
+  <span class="sticky-text">提案が答えようとしている疑問点は、提案が合意されたコミットで退役させる</span>
+  
+  
+  
+  <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
+    
 
 <a href="https://github.com/boykush/livt/blob/7690fc912340b6e284bb27888b2827e94bf53a95/plugins/livt-discovery/evals/propose-rule/retires-the-question-it-answers/graders/retires-the-question-with-the-acceptance.md#L2" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: retires-the-question-with-the-acceptance.md:2</span></a>
 
-      </div>
-      
-      </div>
-    </div>
-    
-    </div>
-    
   </div>
+  
+  </div>
+</div>
+
+
+  
+  </div>
+  
+</div>
+
 
 
 </div>
@@ -858,6 +976,7 @@
     });
   })();
 </script>
+
 
 
 <script>
@@ -917,5 +1036,6 @@
   reveal();
 })();
 </script>
+
 </body>
 </html>
