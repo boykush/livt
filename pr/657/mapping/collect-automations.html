@@ -33,17 +33,12 @@
   
   .premise-row { display: grid; grid-auto-flow: column; grid-auto-columns: 180px; gap: 0 1rem; min-width: max-content; align-items: stretch; }
   .board-links { display: none; }
-  .board-arrow { opacity: 0.5; transition: opacity 0.15s; }
+  .board-arrow { opacity: 0.8; }
   .board-arrow path { stroke-width: 1.75; stroke-linejoin: round; }
   @media (min-width: 768px) {
     html:not([data-view="list"]) .board-links { display: block; }
     html:not([data-view="list"]) .rule-premises { display: none; }
   }
-  
-  .board-wall[data-pointing] .board-arrow { opacity: 0.15; }
-  .board-wall[data-pointing] .board-arrow.joined { opacity: 1; }
-  .board-wall[data-pointing] .premise:not(.joined),
-  .board-wall[data-pointing] .rule-group:not(.joined) > * { opacity: 0.4; }
   .rule-fold .chevron { display: inline-block; transition: transform 0.15s; }
   .rule-fold[aria-expanded="true"] .chevron { transform: rotate(90deg); }
   html:not([data-view="list"]) [data-view-toggle="board"],
@@ -1371,38 +1366,6 @@
       fold(group, !group.hasAttribute("data-open"));
     });
   });
-
-  
-  
-  
-  var wall = document.querySelector(".board-wall");
-  var arrows = wall ? wall.querySelectorAll(".board-arrow") : [];
-
-  function point(node) {
-    wall.querySelectorAll(".joined").forEach(function (el) { el.classList.remove("joined"); });
-    if (!node) { wall.removeAttribute("data-pointing"); return; }
-    var id = node.getAttribute("data-link-node");
-    var joined = {};
-    joined[id] = true;
-    arrows.forEach(function (a) {
-      var from = a.getAttribute("data-from"), to = a.getAttribute("data-to");
-      if (from !== id && to !== id) return;
-      a.classList.add("joined");
-      joined[from] = joined[to] = true;
-    });
-    wall.querySelectorAll("[data-link-node]").forEach(function (el) {
-      if (joined[el.getAttribute("data-link-node")]) el.classList.add("joined");
-    });
-    wall.setAttribute("data-pointing", "");
-  }
-
-  if (arrows.length) {
-    ["mouseover", "focusin"].forEach(function (type) {
-      wall.addEventListener(type, function (e) { point(e.target.closest("[data-link-node]")); });
-    });
-    wall.addEventListener("mouseleave", function () { point(null); });
-    wall.addEventListener("focusout", function () { point(null); });
-  }
 
   window.addEventListener("hashchange", reveal);
   show(listing() ? "list" : "board");
