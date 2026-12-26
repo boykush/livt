@@ -1071,7 +1071,7 @@ func TestBoardKeepsTheRulesNamedByADesignRuleAsClosedPremises(t *testing.T) {
 	if panel < 0 || premises < 0 {
 		t.Fatal("the board has no closed premises for the rules a design rule names")
 	}
-	if !(panel < premises && premises < own) {
+	if panel >= premises || premises >= own {
 		t.Error("the premises do not stand ahead of the story's own rules")
 	}
 	for _, kept := range []string{`id="rule-R-02"`, `id="rule-R-04"`, `id="rule-R-02-example-EX-01"`} {
