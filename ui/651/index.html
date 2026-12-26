@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI diff</title>
+<style>
+body { font: 16px/1.5 system-ui, sans-serif; margin: 2rem; color: #1f2937; }
+section { border-top: 1px solid #d1d5db; margin-top: 2rem; }
+h2 { font-size: 1.1rem; overflow-wrap: anywhere; }
+h3 { font-size: .9rem; font-weight: 600; }
+.shot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+figure { margin: 0; }
+figure a { display: block; position: relative; isolation: isolate; border: 1px solid #d1d5db; }
+img { display: block; width: 100%; }
+/* One picture over the other, leaving black what the two share. */
+img + img { position: absolute; top: 0; mix-blend-mode: difference; }
+</style>
+</head>
+<body>
+<h1>UI diff</h1>
+<p>0 pages look different, 3 new, 3 gone, from 376c0911af8a8ea2f023fb3bf1e230e57c4c37ee.</p>
+
+<h1>New</h1>
+<section>
+<h2>storybook/side-menu/every-kind</h2>
+<h3>wide screen</h3>
+<div class="shot"><figure><figcaption>After</figcaption><a href="img/storybook--side-menu--every-kind.wide.after.png"><img loading="lazy" src="img/storybook--side-menu--every-kind.wide.after.png" alt=""></a></figure></div>
+
+<h3>narrow screen</h3>
+<div class="shot"><figure><figcaption>After</figcaption><a href="img/storybook--side-menu--every-kind.narrow.after.png"><img loading="lazy" src="img/storybook--side-menu--every-kind.narrow.after.png" alt=""></a></figure></div>
+
+
+</section>
+<section>
+<h2>storybook/side-menu/nothing-yet</h2>
+<h3>wide screen</h3>
+<div class="shot"><figure><figcaption>After</figcaption><a href="img/storybook--side-menu--nothing-yet.wide.after.png"><img loading="lazy" src="img/storybook--side-menu--nothing-yet.wide.after.png" alt=""></a></figure></div>
+
+<h3>narrow screen</h3>
+<div class="shot"><figure><figcaption>After</figcaption><a href="img/storybook--side-menu--nothing-yet.narrow.after.png"><img loading="lazy" src="img/storybook--side-menu--nothing-yet.narrow.after.png" alt=""></a></figure></div>
+
+
+</section>
+<section>
+<h2>storybook/side-menu/some-kinds</h2>
+<h3>wide screen</h3>
+<div class="shot"><figure><figcaption>After</figcaption><a href="img/storybook--side-menu--some-kinds.wide.after.png"><img loading="lazy" src="img/storybook--side-menu--some-kinds.wide.after.png" alt=""></a></figure></div>
+
+<h3>narrow screen</h3>
+<div class="shot"><figure><figcaption>After</figcaption><a href="img/storybook--side-menu--some-kinds.narrow.after.png"><img loading="lazy" src="img/storybook--side-menu--some-kinds.narrow.after.png" alt=""></a></figure></div>
+
+
+</section>
+<h1>Gone</h1>
+<ul><li>storybook/move-between-lists/every-kind</li><li>storybook/move-between-lists/nothing-yet</li><li>storybook/move-between-lists/some-kinds</li></ul>
+</body>
+</html>
