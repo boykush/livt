@@ -29,10 +29,9 @@
   .rule-card, .question-head { grid-row: 1; }
   .example-stack, .question-stack { grid-row: 2; align-self: start; display: flex; flex-direction: column; gap: 0.5rem; }
   .rule-fold, .example-count, .list-head { display: none; }
-  .design-rule-fold > summary { list-style: none; }
-  .design-rule-fold > summary::-webkit-details-marker { display: none; }
-  .design-rule-fold .fold-chevron { display: inline-block; transition: transform 0.15s; }
-  .design-rule-fold[open] .fold-chevron { transform: rotate(90deg); }
+  .premise-rules[hidden] { display: none; }
+  .premises .fold-chevron { display: inline-block; transition: transform 0.15s; }
+  .premises-toggle[aria-expanded="true"] .fold-chevron { transform: rotate(90deg); }
   .rule-fold .chevron { display: inline-block; transition: transform 0.15s; }
   .rule-fold[aria-expanded="true"] .chevron { transform: rotate(90deg); }
   html:not([data-view="list"]) [data-view-toggle="board"],
@@ -99,14 +98,45 @@
     <button type="button" data-view-toggle="list" aria-pressed="false" class="text-xs text-gray-700 bg-gray-50 border border-gray-200 hover:bg-gray-100 rounded-full px-3 py-1 transition">リスト</button>
   </div>
 </div>
+<div class="story-row flex flex-wrap items-start gap-x-6">
+<div>
 
 <a href="../story/write-design-rules-by-interface.html" class="unchanged flex items-center justify-between bg-yellow-100 border-l-4 border-yellow-400 p-3 rounded shadow font-bold text-gray-800 w-[180px] mb-6 hover:bg-yellow-200 transition">
   <span>インターフェースごとにデザインルールを書く</span><span>&rarr;</span>
 </a>
 
 
+</div>
+
+
+<div class="premise-terms mb-6 max-w-xl">
+  <div class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">ユビキタス言語</div>
+  <div class="flex flex-wrap gap-2">
+  
+
+
+<a href="../term/design-rule.html" class="inline-flex items-center gap-2 bg-pink-100 border-l-4 border-pink-400 px-3 py-2 rounded shadow text-sm text-gray-700 hover:bg-pink-200 transition">
+  <span class="flex flex-col items-start"><span>デザインルール</span></span><span>&rarr;</span>
+</a>
+
+
+
+
+<a href="../term/domain-rule.html" class="inline-flex items-center gap-2 bg-pink-100 border-l-4 border-pink-400 px-3 py-2 rounded shadow text-sm text-gray-700 hover:bg-pink-200 transition">
+  <span class="flex flex-col items-start"><span>ドメインルール</span></span><span>&rarr;</span>
+</a>
+
+
+  </div>
+</div>
+
+
+</div>
 
 <div class="overflow-x-auto pt-3 px-3 pb-4">
+
+
+
 
 <div class="mapping">
 
@@ -116,8 +146,6 @@
   <h2 class="text-sm font-semibold text-gray-800">ルール</h2>
   <span class="rule-count text-xs text-gray-400">9</span>
 </div>
-
-
 
 
 
@@ -1060,7 +1088,7 @@
       
       
       <div class="rule-body min-w-0">
-      <span class="rule-name sticky-text">ボードは、デザインルールを置いたルールを、ストーリーのルールの後ろに1つにまとめて、たたんでおく</span>
+      <span class="rule-name sticky-text">ボードは、ストーリーに付随して前もって分かっていることとして、ユビキタス言語と、置いたデザインルールを、ストーリーの付箋の横に並べる</span>
       
 <a href="../diff.html#mapping/write-design-rules-by-interface/rule/R-11" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
 
@@ -1074,7 +1102,7 @@
       
       </div>
       
-      <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>5</span>
+      <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>6</span>
       
     </div>
     
@@ -1089,7 +1117,7 @@
    class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-01</a>
 
       <div class="example-body min-w-0">
-      <span class="sticky-text">「デザインルール」の見出しに、まとめたルールの数が出る</span>
+      <span class="sticky-text">デザインルールは、数と一緒に名前で並び、それぞれ書かれた場所へ導く</span>
       
 <a href="../diff.html#mapping/write-design-rules-by-interface/rule/R-11/example/EX-01" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
 
@@ -1107,7 +1135,7 @@
    class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-02</a>
 
       <div class="example-body min-w-0">
-      <span class="sticky-text">開くと、まとめたルールがそれぞれの具体例と一緒に、ボードの列として並ぶ</span>
+      <span class="sticky-text">デザインルールを置いたルールは、はじめは閉じていて、開くと具体例と一緒に、ストーリーのルールの上にボードの列として並ぶ</span>
       
 <a href="../diff.html#mapping/write-design-rules-by-interface/rule/R-11/example/EX-02" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
 
@@ -1125,7 +1153,7 @@
    class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-03</a>
 
       <div class="example-body min-w-0">
-      <span class="sticky-text">たたんだままでも、中に提案中のルールや未自動化のルールがあれば、その数が分かる</span>
+      <span class="sticky-text">閉じたままでも、その中に提案中のルールや未自動化のルールがあれば、その数が分かる</span>
       
 <a href="../diff.html#mapping/write-design-rules-by-interface/rule/R-11/example/EX-03" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
 
@@ -1161,9 +1189,27 @@
    class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-05</a>
 
       <div class="example-body min-w-0">
-      <span class="sticky-text">デザインルールを置いたルールが1つもないボードには、見出しも出ない</span>
+      <span class="sticky-text">ユビキタス言語もデザインルールもないボードには何も並ばず、片方だけなら、その分だけが並ぶ</span>
       
 <a href="../diff.html#mapping/write-design-rules-by-interface/rule/R-11/example/EX-05" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
+
+      
+      
+      </div>
+    </div>
+    
+    
+    
+    <div id="rule-R-11-example-EX-06" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+      
+
+<a href="#rule-R-11-example-EX-06" data-copy-link title="リンクをコピー"
+   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-06</a>
+
+      <div class="example-body min-w-0">
+      <span class="sticky-text">ユビキタス言語は、これまでどおりピンクの付箋で、たたまずに並ぶ</span>
+      
+<a href="../diff.html#mapping/write-design-rules-by-interface/rule/R-11/example/EX-06" class="shrink-0 inline-flex items-center text-[10px] font-semibold uppercase tracking-wide rounded px-1.5 py-0.5 border transition bg-green-50 text-green-700 border-green-200 hover:bg-green-100">追加</a>
 
       
       
@@ -1243,28 +1289,6 @@
 
 </div>
 
-
-<div class="mt-8">
-  <div class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">ユビキタス言語</div>
-  <div class="flex flex-wrap gap-2">
-  
-
-
-<a href="../term/design-rule.html" class="inline-flex items-center gap-2 bg-pink-100 border-l-4 border-pink-400 px-3 py-2 rounded shadow text-sm text-gray-700 hover:bg-pink-200 transition">
-  <span class="flex flex-col items-start"><span>デザインルール</span></span><span>&rarr;</span>
-</a>
-
-
-
-
-<a href="../term/domain-rule.html" class="inline-flex items-center gap-2 bg-pink-100 border-l-4 border-pink-400 px-3 py-2 rounded shadow text-sm text-gray-700 hover:bg-pink-200 transition">
-  <span class="flex flex-col items-start"><span>ドメインルール</span></span><span>&rarr;</span>
-</a>
-
-
-  </div>
-</div>
-
 </main>
 
 <script>
@@ -1305,6 +1329,19 @@
     group.querySelector("[data-fold]").setAttribute("aria-expanded", String(open));
   }
 
+  var premisesToggle = document.querySelector("[data-premises-toggle]");
+
+  function showPremises(open) {
+    document.getElementById("premise-rules").hidden = !open;
+    premisesToggle.setAttribute("aria-expanded", String(open));
+  }
+
+  if (premisesToggle) {
+    premisesToggle.addEventListener("click", function () {
+      showPremises(premisesToggle.getAttribute("aria-expanded") !== "true");
+    });
+  }
+
   
   
   function reveal() {
@@ -1313,9 +1350,9 @@
     var target = id && document.getElementById(id);
     
     
-    var kept = target && target.closest("details.design-rule-fold");
-    if (kept && !kept.open) {
-      kept.open = true;
+    var premises = target && target.closest(".premise-rules");
+    if (premises && premises.hidden) {
+      showPremises(true);
       target.scrollIntoView();
     }
     var group = target && target.closest(".example-stack") && target.closest("[data-foldable]");

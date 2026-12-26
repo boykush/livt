@@ -29,10 +29,9 @@
   .rule-card, .question-head { grid-row: 1; }
   .example-stack, .question-stack { grid-row: 2; align-self: start; display: flex; flex-direction: column; gap: 0.5rem; }
   .rule-fold, .example-count, .list-head { display: none; }
-  .design-rule-fold > summary { list-style: none; }
-  .design-rule-fold > summary::-webkit-details-marker { display: none; }
-  .design-rule-fold .fold-chevron { display: inline-block; transition: transform 0.15s; }
-  .design-rule-fold[open] .fold-chevron { transform: rotate(90deg); }
+  .premise-rules[hidden] { display: none; }
+  .premises .fold-chevron { display: inline-block; transition: transform 0.15s; }
+  .premises-toggle[aria-expanded="true"] .fold-chevron { transform: rotate(90deg); }
   .rule-fold .chevron { display: inline-block; transition: transform 0.15s; }
   .rule-fold[aria-expanded="true"] .chevron { transform: rotate(90deg); }
   html:not([data-view="list"]) [data-view-toggle="board"],
@@ -99,14 +98,38 @@
     <button type="button" data-view-toggle="list" aria-pressed="false" class="text-xs text-gray-700 bg-gray-50 border border-gray-200 hover:bg-gray-100 rounded-full px-3 py-1 transition">リスト</button>
   </div>
 </div>
+<div class="story-row flex flex-wrap items-start gap-x-6">
+<div>
 
 <div class="bg-yellow-100 border-l-4 border-yellow-400 p-3 rounded shadow font-bold text-gray-800 w-[180px] mb-6">
   実例マッピング自体に名前を付ける
 </div>
 
 
+</div>
+
+
+<div class="premise-terms mb-6 max-w-xl">
+  <div class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">ユビキタス言語</div>
+  <div class="flex flex-wrap gap-2">
+  
+
+
+<div class="bg-pink-100 border-l-4 border-pink-400 px-3 py-2 rounded shadow text-sm text-gray-700">
+  <span>example-mapping</span>
+</div>
+
+
+  </div>
+</div>
+
+
+</div>
 
 <div class="overflow-x-auto pt-3 px-3 pb-4">
+
+
+
 
 <div class="mapping">
 
@@ -116,8 +139,6 @@
   <h2 class="text-sm font-semibold text-gray-800">ルール</h2>
   <span class="rule-count text-xs text-gray-400">6</span>
 </div>
-
-
 
 
 
@@ -670,21 +691,6 @@
 
 </div>
 
-
-<div class="mt-8">
-  <div class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">ユビキタス言語</div>
-  <div class="flex flex-wrap gap-2">
-  
-
-
-<div class="bg-pink-100 border-l-4 border-pink-400 px-3 py-2 rounded shadow text-sm text-gray-700">
-  <span>example-mapping</span>
-</div>
-
-
-  </div>
-</div>
-
 </main>
 
 <script>
@@ -725,6 +731,19 @@
     group.querySelector("[data-fold]").setAttribute("aria-expanded", String(open));
   }
 
+  var premisesToggle = document.querySelector("[data-premises-toggle]");
+
+  function showPremises(open) {
+    document.getElementById("premise-rules").hidden = !open;
+    premisesToggle.setAttribute("aria-expanded", String(open));
+  }
+
+  if (premisesToggle) {
+    premisesToggle.addEventListener("click", function () {
+      showPremises(premisesToggle.getAttribute("aria-expanded") !== "true");
+    });
+  }
+
   
   
   function reveal() {
@@ -733,9 +752,9 @@
     var target = id && document.getElementById(id);
     
     
-    var kept = target && target.closest("details.design-rule-fold");
-    if (kept && !kept.open) {
-      kept.open = true;
+    var premises = target && target.closest(".premise-rules");
+    if (premises && premises.hidden) {
+      showPremises(true);
       target.scrollIntoView();
     }
     var group = target && target.closest(".example-stack") && target.closest("[data-foldable]");
