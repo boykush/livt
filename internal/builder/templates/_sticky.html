@@ -1,0 +1,307 @@
+{{define "mapping-style"}}
+{{/*
+How an example mapping's stickies look on the board, and the rows they become in
+the list, where the root element says data-view="list".
+*/}}
+<style>
+  .rule-card:target, .example-card:target, .question-card:target {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 5px #7c3aed;
+    animation: ruleFlash 1.1s ease-out 1;
+  }
+  @keyframes ruleFlash {
+    0%       { box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(124, 58, 237, 0); }
+    30%, 65% { box-shadow: 0 0 0 2px #fff, 0 0 0 9px rgba(124, 58, 237, 0.9); }
+    100%     { box-shadow: 0 0 0 2px #fff, 0 0 0 5px #7c3aed; }
+  }
+
+  .mapping { display: grid; grid-auto-flow: column; grid-auto-columns: 180px; gap: 0.5rem 1rem; min-width: max-content; }
+  .rule-group, .question-group { display: contents; }
+  .rule-card, .question-head { grid-row: 1; }
+  .example-stack, .question-stack { grid-row: 2; align-self: start; display: flex; flex-direction: column; gap: 0.5rem; }
+  .rule-fold, .example-count, .list-head { display: none; }
+
+  {{/*
+  What the rules rest on is a row of stickies of its own above them, joined to
+  them by arrows, as on a whiteboard. The row and the arrows keep the board's
+  columns, so an arrow lands on the rule it means. Where arrows cannot be
+  drawn, in the list and on a narrow screen, each rule names them itself.
+  */}}
+  .premise-row { display: grid; grid-auto-flow: column; grid-auto-columns: 180px; gap: 0 1rem; min-width: max-content; align-items: stretch; }
+  .board-links { display: none; }
+  .board-arrow { opacity: 0.8; }
+  .board-arrow path { stroke-width: 1.75; stroke-linejoin: round; }
+  @media (min-width: 768px) {
+    html:not([data-view="list"]) .board-links { display: block; }
+    html:not([data-view="list"]) .rule-premises { display: none; }
+  }
+  .rule-fold .chevron { display: inline-block; transition: transform 0.15s; }
+  .rule-fold[aria-expanded="true"] .chevron { transform: rotate(90deg); }
+  html:not([data-view="list"]) [data-view-toggle="board"],
+  html[data-view="list"] [data-view-toggle="list"] { background-color: #4b5563; border-color: #4b5563; color: #fff; }
+
+  {{/*
+  The list wears the Tasks page's card, because both are lists of the same
+  rules and questions: white, a gray hairline, the sticky's colour kept as the
+  left accent. The saturated fill belongs to the board, which is a wall.
+  */}}
+  [data-view="list"] .mapping { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; max-width: 48rem; }
+  [data-view="list"] .rule-group, [data-view="list"] .question-group { display: block; }
+  [data-view="list"] .list-head { display: flex; }
+  [data-view="list"] .question-group .list-head { margin-top: 1.5rem; }
+  [data-view="list"] .question-head { display: none; }
+  [data-view="list"] :is(.rule-card, .example-card, .question-card) {
+    display: flex; align-items: baseline; gap: 0.5rem; padding: 1rem 1.25rem;
+    background-color: #fff; border-width: 1px 1px 1px 4px; border-radius: 0.5rem;
+    border-top-color: #e5e7eb; border-right-color: #e5e7eb; border-bottom-color: #e5e7eb;
+  }
+  [data-view="list"] :is(.rule-card, .example-card, .question-card):not(:target) { box-shadow: none; }
+  [data-view="list"] [data-foldable] > .rule-card:hover { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+  {{/* A proposal keeps its dashed edge here, on the accent the row has room for. */}}
+  [data-view="list"] .proposed, [data-view="list"] .ghost { border-style: solid solid solid dashed; }
+  {{/*
+  A sticky the board is only showing because it left: struck through, so that it
+  reads as no longer agreed without resting on the pale fill a proposal also wears.
+  The two are the same statement inverted — not agreed yet, not agreed any more — and
+  the stamp is what tells them apart.
+  */}}
+  .ghost .sticky-text { text-decoration: line-through; text-decoration-color: #9ca3af; }
+  {{/*
+  On a board built with a diff, what did not change steps back, so the marked
+  stickies say where the change sits without a reader hunting for the marks.
+  */}}
+  .unchanged { opacity: 0.4; }
+  [data-view="list"] :is(.rule-card, .question-card):not(.proposed) { color: #111827; }
+  [data-view="list"] .question-card { font-size: 1rem; }
+  [data-view="list"] .example-card { padding: 0.625rem 1.25rem; }
+  [data-view="list"] .mapping [data-copy-link],
+  [data-view="list"] .proposed-badge { position: static; flex-shrink: 0; box-shadow: none; }
+  [data-view="list"] .mapping [data-copy-link], [data-view="list"] :is(.rule-automations, .rule-decision-makers, .rule-issues, .example-automations) { font-size: 0.75rem; }
+  [data-view="list"] .proposed-badge { font-size: 0.75rem; padding: 0.125rem 0.5rem; }
+  [data-view="list"] :is(.rule-body, .example-body) { flex: 1; min-width: 0; }
+  [data-view="list"] .rule-fold, [data-view="list"] .example-count { display: inline-flex; }
+  [data-view="list"] [data-foldable] > .rule-card { cursor: pointer; }
+  [data-view="list"] .example-stack { display: none; margin: 0.5rem 0 0 1.75rem; gap: 0.5rem; }
+  [data-view="list"] [data-open] > .example-stack { display: flex; }
+  [data-view="list"] .question-stack { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.75rem; }
+</style>
+{{end}}
+
+{{define "rule-group"}}
+{{/*
+A rule of an example mapping with its examples under it: a blue sticky on the
+board, and in the list a row that folds. Its dot (.) is a ruleGroup.
+*/}}
+{{$i := .Index}}{{$rule := .Rule}}
+<div class="rule-group" data-rule-group{{if $rule.Examples}} data-foldable{{end}}>
+  {{/* A proposed rule is drawn pale, dashed and unpinned, and stamped as well,
+  so telling it from an agreed one never rests on colour alone. */}}
+  {{$ruleGhost := index $.Ghosts (ruleURI $.Mapping.StoryKey.Value $rule.ID)}}
+  <div{{if $rule.ID}} id="{{ruleAnchor $rule.ID}}"{{end}} class="rule-card relative {{if and $.Fade (not (index $.DiffMarks (ruleURI $.Mapping.StoryKey.Value $rule.ID)))}}unchanged {{end}}{{if $ruleGhost}}ghost bg-blue-50 border-blue-300 border-dashed text-gray-500{{else if $rule.Proposed}}proposed bg-blue-50 border-blue-300 border-dashed text-gray-500{{else}}bg-blue-100 border-blue-400 shadow text-gray-800{{end}} border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+    {{if $rule.Examples}}
+    <button type="button" data-fold aria-expanded="false" aria-controls="examples-{{$i}}" aria-label="{{t "label.examples"}}" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
+    {{else}}
+    <span class="rule-fold w-4 shrink-0" aria-hidden="true"></span>
+    {{end}}
+    {{if $rule.ID}}{{template "id-badge" ruleBadge $rule.ID}}{{end}}
+    {{if $rule.Proposed}}
+    <span title="{{t "mapping.proposed-title"}}" class="proposed-badge absolute -top-2 left-2 rounded-full border border-dashed border-blue-400 bg-white text-blue-500 text-[10px] font-semibold px-1.5 py-0.5 select-none">{{t "mapping.proposed-badge"}}</span>
+    {{end}}
+    {{/*
+    The name and the chips under it are one column, so the list's row, which
+    lays the card out side by side, gives the chips the name's width rather
+    than a slot beside it: a rule cited by several tests would otherwise
+    squeeze its own name into a narrow column.
+    */}}
+    <div class="rule-body min-w-0">
+    <span class="rule-name sticky-text">{{$rule.Name}}</span>
+    {{with index $.DiffMarks (ruleURI $.Mapping.StoryKey.Value $rule.ID)}}{{template "diff-mark" .}}{{end}}
+    {{/*
+    What the rule rests on, by name: the design rules, then the domain rules
+    by the name the implementation gives them. On the board the arrows say
+    this, so the names show where there are none, in the list and on a narrow
+    screen. A key nothing holds is shown as written, since nothing here can
+    tell one not yet written or collected from a mistyped key.
+    */}}
+    {{if or $rule.DesignRules $rule.DomainRules}}
+    <div class="rule-premises mt-2 flex flex-col gap-1 text-[11px] font-normal text-gray-600">
+    {{if $rule.DesignRules}}
+    <ul class="rule-design-rules flex flex-col gap-1" title="{{t "mapping.design-rules"}}">
+      {{range $rule.DesignRules}}
+      <li class="design-rule-ref flex items-baseline gap-1 border-l-2 border-teal-400 pl-1.5">
+        {{if .Found}}<a class="underline decoration-dotted hover:text-gray-900" href="../{{designRulePage .Key}}">{{.Name}}</a>
+        {{else}}<span class="design-rule-unknown font-mono text-gray-400" title="{{t "mapping.design-rule.unknown"}}">{{.Key}}</span>{{end}}
+      </li>
+      {{end}}
+    </ul>
+    {{end}}
+    {{if $rule.DomainRules}}
+    <ul class="rule-domain-rules flex flex-col gap-1" title="{{t "mapping.domain-rules"}}">
+      {{range $rule.DomainRules}}{{$href := index $.DomainRuleHrefs .Key}}
+      <li class="domain-rule-ref flex items-baseline gap-1 border-l-2 border-gray-300 pl-1.5">
+        {{if .Names}}{{if $href}}<a class="underline decoration-dotted hover:text-gray-900" href="{{$href}}">{{index .Names 0}}</a>{{else}}<span>{{index .Names 0}}</span>{{end}}
+        {{else}}<span class="domain-rule-unknown font-mono text-gray-400" title="{{t "mapping.domain-rule.unknown"}}">{{.Key}}</span>{{end}}
+      </li>
+      {{end}}
+    </ul>
+    {{end}}
+    </div>
+    {{end}}
+    {{/* No corner stamp: the chips of the tests that cite the sticky are its mark. */}}
+    {{if $rule.Automations}}
+    <div class="rule-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
+      {{range $rule.Automations}}{{template "test-chip" .}}{{end}}
+    </div>
+    {{end}}
+    {{if $rule.DecisionMakers}}
+    <div class="rule-decision-makers mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal" title="{{t "diff.field.decision-maker"}}">
+      {{range $rule.DecisionMakers}}<span class="decision-maker rounded-sm px-1 border border-current text-gray-500">{{.}}</span>{{end}}
+    </div>
+    {{end}}
+    {{if $rule.Issues}}
+    <div class="rule-issues mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
+      {{range $rule.Issues}}{{template "issue-chip" .}}{{end}}
+    </div>
+    {{end}}
+    </div>
+    {{if $rule.Examples}}
+    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">{{t "label.examples"}}</span>{{len $rule.Examples}}</span>
+    {{end}}
+  </div>
+  {{if $rule.Examples}}
+  <div id="examples-{{$i}}" class="example-stack">
+  {{range $rule.Examples}}
+  {{template "example-sticky" ($.ExampleSticky $rule .)}}
+  {{end}}
+  </div>
+  {{end}}
+</div>
+{{end}}
+
+{{define "example-sticky"}}
+{{/*
+An example of a rule, as a green sticky. Its dot (.) is an exampleSticky.
+*/}}
+{{$rule := .Rule}}{{with .Example}}
+{{/*
+Example ids are numbered within their rule, so the anchor carries the rule
+to stay unique on the board while the badge keeps showing the local id. The
+two reading differently costs nothing: what a click copies is the URL.
+*/}}
+{{$exGhost := index $.Ghosts (exampleURI $.Mapping.StoryKey.Value $rule.ID .ID)}}
+<div{{if and $rule.ID .ID}} id="{{exampleAnchor $rule.ID .ID}}"{{end}} class="example-card relative {{if and $.Fade (not (index $.DiffMarks (exampleURI $.Mapping.StoryKey.Value $rule.ID .ID)))}}unchanged {{end}}{{if $exGhost}}ghost bg-green-50 border-green-300 border-dashed text-gray-500{{else if $rule.Proposed}}proposed bg-green-50 border-green-300 border-dashed text-gray-500{{else}}bg-green-100 border-green-400 shadow text-gray-700{{end}} border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  {{if and $rule.ID .ID}}{{template "id-badge" exampleBadge $rule.ID .ID}}{{end}}
+  <div class="example-body min-w-0">
+  <span class="sticky-text">{{.Name}}</span>
+  {{with index $.DiffMarks (exampleURI $.Mapping.StoryKey.Value $rule.ID .ID)}}{{template "diff-mark" .}}{{end}}
+  {{/*
+  The same chips the rule carries: the two axes are answered separately, and
+  the sticky, not the chip, says which one this is.
+  */}}
+  {{if .Automations}}
+  <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
+    {{range .Automations}}{{template "test-chip" .}}{{end}}
+  </div>
+  {{end}}
+  </div>
+</div>
+{{end}}
+{{end}}
+
+{{define "question-sticky"}}
+{{/*
+An open question, as a red sticky. Its dot (.) is a questionSticky.
+*/}}
+{{with .Question}}
+{{/* Keyed questions get an anchor so the Tasks page can link to the sticky. */}}
+{{$qGhost := index $.Ghosts (questionURI $.Mapping.StoryKey.Value .ID)}}
+<div{{if .ID}} id="{{questionAnchor .ID}}"{{end}} class="question-card relative {{if and $.Fade (not (index $.DiffMarks (questionURI $.Mapping.StoryKey.Value .ID)))}}unchanged {{end}}{{if $qGhost}}ghost bg-red-50 border-red-300 border-dashed text-gray-500{{else}}bg-red-100 border-red-400 shadow text-gray-700{{end}} border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  {{if .ID}}{{template "id-badge" questionBadge .ID}}{{end}}
+  <span class="sticky-text">{{.Text}}</span>
+  {{with index $.DiffMarks (questionURI $.Mapping.StoryKey.Value .ID)}}{{template "diff-mark" .}}{{end}}
+</div>
+{{end}}
+{{end}}
+
+{{define "premise-sticky"}}
+{{/*
+A design rule or domain rule the rules of an example mapping rest on. Its dot
+(.) is a boardPremise.
+*/}}
+<div class="premise {{if .Domain}}premise-domain{{else}}premise-design{{end}} {{if not .Name}}premise-unknown bg-gray-50 border border-dashed border-gray-300{{else if .Domain}}bg-slate-100 border-l-4 border-slate-400 shadow{{else}}bg-teal-50 border-l-4 border-teal-400 shadow{{end}} p-3 rounded flex flex-col gap-1.5 transition-opacity" data-link-node="{{.Node}}">
+  <span class="flex items-center justify-between gap-2">
+    {{if .Domain}}
+    <span class="flex items-center gap-1 text-[11px] font-semibold text-slate-600"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0"><path d="M5.5 2.5C3.5 2.5 4.5 7 2.5 8c2 1 1 5.5 3 5.5M10.5 2.5c2 0 1 4.5 3 5.5c-2 1-1 5.5-3 5.5"></path></svg>{{t "term.rules"}}</span>
+    {{if .Term}}<span class="text-[11px] text-pink-700">{{.Term}}</span>{{end}}
+    {{else}}
+    <span class="flex items-center gap-1 text-[11px] font-semibold text-teal-700"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0"><rect x="2" y="2.5" width="12" height="11" rx="1.5"></rect><path d="M2 6h12M6.5 6v7.5"></path></svg>{{t "mapping.design-rule"}}</span>
+    {{end}}
+  </span>
+  {{if not .Name}}<span class="font-mono text-xs text-gray-500 break-all" title="{{if .Domain}}{{t "mapping.domain-rule.unknown"}}{{else}}{{t "mapping.design-rule.unknown"}}{{end}}">{{.Key}}</span>
+  {{else if .Href}}<a href="{{.Href}}" class="text-sm text-gray-800 hover:underline">{{.Name}} &rarr;</a>
+  {{else}}<span class="text-sm text-gray-800" tabindex="0">{{.Name}}</span>{{end}}
+</div>
+{{end}}
+
+{{define "mapping-script"}}
+{{/*
+Which view shows is the reader's preference, not the mapping's, so it is kept
+in their browser and follows them to the next mapping. Folding is per visit.
+*/}}
+<script>
+(function () {
+  var root = document.documentElement;
+  var foldable = document.querySelectorAll("[data-foldable]");
+
+  function listing() {
+    return root.getAttribute("data-view") === "list";
+  }
+
+  function show(view) {
+    if (view === "list") root.setAttribute("data-view", "list");
+    else root.removeAttribute("data-view");
+    document.querySelectorAll("[data-view-toggle]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-view-toggle") === view));
+    });
+  }
+
+  function fold(group, open) {
+    if (open) group.setAttribute("data-open", "");
+    else group.removeAttribute("data-open");
+    group.querySelector("[data-fold]").setAttribute("aria-expanded", String(open));
+  }
+
+  // The browser cannot scroll to an example folded out of sight, so a link
+  // aimed at one opens its rule before landing.
+  function reveal() {
+    var id = location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch (e) {}
+    var target = id && document.getElementById(id);
+    var group = target && target.closest(".example-stack") && target.closest("[data-foldable]");
+    if (!group || group.hasAttribute("data-open")) return;
+    fold(group, true);
+    target.scrollIntoView();
+  }
+
+  document.querySelectorAll("[data-view-toggle]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var view = b.getAttribute("data-view-toggle");
+      show(view);
+      try { localStorage.setItem("livt.mapping-view", view); } catch (e) {}
+    });
+  });
+
+  // The whole row folds, as a summary line would, except for a click on one of
+  // its links or the mouse-up that ends selecting its text.
+  foldable.forEach(function (group) {
+    group.querySelector(".rule-card").addEventListener("click", function (e) {
+      if (!listing() || e.target.closest("a") || String(window.getSelection())) return;
+      fold(group, !group.hasAttribute("data-open"));
+    });
+  });
+
+  window.addEventListener("hashchange", reveal);
+  show(listing() ? "list" : "board");
+  reveal();
+})();
+</script>
+{{end}}

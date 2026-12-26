@@ -25,7 +25,7 @@ type ComponentState struct {
 // ComponentStates lists every state shown. A component joins the list when it
 // has states worth looking at apart from the pages it sits in.
 func ComponentStates() []ComponentState {
-	return []ComponentState{
+	states := []ComponentState{
 		filterState("by-opportunity", "opportunity", "label.opportunity", []string{"discovery-development-gap", "onboarding", "billing"}),
 		filterState("by-context", "context", "label.context", []string{"bdd", "sales"}),
 		filterState("by-interface", "interface", "label.interface", []string{"gui", "mcp", "cli"}),
@@ -37,6 +37,8 @@ func ComponentStates() []ComponentState {
 		sideMenuState("some-kinds", Sidebar{Mappings: 2, Stories: 5}),
 		sideMenuState("nothing-yet", Sidebar{}),
 	}
+	states = append(states, listItemStates()...)
+	return append(states, stickyStates()...)
 }
 
 // filterState shows the filter bar above a few plain cards, one per value and
