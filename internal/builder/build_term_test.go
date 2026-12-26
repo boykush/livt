@@ -139,6 +139,30 @@ func TestBuildGlossaryListsNoDomainRules(t *testing.T) {
 	}
 }
 
+// livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-04/example/EX-01
+// livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-04/example/EX-02
+// The count leads to the rules, so the place it points at has to be on the page.
+func TestBuildGlossaryCountsTheDomainRulesOfATerm(t *testing.T) {
+	terms := []string{"livt://ubiquitous/price"}
+	b := buildWithRules(t, []string{"price", "cart"},
+		codification.Mark{Key: "price-includes-tax", Name: "価格は税込みで持つ", Terms: terms, File: "price.go", Line: 12},
+		codification.Mark{Key: "price-includes-tax", File: "cart.go", Line: 40},
+		codification.Mark{Key: "price-is-never-negative", Name: "価格は負にならない", Terms: terms, File: "price.go", Line: 30},
+	)
+
+	html := readPage(t, b, "ubiquitous.html")
+	price := rowOf(t, html, `id="price"`)
+	if !strings.Contains(price, `href="term/price.html#domain-rules"`) || !strings.Contains(price, ">Domain rules 2</a>") {
+		t.Errorf("the row does not lead to the term's two domain rules:\n%s", price)
+	}
+	if !strings.Contains(termHTML(t, b, "price"), `id="domain-rules"`) {
+		t.Error("the term's page has no place the count leads to")
+	}
+	if cart := rowOf(t, html, `id="cart"`); strings.Contains(cart, "domain-rules") {
+		t.Errorf("a term no rule points at says something about domain rules:\n%s", cart)
+	}
+}
+
 // livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-04/example/EX-03
 func TestBuildTermMarksTheLineThatNamesADomainRule(t *testing.T) {
 	b := buildWithRules(t, []string{"price"},

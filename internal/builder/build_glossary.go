@@ -19,19 +19,26 @@ func (b *Builder) buildGlossary() error {
 	if err != nil {
 		return err
 	}
+	reports, err := b.collected()
+	if err != nil {
+		return err
+	}
+	rules := reports.Codification()
 
 	var cards []glossaryCard
 	var contexts []string
 	seen := make(map[string]bool)
 	for _, t := range terms {
+		termURI := uri.Term(t.Ctx, t.Key)
 		cards = append(cards, glossaryCard{
-			Anchor:     uri.TermAnchor(t.Ctx, t.Key),
-			Ctx:        t.Ctx,
-			Key:        t.Key,
-			Name:       orKey(t.Name, t.Key),
-			Path:       uri.TermPage(t.Ctx, t.Key),
-			Definition: b.markdown(t.Body, filepath.Join(b.UbiquitousDir, t.Ctx), ""),
-			Diff:       b.diffMark("", uri.Term(t.Ctx, t.Key)),
+			Anchor:      uri.TermAnchor(t.Ctx, t.Key),
+			Ctx:         t.Ctx,
+			Key:         t.Key,
+			Name:        orKey(t.Name, t.Key),
+			Path:        uri.TermPage(t.Ctx, t.Key),
+			Definition:  b.markdown(t.Body, filepath.Join(b.UbiquitousDir, t.Ctx), ""),
+			DomainRules: len(rules.For(termURI)),
+			Diff:        b.diffMark("", termURI),
 		})
 		// Context-free terms offer no axis to filter on: they belong to every
 		// context, so no chip would narrow the table to them.
