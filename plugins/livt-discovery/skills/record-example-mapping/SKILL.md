@@ -145,7 +145,7 @@ When the room put a design rule in a rule's place instead of wording the same ru
 - The rule keeps its own ID and its own examples, which say what the design rule means in this story. Examples are optional.
 - Place one only when the room did. Do not turn a rule into a design rule on your own reading, and do not write a new design rule from here: that is `write-design-rule` in `livt-design`, and it asks a person first.
 - Use a key that exists. One the repository does not hold stays on the board marked as not written, and `livt lint` warns about it.
-- The board names the design rule beside the story, with the terms, as what the story takes as known beforehand; the rule and its examples open from there.
+- The board shows the design rule on the panel to its left, with the terms, as what the story takes as known beforehand; its examples open under it there.
 
 ## Re-recording an Existing Mapping
 

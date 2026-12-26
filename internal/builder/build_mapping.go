@@ -74,6 +74,7 @@ func (b *Builder) buildMappings() ([]mappingTile, taskSet, map[string]mappingTal
 		}
 
 		ubiquitous := b.resolveTermCards(em.Ubiquitous, "../")
+		b.nameDomainRules(ubiquitous, em.Ubiquitous, domainRules, "../")
 
 		outPath := filepath.Join(b.OutDir, "mapping", em.StoryKey.Value+".html")
 		if err := b.buildMapping(outPath, em, name, storyPath, ubiquitous, b.automationKnown, b.domainRuleHrefs(em, domainRules, "../")); err != nil {
