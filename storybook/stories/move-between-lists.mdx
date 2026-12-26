@@ -1,0 +1,35 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as MoveBetweenLists from "./move-between-lists.stories.js";
+
+<Meta of={MoveBetweenLists} />
+
+{/*
+This page is where the pattern points at the design rule it keeps. The rule
+itself is written in the livt repository, in design-rules/side-menu-lists-only-what-exists.yaml.
+
+livt:design-rule livt://design-rule/side-menu-lists-only-what-exists
+*/}
+
+# Move between lists
+
+The side menu: one entry for each kind of resource, with how many there are, and Tasks under a line. On a narrow screen it sits above the page instead of beside it.
+
+It keeps livt's design rule `livt://design-rule/side-menu-lists-only-what-exists`. The rule's wording is in `design-rules/side-menu-lists-only-what-exists.yaml` and on the site's design rules page; it is not repeated here.
+
+Tasks is not a resource but a view of the example mappings, so the rule does not reach it: it stays in the menu at 0.
+
+## Where it is used
+
+On every list, and on the tasks and build pages.
+
+## States
+
+<Canvas of={MoveBetweenLists.EveryKind} />
+
+<Canvas of={MoveBetweenLists.SomeKinds} />
+
+<Canvas of={MoveBetweenLists.NothingYet} />
+
+## In the code
+
+The template is `internal/builder/templates/_sidebar.html`. A list left out of the menu is still written, so a link to it keeps working.
