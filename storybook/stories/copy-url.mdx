@@ -1,0 +1,29 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import { name, purpose } from "design-rule:resource-urls-can-be-copied";
+import * as CopyURL from "./copy-url.stories.js";
+
+<Meta of={CopyURL} />
+
+# Copy URL
+
+{/*
+livt:design-rule livt://design-rule/resource-urls-can-be-copied
+*/}
+
+目的：{purpose}
+
+- [{name}](https://boykush.github.io/livt/demo/design-rules.html#resource-urls-can-be-copied)
+
+## 状態
+
+### {CopyURL.InAList.name}
+
+<Canvas of={CopyURL.InAList} />
+
+### {CopyURL.OnASticky.name}
+
+<Canvas of={CopyURL.OnASticky} />
+
+### {CopyURL.InTheBar.name}
+
+<Canvas of={CopyURL.InTheBar} />

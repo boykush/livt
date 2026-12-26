@@ -87,7 +87,7 @@ func resourceState(component, state, before, after, name string, dot any) Compon
 			return "", err
 		}
 		buf.WriteString(after)
-		for _, script := range []string{"id-badge-script", "mapping-script"} {
+		for _, script := range []string{"copy-url-script", "mapping-script"} {
 			if err := set.ExecuteTemplate(&buf, script, nil); err != nil {
 				return "", err
 			}
