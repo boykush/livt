@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI diff</title>
+<style>
+body { font: 16px/1.5 system-ui, sans-serif; margin: 2rem; color: #1f2937; }
+section { border-top: 1px solid #d1d5db; margin-top: 2rem; }
+h2 { font-size: 1.1rem; overflow-wrap: anywhere; }
+h3 { font-size: .9rem; font-weight: 600; }
+.shot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+figure { margin: 0; }
+figure a { display: block; position: relative; isolation: isolate; border: 1px solid #d1d5db; }
+img { display: block; width: 100%; }
+/* One picture over the other, leaving black what the two share. */
+img + img { position: absolute; top: 0; mix-blend-mode: difference; }
+</style>
+</head>
+<body>
+<h1>UI diff</h1>
+<p>0 pages look different, 2 new, from b92a97cbd8dc6fb3b1d837fd05833e2b854c005a.</p>
+
+<h1>New</h1>
+<section>
+<h2>storybook/example-mapping/board</h2>
+<h3>wide screen</h3>
+<div class="shot"><figure><figcaption>After</figcaption><a href="img/storybook--example-mapping--board.wide.after.png"><img loading="lazy" src="img/storybook--example-mapping--board.wide.after.png" alt=""></a></figure></div>
+
+<h3>narrow screen</h3>
+<div class="shot"><figure><figcaption>After</figcaption><a href="img/storybook--example-mapping--board.narrow.after.png"><img loading="lazy" src="img/storybook--example-mapping--board.narrow.after.png" alt=""></a></figure></div>
+
+
+</section>
+<section>
+<h2>storybook/example-mapping/list</h2>
+<h3>wide screen</h3>
+<div class="shot"><figure><figcaption>After</figcaption><a href="img/storybook--example-mapping--list.wide.after.png"><img loading="lazy" src="img/storybook--example-mapping--list.wide.after.png" alt=""></a></figure></div>
+
+<h3>narrow screen</h3>
+<div class="shot"><figure><figcaption>After</figcaption><a href="img/storybook--example-mapping--list.narrow.after.png"><img loading="lazy" src="img/storybook--example-mapping--list.narrow.after.png" alt=""></a></figure></div>
+
+
+</section>
+
+</body>
+</html>
