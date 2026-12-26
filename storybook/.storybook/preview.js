@@ -1,5 +1,6 @@
-// Every story is one state of a component, on a page render.js wrote. A page is a whole document with its own scripts,
-// so it goes in a frame rather than into the story's DOM.
+// Every story is one state of a component, on a page render.js wrote. A
+// page is a whole document with its own scripts, so it goes in a frame rather
+// than into the story's DOM.
 export default {
   parameters: {
     layout: "fullscreen",
