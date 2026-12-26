@@ -29,6 +29,16 @@
   .rule-card, .question-head { grid-row: 1; }
   .example-stack, .question-stack { grid-row: 2; align-self: start; display: flex; flex-direction: column; gap: 0.5rem; }
   .rule-fold, .example-count, .list-head { display: none; }
+
+  
+  .premise-row { display: grid; grid-auto-flow: column; grid-auto-columns: 180px; gap: 0 1rem; min-width: max-content; align-items: stretch; }
+  .board-links { display: none; }
+  .board-arrow { opacity: 0.8; }
+  .board-arrow path { stroke-width: 1.75; stroke-linejoin: round; }
+  @media (min-width: 768px) {
+    html:not([data-view="list"]) .board-links { display: block; }
+    html:not([data-view="list"]) .rule-premises { display: none; }
+  }
   .rule-fold .chevron { display: inline-block; transition: transform 0.15s; }
   .rule-fold[aria-expanded="true"] .chevron { transform: rotate(90deg); }
   html:not([data-view="list"]) [data-view-toggle="board"],
@@ -96,20 +106,28 @@
   </div>
 </div>
 
-<a href="../story/point-at-domain-rules-from-example-mappings.html" class="flex items-center justify-between bg-yellow-100 border-l-4 border-yellow-400 p-3 rounded shadow font-bold text-gray-800 w-[180px] mb-6 hover:bg-yellow-200 transition">
+<div class="story-row flex flex-wrap items-start gap-4 mb-6">
+<div class="w-[180px]">
+
+<a href="../story/point-at-domain-rules-from-example-mappings.html" class="flex items-center justify-between bg-yellow-100 border-l-4 border-yellow-400 p-3 rounded shadow font-bold text-gray-800 hover:bg-yellow-200 transition">
   <span>実例マッピングからドメインルールを指す</span><span>&rarr;</span>
 </a>
 
 
+</div>
 
-<div class="overflow-x-auto pt-3 px-3 pb-4">
+</div>
+
+<div class="board-wall overflow-x-auto pt-3 px-3 pb-4">
+
+
 
 <div class="mapping">
 
 <div class="list-head items-baseline gap-2">
   <span class="w-2.5 h-2.5 rounded-sm bg-blue-400"></span>
   <h2 class="text-sm font-semibold text-gray-800">ルール</h2>
-  <span class="text-xs text-gray-400">8</span>
+  <span class="text-xs text-gray-400">7</span>
 </div>
 
 
@@ -358,106 +376,9 @@
   <div class="rule-group" data-rule-group data-foldable>
     
     
-    <div id="rule-R-03" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
-      
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-2" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
-      
-      
-
-<a href="#rule-R-03" data-copy-link title="リンクをコピー"
-   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-blue-400/70 hover:text-blue-600 hover:underline cursor-pointer select-none">#R-03</a>
-
-      
-      
-      <div class="rule-body min-w-0">
-      <span class="rule-name sticky-text">ボードは、参照したドメインルールの名前をそのルールの下に示し、書かれている場所へ導く</span>
-      
-      
-      
-      
-      
-      
-      
-      </div>
-      
-      <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>3</span>
-      
-    </div>
-    
-    <div id="examples-2" class="example-stack">
-    
-    
-    
-    <div id="rule-R-03-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
-
-<a href="#rule-R-03-example-EX-01" data-copy-link title="リンクをコピー"
-   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-01</a>
-
-      <div class="example-body min-w-0">
-      <span class="sticky-text">ルールの付箋の下に「却下や退役になったルールは、もう未完了に数えない」が名前で出る</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
-
-<a href="https://github.com/boykush/livt/blob/62d61e43d39ccf25223c6d90023daf602610a07e/internal/builder/build_mapping_domain_rule_test.go#L11" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: build_mapping_domain_rule_test.go:11</span></a>
-
-      </div>
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-03-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
-
-<a href="#rule-R-03-example-EX-02" data-copy-link title="リンクをコピー"
-   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-02</a>
-
-      <div class="example-body min-w-0">
-      <span class="sticky-text">名前から、そのドメインルールが並ぶ用語の詳細ページへ辿れる</span>
-      
-      
-      
-      <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
-        
-
-<a href="https://github.com/boykush/livt/blob/62d61e43d39ccf25223c6d90023daf602610a07e/internal/builder/build_mapping_domain_rule_test.go#L12" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg><span class="min-w-0 break-all">livt: build_mapping_domain_rule_test.go:12</span></a>
-
-      </div>
-      
-      </div>
-    </div>
-    
-    
-    
-    <div id="rule-R-03-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-      
-
-<a href="#rule-R-03-example-EX-03" data-copy-link title="リンクをコピー"
-   class="absolute bottom-1 right-2 max-w-[calc(100%-1rem)] truncate font-mono text-[10px] font-normal text-green-400/70 hover:text-green-600 hover:underline cursor-pointer select-none">#EX-03</a>
-
-      <div class="example-body min-w-0">
-      <span class="sticky-text">折りたたまず、開いたまま示す</span>
-      
-      
-      
-      </div>
-    </div>
-    
-    </div>
-    
-  </div>
-
-  <div class="rule-group" data-rule-group data-foldable>
-    
-    
     <div id="rule-R-04" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
       
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-3" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
+      <button type="button" data-fold aria-expanded="false" aria-controls="examples-2" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
       
       
 
@@ -481,7 +402,7 @@
       
     </div>
     
-    <div id="examples-3" class="example-stack">
+    <div id="examples-2" class="example-stack">
     
     
     
@@ -534,7 +455,7 @@
     
     <div id="rule-R-05" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
       
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-4" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
+      <button type="button" data-fold aria-expanded="false" aria-controls="examples-3" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
       
       
 
@@ -558,7 +479,7 @@
       
     </div>
     
-    <div id="examples-4" class="example-stack">
+    <div id="examples-3" class="example-stack">
     
     
     
@@ -672,7 +593,7 @@
     
     <div id="rule-R-06" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
       
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-5" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
+      <button type="button" data-fold aria-expanded="false" aria-controls="examples-4" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
       
       
 
@@ -696,7 +617,7 @@
       
     </div>
     
-    <div id="examples-5" class="example-stack">
+    <div id="examples-4" class="example-stack">
     
     
     
@@ -753,7 +674,7 @@
     
     <div id="rule-R-07" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
       
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-6" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
+      <button type="button" data-fold aria-expanded="false" aria-controls="examples-5" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
       
       
 
@@ -777,7 +698,7 @@
       
     </div>
     
-    <div id="examples-6" class="example-stack">
+    <div id="examples-5" class="example-stack">
     
     
     
@@ -836,7 +757,7 @@
     
     <div id="rule-R-08" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
       
-      <button type="button" data-fold aria-expanded="false" aria-controls="examples-7" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
+      <button type="button" data-fold aria-expanded="false" aria-controls="examples-6" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
       
       
 
@@ -867,7 +788,7 @@
       
     </div>
     
-    <div id="examples-7" class="example-stack">
+    <div id="examples-6" class="example-stack">
     
     
     
@@ -1055,7 +976,6 @@
 
 </div>
 </div>
-
 
 </main>
 

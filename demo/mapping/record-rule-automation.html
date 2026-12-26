@@ -29,6 +29,16 @@
   .rule-card, .question-head { grid-row: 1; }
   .example-stack, .question-stack { grid-row: 2; align-self: start; display: flex; flex-direction: column; gap: 0.5rem; }
   .rule-fold, .example-count, .list-head { display: none; }
+
+  
+  .premise-row { display: grid; grid-auto-flow: column; grid-auto-columns: 180px; gap: 0 1rem; min-width: max-content; align-items: stretch; }
+  .board-links { display: none; }
+  .board-arrow { opacity: 0.8; }
+  .board-arrow path { stroke-width: 1.75; stroke-linejoin: round; }
+  @media (min-width: 768px) {
+    html:not([data-view="list"]) .board-links { display: block; }
+    html:not([data-view="list"]) .rule-premises { display: none; }
+  }
   .rule-fold .chevron { display: inline-block; transition: transform 0.15s; }
   .rule-fold[aria-expanded="true"] .chevron { transform: rotate(90deg); }
   html:not([data-view="list"]) [data-view-toggle="board"],
@@ -96,34 +106,38 @@
   </div>
 </div>
 
-<a href="../story/record-rule-automation.html" class="flex items-center justify-between bg-yellow-100 border-l-4 border-yellow-400 p-3 rounded shadow font-bold text-gray-800 w-[180px] mb-6 hover:bg-yellow-200 transition">
+<div class="story-row flex flex-wrap items-start gap-4 mb-6">
+<div class="w-[180px]">
+
+<a href="../story/record-rule-automation.html" class="flex items-center justify-between bg-yellow-100 border-l-4 border-yellow-400 p-3 rounded shadow font-bold text-gray-800 hover:bg-yellow-200 transition">
   <span>ルールの自動化をlivtリポジトリに記録する</span><span>&rarr;</span>
 </a>
 
 
+</div>
 
-<div class="overflow-x-auto pt-3 px-3 pb-4">
+<div class="board-terms w-[180px] bg-pink-100 border-l-4 border-pink-400 p-3 rounded shadow flex flex-col gap-0.5">
+  <div class="text-[11px] font-semibold text-pink-700">ユビキタス言語</div>
+  <ul class="flex flex-col">
+  
+    <li>
+      <span class="flex flex-wrap items-baseline gap-x-2 py-0.5 text-sm text-gray-700"><span>example-mapping</span></span>
+    </li>
+  
+  </ul>
+</div>
+
+</div>
+
+<div class="board-wall overflow-x-auto pt-3 px-3 pb-4">
+
+
 
 <div class="mapping">
 
 
 
 </div>
-</div>
-
-
-<div class="mt-8">
-  <div class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">ユビキタス言語</div>
-  <div class="flex flex-wrap gap-2">
-  
-
-
-<div class="bg-pink-100 border-l-4 border-pink-400 px-3 py-2 rounded shadow text-sm text-gray-700">
-  <span>example-mapping</span>
-</div>
-
-
-  </div>
 </div>
 
 </main>
