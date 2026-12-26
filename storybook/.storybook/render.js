@@ -1,6 +1,6 @@
 // Renders the pages the stories show, by running this checkout's own
 // `livt build` over each livt repository in fixtures/ and over the one at the
-// root. The stories hold no markup of their own, so they cannot drift from the
+// root, and by writing a page per state of each single pattern. The stories hold no markup of their own, so they cannot drift from the
 // templates.
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -20,6 +20,14 @@ export function render() {
     const livt = join(work, "livt");
     execFileSync("go", ["build", "-o", livt, "."], { cwd: root, stdio: ["ignore", "inherit", "inherit"] });
     rmSync(pages, { recursive: true, force: true });
+
+    // Single patterns, a page per state, from the same templates.
+    for (const lang of langs) {
+      execFileSync("go", ["run", "./internal/storybook", "-o", join(pages, lang, "patterns"), "-lang", lang], {
+        cwd: root,
+        stdio: ["ignore", "inherit", "inherit"],
+      });
+    }
 
     const repositories = readdirSync(fixtures, { withFileTypes: true })
       .filter((entry) => entry.isDirectory())

@@ -47,6 +47,14 @@ export const NoDomainRules = { args: { repository: "shop", page: "term/sales/dis
 
 `page` is the path in the built site. The repository `livt` is the one at the root of this checkout. Every story can be read in both of the site's languages from the toolbar.
 
+A functional pattern, a part of the site that lets its reader do one thing, can also be shown alone, state by state. List its states in `PatternStates` in `internal/builder/patterns.go`, which runs the pattern's own template, and name them in a story with the repository `patterns`:
+
+```js
+export const ByOpportunity = { args: { repository: "patterns", page: "narrow-a-list/by-opportunity.html" } };
+```
+
+Name a pattern by what it lets the reader do, as "narrow a list", and not by what it is.
+
 ## Docs
 
 The documentation site is plain HTML in `docs/site/`, in English and in Japanese, and Pages publishes it as it is. It says why livt exists and when it fits. Every other detail has a home of its own, beside what it describes; [Reference](docs/content/en/reference.md) says where.
