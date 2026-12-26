@@ -93,7 +93,7 @@ When reviewing an opportunity canvas or answering a question:
 
 ## In a livt repository
 
-An opportunity lives at `opportunities/{key}.md` — `name:` is a short label, and the body is the opportunity in a sentence. Its canvas lives at `discoveries/opportunity-canvases/{key}.yaml`, joined by the filename, with one YAML key per box: `solution-ideas`, `problems`, `users-and-customers`, `solutions-today`, `business-challenges`, `user-value`, `user-metrics`, `adoption-strategy`, `business-impact`, `budget`. Each is a list, one entry per sticky.
+An opportunity lives at `opportunities/{key}.md` — `name:` is a short label, `added:` is the day it is added (`2026-08-23`), and the body is the opportunity in a sentence. livt lists opportunities newest first by `added:`; it stays when the opportunity is reworded, and one without it is listed after the dated ones. Its canvas lives at `discoveries/opportunity-canvases/{key}.yaml`, joined by the filename, with one YAML key per box: `solution-ideas`, `problems`, `users-and-customers`, `solutions-today`, `business-challenges`, `user-value`, `user-metrics`, `adoption-strategy`, `business-impact`, `budget`. Each is a list, one entry per sticky.
 
 A story map at `discoveries/usm/{key}.yaml` with the same key is the journey mapped for that opportunity. An opportunity with no story map has not been taken on — a candidate, or a decision against. Do not read the absence as an omission to fix.
 
