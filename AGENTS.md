@@ -22,7 +22,7 @@ Two languages, split by what the text *is* — not by who wrote it.
 - `ubiquitous/*.md` — `name:` and the definition
 - `internal/i18n/ja.go` — the Japanese chrome catalog. Go code holding Japanese by design; its keys, like every identifier, stay English
 - `docs/content/ja/` — the docs site's Japanese text, written in Japanese rather than translated from `docs/content/en/`. Code, identifiers and names stay as they are
-- `storybook/` — writing that lives only in Storybook: the text of a component's page (`*.mdx`), each story's `name:`, and the toolbar's labels. What depends on the implementation, a component's name and its group included, stays English
+- `storybook/` — writing that lives only in Storybook: the text of a component's page (`*.mdx`), each story's `name:`, the toolbar's labels, and the made-up example mapping its states show (`internal/builder/components_example_mapping.go`). What depends on the implementation, a component's name and its group included, stays English
 
 The livt repository's language is not a rule livt imposes. The skills say prose follows the language the user is speaking — see any `## Language` section under `plugins/livt-discovery/skills/`. *This* livt repository happens to be Japanese, and stays that way for consistency.
 

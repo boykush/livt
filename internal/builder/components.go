@@ -18,6 +18,9 @@ type ComponentState struct {
 	// Component names the component, and State the state shown. Both are path
 	// segments of the page written.
 	Component, State string
+	// Wide gives the component the whole width of the window, for one that a
+	// page does not keep to a column of text.
+	Wide bool
 
 	render func(set *template.Template, cat i18n.Catalog) (template.HTML, error)
 }
@@ -26,6 +29,8 @@ type ComponentState struct {
 // has states worth looking at apart from the pages it sits in.
 func ComponentStates() []ComponentState {
 	return []ComponentState{
+		exampleMappingState("board"),
+		exampleMappingState("list"),
 		filterState("by-opportunity", "opportunity", "label.opportunity", []string{"discovery-development-gap", "onboarding", "billing"}),
 		filterState("by-context", "context", "label.context", []string{"bdd", "sales"}),
 		filterState("by-interface", "interface", "label.interface", []string{"gui", "mcp", "cli"}),
@@ -98,7 +103,7 @@ var componentPage = template.Must(template.New("component").Parse(`<!DOCTYPE htm
 <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-50 min-h-screen">
-<main class="px-4 md:px-8 py-6 md:py-8 max-w-3xl">
+<main class="px-4 md:px-8 py-6 md:py-8{{if not .Wide}} max-w-3xl{{end}}">
 {{.Body}}
 </main>
 </body>
@@ -121,8 +126,9 @@ func WriteComponentStates(dir string, lang i18n.Lang) error {
 		var page bytes.Buffer
 		if err := componentPage.Execute(&page, struct {
 			Lang, Component, State string
+			Wide                   bool
 			Body                   template.HTML
-		}{code, state.Component, state.State, body}); err != nil {
+		}{code, state.Component, state.State, state.Wide, body}); err != nil {
 			return err
 		}
 		path := filepath.Join(dir, state.Component, state.State+".html")

@@ -20,6 +20,9 @@ func TestComponentStatesAreWrittenFromTheSitesOwnTemplates(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
+			if state.Component == "example-mapping" && !strings.Contains(string(html), "board-links") {
+				t.Errorf("%s/%s (%s): the example mapping is not on the page", state.Component, state.State, lang)
+			}
 			if state.Component == "filter" && !strings.Contains(string(html), "data-filter-bar") {
 				t.Errorf("%s/%s (%s): the filter bar is not on the page", state.Component, state.State, lang)
 			}
