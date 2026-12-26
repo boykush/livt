@@ -32,21 +32,25 @@ function livtPages() {
   };
 }
 
-// Gives a component's page the name of a design rule it points at, as
-// `import rule from "design-rule:{key}"`, so the wording stays in
+// Gives a component's page the wording of a design rule it points at, as
+// `import { name, purpose } from "design-rule:{key}"`, so the wording stays in
 // design-rules/{key}.yaml alone. A key with no file fails the build.
-function designRuleNames() {
+function designRules() {
   const prefix = "design-rule:";
   return {
-    name: "livt-design-rule-names",
+    name: "livt-design-rules",
     resolveId: (id) => (id.startsWith(prefix) ? `\0${id}` : undefined),
     load(id) {
       if (!id.startsWith(`\0${prefix}`)) return;
       const file = join(root, "design-rules", `${id.slice(prefix.length + 1)}.yaml`);
       this.addWatchFile(file);
-      const name = readFileSync(file, "utf8").match(/^name: *([^\s"'|>].*)$/m)?.[1].trim();
-      if (!name) throw new Error(`${file}: no name on one unquoted line`);
-      return `export default ${JSON.stringify(name)};`;
+      const yaml = readFileSync(file, "utf8");
+      const field = (key) => {
+        const value = yaml.match(new RegExp(`^${key}: *([^\\s"'|>].*)$`, "m"))?.[1].trim();
+        if (!value) throw new Error(`${file}: no ${key} on one unquoted line`);
+        return value;
+      };
+      return ["name", "purpose"].map((key) => `export const ${key} = ${JSON.stringify(field(key))};`).join("\n");
     },
   };
 }
@@ -68,5 +72,5 @@ export default {
   addons: ["@storybook/addon-docs"],
   staticDirs: [{ from: "../pages", to: "/pages" }],
   core: { disableTelemetry: true },
-  viteFinal: (config) => ({ ...config, plugins: [...(config.plugins ?? []), livtPages(), designRuleNames()] }),
+  viteFinal: (config) => ({ ...config, plugins: [...(config.plugins ?? []), livtPages(), designRules()] }),
 };

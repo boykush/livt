@@ -59,7 +59,7 @@ To add a component:
    export const ByOpportunity = { name: "オポチュニティで絞り込む", args: { page: "filter/by-opportunity.html" } };
    ```
 
-3. Give it a page, `storybook/stories/{component}.mdx`, with a list of the design rules it points at, under デザインルール, and its states. Point at a rule with a `livt:design-rule` mark, and list it by its name, imported from `design-rule:{key}`, rather than copying its wording. Leave out what livt or the code already says.
+3. Give it a page, `storybook/stories/{component}.mdx`, with what it is for, under 目的, and its states. What it is for is the `purpose` of each design rule it points at, followed by the rule's `name` as a link. Point at a rule with a `livt:design-rule` mark, and import both from `design-rule:{key}` rather than copying the wording. Leave out what livt or the code already says.
 
 Every story can be read in both of the site's languages from the toolbar.
 
