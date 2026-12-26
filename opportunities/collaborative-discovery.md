@@ -1,5 +1,6 @@
 ---
 name: 揮発するディスカバリー
+added: 2026-08-23
 repos:
   - boykush/livt
 ---

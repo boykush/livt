@@ -1,5 +1,6 @@
 ---
 name: ディスカバリーと開発のギャップ
+added: 2026-08-23
 repos:
   - boykush/livt
 ---

@@ -2,12 +2,15 @@ package builder
 
 import (
 	"fmt"
+	"maps"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/boykush/livt/internal/collect"
 	"github.com/boykush/livt/internal/diff"
+	"github.com/boykush/livt/internal/domain"
 	"github.com/boykush/livt/internal/i18n"
 	"github.com/boykush/livt/internal/parser"
 )
@@ -247,6 +250,7 @@ func (b *Builder) Build() error {
 	if err != nil {
 		return err
 	}
+	order := domain.NewOpportunityOrder(slices.Collect(maps.Values(opportunities)))
 
 	if err := b.buildOpportunityCanvases(opportunities); err != nil {
 		return err
@@ -338,12 +342,12 @@ func (b *Builder) Build() error {
 
 	// Hub pages share the sidebar; index.html is the Example Mappings overview
 	// and the site's landing page.
-	if err := b.buildMappingsIndex(mappingTiles, distinctOpportunityNames(mappingOpportunitySets)); err != nil {
+	if err := b.buildMappingsIndex(mappingTiles, distinctOpportunityNames(mappingOpportunitySets, order)); err != nil {
 		return err
 	}
 	fmt.Printf("  index.html\n")
 
-	if err := b.buildTasks(open, distinctOpportunityNames(openOpportunitySets), b.automationKnown); err != nil {
+	if err := b.buildTasks(open, distinctOpportunityNames(openOpportunitySets, order), b.automationKnown); err != nil {
 		return err
 	}
 
@@ -362,7 +366,7 @@ func (b *Builder) Build() error {
 	}
 	fmt.Printf("  opportunities.html\n")
 
-	if err := b.buildStoriesIndex(storyItems, distinctOpportunityNames(storyOpportunitySets)); err != nil {
+	if err := b.buildStoriesIndex(storyItems, distinctOpportunityNames(storyOpportunitySets, order)); err != nil {
 		return err
 	}
 	fmt.Printf("  stories.html\n")

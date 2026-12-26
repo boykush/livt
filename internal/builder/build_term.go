@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/boykush/livt/internal/domain"
@@ -99,18 +100,23 @@ func (b *Builder) boardsByTerm() (map[string][]uri.Parsed, error) {
 	if err != nil {
 		return nil, err
 	}
-	for _, sm := range maps {
-		add(uri.Parsed{Kind: uri.KindStoryMap, OpportunityKey: sm.OpportunityKey.Value}, sm.Ubiquitous)
-	}
-	canvases, err := filepath.Glob(filepath.Join(b.CanvasesDir, "*.yaml"))
+	opportunities, err := parser.ParseAllOpportunities(b.OpportunitiesDir)
 	if err != nil {
 		return nil, err
 	}
-	for _, path := range canvases {
-		canvas, err := parser.ParseOpportunityCanvas(path)
-		if err != nil {
-			return nil, fmt.Errorf("parse %s: %w", path, err)
-		}
+	order := domain.NewOpportunityOrder(opportunities)
+	order.SortStoryMaps(maps)
+	for _, sm := range maps {
+		add(uri.Parsed{Kind: uri.KindStoryMap, OpportunityKey: sm.OpportunityKey.Value}, sm.Ubiquitous)
+	}
+	canvases, err := parser.ParseAllOpportunityCanvases(b.CanvasesDir)
+	if err != nil {
+		return nil, err
+	}
+	slices.SortFunc(canvases, func(x, y *domain.OpportunityCanvas) int {
+		return order.Compare(x.OpportunityKey, y.OpportunityKey)
+	})
+	for _, canvas := range canvases {
 		add(uri.Parsed{Kind: uri.KindOpportunityCanvas, OpportunityKey: canvas.OpportunityKey.Value}, canvas.Ubiquitous)
 	}
 	return boards, nil

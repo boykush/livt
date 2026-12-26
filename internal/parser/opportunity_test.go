@@ -97,3 +97,21 @@ func TestParseOpportunityCanvasKeepsUnansweredBoxes(t *testing.T) {
 		t.Fatalf("got %d filled boxes, want 1", filled)
 	}
 }
+
+func TestParseOpportunityReadsTheDayItWasAdded(t *testing.T) {
+	for frontmatter, want := range map[string]string{
+		"name: a\nadded: 2026-08-23\n":     "2026-08-23",
+		"name: a\nadded: \"2026-08-23\"\n": "2026-08-23",
+		"name: a\n":                        "0001-01-01",
+		// Not a date: the opportunity loses its place, and still reads.
+		"name: a\nadded: last summer\n": "0001-01-01",
+	} {
+		o, err := ParseOpportunity(writeStoryFile(t, t.TempDir(), "a.md", "---\n"+frontmatter+"---\n\nbody\n"))
+		if err != nil {
+			t.Fatalf("%q: %v", frontmatter, err)
+		}
+		if got := o.Added.Format("2006-01-02"); got != want {
+			t.Errorf("%q: added = %s, want %s", frontmatter, got, want)
+		}
+	}
+}

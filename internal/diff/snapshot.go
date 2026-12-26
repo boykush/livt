@@ -424,6 +424,11 @@ func scanStoryMaps(s *Snapshot, dirs Dirs) error {
 	if err != nil {
 		return err
 	}
+	opportunities, err := parser.ParseAllOpportunities(dirs.Opportunities)
+	if err != nil {
+		return err
+	}
+	domain.NewOpportunityOrder(opportunities).SortStoryMaps(maps)
 	for _, m := range maps {
 		path := filepath.Join(dirs.USM, m.OpportunityKey.Value+".yaml")
 		s.add(Entry{

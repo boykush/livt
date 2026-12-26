@@ -1,5 +1,7 @@
 package domain
 
+import "slices"
+
 // OpportunityStory is one story an opportunity took on. OnMap says the story
 // is a card on the opportunity's map, which is the only place a release slice
 // is drawn: Release is meaningful only then, and a story that names the
@@ -17,8 +19,8 @@ type OpportunityStories struct {
 	// ByOpportunity is each opportunity's stories: its map's cards in map
 	// order, then the stories naming it from their cards in story order.
 	ByOpportunity map[OpportunityKey][]OpportunityStory
-	// ByStory is the opportunities each story belongs to: one per map it sits
-	// on, in map order, then the one its card names if no map gave it already.
+	// ByStory is the opportunities each story belongs to, one per map it sits on
+	// and the one its card names, in the order opportunities are listed in.
 	ByStory map[StoryKey][]OpportunityKey
 }
 
@@ -26,7 +28,7 @@ type OpportunityStories struct {
 // opportunity, and every story naming an opportunity in its card to that one.
 // A story reached both ways is the opportunity's once, as its map card: the
 // map is where its release was decided.
-func DeriveOpportunityStories(maps []*StoryMap, stories []*Story) OpportunityStories {
+func DeriveOpportunityStories(maps []*StoryMap, stories []*Story, order OpportunityOrder) OpportunityStories {
 	out := OpportunityStories{
 		ByOpportunity: make(map[OpportunityKey][]OpportunityStory),
 		ByStory:       make(map[StoryKey][]OpportunityKey),
@@ -58,6 +60,9 @@ func DeriveOpportunityStories(maps []*StoryMap, stories []*Story) OpportunitySto
 		if s.Opportunity.Value != "" {
 			join(s.Opportunity, OpportunityStory{Key: s.Key})
 		}
+	}
+	for _, keys := range out.ByStory {
+		slices.SortFunc(keys, order.Compare)
 	}
 	return out
 }
