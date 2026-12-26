@@ -40,5 +40,19 @@
       "line": 77,
       "url": "https://github.com/acme/shop/blob/0f3c1ab/app/cart/total.go#L77"
     }
+  ],
+  "design_rule_references": [
+    {
+      "livt_uri": "livt://design-rule/gui/product-lists-narrow-by-category",
+      "file": "web/components/CategoryFilter.stories.ts",
+      "line": 3,
+      "url": "https://github.com/acme/shop/blob/0f3c1ab/web/components/CategoryFilter.stories.ts#L3"
+    },
+    {
+      "livt_uri": "livt://design-rule/gui/product-lists-narrow-by-category",
+      "file": "web/components/CategoryFilter.test.ts",
+      "line": 14,
+      "url": "https://github.com/acme/shop/blob/0f3c1ab/web/components/CategoryFilter.test.ts#L14"
+    }
   ]
 }

@@ -12,7 +12,7 @@ export const fixtures = resolve(import.meta.dirname, "../fixtures");
 export const pages = resolve(import.meta.dirname, "../pages");
 
 const langs = ["ja", "en"];
-const inputs = ["opportunities", "discoveries", "stories", "ubiquitous", "automations"];
+const inputs = ["opportunities", "discoveries", "stories", "ubiquitous", "design-rules", "automations"];
 
 export function render() {
   const work = mkdtempSync(join(tmpdir(), "livt-storybook-"));

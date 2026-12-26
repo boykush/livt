@@ -14,5 +14,6 @@ export const Stories = { args: { page: "stories.html" } };
 export const Story = { args: { page: "story/read-ubiquitous-rules-from-implementation.html" } };
 export const UbiquitousLanguage = { args: { page: "ubiquitous.html" } };
 export const Term = { args: { page: "term/bdd/rule.html" } };
+export const DesignRules = { args: { page: "design-rules.html" } };
 export const Tasks = { args: { page: "tasks.html" } };
 export const Build = { args: { page: "build.html" } };
