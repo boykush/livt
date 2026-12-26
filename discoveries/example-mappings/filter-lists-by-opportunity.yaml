@@ -1,6 +1,8 @@
 rules:
   - id: R-01
-    design_rule: lists-narrow-by-opportunity
+    name: 一覧はオポチュニティで絞り込める
+    design_rules:
+      - lists-narrow-by-opportunity
     examples:
       - id: EX-01
         name: Stories一覧でオポチュニティを選ぶと、そのマップに載るストーリーだけが表示される
