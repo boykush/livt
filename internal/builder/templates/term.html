@@ -20,7 +20,7 @@
     <h1 class="text-2xl font-bold text-pink-900 leading-snug">{{.Name}}</h1>
     {{with .Diff}}<div class="mt-2">{{template "diff-mark" .}}</div>{{end}}
     <div class="mt-2 flex flex-wrap items-center gap-2">
-      <span class="font-mono text-xs text-pink-700">{{.Key}}</span>
+      {{template "copy-url" (copyURL (print .Prefix (termPage .Ctx .Key)) .Key "text-xs text-pink-700")}}
       {{if .Ctx}}<span class="term-context text-[11px] text-purple-700 bg-purple-50 border border-purple-200 rounded-full px-2 py-0.5">{{.Ctx}}</span>{{end}}
     </div>
   </div>
@@ -77,5 +77,6 @@
     {{end}}
   </section>
 </main>
+{{template "copy-url-script"}}
 </body>
 </html>

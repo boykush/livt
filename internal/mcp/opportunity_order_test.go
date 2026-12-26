@@ -9,8 +9,6 @@ import (
 // Every tool that lists opportunities, or what is filed one per opportunity,
 // lists them newest first. The keys sort the other way round, so a list in key
 // order fails here.
-//
-// livt:design-rule livt://design-rule/opportunities-newest-first
 func TestEveryListOfOpportunitiesIsNewestFirst(t *testing.T) {
 	cfg := Config{Root: t.TempDir()}
 	for key, added := range map[string]string{"a-old": "added: 2026-08-01\n", "b-new": "added: 2026-09-01\n", "c-undated": ""} {

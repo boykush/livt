@@ -33,6 +33,7 @@
     {{end}}
     <span class="text-gray-300">|</span>
     <span class="text-xl font-bold text-gray-900 tracking-tight">livt</span>
+    {{template "copy-page-url" (copyPageURL (print "../" (opportunityCanvasPage .OpportunityKey)) .OpportunityKey)}}
   </div>
 </header>
 
@@ -74,5 +75,6 @@ order they are filled in.
 </div>
 {{end}}
 </main>
+{{template "copy-url-script"}}
 </body>
 </html>

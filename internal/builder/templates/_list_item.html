@@ -11,7 +11,7 @@ the maps (anchors cannot nest). data-filter-values is the filter hook.
   <a href="story/{{.Key}}.html" class="absolute inset-0 z-10 rounded-lg" aria-label="{{.Name}}"></a>
   <span class="text-base font-medium text-gray-900">{{.Name}}</span>
   <div class="flex items-center gap-2 mt-2 flex-wrap">
-    <span class="font-mono text-xs text-gray-400 break-all">{{.Key}}</span>
+    {{template "copy-url" (copyURL (storyPage .Key) .Key "text-xs text-gray-500")}}
     {{range .Opportunities}}<a href="{{.Path}}" class="relative z-20 text-xs text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">{{.Name}}</a>{{end}}
     {{if .MappingPath}}<span class="text-xs text-blue-700 bg-blue-50 border border-blue-200 rounded-full px-2 py-0.5">{{t "label.example-mapping"}}</span>{{end}}
     {{range .Links}}<span class="text-xs text-gray-600 bg-white border border-gray-200 rounded-full px-2 py-0.5">&#128279; {{.Key}}</span>{{end}}
@@ -27,7 +27,7 @@ A design rule in the list of design rules. Its dot (.) is a designRuleCard.
   <p class="font-medium text-gray-900">{{.Name}}</p>
   <div class="mt-1 flex flex-wrap items-center gap-2">
     {{range .Interfaces}}<span class="design-rule-interface text-[11px] text-teal-700 bg-teal-50 border border-teal-200 rounded-full px-2 py-0.5">{{.}}</span>{{end}}
-    <span class="text-xs font-mono text-teal-700 break-all">{{.Key}}</span>
+    {{template "copy-url" (copyURL (designRulePage .Key) .Key "text-xs text-teal-700")}}
   </div>
   {{if .Purpose}}<p class="design-rule-purpose mt-3 text-sm text-gray-600">{{.Purpose}}</p>{{end}}
   {{if .Behaviors}}

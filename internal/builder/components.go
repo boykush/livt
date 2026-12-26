@@ -33,6 +33,11 @@ func ComponentStates() []ComponentState {
 			"discovery-development-gap", "onboarding", "billing", "search", "notifications",
 			"team-management", "import-and-export", "audit-log", "single-sign-on", "mobile",
 		}),
+		// A list item, a sticky whose key is too long for it, and a page's bar,
+		// which has room for the icon alone on a phone.
+		copyURLState("in-a-list", newCopyURL("#cancel-an-order", "cancel-an-order", "text-xs text-gray-500")),
+		copyURLState("on-a-sticky", storyBadge("cancel-an-order-before-it-is-shipped").CopyURL()),
+		copyURLState("in-the-bar", newCopyPageURL("#cancel-an-order", "cancel-an-order")),
 		sideMenuState("every-kind", Sidebar{Mappings: 24, Opportunities: 3, StoryMaps: 3, Stories: 31, Terms: 14, DesignRules: 2, Tasks: 8}),
 		sideMenuState("some-kinds", Sidebar{Mappings: 2, Stories: 5}),
 		sideMenuState("nothing-yet", Sidebar{}),
@@ -64,6 +69,31 @@ func filterState(state, param, label string, values []string) ComponentState {
 				template.HTMLEscapeString(filterValuesJSON(on)), template.HTMLEscapeString(name))
 		}
 		if err := set.ExecuteTemplate(&buf, "filter-script", nil); err != nil {
+			return "", err
+		}
+		return template.HTML(buf.String()), nil
+	}}
+}
+
+// copyURLState shows the control that copies a livt resource's URL, with the
+// script that copies, in as much of a place as its look depends on.
+func copyURLState(state string, control copyURL) ComponentState {
+	name, before, after := "copy-url", `<div class="p-2">`, `</div>`
+	switch {
+	case control.Sticky:
+		before = `<div class="relative w-[180px] h-20 bg-yellow-100 border-l-4 border-yellow-400 rounded shadow">`
+	case control.Page:
+		name = "copy-page-url"
+		before = `<div class="bg-white border-b border-gray-200 px-6 py-4 flex items-center gap-3"><span class="text-xl font-bold text-gray-900 tracking-tight">livt</span>`
+	}
+	return ComponentState{Component: "copy-url", State: state, render: func(set *template.Template, _ i18n.Catalog) (template.HTML, error) {
+		var buf bytes.Buffer
+		buf.WriteString(before)
+		if err := set.ExecuteTemplate(&buf, name, control); err != nil {
+			return "", err
+		}
+		buf.WriteString(after)
+		if err := set.ExecuteTemplate(&buf, "copy-url-script", nil); err != nil {
 			return "", err
 		}
 		return template.HTML(buf.String()), nil

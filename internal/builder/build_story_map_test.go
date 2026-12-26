@@ -259,7 +259,7 @@ func TestRenderStoryMapKeyedCardCarriesIDAnchorAndCopyLink(t *testing.T) {
 	// livt:automates livt://mapping/trace-test-to-rule/rule/R-03/example/EX-03
 	// The same badge the mapping board carries, labelled with the card's story
 	// key, so one expression covers every sticky on every board.
-	if !strings.Contains(html, ">#detailed-card</a>") {
+	if !strings.Contains(html, ">detailed-card</span>") {
 		t.Fatal("expected the story card to show its key as the copyable badge")
 	}
 	if strings.Contains(html, "🔗") {
@@ -297,7 +297,7 @@ func TestRenderStoryMapKeylessCardHasNoCopyLink(t *testing.T) {
 	}
 	html := buf.String()
 
-	if strings.Contains(html, `data-copy-link title=`) {
+	if strings.Contains(html, `href="#story-`) {
 		t.Fatal("expected no copy-link trigger on a keyless story candidate")
 	}
 	if strings.Contains(html, `id="story-`) {

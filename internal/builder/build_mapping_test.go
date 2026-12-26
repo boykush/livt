@@ -50,7 +50,7 @@ func TestRenderMappingEveryStickyCarriesACopyableIDBadge(t *testing.T) {
 	}
 	// The badge shows the ID as the livt repository numbers it, so an example reads as the
 	// rule-local EX-01 even though the link behind it is qualified by the rule.
-	for _, label := range []string{">#R-01</a>", ">#EX-01</a>", ">#Q-01</a>"} {
+	for _, label := range []string{">R-01</span>", ">EX-01</span>", ">Q-01</span>"} {
 		if !strings.Contains(html, label) {
 			t.Errorf("expected a badge labelled %s", label)
 		}
@@ -787,7 +787,7 @@ func TestRenderMappingRuleRowCarriesItsWholeLine(t *testing.T) {
 		t.Fatalf("expected R-01's card ahead of its examples (card at %d, examples at %d)", start, end)
 	}
 	row := html[start:end]
-	for _, want := range []string{">#R-01</a>", "A rule with examples", `class="test-chip `, "livt#25", "Examples</span>2</span>"} {
+	for _, want := range []string{">R-01</span>", "A rule with examples", `class="test-chip `, "livt#25", "Examples</span>2</span>"} {
 		if !strings.Contains(row, want) {
 			t.Errorf("expected R-01's row to carry %q", want)
 		}

@@ -36,6 +36,7 @@
           <span class="w-2.5 h-2.5 rounded-sm shrink-0 bg-green-400"></span>
           <span class="text-sm font-semibold text-green-900">{{.Name}}</span>
         </span>
+        {{template "copy-url" (copyURL (mappingPage .Key) .Key "text-xs text-green-700")}}
         {{range .Opportunities}}<a href="{{.Path}}" class="relative z-20 text-[11px] text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">{{.Name}}</a>{{end}}
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
@@ -51,5 +52,6 @@
 </div>
 </div>
 {{template "filter-script"}}
+{{template "copy-url-script"}}
 </body>
 </html>

@@ -39,9 +39,18 @@ func funcs(lang i18n.Lang) template.FuncMap {
 		"meter":             newMeterView,
 		"tasksAnchors":      tasksAnchors,
 		"designRulePage":    uri.DesignRulePage,
-		"ruleURI":           uri.Rule,
-		"exampleURI":        uri.Example,
-		"questionURI":       uri.Question,
+		"mappingPage":       uri.MappingPage,
+		"storyPage":         uri.StoryPage,
+		"storyMapPage":      uri.StoryMapPage,
+		"opportunityPage":   uri.OpportunityPage,
+		"termPage":          uri.TermPage,
+		"copyURL":           newCopyURL,
+		"copyPageURL":       newCopyPageURL,
+
+		"opportunityCanvasPage": uri.OpportunityCanvasPage,
+		"ruleURI":               uri.Rule,
+		"exampleURI":            uri.Example,
+		"questionURI":           uri.Question,
 	}
 }
 
@@ -104,6 +113,27 @@ func newMeterView(label string, part, total int, fill string, down bool, linkLab
 	return meterView{Label: label, Part: part, Total: total, Fill: fill, Down: down, LinkLabel: linkLabel, LinkPath: linkPath}
 }
 
+// copyURL is what the copy-url partial draws: the key or ID of a livt resource,
+// which copies the URL Href resolves to. Href names the resource's page even on
+// that page, so what is copied carries no filter the reader has set.
+type copyURL struct {
+	Href  string
+	Label string
+	Class string
+	// Page is the control of a whole page, in the bar at its top.
+	Page bool
+	// Sticky is the control of a sticky, placed in its corner.
+	Sticky bool
+}
+
+func newCopyURL(href, label, class string) copyURL {
+	return copyURL{Href: href, Label: label, Class: class}
+}
+
+func newCopyPageURL(href, label string) copyURL {
+	return copyURL{Href: href, Label: label, Class: "text-xs text-gray-500 max-sm:p-2 ml-auto sm:-ml-1.5", Page: true}
+}
+
 // idBadge is a sticky's own ID rendered bottom-right by the id-badge partial.
 // Label is the ID as the livt repository numbers it, which for an example is local to
 // its rule and so shorter than Anchor. Tint follows the sticky's own
@@ -112,6 +142,15 @@ type idBadge struct {
 	Anchor string
 	Label  string
 	Tint   string
+}
+
+// CopyURL places the badge in the sticky's corner. The width allowed for is the
+// sticky's less a margin, plus the padding the control adds around its text.
+func (b idBadge) CopyURL() copyURL {
+	return copyURL{
+		Href: "#" + b.Anchor, Label: b.Label, Sticky: true,
+		Class: "absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] " + b.Tint,
+	}
 }
 
 func ruleBadge(ruleID string) idBadge {

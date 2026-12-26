@@ -35,6 +35,8 @@ rules:
         name: ルールの行ごとに開閉できる
   - id: R-04
     name: 付箋へのリンクは、どちらの表示でもその付箋に着地する
+    design_rules:
+      - resource-urls-can-be-copied
     examples:
       - id: EX-01
         name: 折りたたまれた具体例へのリンクは、そのルールを開いてから着地する
