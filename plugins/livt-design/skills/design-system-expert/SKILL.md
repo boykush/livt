@@ -195,6 +195,8 @@ A design rule draws on the functional pattern and is not the same thing. A patte
 | The part itself, its name, variants and looks | The component catalogue, such as Storybook |
 | The words of the domain | The ubiquitous language, in `ubiquitous/` |
 
+A pattern recurs, and its part is defined once. So a design rule is pointed at once, from the part's definition in the catalogue, and not from each place the part is used. `point-at-design-rules` has how, and what to do when no part keeps the rule.
+
 The book is mostly about screens. Using it for an MCP server or a CLI is livt's extension, not Kholmatova's.
 
 Knowing a pattern is not a reason to add a rule. Do not write a design rule from here: `write-design-rule` has how one is added, and the person decides each one.
@@ -222,4 +224,4 @@ This skill is a summary of summaries in places, and not a substitute for the boo
 
 **Thinnest here** — chapters 6 (what kind of system), 7 (planning), 9 (colour, voice and tone) and 10 (pattern libraries) rest on notes alone, apart from animation. Read those in the book first.
 
-**This skill's own** — the anti-patterns' names, the line between pattern names and the words of the domain, and the table under [In livt](#in-livt). Argue with them freely.
+**This skill's own** — the anti-patterns' names, the line between pattern names and the words of the domain, and what is under [In livt](#in-livt). Argue with them freely.
