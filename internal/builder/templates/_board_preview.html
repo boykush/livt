@@ -1,0 +1,21 @@
+{{define "board-preview-style"}}
+{{/*
+The board's own page, scaled down and cropped at the top so only the board shows.
+A story map is wider than an example mapping, so it is scaled further.
+*/}}
+<style>
+  .board-preview { position: relative; overflow: hidden; background: #fff; }
+  .board-preview iframe { position: absolute; left: 0; border: 0; pointer-events: none; transform-origin: top left; }
+  .board-preview-mapping { height: 220px; }
+  .board-preview-mapping iframe { width: 250%; height: 900px; transform: scale(0.40); top: -24px; }
+  .board-preview-story-map { height: 260px; }
+  .board-preview-story-map iframe { width: 400%; height: 1400px; transform: scale(0.25); top: -15px; }
+</style>
+{{end}}
+
+{{define "board-preview"}}
+{{/* A board as it looks, in a list of boards. Its dot (.) is a boardPreview. */}}
+<div class="board-preview {{.Class}}">
+  <iframe src="{{.Src}}" scrolling="no" loading="lazy"></iframe>
+</div>
+{{end}}

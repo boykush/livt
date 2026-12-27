@@ -154,6 +154,40 @@ func TestOpportunityAndStoryMapLinkEachOtherByKindAndName(t *testing.T) {
 	}
 }
 
+// livt:automates livt://mapping/reflect-every-artifact-edit-in-preview/rule/R-06/example/EX-01
+// livt:automates livt://mapping/reflect-every-artifact-edit-in-preview/rule/R-06/example/EX-02
+// A list of boards previews each board. An opportunity only has a board, its
+// canvas, so its list previews nothing and links there.
+func TestOnlyListsOfBoardsPreviewThem(t *testing.T) {
+	b := emptyDirsBuilder(t)
+	writeFile(t, filepath.Join(b.OpportunitiesDir, "demo.md"), "---\nname: デモ\n---\n\n一文\n")
+	writeFile(t, filepath.Join(b.OpportunitiesDir, "no-canvas.md"), "---\nname: まだ\n---\n\n一文\n")
+	writeFile(t, filepath.Join(b.CanvasesDir, "demo.yaml"), demoCanvasYAML)
+	writeFile(t, filepath.Join(b.USMDir, "demo.yaml"),
+		"name: デモ\nactivities:\n  - key: a\n    name: A\n    steps:\n      - key: s\n        name: S\n")
+	writeFile(t, filepath.Join(b.MappingsDir, "demo.yaml"), "name: デモ\nrules:\n  - id: R-01\n    name: ルール\n")
+	if err := b.Build(); err != nil {
+		t.Fatal(err)
+	}
+
+	for page, board := range map[string]string{"index.html": "mapping/demo.html", "story-maps.html": "story-map/demo.html"} {
+		html := readFile(t, filepath.Join(b.OutDir, page))
+		if !strings.Contains(html, `<iframe src="`+board+`"`) || !strings.Contains(html, `<a href="`+board+`"`) {
+			t.Errorf("%s does not preview %s and link to it", page, board)
+		}
+	}
+	html := readFile(t, filepath.Join(b.OutDir, "opportunities.html"))
+	if strings.Contains(html, "<iframe") {
+		t.Error("the opportunities list previews a board")
+	}
+	if text, _ := linkText(html, "opportunity-canvas/demo.html"); text != i18n.Of(i18n.En).Msg("label.opportunity-canvas") {
+		t.Errorf("the link to the canvas reads %q", text)
+	}
+	if strings.Contains(html, "opportunity-canvas/no-canvas.html") {
+		t.Error("an opportunity with no canvas links to one")
+	}
+}
+
 // linkText is what the first link to href on a page reads, and false when the
 // page has no such link.
 func linkText(html, href string) (string, bool) {
