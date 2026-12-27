@@ -99,6 +99,13 @@ rules:
         name: 合意されたルールの追加、変更、退役も、同じchange-ruleの仕事になる
       - id: EX-03
         name: change-ruleが仮ルールの変更を頼まれたら、別のスキルに回さず、仮ルールのまま扱う
+  - id: R-07
+    name: 載せるルールは、人が言ったものか、出どころを示せるものに限る
+    examples:
+      - id: EX-01
+        name: スキルが抜けに気づいたら、ルールを足さずに尋ねる
+      - id: EX-02
+        name: 資料から取ったルールは、コミットの本文にその資料を書く
 ubiquitous:
   - example-mapping
   - bdd/discovery
