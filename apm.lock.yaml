@@ -56,11 +56,11 @@ dependencies:
   - .claude/skills/formulate-example-mapping
   - .claude/skills/formulate-example-mapping/SKILL.md
   deployed_file_hashes:
-    .agents/skills/formulate-example-mapping/SKILL.md: sha256:f6e51372bbf581f0e8b51a56166221c8e5e0fc33232159653d6c9cf40cf72d1e
-    .claude/skills/formulate-example-mapping/SKILL.md: sha256:f6e51372bbf581f0e8b51a56166221c8e5e0fc33232159653d6c9cf40cf72d1e
+    .agents/skills/formulate-example-mapping/SKILL.md: sha256:faa7e461409777ca6b3486256dff59d3b3137e8524f963855bb6bacde22be908
+    .claude/skills/formulate-example-mapping/SKILL.md: sha256:faa7e461409777ca6b3486256dff59d3b3137e8524f963855bb6bacde22be908
   source: local
   local_path: ./plugins/livt-formulation/skills/formulate-example-mapping
-  content_hash: sha256:16caa935c6dd12aeb3ca42a5589788a930bb9b56a065e1f4e2f7b9491a7361ab
+  content_hash: sha256:99feae999401893bc915f1d5afa23f7bf19779a2206d3df295f40c67fa6cdb4b
 - repo_url: _local/opportunity-expert
   name: opportunity-expert
   version: unknown
@@ -402,7 +402,7 @@ deployments:
   owners:
   - ./plugins/livt-formulation/skills/formulate-example-mapping
   active_owner: ./plugins/livt-formulation/skills/formulate-example-mapping
-  content_hash: sha256:f6e51372bbf581f0e8b51a56166221c8e5e0fc33232159653d6c9cf40cf72d1e
+  content_hash: sha256:faa7e461409777ca6b3486256dff59d3b3137e8524f963855bb6bacde22be908
 - kind: project-relative
   target: claude
   value: .claude/skills/opportunity-expert
@@ -726,7 +726,7 @@ deployments:
   owners:
   - ./plugins/livt-formulation/skills/formulate-example-mapping
   active_owner: ./plugins/livt-formulation/skills/formulate-example-mapping
-  content_hash: sha256:f6e51372bbf581f0e8b51a56166221c8e5e0fc33232159653d6c9cf40cf72d1e
+  content_hash: sha256:faa7e461409777ca6b3486256dff59d3b3137e8524f963855bb6bacde22be908
 - kind: project-relative
   target: codex
   value: .agents/skills/opportunity-expert

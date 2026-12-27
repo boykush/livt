@@ -16,7 +16,7 @@ discovery ─▶ formulation ─▶ automation
 | **livt-formulation** | the livt repository | the examples of agreed rules |
 | [livt-automation](../livt-automation/README.md) | an implementation repository | tests that cite the rules |
 
-Discovery agrees the rules in a conversation, and formulating there would slow it down. Formulation starts with development and goes on through it. Developers and testers write it, and the product owner reviews it. That is why it is a plugin apart, though it writes in the same repository: install both there.
+Discovery agrees the rules in a conversation, and formulating there would slow it down. Formulation starts with development and goes on through it. Developers and testers lead the writing, and the other roles review it. That is why it is a plugin apart, though it writes in the same repository: install both there.
 
 Mainstream BDD formulates by writing Gherkin. In livt the example mapping is itself the specification, so the act is rewriting its examples.
 
@@ -24,11 +24,11 @@ Mainstream BDD formulates by writing Gherkin. In livt the example mapping is its
 
 - **The practice's** — Gáspár Nagy and Seb Rose, [The BDD Books](https://bddbooks.com/) (*Discovery*, *Formulation*), whose page numbers in the skill are the ones printed in the Japanese editions, and Seb Rose, [Keep your scenarios BRIEF](https://cucumber.io/blog/bdd/keep-your-scenarios-brief/). When you want more than the summary, go there.
 - **livt's** — that rules are formulated as they are agreed, a provisional one only after that, and the ID and commit contracts, whose canonical statement is `change-rule`'s in livt-discovery.
-- **Yours** — who pairs on it, how the product owner's review is run, and how commits are grouped into pull requests.
+- **Yours** — who pairs on it, how the review is run, and how commits are grouped into pull requests.
 
 ## Skills
 
-- **`/formulate-example-mapping`** — rewrite the examples of the agreed rules you are about to build, as one edit for the product owner to review. Examples a rule lacks are proposed in commits of their own, and merging the pull request is the agreement. Rules are left as they are: one to add or change goes back to `/change-rule`.
+- **`/formulate-example-mapping`** — rewrite the examples of the agreed rules you are about to build, as one edit for the other roles to review. Examples a rule lacks are proposed in commits of their own, and merging the pull request is the agreement. Rules are left as they are: one to add or change goes back to `/change-rule`.
 
 ## Install
 
