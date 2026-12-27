@@ -83,7 +83,7 @@ Attempt the link even when the two issues sit in different repositories, and rep
 
 You never mint, move or retire an ID. The one you quote is safe to quote because of this contract, verbatim from the canonical statement in `change-rule`:
 
-- **Immutability** — an ID, once used, keeps pointing at the same thing. Never renumber, never reuse, and never move an item to where its ID would change. This holds whether or not an automation issue was filed: the item's livt URI is quoted by MCP consumers, by the board's copy-link, in test comments, and in commit messages, and the livt repository records none of those — there is no list of references to check before breaking one.
+- **Immutability** — an ID, once used, keeps pointing at the same thing. Never renumber, never reuse, and never move an item to where its ID would change, whether or not an automation issue was filed. Its livt URI is quoted in tests, commits and tools the livt repository does not see, so there is no list of references to check first.
 
 ## Output
 
