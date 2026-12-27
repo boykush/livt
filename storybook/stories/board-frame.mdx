@@ -19,4 +19,6 @@ import * as BoardFrame from "./board-frame.stories.js";
 
 枠もボードと同じ幅に広がり、横に送ると中身と一緒に動く。名前は画面の左に残る。
 
+付箋の上でも余白でも、マウスでつかんで動かせる。少しだけ動いたときはクリックとして扱い、リンクを開く。そのため、ボードの文字はなぞって選べない。ダブルクリックでは選べる。
+
 <Canvas of={BoardFrame.WiderThanTheWindow} />

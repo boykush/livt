@@ -1,0 +1,71 @@
+{{define "board-drag"}}
+{{/*
+Moving a board by dragging it, as on a whiteboard. It moves the page's own scroll
+position, so the wheel, the keyboard, find in page and links to a sticky keep
+working. A list is read as text, so there dragging selects as usual, and a finger
+already moves the page by itself.
+*/}}
+<style>
+  html:not([data-view="list"]) .board-surface { cursor: grab; }
+  html:not([data-view="list"]) .board-surface :is(a, button) { cursor: pointer; }
+  html.dragging .board-surface, html.dragging .board-surface * { cursor: grabbing; user-select: none; }
+</style>
+<script>
+(function () {
+  var root = document.documentElement;
+  // A hand moves a little while it clicks. Below this many pixels it is a click.
+  var threshold = 5;
+  var start = null, moved = false;
+
+  addEventListener("pointerdown", function (e) {
+    moved = false;
+    start = null;
+    if (e.pointerType !== "mouse" || e.button !== 0 || e.ctrlKey) return;
+    if (root.getAttribute("data-view") === "list" || e.target.closest("header, button")) return;
+    // The scrollbars belong to the root element, outside its client area.
+    if (e.clientX >= root.clientWidth || e.clientY >= root.clientHeight) return;
+    start = { x: e.clientX, y: e.clientY, left: scrollX, top: scrollY };
+  });
+
+  // Dragging would otherwise select text. The second press of a double click is
+  // left to the browser, so a word can still be selected.
+  addEventListener("mousedown", function (e) {
+    if (!start) return;
+    if (e.detail > 1) { start = null; return; }
+    e.preventDefault();
+    getSelection().removeAllRanges();
+    if (document.activeElement) document.activeElement.blur();
+  });
+
+  addEventListener("pointermove", function (e) {
+    if (!start) return;
+    if (!(e.buttons & 1)) return stop();
+    var dx = e.clientX - start.x, dy = e.clientY - start.y;
+    if (!moved) {
+      if (Math.hypot(dx, dy) < threshold) return;
+      moved = true;
+      root.classList.add("dragging");
+      root.setPointerCapture(e.pointerId);
+    }
+    scrollTo(start.left - dx, start.top - dy);
+  });
+
+  function stop() {
+    start = null;
+    root.classList.remove("dragging");
+    // The click that ends a drag comes right after this, and only that one is dropped.
+    setTimeout(function () { moved = false; });
+  }
+  addEventListener("pointerup", stop);
+  addEventListener("pointercancel", stop);
+  addEventListener("blur", stop);
+
+  addEventListener("dragstart", function (e) { if (start) e.preventDefault(); });
+  addEventListener("click", function (e) {
+    if (!moved) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  }, true);
+})();
+</script>
+{{end}}
