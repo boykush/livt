@@ -1,11 +1,14 @@
 rules:
   - id: R-01
     name: ユーザーストーリーマップメンテナーはストーリーを指定して、対象実装リポジトリへストーリー単位のIssueを起票できる
+    status: retired
     examples:
       - id: EX-01
         name: story-keyと対象リポジトリを指定すると、ストーリーの本文を含むIssueが1件起票される
+        retired: true
       - id: EX-02
         name: Issueの本文はlivtリポジトリへのバックポインタ（story-key）と起票時点のspec_versionを運ぶ
+        retired: true
   - id: R-02
     name: 起票したIssueのURLは、スキルがストーリーのfrontmatterのissuesに書き戻す
     examples:
