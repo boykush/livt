@@ -21,7 +21,7 @@ Making the mapping read well — rule clarity, example naming, grouping, questio
 
 - Before you: `write-story-card` wrote `stories/{story-key}.md`, and the team held the session on that story's board. A story taken straight to its rules and examples — a bug fix whose behaviour is already clear — may have no card at all; its board is then named by the mapping itself (see Name Contract).
 - You: record the board against the card's key, or against a key agreed with the user when there is no card.
-- After you: `formulate-example-mapping` lays the structural edit over your baseline, and the agreed mapping is handed outward from there by `file-story-issue` and `file-rule-issues` — the start of the delivery ring. A rule that changes later is `change-rule`'s; one put forward without a session, still waiting for agreement, is `propose-rule`'s.
+- After you: `formulate-example-mapping` lays the structural edit over your baseline, and the agreed mapping is handed outward from there by `file-story-issue` and `file-rule-issues` — the start of the delivery ring. A rule that changes later is `change-rule`'s, and so is retiring another story's rule that this board decided differently; one put forward without a session, still waiting for agreement, is `propose-rule`'s.
 
 ## Recording the Baseline
 

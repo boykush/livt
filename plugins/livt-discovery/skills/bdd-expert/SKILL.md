@@ -37,13 +37,12 @@ This skill is written in English for maintainability — English is not the lang
 | Color  | Element  | Role                                                    |
 |--------|----------|---------------------------------------------------------|
 | Yellow | Story    | The story being discussed, placed at the top            |
-| Blue   | Rule     | Business rules / acceptance criteria                    |
-| Green  | Example  | Concrete examples illustrating a Rule                   |
+| Blue   | Rule     | A general statement of behaviour that holds in many situations: a business rule, an acceptance criterion (*Discovery* pp. 66, 71) |
+| Green  | Example  | One concrete situation illustrating a Rule               |
 | Red    | Question or assumption | A question nobody in the room can answer, or an assumption the group goes on with until it is confirmed (*Discovery* p. 57). Discovery only, never in features |
 
 ### Running the session
-- Start from what is known: the story on a yellow card, the rules the group already knows on blue cards beneath it, then examples on green cards under the rule each one illustrates
-- That order is a starting point, not a gate — a rule that summarises several examples can come out of talking them through
+- With the story on a yellow card, start from either side: from the rules when the story is well prepared, from examples when it is still vague. Go back and forth between them, each example ending up under the rule it illustrates (*Discovery* p. 59)
 - Every rule gets at least one example, however obvious the rule looks (*Discovery* p. 26, *Formulation* p. 12)
 - A question goes on a red card when nobody in the room can answer it, and the group moves on. An example whose outcome nobody can state is a question, not an example
 - An assumption goes on a red card too, so that it stays in sight until it is confirmed (*Discovery* p. 57). livt keeps one by what it is about: an assumption about behaviour is a provisional rule, `status: proposed`, with its examples, and `propose-rule` writes it; an assumption about a fact is a Question
@@ -66,7 +65,7 @@ This skill is written in English for maintainability — English is not the lang
 - Ron Jeffries' 3Cs: Card, Conversation, Confirmation
 - INVEST principle: Independent, Negotiable, Valuable, Estimable, Small, Testable
 - "Stories aren't requirements; they're discussions about solving problems." (Jeff Patton)
-- Story : Feature file = 1 : many is typical
+- A story is a snapshot of exploring value; the rules agreed in it live on, and the tests that automate them are what keep the documentation living. The books delete a finished story and organise specifications by feature (*Formulation* pp. 127–128). livt keeps each rule under the story it was born in, so that its origin can be traced
 
 ## Gherkin Syntax (v6+)
 
@@ -97,15 +96,9 @@ This skill is written in English for maintainability — English is not the lang
 - `# language: ja` header for domain expert's language (70+ languages supported)
 
 ## Best Practices
-- Never skip Discovery
-- Do not write Gherkin during Example Mapping
-- One behavior per scenario (Illustrative over Journey)
-- Use business language, not technical terms
 - Use Intention-Revealing steps (express intent, not UI procedures)
-- Include only Essential information in scenarios
 - Avoid `Background:` — it makes scenarios harder to read and to maintain (*Formulation* p. 102). Give each scenario the context it needs in its own `Given`
 - Use Rule keyword to make business rules first-class
-- Give every Question left open someone responsible for answering it
 
 ## Anti-patterns to Detect
 - Automation without Discovery (Gherkin as test scripts)
@@ -115,7 +108,6 @@ This skill is written in English for maintainability — English is not the lang
 - Data invented at Formulation — a value the Discovery record never gave
 - Inter-scenario dependencies
 - Rules buried in comments instead of using Rule keyword
-- Writing Gherkin during Example Mapping sessions
 - Questions left open with nobody responsible for answering them
 - Rules with no example
 

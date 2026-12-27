@@ -80,7 +80,7 @@ An issue cut outside this skill — an engineer's implementation task, a ticket 
 
 ## Parent Linking
 
-Parenthood comes from the livt repository's structure — story ⊃ rule — so the parent is the story issue recorded in the story's frontmatter `issues:`, whichever destination it lives in: the one in this destination when there is one, otherwise the one recorded elsewhere; with several elsewhere and none here, ask which. An issue covering rules of several stories has no single parent; it stands alone unless the user names one. No story issue, no such link, or a link the tracker refuses → the rule issue stands alone. That is a supported state, not an error.
+Parenthood comes from the livt repository — the story a rule was born in — so the parent is the story issue recorded in the story's frontmatter `issues:`, whichever destination it lives in: the one in this destination when there is one, otherwise the one recorded elsewhere; with several elsewhere and none here, ask which. An issue covering rules of several stories has no single parent; it stands alone unless the user names one. No story issue, no such link, or a link the tracker refuses → the rule issue stands alone. That is a supported state, not an error.
 
 Whether a tracker takes a child from another repository is its answer, not yours to assume ahead of it — attempt the link and report what came back. GitHub takes one, through the `addSubIssue` GraphQL mutation. The link is write-only sugar for the tracker's UI: never read a parent/child graph back to decide anything.
 
