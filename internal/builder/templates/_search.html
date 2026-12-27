@@ -33,20 +33,21 @@ The search over the page being read, opened from the menu, a page's bar or the
 keyboard. It holds every result, the closest first, and more are written as the reader
 comes to the end of the list. Its dot (.) is a searchView.
 */}}
-<dialog id="search-window" closedby="any" aria-label="{{t "nav.search"}}" {{if .Open}}open {{end}}data-search data-index="{{.Index}}" data-prefix="{{.Prefix}}" class="mx-auto mt-[88px] w-[640px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl bg-white text-gray-900 shadow-2xl backdrop:bg-gray-900/35">
-  <div class="flex items-center h-[60px] pr-1">{{template "search-box" .}}</div>
-  <div data-search-found hidden class="border-t border-gray-200 p-2">
-    <div id="search-results" role="listbox" aria-label="{{t "search.results"}}" class="max-h-[calc(100vh-14rem)] overflow-y-auto"></div>
+<dialog id="search-window" closedby="any" aria-label="{{t "nav.search"}}" {{if .Open}}open {{end}}data-search data-index="{{.Index}}" data-prefix="{{.Prefix}}" class="open:flex flex-col max-h-[calc(100vh-7.5rem)] mx-auto mt-[88px] w-[640px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl bg-white text-gray-900 shadow-2xl backdrop:bg-gray-900/35">
+  <div class="shrink-0 flex items-center h-[60px] pr-1">{{template "search-box" .}}</div>
+  {{/* Looks as the filter over a list does (_filter.html), each kind in its own colour. */}}
+  <div data-search-some hidden class="shrink-0 border-t border-gray-200 px-4 py-2.5"><div data-search-kinds="{{t "filter.all"}}" data-chip="text-gray-700 bg-gray-50 border-gray-200 hover:bg-gray-100 aria-pressed:bg-gray-600 aria-pressed:border-gray-600" role="group" aria-label="{{t "search.kind"}}" class="flex flex-wrap items-center gap-2">
+    <span aria-hidden="true" class="mr-1 text-xs font-semibold text-gray-500">{{t "search.kind"}}</span>
+  </div></div>
+  <div data-search-found hidden class="min-h-0 flex-col [&:not([hidden])]:flex border-t border-gray-200 p-2">
+    <div id="search-results" role="listbox" aria-label="{{t "search.results"}}" class="min-h-0 overflow-y-auto"></div>
   </div>
   <div data-search-rest hidden class="border-t border-gray-200 p-5">{{template "search-none"}}</div>
-  <div class="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-gray-200 bg-gray-50 px-4 py-2 text-xs text-gray-600">
+  <div class="shrink-0 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-gray-200 bg-gray-50 px-4 py-2 text-xs text-gray-600">
     <span>{{template "search-key" "↑↓"}} {{t "search.choose"}}</span>
     <span>{{template "search-key" "Enter"}} {{t "search.open"}}</span>
     <button type="button" command="close" commandfor="search-window" class="hover:text-gray-900">{{template "search-key" "Esc"}} {{t "search.close"}}</button>
-    <div data-search-some hidden class="ml-auto"><div class="flex items-center gap-3">
-      <span data-search-total="{{t "search.total"}}" role="status"></span>
-      <label class="flex items-center gap-1.5">{{t "search.kind"}}<select data-search-kind data-all="{{t "filter.all"}}" class="border border-gray-300 rounded bg-white px-1.5 py-0.5 text-gray-900"></select></label>
-    </div></div>
+    <span data-search-total="{{t "search.total"}}" role="status" class="ml-auto"></span>
   </div>
 </dialog>
 {{template "search-script" .}}
@@ -57,8 +58,11 @@ comes to the end of the list. Its dot (.) is a searchView.
 {{define "search-script"}}
 {{/* What the script draws the results from. Its dot (.) is a searchView. */}}
 {{range searchKinds}}
-<template data-search-kind-of="{{.ID}}"><span class="shrink-0 w-2.5 h-2.5 rounded-sm {{.Face}}"></span><span class="shrink-0">{{t .Label}}</span></template>
+<template data-search-kind-of="{{.ID}}" data-chip="{{.Chip}}"><span class="shrink-0 w-2.5 h-2.5 rounded-sm {{.Face}}"></span><span class="shrink-0 {{.Text}}">{{t .Label}}</span></template>
 {{end}}
+<template id="search-kind">
+  <button type="button" class="rounded-full border px-3 py-1 text-xs transition aria-pressed:text-white"></button>
+</template>
 <template id="search-result">
   <a role="option" class="block rounded-lg px-3 py-2 hover:bg-gray-50 aria-selected:bg-gray-100">
     <span data-kind class="flex items-center gap-1.5 text-xs text-gray-600"></span>
