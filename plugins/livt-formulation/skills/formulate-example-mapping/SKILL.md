@@ -1,6 +1,6 @@
 ---
 name: formulate-example-mapping
-description: Formulate the examples of agreed rules in an Example Mapping — rewrite each so that every reader takes the same behaviour from it — as one edit whose diff the product owner reviews, and propose the examples a rule lacks in commits of their own. Use during development, before a rule is automated or when an example reads unclearly. It touches examples only; a rule to add, or one whose wording or meaning should change, goes back to discovery with change-rule, a provisional rule is left alone, and this skill never reads the implementation.
+description: Formulate the examples of agreed rules in an Example Mapping — rewrite each so that every reader takes the same behaviour from it — as one edit whose diff the other roles review, and propose the examples a rule lacks in commits of their own. Use during development, before a rule is automated or when an example reads unclearly. It touches examples only; a rule to add, or one whose wording or meaning should change, goes back to discovery with change-rule, a provisional rule is left alone, and this skill never reads the implementation.
 ---
 
 You **formulate** the examples of an example mapping, with the developer and the tester who are about to build it.
@@ -18,7 +18,7 @@ Answer in the language the user is using, not this skill's English. Structural k
 Formulation is best the first task of building a story (*Discovery* p. 80), and it goes on through development: come back whenever building shows that an example can be read two ways.
 
 1. Read the mapping, and `stories/{story-key}.md` for the story's scope when it has a card. Never read the implementation.
-2. Take the rules the user is about to build, or every agreed rule when they name none. A rule is **agreed** once the default branch holds it with no `status`, or with `accepted`. Leave the examples of every other rule alone, and say which you left: a provisional rule (`status: proposed`) is agreed first, and a closed one is history.
+2. Take the rules the user is about to build, or every agreed rule when they name none, without waiting for the rest to be agreed. A rule is **agreed** once the default branch holds it with no `status`, or with `accepted`. Leave the examples of every other rule alone, and say which you left: a provisional rule (`status: proposed`) is agreed first, and a closed one is history.
 3. Check that the mapping has no uncommitted change. If it has, stop and say so: your edit would hide it from the review.
 
 ## The Edit
@@ -39,14 +39,14 @@ Then re-read the diff. A line you cannot defend as expression alone does not bel
 
 A rule needs at least one example of the behaviour wanted and, where it can go wrong, one for each kind of misbehaviour (*Agile Testing Condensed* p. 16, applied here to example mapping). Propose one that is missing, with its outcome and the next example ID, in a commit of its own on top of the edit, one commit per rule.
 
-On the branch it is a proposal, and merging the pull request is the agreement. List the examples you added in the pull request's description, or in your report when you open none, for the product owner to judge, and ask there for an outcome nobody could reasonably guess. One that is not agreed is dropped with its commit.
+On the branch it is a proposal, and merging the pull request is the agreement. List the examples you added in the pull request's description, or in your report when you open none, for the other roles to judge, and ask there for an outcome nobody could reasonably guess. One that is not agreed is dropped with its commit.
 
 ## What Goes Back to Discovery
 
 - **A rule to add, reword or retire, or an example whose outcome should be another** — `change-rule`, in `livt-discovery`. Report what you noticed and leave the line as it is.
 - **A value the record never gave** — a threshold, a date, a count. It is a decision, so name the gap in your report and the commit body, and never fill it in.
-- **A doubt about what a rule means** — put it to the user first. When they cannot answer it either, it takes the next question ID, in a commit of its own, for the next session with the product owner. Never add a question on your own reading, and never answer one, reword one or close one.
-- **An example an open question bears on** — leave its wording and say which question holds it: a sharpened line reads as the answer. The other examples go on. The books go on under an assumption here (*Formulation* pp. 112–113). In livt an assumption about behaviour is a provisional rule, which is not formulated.
+- **A doubt about what a rule means** — put it to the user first. When they cannot answer it either, it takes the next question ID, in a commit of its own, for the next discovery session. Never add a question on your own reading, and never answer one, reword one or close one.
+- **An example an open question bears on** — leave its wording and say which question holds it: a sharpened line reads as the answer. The other examples go on. The books go on under an assumption here (*Formulation* pp. 112–113). In livt an assumption about behaviour is a provisional rule, formulated once agreed.
 
 Don't touch the mapping's `name:` or `ubiquitous:` either, and don't write Gherkin.
 
@@ -70,7 +70,7 @@ Verbatim from the canonical statement in `change-rule`.
 
 The edit is one commit, `Formulate {story-key} example mapping`, whose body says what changed and why, so the review can confirm that no meaning moved. On top of it come `Propose examples for rule R-02 in {story-key}` and `Add question Q-03 to {story-key}`, each with its reason.
 
-Developers and testers write the formulation; the product owner reviews it and stays responsible for what the specification says (*Formulation* pp. 92, 121). Ask for that review when you hand the commits over.
+Developers and testers lead the writing, and the other roles review it. Ask for that review when you hand the commits over.
 
 ## Output
 
