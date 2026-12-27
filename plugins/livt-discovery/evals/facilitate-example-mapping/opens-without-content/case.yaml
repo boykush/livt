@@ -1,5 +1,5 @@
 schema_version: "1.1"
-name: opens-with-one-question
+name: opens-without-content
 tags: [facilitate-example-mapping]
 context:
   scaffold_script: scaffold.sh

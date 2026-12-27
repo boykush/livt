@@ -4,6 +4,6 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Edit, Write, Bash]
 ---
 
-Let's example map the pay-by-invoice story together, you and me. I'm the product owner and I decide its rules alone.
+Let's example map the pay-by-invoice story here. You facilitate; I'm the product owner.
 
 To start: an invoice is due 30 days after the order ships. An order shipped on 1 March is due on 31 March. What happens to an invoice when its order is cancelled after shipping I can't tell you; Mika in finance would know.
