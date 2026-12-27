@@ -25,10 +25,10 @@ This skill is written in English for maintainability — English is not the lang
 - Prefer Illustrative Scenarios (single behavior) over Journey Scenarios (full user interaction)
 - Scenarios should be isolated — no execution order dependency
 - 3-5 steps per scenario recommended
-- Do NOT formulate while unresolved Questions (red cards) remain
+- An open Question (red card) does not stop Formulation. One that comes up while formulating goes on a red card for the next workshop, and the work goes on under a simple assumption (*Formulation* pp. 112–113). What a Question left open needs is someone responsible for answering it (*Discovery* p. 64)
 
 ### Automation - "What it actually does"
-- Each example becomes a failing automated test first, then drives implementation (Red-Green cycle)
+- Each example the team decides to automate becomes a failing automated test first, then drives implementation (Red-Green cycle). Not every example is formulated (*Formulation* p. 103), and a scenario can stay manual, at the risk of going stale unnoticed (*Formulation* pp. 119–120)
 - Step Definitions connect Gherkin steps to code
 - Resulting specs become Single Source of Truth documentation
 
@@ -43,7 +43,8 @@ This skill is written in English for maintainability — English is not the lang
 
 ### Running the session
 - Start from what is known: the story on a yellow card, the rules the group already knows on blue cards beneath it, then examples on green cards under the rule each one illustrates
-- That order is a starting point, not a gate — a rule that summarises several examples can come out of talking them through, and a rule obvious to everyone needs no example
+- That order is a starting point, not a gate — a rule that summarises several examples can come out of talking them through
+- Every rule gets at least one example, however obvious the rule looks (*Discovery* p. 26, *Formulation* p. 12)
 - A question goes on a red card when nobody in the room can answer it, and the group moves on. An example whose outcome nobody can state is a question, not an example
 - Going round in circles means information is missing — a person, some research, a spike. Capture the question rather than trading opinions about the answer
 - A facilitator, where the group has one, has one job: making sure everything said ends up on a card
@@ -101,9 +102,9 @@ This skill is written in English for maintainability — English is not the lang
 - Use business language, not technical terms
 - Use Intention-Revealing steps (express intent, not UI procedures)
 - Include only Essential information in scenarios
-- Keep Background short and vivid
+- Avoid `Background:` — it makes scenarios harder to read and to maintain (*Formulation* p. 102). Give each scenario the context it needs in its own `Given`
 - Use Rule keyword to make business rules first-class
-- Resolve all Questions before Formulation
+- Give every Question left open someone responsible for answering it
 
 ## Anti-patterns to Detect
 - Automation without Discovery (Gherkin as test scripts)
@@ -114,7 +115,8 @@ This skill is written in English for maintainability — English is not the lang
 - Inter-scenario dependencies
 - Rules buried in comments instead of using Rule keyword
 - Writing Gherkin during Example Mapping sessions
-- Proceeding to Formulation with unresolved Questions
+- Questions left open with nobody responsible for answering them
+- Rules with no example
 
 ## Sources
 
@@ -123,6 +125,6 @@ What this skill knows, the BDD community wrote down. Some of it that community g
 - **BDD** — Dan North, [Introducing BDD](https://dannorth.net/introducing-bdd/) (2006), where the idea and the name start. The three phases are the community's own framing: [Cucumber's BDD docs](https://cucumber.io/docs/bdd/).
 - **Example Mapping** — Matt Wynne, [Introducing Example Mapping](https://cucumber.io/blog/bdd/example-mapping-introduction/) (2015). The four cards, the timebox, the facilitator's one job, and reading the colours back are Wynne's.
 - **BRIEF** — Seb Rose, [Keep your scenarios BRIEF](https://cucumber.io/blog/bdd/keep-your-scenarios-brief/).
-- **Discovery and Formulation in depth** — Gáspár Nagy and Seb Rose, [The BDD Books](https://bddbooks.com/) (*Discovery*, *Formulation*; Japanese editions on Leanpub), and [Cucumber School](https://school.cucumber.io/). Paid. Most of what the sections above compress into a bullet is a chapter there, and the compression drops the worked examples that make it teachable.
+- **Discovery and Formulation in depth** — Gáspár Nagy and Seb Rose, [The BDD Books](https://bddbooks.com/) (*Discovery*, *Formulation*; Japanese editions on Leanpub), and [Cucumber School](https://school.cucumber.io/). Paid. The page numbers above are the ones printed in the Japanese editions. Most of what the sections above compress into a bullet is a chapter there, and the compression drops the worked examples that make it teachable.
 - **Gherkin** — the [Gherkin Reference](https://cucumber.io/docs/gherkin/reference/) is the syntax's definition; the section above is a digest of it and will go stale.
 - **The community** — Cucumber's maintainers are funded by donations at [Open Collective](https://opencollective.com/cucumber). A team that gets value out of this skill got it from them first.

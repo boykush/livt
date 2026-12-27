@@ -16,7 +16,7 @@ This skill is written in English for maintainability — English is not the lang
 ## Where You Sit
 
 - Before you: `record-example-mapping` wrote the board out verbatim and committed it. That commit is your baseline.
-- You: lay a structural edit over it as its own commit. That diff is the deliverable — a reviewer reads it to see exactly what you changed, and to confirm that no meaning moved.
+- You: lay a structural edit over it as its own commit. That diff is the deliverable — a reviewer reads it to see exactly what you changed, and to confirm that no meaning moved. The product owner is one of those reviewers, whoever else reads it: developers and testers write the formulation, and the product owner stays responsible for what the specification says. Say so when you hand the commit over.
 - After you: the agreed mapping is handed outward by `file-story-issue` and `file-rule-issues` — the start of the delivery ring. A rule whose *meaning* changes later is `change-rule`'s.
 
 You are not once-only. A mapping formulated when it was recorded is formulated again whenever its wording turns out to read two ways — the same station, a fresh diff, no board required. `record-example-mapping` runs again only when a board does.
@@ -31,14 +31,15 @@ Then read, in this order: `stories/{story-key}.md` for the story's scope and key
 
 ## An Open Question Is a Decision Not Made
 
-BDD formulates once the red cards are gone, and the reason carries over here: a question still open is a decision the room has not made, and a sharpened line over it reads as the answer. Read the questions before the edit. Where one bears on a rule or an example — it asks about the case that example shows, or about what the rule means — leave that item's wording as it is and say which question holds it. Where the questions touch none of the items, the edit goes on.
+An open question does not stop the formulation; it holds back only the items it bears on. That is livt's own line, not a rule of BDD: a question still open is a decision the room has not made, and a sharpened line over it reads as the answer. Read the questions before the edit. Where one bears on a rule or an example — it asks about the case that example shows, or about what the rule means — leave that item's wording as it is and say which question holds it. Where the questions touch none of the items, the edit goes on.
 
 ## The Edit
 
 1. Consult the `bdd-expert` skill for a structural critique — anti-patterns, rule/example balance, whether each example reads as a scenario, whether the story should be split.
 2. Apply the edit to `discoveries/example-mappings/{story-key}.yaml`:
    - **Rule clarity** — sharpen vague rule names into crisp business rules; keep the team's intent.
-   - **Example naming** — make examples concrete and memorable ("the one where…"); keep the same scenario. An example's line is the only place its scenario lives, so write it the way a scenario reads: a reader takes a context, an action and an outcome they could observe from the one line. "A 12,000 EUR invoice without a purchase order number is refused" is read the same way by everyone; "a large invoice is handled" restates the rule and shows nothing. The outcome is what the user sees, not a state inside the system. Keep the data the record holds — Real data is what makes an example an example — and don't add any.
+   - **Example naming** — make examples concrete and memorable ("the one where…"); keep the same scenario. An example's line is the only place its scenario lives, so write it the way a scenario reads: a reader takes a context, an action and an outcome they could observe from the one line. "A 12,000 EUR invoice without a purchase order number is refused" is read the same way by everyone; "a large invoice is handled" restates the rule and shows nothing. The outcome is what the user sees, not a state inside the system. Keep the data the behaviour turns on — Real data is what makes an example an example — and don't add any. Data the behaviour does not turn on can go: where another value would leave the outcome the same, put a plain word in its place, or drop it. Under "an invoice over 10,000 EUR needs a purchase order number", the 12,000 EUR stays and the customer's name goes. When you cannot tell whether a value matters, keep it.
+   - **Merging** — where several examples under one rule show the same behaviour, differing only in data it does not turn on, keep the one that reads best, under its own ID, and fold the others into it. An example on either side of a boundary, or with a different outcome, is not a duplicate. A folded example that is still a draft is deleted; one that has merged to the default branch — or that you are unsure about — is retired where it sits, with `superseded_by:` naming the URI of the example that was kept (see ID Contract). Name each merge in the commit body, so the review can say if the room meant two different things.
    - **Grouping** — example IDs are rule-scoped, so moving an example to the rule it actually illustrates always changes its ID. Move it only while it is still a draft — not yet on the default branch, so nothing can be pointing at it (see ID Contract). Once it has merged — and whenever you are unsure — retire it where it sits and add it under the right rule with a fresh ID, with `superseded_by:` on the retired one naming the new URI, so its old URI keeps resolving to the same text and says where the example went.
    - **Splitting** — if the map shows too many rules (story too large), recommend a split in the commit message; don't silently shard.
    - **Question phrasing** — make a Question precise without answering it.
@@ -47,14 +48,14 @@ BDD formulates once the red cards are gone, and the reason carries over here: a 
 
 ## What the Edit Never Touches
 
-- Don't add rules or examples that weren't discovered.
+- Don't add rules or examples that weren't discovered. A rule with no example is a gap to name in your report, not one to fill.
 - Don't add data the record doesn't hold. A line that can only be read one way with a value the room never gave — a threshold, a date, a count — is a gap in the record, not a line to complete: the number you would write is a decision, and it is the room's. Leave the line as it is and name the gap in your report and the commit body, so the team takes it back to the room. Don't mint a Question for it either; the red cards are the room's.
 - Don't fold in rule changes or additions decided after the session — `change-rule` ships those as their own fine-grained commits.
 - Don't resolve or delete open Questions.
 - Don't check the mapping against the implementation or design — no discovery skill reads code.
 - Don't write Gherkin — example mapping stays low-tech, and the Gherkin livt derives from the mapping is Automation's output, not yours.
 - Don't change the mapping's key or its `name:`. The name is the story's, not a rule's, so sharpening it is no part of formulation — and where the story also has a card, the two have to stay the same string.
-- Don't retire rules or questions. The regrouped example is the only retirement in your remit; retiring a rule takes an agreed business decision, which is `change-rule`'s.
+- Don't retire rules or questions. An example you regrouped or merged is the only retirement in your remit; retiring a rule takes an agreed business decision, which is `change-rule`'s.
 - Don't change a rule's `status:`. Accepting or turning down a proposal is a business decision too, and `propose-rule`'s.
 - Don't touch `ubiquitous:`. The pink stickies are the room's and the record is their path off the board; sharpening a rule's wording is not a licence to name a term nobody agreed. Tell the user what the wording seems to want instead.
 
