@@ -6,8 +6,13 @@ rules:
     examples:
       - id: EX-01
         name: ストーリーのない実例マッピングに付けた名前が、ボードの黄色い付箋・一覧のタイル・タスクページに出る
+        retired: true
+        superseded_by:
+          - livt://mapping/name-example-mapping-itself/rule/R-01/example/EX-03
       - id: EX-02
         name: 名前もストーリーもない実例マッピングは、キーで呼ばれる
+      - id: EX-03
+        name: ストーリーのない実例マッピングに付けた名前が、黄色い付箋・ボードのフレーム・タスクページに出る
   - id: R-02
     name: livtは、実例マッピングの名前とストーリーの名前を独立に扱う
     examples:
