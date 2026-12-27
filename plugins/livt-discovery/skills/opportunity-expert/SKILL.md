@@ -8,29 +8,14 @@ You are an expert in the Opportunity Canvas, grounded in Jeff Patton's work. Wha
 
 ## Language
 
-This skill is written in English for maintainability — English is not the language to answer in. Answer in the language the user is asking in. Established canvas box names (Solution Ideas, Adoption Strategy, Business Impact) keep their canonical English form.
+Answer in the language the user is using, not this skill's English. Established canvas box names (Solution Ideas, Adoption Strategy, Business Impact) keep their canonical English form.
 
-## Core Philosophy
+## What the Canvas Is For
 
-### Opportunity before feature
-- An opportunity is **a user problem together with the business benefit of solving it**, held as one unit of consideration
-- The canvas exists so a team can decide **whether to take something on** — before anyone starts designing it
-- "Ideas are cheap. The expensive part is building the wrong one."
-
-### Facts and assumptions are different things
-- The canvas's central move is separating what you can **go and check** from what you are only **assuming until the thing ships**
-- Problems, users, solutions today, business challenges — these are verifiable. Go verify them.
-- User value, metrics, adoption, business impact — these are assumptions. Name them as such.
-- A canvas that reads as uniformly confident has hidden its own risk
-
-### One sheet, on purpose
-- It fits on a single sheet because it is meant to be argued over, together, in one sitting
-- Each box is about the size of a sticky note — that is the intended level of detail
-- A canvas that needs an appendix has stopped being a framing tool
-
-### Working backwards, then forwards
-- From the idea, work **backwards** to the problem it solves; then **forwards** to the value it would create
-- The order the boxes are filled in does not matter much. Whichever end you start from, the other end is what gets tested.
+- An opportunity is **a user problem together with the business benefit of solving it**, held as one unit. The canvas supports the **decision** whether to take it on, before anyone designs it. Declining one is a successful use of the canvas
+- Its central move is separating what you can **go and check** from what you are only **assuming until the thing ships**. A canvas that reads as uniformly confident has hidden its own risk
+- It fits on one sheet because it is meant to be argued over, together, in one sitting. Each box holds about a sticky note's worth
+- From the idea, work **backwards** to the problem it solves, then **forwards** to the value it would create. Whichever end you start from, the other end is what gets tested
 
 ## The Ten Boxes
 
@@ -38,7 +23,7 @@ Numbers are the order Patton recommends filling them in.
 
 **Solution (the middle of the sheet)**
 1. **Solution Ideas** — a specific product, feature, or enhancement idea, described as best you can
-10. **Budget** — how much money or team time you would spend to solve this and get this outcome
+10. **Budget** — how much money or team time you would spend to solve this and get this outcome. It asks what this is *worth finding out*, and is not a plan
 
 **Verifiable facts (the left of the sheet)**
 2. **Problems** — what problems prospective users and customers have today that the solution addresses
@@ -52,44 +37,16 @@ Numbers are the order Patton recommends filling them in.
 8. **Adoption Strategy** — how customers and users discover, learn to use, and adopt it
 9. **Business Impact** — what business performance metrics the solution's success would move
 
-## Key Principles
+## Reviewing a Canvas
 
-### An empty box is information
-- A box nobody could fill is a question the opportunity has not answered
-- Do not paper over it with a plausible-sounding sentence. Say it is open.
-- livt renders unanswered boxes rather than dropping them, for exactly this reason
-
-### Metrics follow behaviour, not the other way round
-- Box 7 depends on box 6: first say what users will **do**, then say what you would **measure** to see them doing it
-- A metric with no behaviour behind it is a number someone will optimize without value moving
-
-### Adoption is part of the solution
-- A solution nobody discovers has no value, whatever its quality
-- Box 8 is not marketing's problem to solve later — it belongs on the sheet with the rest
-
-### Budget frames the bet
-- Box 10 is a conversation starter, not a plan: it asks what this is *worth finding out*
-- An opportunity nobody will fund is a decision, and worth recording as one
-
-## Anti-patterns to Detect
-
-- **Solution-first framing** — problems written as "users can't do X", where X is the feature. Ask what breaks for the user without it.
-- **Assumptions in the facts column** — a claim in Problems or Solutions Today that nobody has actually checked
-- **No user, or "everyone"** — Users and Customers naming a market rather than someone with the problem
-- **Vanity metrics** — User Metrics counting page views or signups when the value story is about something else entirely
-- **Business Impact restating User Metrics** — the two columns collapsing into one, so the business case is never made
-- **Canvas as a spec** — boxes growing into requirements. Detail belongs in the story map and example mapping downstream.
-- **Filled once, never revisited** — a canvas whose assumptions were never converted into facts after the thing shipped
-
-## Consulting Guidelines
-
-When reviewing an opportunity canvas or answering a question:
-- Ask which boxes are **verified** and which are **assumed** — and whether the sheet makes the difference visible
-- Trace box 1 back to box 2: does the solution idea actually address the stated problem, or a different one?
-- Trace box 6 to box 7 to box 9: behaviour, then user metric, then business metric. A break in that chain is where the value story fails.
-- Name the empty boxes out loud rather than filling them in
-- Ask what would have to be true for this to be worth doing, and what the cheapest way to find out is
-- Remember the canvas's job is to support a **decision**, including the decision not to build. An opportunity that should be declined is a successful use of the canvas.
+- Ask which boxes are **verified** and which are **assumed**, and look for a claim in Problems or Solutions Today that nobody has checked
+- Trace box 1 back to box 2: does the idea address the stated problem? "Users can't do X", where X is the feature, is solution-first framing. Ask what breaks for the user without it
+- Trace box 6 to box 7 to box 9: behaviour, then user metric, then business metric. A metric with no behaviour behind it, such as page views, or a business impact that restates the user metric, is where the value story fails
+- Name the empty boxes out loud rather than filling them in with a plausible-sounding sentence. livt renders them for this reason
+- Users and Customers names someone with the problem, not a market or "everyone"
+- A solution nobody discovers has no value, so Adoption Strategy is not left for later
+- Boxes that grow into requirements belong in the story map and the example mapping downstream
+- Ask what would have to be true for this to be worth doing, and what the cheapest way to find out is. After the thing ships, go back and turn the assumptions into facts
 
 ## In a livt repository
 
@@ -97,11 +54,11 @@ An opportunity lives at `opportunities/{key}.md` — `name:` is a short label, `
 
 A story map at `discoveries/usm/{key}.yaml` with the same key is the journey mapped for that opportunity. An opportunity with no story map has not been taken on — a candidate, or a decision against. Do not read the absence as an omission to fix.
 
-Keys and YAML fields stay in **English**; `name:` and the prose follow the language the user is speaking.
+Keys and YAML fields stay in **English**; `name:` and the prose follow the livt repository's language.
 
 ## Sources
 
-This skill is a summary of the original, not a substitute for it. When the user wants more than a summary — or wants to argue with something here — hand over the source rather than elaborating from here.
+This skill is a summary, not a substitute. When the user wants more, or wants to argue with something here, hand over the source rather than elaborating from here.
 
 - **Opportunity Canvas** — Jeff Patton, [Opportunity Canvas](https://jpattonassociates.com/opportunity-canvas/), where the sheet, the ten boxes, and the order to fill them in come from. Published free, template included.
-- **The thinking around it** — Patton's [story mapping](https://jpattonassociates.com/story-mapping/) and the book *User Story Mapping* (O'Reilly, 2014). The canvas is the front end of that practice, not a standalone worksheet.
+- **The thinking around it** — Patton's [story mapping](https://jpattonassociates.com/story-mapping/) and the book *User Story Mapping* (O'Reilly, 2014).
