@@ -96,7 +96,7 @@ When a rule you once cited this way has gained an example no test here cites, le
 
 - Don't let one test case cite several examples; give each its own case.
 - Don't cite a rule in a flat test before every live example of it is cited in this repository.
-- Don't cite a proposed rule, or a retired rule or example.
+- Don't cite a provisional rule, or a retired rule or example.
 - Don't cite a rule that names domain rules when the code under test copies their judgement instead of going through them, or before the test's data meets them.
 - Don't repeat in a story's tests the cases a domain rule's own unit tests hold.
 - Don't write a bare ID or a deployed URL where the livt URI goes, and don't put two URIs on one line.

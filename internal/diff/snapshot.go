@@ -305,7 +305,7 @@ func idNumber(id string) int {
 	return n
 }
 
-// ruleFields always spells the status, so a proposal being agreed reads as the
+// ruleFields always spells the status, so a provisional rule being agreed reads as the
 // one-line change it is rather than as a line appearing out of nowhere — and so
 // a rule that writes its default explicitly diffs against one that omits it as
 // no change at all. The status is carried as a message key, since the site has

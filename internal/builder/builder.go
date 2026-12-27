@@ -174,7 +174,7 @@ func (b *Builder) computeCounts() (sidebarCounts, error) {
 		active := em.Active()
 		tasks += len(active.Questions)
 		for _, r := range active.Rules {
-			// A proposed rule is listed until it is agreed, automated or not.
+			// A provisional rule is listed until it is agreed, automated or not.
 			if r.Proposed() || (automationKnown && r.ToAutomate() && !r.Automated()) {
 				tasks++
 			}

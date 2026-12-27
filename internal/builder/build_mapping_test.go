@@ -572,7 +572,7 @@ func TestRenderMappingDropsQuestionsColumnWhenEveryQuestionIsRetired(t *testing.
 		t.Fatal(err)
 	}
 
-	// "Questions" is the column header; the legend says "Question".
+	// "Questions" names the column; the legend says "Question".
 	if strings.Contains(buf.String(), "Questions") {
 		t.Fatal("expected no Questions column when every question is retired")
 	}
@@ -618,14 +618,15 @@ func stickyClass(t *testing.T, html, id string) string {
 }
 
 // livt:automates livt://mapping/propose-rule-before-agreement/rule/R-02
-// A proposed rule and its examples are drawn pale beside an agreed pair, and
-// the rule is stamped so telling them apart never rests on colour alone. The
-// legend explains the look.
+// A provisional rule is drawn in the red of a question, and its examples like
+// those of an agreed rule. The rule is stamped so telling it apart never rests
+// on colour alone. Red means a question in the legend, which has no entry of its
+// own for the rule.
 func TestRenderMappingSetsProposedRulesApart(t *testing.T) {
 	em := &domain.ExampleMapping{
 		Rules: []domain.Rule{
-			{ID: "R-01", Name: "合意済みのルール", Examples: []domain.Example{{ID: "EX-01", Name: "合意済みの具体例"}}},
-			{ID: "R-02", Name: "提案中のルール", Status: domain.RuleProposed, Examples: []domain.Example{{ID: "EX-01", Name: "提案中の具体例"}}},
+			{ID: "R-01", Name: "合意されたルール", Examples: []domain.Example{{ID: "EX-01", Name: "合意された具体例"}}},
+			{ID: "R-02", Name: "仮ルール", Status: domain.RuleProposed, Examples: []domain.Example{{ID: "EX-01", Name: "仮ルールの具体例"}}},
 		},
 	}
 
@@ -635,26 +636,45 @@ func TestRenderMappingSetsProposedRulesApart(t *testing.T) {
 	}
 	html := buf.String()
 
-	for _, id := range []string{"rule-R-02", "rule-R-02-example-EX-01"} {
-		if class := stickyClass(t, html, id); !strings.Contains(class, "border-dashed") || strings.Contains(class, "shadow") {
-			t.Errorf("%s class = %q, want the pale, unpinned look of a proposal", id, class)
-		}
+	// livt:automates livt://mapping/propose-rule-before-agreement/rule/R-02/example/EX-05
+	if class := stickyClass(t, html, "rule-R-02"); !strings.Contains(class, "bg-red-100") || strings.Contains(class, "blue") {
+		t.Errorf("rule-R-02 class = %q, want the red of a question", class)
 	}
-	for _, id := range []string{"rule-R-01", "rule-R-01-example-EX-01"} {
-		if class := stickyClass(t, html, id); strings.Contains(class, "border-dashed") {
-			t.Errorf("%s class = %q, want the pinned look of an agreed sticky", id, class)
-		}
+	if class := stickyClass(t, html, "rule-R-01"); !strings.Contains(class, "bg-blue-100") {
+		t.Errorf("rule-R-01 class = %q, want the blue of an agreed rule", class)
 	}
-	if got := strings.Count(html, ">proposed</span>"); got != 1 {
-		t.Errorf("proposed stamp rendered %d times, want once (only on the proposed rule)", got)
+	// livt:automates livt://mapping/propose-rule-before-agreement/rule/R-02/example/EX-06
+	if of, agreed := stickyClass(t, html, "rule-R-02-example-EX-01"), stickyClass(t, html, "rule-R-01-example-EX-01"); of != agreed {
+		t.Errorf("example of a provisional rule = %q, want it drawn like one of an agreed rule, %q", of, agreed)
 	}
-	if !strings.Contains(html, "Proposed rule") {
-		t.Error("expected the legend to explain the proposed look")
+	if got := strings.Count(html, ">provisional</span>"); got != 1 {
+		t.Errorf("proposed stamp rendered %d times, want once (only on the provisional rule)", got)
+	}
+	// livt:automates livt://mapping/propose-rule-before-agreement/rule/R-02/example/EX-07
+	if got := strings.Count(html, `h-3 bg-red-100`); got != 1 {
+		t.Errorf("the legend has %d red entries, want the one of a question", got)
+	}
+}
+
+// A red sticky is a question, so the board puts no heading above the questions.
+// The column keeps its name for a screen reader.
+func TestQuestionsStandOnTheBoardWithoutAHeading(t *testing.T) {
+	var buf bytes.Buffer
+	if err := renderMapping(&buf, i18n.En, board{Mapping: keyedBoard().Active()}, "Story", "", nil, nil, nil); err != nil {
+		t.Fatal(err)
+	}
+	html := buf.String()
+	if !strings.Contains(html, `class="question-stack" role="group" aria-label="Questions"`) {
+		t.Error("the column of questions has no name")
+	}
+	// The one heading left is the list's.
+	if got := strings.Count(html, ">Questions<"); got != 1 {
+		t.Errorf("Questions is written %d times, want once", got)
 	}
 }
 
 // livt:automates livt://mapping/propose-rule-before-agreement/rule/R-03/example/EX-01
-// EX-02: agreement is what closes a proposal, so it is listed apart from the
+// EX-02: agreement is what closes a provisional rule, so it is listed apart from the
 // un-automated rules even once a test covers it. A rejected one has closed on
 // the same axis and is off the page (livt://mapping/propose-rule-before-
 // agreement/rule/R-05).
@@ -663,7 +683,7 @@ func TestCollectTasksListsProposedRulesApart(t *testing.T) {
 		StoryKey: domain.StoryKey{Value: "checkout"},
 		Rules: []domain.Rule{
 			{ID: "R-01", Name: "未自動化のルール"},
-			{ID: "R-02", Name: "提案中のルール", Status: domain.RuleProposed},
+			{ID: "R-02", Name: "仮ルール", Status: domain.RuleProposed},
 			{ID: "R-03", Name: "テストが先に書かれた提案", Status: domain.RuleProposed, Automations: []domain.Automation{{Repo: "acme/impl", File: "x_test.go", Line: 1}}},
 			{ID: "R-04", Name: "却下された提案", Status: domain.RuleRejected},
 		},
@@ -682,11 +702,11 @@ func TestCollectTasksListsProposedRulesApart(t *testing.T) {
 		}
 	}
 	if got := strings.Join(ids, ","); got != "R-02,R-03" {
-		t.Errorf("proposed rules = %s, want R-02,R-03 with the retired R-04 left off", got)
+		t.Errorf("provisional rules = %s, want R-02,R-03 with the retired R-04 left off", got)
 	}
 }
 
-// The sidebar's Tasks count is what the Tasks page lists, so a proposed rule
+// The sidebar's Tasks count is what the Tasks page lists, so a provisional rule
 // counts while it waits for agreement, automated or not.
 func TestTasksCountIncludesProposedRules(t *testing.T) {
 	b := emptyDirsBuilder(t)
@@ -1006,7 +1026,7 @@ func TestBuildKeepsAMappingsNameApartFromItsStorys(t *testing.T) {
 func TestRenderMappingShowsDecisionMakersOnTheRule(t *testing.T) {
 	em := &domain.ExampleMapping{
 		Rules: []domain.Rule{
-			{ID: "R-01", Name: "A proposal", Status: domain.RuleProposed, DecisionMakers: []string{"@alice", "@bob"}},
+			{ID: "R-01", Name: "A provisional rule", Status: domain.RuleProposed, DecisionMakers: []string{"@alice", "@bob"}},
 			{ID: "R-02", Name: "An agreed rule", DecisionMakers: []string{"@carol"}},
 			{ID: "R-03", Name: "A rule naming nobody"},
 		},
@@ -1032,26 +1052,26 @@ func TestRenderMappingShowsDecisionMakersOnTheRule(t *testing.T) {
 }
 
 // livt:automates livt://mapping/name-decision-makers-per-rule/rule/R-03/example/EX-03
-// A proposed rule carries the people it waits on to the Tasks page.
+// A provisional rule carries the people it waits on to the Tasks page.
 func TestCollectTasksCarriesDecisionMakersOfProposedRules(t *testing.T) {
 	em := &domain.ExampleMapping{
 		StoryKey: domain.StoryKey{Value: "checkout"},
 		Rules: []domain.Rule{
-			{ID: "R-01", Name: "A proposal", Status: domain.RuleProposed, DecisionMakers: []string{"@alice", "@bob"}},
-			{ID: "R-02", Name: "A proposal naming nobody", Status: domain.RuleProposed},
+			{ID: "R-01", Name: "A provisional rule", Status: domain.RuleProposed, DecisionMakers: []string{"@alice", "@bob"}},
+			{ID: "R-02", Name: "A provisional rule naming nobody", Status: domain.RuleProposed},
 		},
 	}
 
 	out := (&Builder{automationKnown: true}).collectTasks(em, "Checkout", "story/checkout.html")
 
 	if len(out.ProposedRules) != 2 {
-		t.Fatalf("proposed rules = %+v, want both", out.ProposedRules)
+		t.Fatalf("provisional rules = %+v, want both", out.ProposedRules)
 	}
 	if got, want := out.ProposedRules[0].DecisionMakers, []string{"@alice", "@bob"}; !slices.Equal(got, want) {
 		t.Errorf("decision makers = %v, want %v", got, want)
 	}
 	if got := out.ProposedRules[1].DecisionMakers; len(got) != 0 {
-		t.Errorf("decision makers = %v, want none for a proposal that names nobody", got)
+		t.Errorf("decision makers = %v, want none for a provisional rule that names nobody", got)
 	}
 }
 

@@ -388,7 +388,7 @@ func progressBuilder(t *testing.T) Builder {
 	writeFile(t, filepath.Join(b.MappingsDir, "half-story.yaml"),
 		"rules:\n"+
 			"  - id: R-01\n    name: まだのルール\n"+
-			"  - id: R-02\n    name: 提案中のルール\n    status: proposed\n"+
+			"  - id: R-02\n    name: 仮ルール\n    status: proposed\n"+
 			"questions:\n"+
 			"  - id: Q-01\n    text: 開いている疑問\n"+
 			"  - id: Q-02\n    text: 片付いた疑問\n    retired: true\n")
@@ -589,12 +589,12 @@ func TestOpportunityDashboardMetersCarryTheirWhole(t *testing.T) {
 // is counted among all the rules, as the provisional meter shows.
 func TestOpportunityAutomationFiguresLeaveOutProvisionalRules(t *testing.T) {
 	b := progressBuilder(t)
-	// half-story: one plain rule, one bare proposal, and one proposal whose
+	// half-story: one plain rule, one bare provisional rule, and one provisional rule whose
 	// test was written first.
 	writeFile(t, filepath.Join(b.MappingsDir, "half-story.yaml"),
 		"rules:\n"+
 			"  - id: R-01\n    name: まだのルール\n"+
-			"  - id: R-02\n    name: 提案中のルール\n    status: proposed\n"+
+			"  - id: R-02\n    name: 仮ルール\n    status: proposed\n"+
 			"  - id: R-03\n    name: 先にテストのある提案\n    status: proposed\n"+
 			"questions: []\n")
 	writeAutomations(t, b,

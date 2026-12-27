@@ -39,7 +39,7 @@ type mappingTally struct {
 
 // buildMappings builds example mapping HTML pages and returns each mapping as
 // its board draws it, by story key, everything the mappings leave
-// unfinished — open questions, proposed rules, and un-automated rules — for the
+// unfinished — open questions, provisional rules, and un-automated rules — for the
 // Tasks page, and a tally per story for the opportunity pages.
 func (b *Builder) buildMappings() (map[string]mappingView, taskSet, map[string]mappingTally, error) {
 	files, err := filepath.Glob(filepath.Join(b.MappingsDir, "*.yaml"))
@@ -126,7 +126,7 @@ func tally(em *domain.ExampleMapping, known bool) mappingTally {
 }
 
 // taskSet holds what the mappings leave unfinished, split by how it gets closed:
-// a question by a conversation, a proposed rule by agreement, an un-automated
+// a question by a conversation, a provisional rule by agreement, an un-automated
 // rule by a test.
 type taskSet struct {
 	Questions        []taskItem
@@ -140,7 +140,7 @@ func (o *taskSet) add(other taskSet) {
 	o.UnautomatedRules = append(o.UnautomatedRules, other.UnautomatedRules...)
 }
 
-// collectTasks lifts one mapping's open questions, proposed rules, and
+// collectTasks lifts one mapping's open questions, provisional rules, and
 // un-automated rules onto the Tasks page, each deep-linked to its own sticky on
 // the board through the same derivation the board itself anchors by.
 func (b *Builder) collectTasks(em *domain.ExampleMapping, mappingName, storyPath string) taskSet {
@@ -174,7 +174,7 @@ func (b *Builder) collectTasks(em *domain.ExampleMapping, mappingName, storyPath
 		out.Questions = append(out.Questions, item("question", q.Text, uri.Parsed{Kind: uri.KindQuestion, StoryKey: key, QuestionID: q.ID}))
 	}
 	for _, r := range active.Rules {
-		// Agreement is what closes a proposed rule, so it waits for one even when
+		// Agreement is what closes a provisional rule, so it waits for one even when
 		// a test already covers it.
 		switch {
 		case r.Proposed():

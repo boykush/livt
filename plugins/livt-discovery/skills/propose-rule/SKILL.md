@@ -5,7 +5,9 @@ description: Carry one business rule from proposal to agreement in an existing E
 
 You **propose a rule** and see it through to agreement.
 
-Not every rule is found with everyone who has to agree to it in the room. One member of a team works a story through with an AI, an agent notices a gap while building, someone thinks of a rule between sessions. The rule is concrete — it has examples — but agreement between people has not happened. Your job is to put that rule on the record as what it is, a **proposal**: `status: proposed`, and the people whose agreement it needs, so that the proposal says who it is waiting for. Later, when they have agreed or declined, you record that too. Each step is one **fine-grained commit**.
+Not every rule is found with everyone who has to agree to it in the room. One member of a team works a story through with an AI, an agent notices a gap while building, someone thinks of a rule between sessions. The rule is concrete — it has examples — but agreement between people has not happened. Your job is to put that rule on the record as what it is, with `status: proposed` and the people whose agreement it needs, so that the provisional rule says who it is waiting for. Later, when they have agreed or declined, you record that too. Each step is one **fine-grained commit**.
+
+A `status` names the state a rule is in — proposed, accepted, rejected, retired. A rule in the proposed state is called a **provisional rule** (仮ルール on a Japanese site), and that is the name the board shows.
 
 A team that maps its examples together, in one room, agrees before it records and has no use for you. `record-example-mapping` writes what they agreed, and `change-rule` changes it afterwards.
 
@@ -18,29 +20,29 @@ This skill is written in English for maintainability — English is not the lang
 - **`change-rule`** changes a rule the team has already agreed: adds one, rewords one, retires one. The agreement happened before it was called.
 - **You** handle a rule whose agreement is still to come, from the moment it is put forward to the moment it is accepted or turned down.
 
-A proposal waits for someone. A rule the person asking decides alone — a sole maintainer, an owner with nobody to consult — waits for no one: it is agreed the moment they decide it, and it is `change-rule`'s from the start. Working it through with an AI does not make it a proposal; having someone else to ask does.
+A provisional rule waits for someone. A rule the person asking decides alone — a sole maintainer, an owner with nobody to consult — waits for no one: it is agreed the moment they decide it, and it is `change-rule`'s from the start. Working it through with an AI does not make it a provisional rule; having someone else to ask does.
 
-A proposal that is accepted becomes an agreed rule, and from then on it is `change-rule`'s. With no candidate answer on the table there is nothing to propose: that is a Question card.
+A provisional rule that is accepted becomes an agreed rule, and from then on it is `change-rule`'s. With no candidate answer on the table there is nothing to propose: that is a Question card.
 
 ## Who Has to Agree
 
-- **Ask; do not guess.** Who has to agree to a rule is the user's to say. Ask when they have not said, and write what they answer into `decision_makers`. An answer of nobody but themselves means there is no proposal to write: hand the rule to `change-rule`.
+- **Ask; do not guess.** Who has to agree to a rule is the user's to say. Ask when they have not said, and write what they answer into `decision_makers`. An answer of nobody but themselves means there is no provisional rule to write: hand the rule to `change-rule`.
 - **Name people, as the forge mentions them** — `"@alice"`. A check ties each entry to an identity mechanically, so write the handle and nothing else. A team cannot be matched to a person yet; name the people.
 - **The author may be one of them.** Someone who decides a rule and also writes it is named like anyone else, and counts by having written the change.
 - **Leave out everyone else.** People who should hear about the rule but do not decide it are not decision makers. An absence from the list says so.
-- **It is optional.** A team that does not hold its rules to named people writes no `decision_makers`, and a proposal without it is still a proposal.
+- **It is optional.** A team that does not hold its rules to named people writes no `decision_makers`, and a provisional rule without it is still a provisional rule.
 
 ## Flow
 
 1. Identify the affected story and read `discoveries/example-mappings/{story-key}.yaml` and `stories/{story-key}.md` — a story with no card has only its mapping, scoped by the mapping's own `name:`. Ask the user which mapping if it is ambiguous.
-2. Capture what the user wants: a rule put forward, a proposal accepted, or a proposal turned down — and why. Don't invent or extrapolate.
+2. Capture what the user wants: a rule put forward, a provisional rule accepted, or a provisional rule turned down — and why. Don't invent or extrapolate.
 3. Check whether what you touch has merged: read the default branch's copy of the mapping (`git show {default-branch}:discoveries/example-mappings/{story-key}.yaml`). A rule it does not hold was added on this branch and is still in review — a **draft** (see ID Contract), which is rewritten in place or deleted rather than closed.
 4. Apply the one step (IDs throughout follow the ID Contract):
-   - **Propose** — append the rule with the next rule ID, its examples, `status: proposed`, and `decision_makers` when the user names them. It goes on the board pale and waits.
-   - **Name who has to agree** — add or change `decision_makers` on a proposal already on file. Nothing else about the rule moves.
+   - **Propose** — append the rule with the next rule ID, its examples, `status: proposed`, and `decision_makers` when the user names them. It goes on the board as a provisional rule, in the red of a question and labelled, stays among the rules, and waits.
+   - **Name who has to agree** — add or change `decision_makers` on a provisional rule already on file. Nothing else about the rule moves.
    - **Accept** — change `status: proposed` to `status: accepted`, and nothing else. The diff is that one line, which is what the people named are asked to approve. If the agreement reworded the rule, the new wording lands in the same commit; a rule that came to mean something else is a different rule — reject this one, propose its successor under a new ID, and point the rejected one at it with `superseded_by:`.
-   - **Reject** — change `status: proposed` to `status: rejected`, and mark its examples `retired: true` as for any closed rule. `rejected` rather than `retired` is what makes the record read as a proposal that was never agreed, not as a rule dropped later.
-   - A question the proposal would answer stays open until the proposal is accepted, and is retired in that commit, pointing at the rule with `superseded_by:`.
+   - **Reject** — change `status: proposed` to `status: rejected`, and mark its examples `retired: true` as for any closed rule. `rejected` rather than `retired` is what makes the record read as a provisional rule that was never agreed, not as a rule dropped later.
+   - A question the provisional rule would answer stays open until the provisional rule is accepted, and is retired in that commit, pointing at the rule with `superseded_by:`.
 5. Re-read the diff: it must contain exactly the one step.
 6. Commit it on its own (see Commit Contract).
 
@@ -49,7 +51,7 @@ A proposal that is accepted becomes an agreed rule, and from then on it is `chan
 - **Accepting writes a request, not a fact.** A commit that says `accepted` is what the people named are asked to approve. Where the repository runs `livt agreements check`, that commit does not merge until every one of them stands behind it; you neither run that judgment nor stand in for it.
 - **Do not take a conversation as approval.** A message saying someone agreed is not their approval. Where a check is in place it will ask for the approval itself; where none is, accept only when the user tells you the people named have agreed.
 - **Never write `agreements/`.** That record is written by the check from who actually wrote and approved a change. A name added by hand is refused by the same check.
-- **Do not accept on a pull request that will rewrite for you.** Where the repository has the check write, a proposal everyone approved is turned accepted on its own branch. Leave it proposed and let the approvals arrive.
+- **Do not accept on a pull request that will rewrite for you.** Where the repository has the check write, a provisional rule everyone approved is turned accepted on its own branch. Leave it proposed and let the approvals arrive.
 
 ## ID Contract
 
@@ -70,18 +72,18 @@ Canonical statement in `change-rule`; these bullets are verbatim from it. A skil
 - **The message carries the why.** The subject names what changed; the body states the reason a reviewer weighs. It is written once, in the commit, where it cannot drift from the diff it explains.
 - **How commits are grouped into pull requests is yours.** One per commit, one per session, one per chat thread — that is your team's branch and review convention, and no skill here has an opinion on it. Sending several up together is not batching, as long as each decision arrived as its own commit.
 
-For you, that unit is one step in a proposal's life:
+For you, that unit is one step in a provisional rule's life:
 
 - The commit message names the rule and the mapping, e.g. `Propose rule R-05 in {story-key}`, `Accept rule R-05 in {story-key}`, `Reject rule R-05 in {story-key}`.
-- The body states the business reason. For a proposal it is the opening of the conversation; for an acceptance it is why the people named agreed.
+- The body states the business reason. For a provisional rule it is the opening of the conversation; for an acceptance it is why the people named agreed.
 
 ## What NOT to Do
 
 - Don't propose a rule the team has already agreed, or one the user decides alone — that is `change-rule`'s, and it takes no status.
 - Don't guess who has to agree, and don't name a team.
-- Don't accept a proposal on your own reading of a conversation, and don't write the agreement record.
+- Don't accept a provisional rule on your own reading of a conversation, and don't write the agreement record.
 - Don't fold two steps into one commit: proposing two rules is two commits, and so is accepting two.
-- Don't check the proposal against the implementation — discovery never reads code.
+- Don't check the provisional rule against the implementation — discovery never reads code.
 
 ## Output
 

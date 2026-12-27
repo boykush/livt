@@ -246,17 +246,17 @@ func readReq(resURI string) *mcpsdk.ReadResourceRequest {
 
 // livt:automates livt://mapping/propose-rule-before-agreement/rule/R-04/example/EX-01
 // EX-02: every rule carries its status, one written without it included, so
-// an agent choosing what to automate can pass over a proposal without knowing
+// an agent choosing what to automate can pass over a provisional rule without knowing
 // the default.
 func TestRulesAlwaysCarryTheirStatus(t *testing.T) {
 	root := t.TempDir()
 	writeFile(t, filepath.Join(root, "discoveries", "example-mappings", "demo.yaml"),
 		"rules:\n"+
 			"  - id: R-01\n"+
-			"    name: 提案中のルール\n"+
+			"    name: 仮ルール\n"+
 			"    status: proposed\n"+
 			"  - id: R-02\n"+
-			"    name: 合意済みのルール\n"+
+			"    name: 合意されたルール\n"+
 			"    status: accepted\n"+
 			"  - id: R-03\n"+
 			"    name: statusのないルール\n")

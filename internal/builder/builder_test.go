@@ -91,10 +91,10 @@ func TestComputeCountsDropsUnautomatedRulesWhenNothingWasCollected(t *testing.T)
 	if err != nil {
 		t.Fatal(err)
 	}
-	// The proposal waits on agreement and the question on a conversation;
+	// The provisional rule waits on agreement and the question on a conversation;
 	// neither waits on a report.
 	if counts.tasks != 2 {
-		t.Fatalf("tasks = %d, want 2 (the question and the proposal, not the un-automated rule)", counts.tasks)
+		t.Fatalf("tasks = %d, want 2 (the question and the provisional rule, not the un-automated rule)", counts.tasks)
 	}
 }
 

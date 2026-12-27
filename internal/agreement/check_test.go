@@ -85,14 +85,14 @@ func TestCheckHoldsAnAcceptedRuleToEveryoneItNames(t *testing.T) {
 // livt:automates livt://mapping/require-decision-makers-approval-to-accept/rule/R-01/example/EX-03
 // livt:automates livt://mapping/require-decision-makers-approval-to-accept/rule/R-01/example/EX-04
 // How the rule came to be accepted makes no difference: turned from a
-// proposal, added already accepted, or added with no status at all.
+// provisional rule, added already accepted, or added with no status at all.
 func TestCheckTreatsEveryRouteToAcceptedAlike(t *testing.T) {
 	routes := map[string][2]string{
-		"proposal accepted":        {rule("proposed", "@bob"), rule("accepted", "@bob")},
-		"added accepted":           {noMapping, rule("accepted", "@bob")},
-		"added with no status":     {noMapping, rule("", "@bob")},
-		"named on an agreed rule":  {rule(""), rule("", "@bob")},
-		"another name on the rule": {rule("", "@alice"), rule("", "@alice", "@bob")},
+		"provisional rule accepted": {rule("proposed", "@bob"), rule("accepted", "@bob")},
+		"added accepted":            {noMapping, rule("accepted", "@bob")},
+		"added with no status":      {noMapping, rule("", "@bob")},
+		"named on an agreed rule":   {rule(""), rule("", "@bob")},
+		"another name on the rule":  {rule("", "@alice"), rule("", "@alice", "@bob")},
 	}
 	for name, r := range routes {
 		res := Check(sides(t, r[0], ""), sides(t, r[1], ""), Facts{Change: pr1, Author: "@alice"})
@@ -110,16 +110,16 @@ func TestCheckTreatsEveryRouteToAcceptedAlike(t *testing.T) {
 // livt:automates livt://mapping/require-decision-makers-approval-to-accept/rule/R-01/example/EX-06
 // livt:automates livt://mapping/require-decision-makers-approval-to-accept/rule/R-01/example/EX-09
 // livt:automates livt://mapping/require-decision-makers-approval-to-accept/rule/R-01/example/EX-10
-// What the check leaves alone: a proposal going on file, a rule naming nobody,
-// a rule that was already accepted before the change, and a proposal turned
+// What the check leaves alone: a provisional rule going on file, a rule naming nobody,
+// a rule that was already accepted before the change, and a provisional rule turned
 // down. None of them is a rule being recorded as agreed by this change.
 func TestCheckAsksNothingOfChangesThatAcceptNoNamedRule(t *testing.T) {
 	changes := map[string][2]string{
-		"proposal goes on file":     {noMapping, rule("proposed", "@bob")},
-		"rule names nobody":         {noMapping, rule("accepted")},
-		"already accepted on main":  {rule("accepted", "@bob"), rule("accepted", "@bob")},
-		"proposal turned down":      {rule("proposed", "@bob"), rule("rejected", "@bob")},
-		"accepted rule then closed": {rule("accepted", "@bob"), rule("retired", "@bob")},
+		"provisional rule goes on file": {noMapping, rule("proposed", "@bob")},
+		"rule names nobody":             {noMapping, rule("accepted")},
+		"already accepted on main":      {rule("accepted", "@bob"), rule("accepted", "@bob")},
+		"provisional rule turned down":  {rule("proposed", "@bob"), rule("rejected", "@bob")},
+		"accepted rule then closed":     {rule("accepted", "@bob"), rule("retired", "@bob")},
 	}
 	for name, c := range changes {
 		res := Check(sides(t, c[0], ""), sides(t, c[1], ""), Facts{Change: pr1})
@@ -166,7 +166,7 @@ func TestCheckRefusesATeam(t *testing.T) {
 // livt:automates livt://mapping/require-decision-makers-approval-to-accept/rule/R-03/example/EX-02
 // livt:automates livt://mapping/require-decision-makers-approval-to-accept/rule/R-03/example/EX-03
 // Someone on record from an earlier change stands behind the rule in a later
-// one: a proposal @bob approved before it was merged is accepted afterwards
+// one: a provisional rule @bob approved before it was merged is accepted afterwards
 // without asking @bob again.
 func TestCheckCountsPeopleAlreadyOnRecord(t *testing.T) {
 	onMain := record("@bob", AsApprover, pr1)

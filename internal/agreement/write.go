@@ -17,7 +17,7 @@ import (
 type Written struct {
 	// Recorded are the rules that gained someone's agreement on record.
 	Recorded []string
-	// Accepted are the proposed rules rewritten to accepted.
+	// Accepted are the provisional rules rewritten to accepted.
 	Accepted []string
 }
 
@@ -42,7 +42,7 @@ func onRecord(records []Record, who string) bool {
 }
 
 // Write records who stands behind each rule the change touches, and turns a
-// proposed rule accepted once everyone it names is on record. Only rules the
+// provisional rule accepted once everyone it names is on record. Only rules the
 // change touches are recorded: an approval of a change says nothing about the
 // rules it left alone.
 func Write(root, mappingsDir string, base, head map[string]Side, facts Facts) (Written, error) {
