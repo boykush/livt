@@ -98,6 +98,8 @@ python3 -m http.server --directory docs/site
 
 Releases are built by [GoReleaser](https://goreleaser.com/) in the [release workflow](.github/workflows/release.yml), which runs the full checks, publishes platform binaries and `checksums.txt` to GitHub Releases, and signs a build provenance attestation for every artifact (see [SECURITY.md](SECURITY.md)).
 
+It also pushes `ghcr.io/boykush/livt-mcp-server`, which serves this repository's own glossary and domain rules over MCP to people who use livt ([Dockerfile](Dockerfile)). A definition changed on `main` reaches them with the next release.
+
 Run the [tag workflow](.github/workflows/tag.yml) with the version, from the Actions tab or from anywhere `gh` is signed in. It tags the head of `main`, once CI has passed there, and starts the release:
 
 ```bash
