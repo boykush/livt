@@ -1,13 +1,11 @@
 ---
 name: propose-rule
-description: Carry one business rule from proposal to agreement in an existing Example Mapping — put it forward with status `proposed` and the people whose agreement it needs, then accept or reject it — each step as its own fine-grained commit. Use when the team wants a rule merged and to go ahead with it before the people who have to agree to it have — "propose this rule", "who has to agree to this", "accept the proposal". A rule that can wait for its pull request to be agreed, or one the person asking decides alone, routes to change-rule, a session's outcome to record-example-mapping, and this skill never reads the implementation.
+description: Put a rule the team goes ahead with before it is agreed on an Example Mapping, with status `proposed` and the people whose agreement it needs, then accept or reject it — each step as its own fine-grained commit. Prepares a whole story's mapping the same way, before people talk. Use for "prepare the example mapping for this story", "propose this rule", "who has to agree to this", "accept the proposal". A rule the team waits to agree before going ahead, or one the person asking decides alone, routes to change-rule, a session's outcome to record-example-mapping, and this skill never reads the implementation.
 ---
 
-You **propose a rule** and see it through to agreement.
+You **propose rules** and see each one through to agreement.
 
-In a livt repository people agree to a rule by merging the pull request that writes it. Some rules cannot wait for that: the team goes ahead on an answer for now, and settles it later. The rule is concrete — it has examples — but merging it is not agreeing to it. Your job is to put it on the record with `status: proposed` and the people whose agreement it needs, and later to record that they agreed or declined. Each step is one **fine-grained commit**.
-
-A rule in the proposed state is called a **provisional rule** (仮ルール on a Japanese site), and that is the name the board shows.
+Some rules cannot wait to be agreed: the team goes ahead on an answer for now. Your job is to put such a rule on the record with `status: proposed`, and later to record that the people it needs agreed or declined, in the same pull request or a later one. The board calls it a **provisional rule** (仮ルール on a Japanese site).
 
 ## Language
 
@@ -15,36 +13,45 @@ Answer in the language the user is using, not this skill's English. Structural k
 
 ## Not change-rule
 
-A provisional rule merges first and is agreed later, by someone other than the person asking. A rule that can wait to be agreed in its pull request is `change-rule`'s and takes no status, and so is one already agreed or one the person asking decides alone. When the user asks for a proposal, or names people who have not agreed, without saying it may wait, it is yours. An accepted rule is `change-rule`'s from then on. With no candidate answer on the table there is nothing to propose: that is a Question card.
+What tells the two apart is whether the team goes ahead before agreeing, not when the pull request merges. A rule that waits for agreement is `change-rule`'s and takes no status, and so is one already agreed or one the person asking decides alone. When the user asks for a proposal, or names people who have not agreed, without saying it may wait, it is yours. Once accepted, it is `change-rule`'s.
+
+## Preparing a Story
+
+Asked to prepare a story, write down what the team has before people talk, one commit per rule on one branch.
+
+1. **What is already decided comes first.** One on record elsewhere is not copied: tell the user its livt URI. One on no record goes in with no status, as `change-rule` adds one.
+2. **Then the provisional rules**, where the answer is not agreed but the team has one to go ahead on.
+3. **What has no answer is a question**: put it to the user, and write it as one when they cannot answer it either.
+
+**Every rule comes from a person, or from a source you can name in its commit.** Never fill the mapping out with your own; ask about a gap once. When the user has no more to add, stop, and list who has to agree to which rule.
 
 ## Who Has to Agree
 
-- **Ask; do not guess.** Who has to agree is the user's to say. Write what they answer into `decision_makers`. An answer of nobody but themselves means there is no provisional rule to write: hand it to `change-rule`.
-- **Name people, as the forge mentions them** — `"@alice"`, the handle and nothing else, since a check ties each entry to an identity. A team cannot be matched to a person yet; name the people.
+- **Ask; do not guess.** Write what the user answers into `decision_makers`. An answer of nobody but themselves means there is no provisional rule to write: hand it to `change-rule`.
+- **Name people, as the forge mentions them** — `"@alice"`, the handle and nothing else. A team cannot be matched to a person yet; name the people.
 - **The author may be one of them**, named like anyone else, and counts by having written the change.
-- **Leave out everyone else.** People who should only hear about the rule are not decision makers.
-- **It is optional.** A team that does not hold its rules to named people writes no `decision_makers`, and the rule is still provisional.
+- **Leave out** people who should only hear about the rule.
+- **It is optional.** With nobody to hold it to by name, leave `decision_makers` out; the rule is still provisional.
 
 ## Flow
 
-1. Read `discoveries/example-mappings/{story-key}.yaml` and `stories/{story-key}.md`; a story with no card has only its mapping. Ask the user which mapping if it is ambiguous.
-2. Capture what the user wants — a rule put forward, accepted, or turned down — and why. Don't invent or extrapolate, and don't check the rule against the implementation.
-3. Check whether what you touch is on the default branch. A **draft** (see ID Contract) is rewritten in place or deleted rather than closed.
+1. Read `discoveries/example-mappings/{story-key}.yaml` and `stories/{story-key}.md`; a story with no card has only its mapping. A story with a card and no mapping yet gets the file with its first rule. Ask the user which story if it is ambiguous.
+2. Capture what the user wants and why. Don't check a rule against the implementation.
+3. Check whether what you touch is on the default branch. Step 4 is written for items that are. A **draft** (see ID Contract) is accepted the same way, but one that came to mean something else is rewritten in place, still `proposed`, and one turned down is deleted. Where `agreements/{story-key}.json` names the draft, treat its ID as bound: that agreement was to the old meaning, and would count for the new one.
 4. Apply the one step:
-   - **Propose** — append the rule with the next rule ID, its examples, `status: proposed`, and `decision_makers` when the user names them.
+   - **Propose** — append the rule with the next rule ID, its examples, `status: proposed`, and `decision_makers` when the user names them. An example has its context, action and outcome, in the words of whoever gave it. Polishing it is Formulation, once the rule is agreed. Ask for one when the user gave none.
    - **Name who has to agree** — add or change `decision_makers` on a provisional rule already on file, and nothing else.
-   - **Accept** — change `status: proposed` to `status: accepted`, and nothing else: that one line is what the people named are asked to approve. If the agreement reworded the rule, the new wording lands in the same commit. A rule that came to mean something else is a different rule: reject this one, propose its successor under a new ID, and point the rejected one at it with `superseded_by:`.
+   - **Accept** — change `status: proposed` to `status: accepted`, and nothing else; don't drop the line. If the agreement reworded the rule, the new wording lands in the same commit. A rule that came to mean something else is a different rule: reject this one, propose its successor under a new ID, and point the rejected one at it with `superseded_by:`.
    - **Reject** — change `status: proposed` to `status: rejected`, not `retired`, and mark its examples `retired: true`.
    - A question the provisional rule would answer stays open until the rule is accepted, and is retired in that commit, pointing at the rule with `superseded_by:`.
 5. Re-read the diff: it must contain exactly the one step.
-6. Commit it (see Commit Contract). Proposing two rules is two commits, and so is accepting two.
+6. Commit it (see Commit Contract). Two rules are two commits.
 
 ## Agreement Is Not Yours to Declare
 
-- **Accepting writes a request, not a fact.** Where the repository runs `livt agreements check`, a commit that says `accepted` does not merge until every one of the people named stands behind it; you neither run that judgment nor stand in for it.
-- **Do not take a conversation as approval.** Where a check is in place it will ask for the approval itself; where none is, accept only when the user tells you the people named have agreed.
+- **Do not take a conversation as approval.** Where the repository runs `livt agreements check`, a commit that says `accepted` does not merge until everyone named stands behind it, and the check asks for that itself. Where it does not, accept only when the user tells you the people named have agreed.
 - **Never write `agreements/`.** The check writes that record from who actually wrote and approved a change, and refuses a name added by hand.
-- **Do not accept on a pull request that will rewrite for you.** Where the check is set to write, a provisional rule everyone approved is turned accepted on its own branch. Leave it proposed and let the approvals arrive.
+- **Do not accept on a pull request that will rewrite for you.** Where the check is set to write, a provisional rule everyone approved is turned accepted on its own branch. Leave it `proposed` and let the approvals arrive.
 
 ## ID Contract
 
@@ -68,4 +75,4 @@ For you, that unit is one step in a provisional rule's life: `Propose rule R-05 
 
 ## Output
 
-The same `discoveries/example-mappings/{story-key}.yaml` with exactly one step applied to one rule, shipped as its own fine-grained commit.
+`discoveries/example-mappings/{story-key}.yaml`, with one commit per step on one rule.
