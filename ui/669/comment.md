@@ -1,53 +1,41 @@
-**[UI diff]({{report}}/index.html)**: 97 pages look different, 10 new, 5 gone, from fb297dd05e0a026447d29ef91894a3fc21e78211.
+**[UI diff]({{report}}/index.html)**: 0 stories look different, 10 new, 5 gone, from 55e44455d2f50e19632a6259040a0d832a35635d.
 
-<details open><summary><code>site/index</code></summary>
+<details open><summary><code>board-frame/fits-the-window</code>, new</summary>
 
-| Before | After |
-| --- | --- |
-| <img src="{{images}}/img/site--index.wide.before.png" alt="site/index, before"> | <img src="{{images}}/img/site--index.wide.after.png" alt="site/index, after"> |
+<img src="{{images}}/img/board-frame--fits-the-window.after.png" width="681" alt="board-frame/fits-the-window, after">
 
 </details>
 
-<details open><summary><code>site/mapping/filter-lists-by-opportunity</code>, and 29 more like it</summary>
+<details open><summary><code>board-frame/wider-than-the-window</code>, new</summary>
 
-| Before | After |
-| --- | --- |
-| <img src="{{images}}/img/site--mapping--filter-lists-by-opportunity.wide.before.png" alt="site/mapping/filter-lists-by-opportunity, before"> | <img src="{{images}}/img/site--mapping--filter-lists-by-opportunity.wide.after.png" alt="site/mapping/filter-lists-by-opportunity, after"> |
+<img src="{{images}}/img/board-frame--wider-than-the-window.after.png" width="2315" alt="board-frame/wider-than-the-window, after">
 
 </details>
 
-<details open><summary><code>site/opportunities</code></summary>
+<details open><summary><code>page-subject/opportunity</code>, new</summary>
 
-| Before | After |
-| --- | --- |
-| <img src="{{images}}/img/site--opportunities.wide.before.png" alt="site/opportunities, before"> | <img src="{{images}}/img/site--opportunities.wide.after.png" alt="site/opportunities, after"> |
+<img src="{{images}}/img/page-subject--opportunity.after.png" width="734" alt="page-subject/opportunity, after">
 
 </details>
 
-<details open><summary><code>site/opportunity-canvas/discovery-development-gap</code>, and 2 more like it</summary>
+<details open><summary><code>page-subject/story</code>, new</summary>
 
-| Before | After |
-| --- | --- |
-| <img src="{{images}}/img/site--opportunity-canvas--discovery-development-gap.wide.before.png" alt="site/opportunity-canvas/discovery-development-gap, before"> | <img src="{{images}}/img/site--opportunity-canvas--discovery-development-gap.wide.after.png" alt="site/opportunity-canvas/discovery-development-gap, after"> |
+<img src="{{images}}/img/page-subject--story.after.png" width="734" alt="page-subject/story, after">
 
 </details>
 
-<details open><summary><code>site/opportunity-progress/collaborative-discovery</code>, and 2 more like it</summary>
+<details open><summary><code>page-subject/term</code>, new</summary>
 
-| Before | After |
-| --- | --- |
-| <img src="{{images}}/img/site--opportunity-progress--collaborative-discovery.wide.before.png" alt="site/opportunity-progress/collaborative-discovery, before"> | <img src="{{images}}/img/site--opportunity-progress--collaborative-discovery.wide.after.png" alt="site/opportunity-progress/collaborative-discovery, after"> |
+<img src="{{images}}/img/page-subject--term.after.png" width="734" alt="page-subject/term, after">
 
 </details>
 
-<details open><summary><code>site/opportunity/collaborative-discovery</code>, and 2 more like it</summary>
+<details open><summary><code>resource-link/in-a-list</code>, new</summary>
 
-| Before | After |
-| --- | --- |
-| <img src="{{images}}/img/site--opportunity--collaborative-discovery.wide.before.png" alt="site/opportunity/collaborative-discovery, before"> | <img src="{{images}}/img/site--opportunity--collaborative-discovery.wide.after.png" alt="site/opportunity/collaborative-discovery, after"> |
+<img src="{{images}}/img/resource-link--in-a-list.after.png" width="588" alt="resource-link/in-a-list, after">
 
 </details>
 
-15 more are pictured in [the report]({{report}}/index.html).
+4 more are pictured in [the report]({{report}}/index.html).
 
-Gone: `storybook/copy-url/in-the-bar`, `storybook/sticky/design-rule`, `storybook/sticky/domain-rule`, `storybook/sticky/story`, `storybook/sticky/term`
+Gone: `copy-url/in-the-bar`, `sticky/design-rule`, `sticky/domain-rule`, `sticky/story`, `sticky/term`
