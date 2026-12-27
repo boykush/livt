@@ -1,0 +1,26 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as ResourceLink from "./resource-link.stories.js";
+
+<Meta of={ResourceLink} />
+
+# Resource link
+
+livtリソースへのリンクのうち、文字だけではないもの。行き先の名前を必ず出す。名前を持たない行き先は、種類で呼ぶ。
+
+形は置く場所で決まる。一覧ではチップ、1件のページではボタン、ボードでは全体がリンクになった付箋にする。ボードの上で読む付箋は[Sticky](?path=/docs/components-sticky--docs)にある。
+
+色は[Colour](?path=/docs/foundations-colour--docs)、角の丸みは[Corner](?path=/docs/foundations-corner--docs)、矢印は[Icons](?path=/docs/foundations-icons--docs)に従う。
+
+## 状態
+
+### {ResourceLink.InAList.name}
+
+<Canvas of={ResourceLink.InAList} />
+
+### {ResourceLink.OnAPage.name}
+
+<Canvas of={ResourceLink.OnAPage} />
+
+### {ResourceLink.OnABoard.name}
+
+<Canvas of={ResourceLink.OnABoard} />

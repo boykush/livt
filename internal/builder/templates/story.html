@@ -46,38 +46,11 @@
   <section class="mt-7">
     <h2 class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-3">{{t "story.related"}}</h2>
     <div class="flex gap-3 flex-wrap">
-    {{/*
-    The kind alone, as the link beside it says, unless the story sits on several
-    maps: the kind would not tell their opportunities apart, so each is named.
-    */}}
-    {{$several := gt (len .Opportunities) 1}}
-    {{range .Opportunities}}
-      <a href="{{.Path}}" class="inline-flex items-center gap-1.5 bg-orange-50 text-orange-700 text-sm font-medium px-4 py-2 rounded-lg border border-orange-200 hover:bg-orange-100 transition">
-        {{if $several}}
-        <span class="text-xs font-semibold uppercase tracking-wide text-orange-600">{{t "label.opportunity"}}</span>
-        {{.Name}} &rarr;
-        {{else}}
-        {{t "label.opportunity"}} &rarr;
-        {{end}}
-      </a>
-    {{end}}
+    {{range .Opportunities}}{{template "resource-button" (resourceLink "opportunity" (t "label.opportunity") .Name .Path)}}{{end}}
     {{/* Each link lands on the story's own card, which the board rings. */}}
-    {{$severalMaps := gt (len .StoryCards) 1}}
-    {{range .StoryCards}}
-      <a href="{{.Path}}" class="inline-flex items-center gap-1.5 bg-purple-50 text-purple-700 text-sm font-medium px-4 py-2 rounded-lg border border-purple-200 hover:bg-purple-100 transition">
-        {{if $severalMaps}}
-        <span class="text-xs font-semibold uppercase tracking-wide text-purple-600">{{t "label.story-map"}}</span>
-        {{.Name}} &rarr;
-        {{else}}
-        {{t "label.story-map"}} &rarr;
-        {{end}}
-      </a>
-    {{end}}
-    {{if .MappingPath}}
-      <a href="{{.MappingPath}}" class="inline-flex items-center gap-1.5 bg-blue-50 text-blue-700 text-sm font-medium px-4 py-2 rounded-lg border border-blue-200 hover:bg-blue-100 transition">
-        {{t "label.example-mapping"}} &rarr;
-      </a>
-    {{end}}
+    {{range .StoryCards}}{{template "resource-button" (resourceLink "story map" (t "label.story-map") .Name .Path)}}{{end}}
+    {{/* The mapping is called what the story is, which is this page's heading. */}}
+    {{with .MappingPath}}{{template "resource-button" (resourceLink "example mapping" (t "label.example-mapping") "" .)}}{{end}}
     </div>
   </section>
   {{end}}

@@ -45,6 +45,9 @@ func funcs(lang i18n.Lang) template.FuncMap {
 		"opportunityPage":   uri.OpportunityPage,
 		"termPage":          uri.TermPage,
 		"copyURL":           newCopyURL,
+		"resourceLink":      newResourceLink,
+		"headSticky":        newHeadSticky,
+		"storyCardSticky":   newStoryCardSticky,
 		"copyPageURL":       newCopyPageURL,
 
 		"opportunityCanvasPage": uri.OpportunityCanvasPage,
@@ -612,9 +615,8 @@ type termView struct {
 // termBoardGroup is the boards of one kind that list a term.
 type termBoardGroup struct {
 	// Label is the message id of the kind's name.
-	Label string
-	// Tint is the colour the kind wears wherever else the site links to it.
-	Tint   string
+	Label  string
+	Kind   uri.Kind
 	Boards []termBoardLink
 }
 

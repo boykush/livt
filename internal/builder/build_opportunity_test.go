@@ -125,10 +125,10 @@ func TestRenderOpportunityLinksItsCanvasAndStoryMap(t *testing.T) {
 }
 
 // A map is often named as its opportunity is, so a link reading the other's
-// name would sit beside the same name as if it led nowhere new. Each link says
-// what it leads to instead, as a story's link to its example mapping does, in
-// both directions and on the hub's tile alike.
-func TestOpportunityAndStoryMapLinkEachOtherByKind(t *testing.T) {
+// name alone would sit beside the same name as if it led nowhere new. Each link
+// says the kind and then the name, in both directions and on the hub's tile
+// alike.
+func TestOpportunityAndStoryMapLinkEachOtherByKindAndName(t *testing.T) {
 	b := emptyDirsBuilder(t)
 	writeFile(t, filepath.Join(b.OpportunitiesDir, "demo.md"), "---\nname: デモ\n---\n\n一文\n")
 	writeFile(t, filepath.Join(b.USMDir, "demo.yaml"),
@@ -148,8 +148,8 @@ func TestOpportunityAndStoryMapLinkEachOtherByKind(t *testing.T) {
 			t.Errorf("%s has no link to %s", c.page, c.href)
 			continue
 		}
-		if !strings.Contains(text, c.label) || strings.Contains(text, "デモ") {
-			t.Errorf("%s names its link to %s %q, want %q", c.page, c.href, text, c.label)
+		if !strings.Contains(text, c.label) || !strings.Contains(text, "デモ") {
+			t.Errorf("%s names its link to %s %q, want %q and its name", c.page, c.href, text, c.label)
 		}
 	}
 }

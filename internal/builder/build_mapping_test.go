@@ -881,7 +881,7 @@ func TestRenderMappingHeadsTheListsSections(t *testing.T) {
 // name it shows — the one place a board names itself besides its title.
 func storySticky(t *testing.T, html string) string {
 	t.Helper()
-	i := strings.Index(html, "bg-yellow-100 border-l-4 border-yellow-400 p-3 rounded shadow font-bold")
+	i := strings.Index(html, "resource-sticky ")
 	if i < 0 {
 		t.Fatal("board has no yellow sticky")
 	}

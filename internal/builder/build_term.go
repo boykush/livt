@@ -154,20 +154,20 @@ func (b *Builder) rulesByDomainRule() (map[string][]standingRule, error) {
 }
 
 // termBoardKinds is every kind of board that lists terms, in the order the
-// page shows them, each in the colour its links wear on the other pages.
+// page shows them.
 var termBoardKinds = []struct {
-	kind        uri.Kind
-	label, tint string
+	kind  uri.Kind
+	label string
 }{
-	{uri.KindMapping, "label.example-mapping", "bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100"},
-	{uri.KindStoryMap, "label.story-map", "bg-purple-50 text-purple-700 border-purple-200 hover:bg-purple-100"},
-	{uri.KindOpportunityCanvas, "label.opportunity-canvas", "bg-orange-50 text-orange-700 border-orange-200 hover:bg-orange-100"},
+	{uri.KindMapping, "label.example-mapping"},
+	{uri.KindStoryMap, "label.story-map"},
+	{uri.KindOpportunityCanvas, "label.opportunity-canvas"},
 }
 
 func (b *Builder) termBoardGroups(boards []uri.Parsed, prefix string) []termBoardGroup {
 	var groups []termBoardGroup
 	for _, k := range termBoardKinds {
-		group := termBoardGroup{Label: k.label, Tint: k.tint}
+		group := termBoardGroup{Label: k.label, Kind: k.kind}
 		for _, board := range boards {
 			if board.Kind != k.kind {
 				continue

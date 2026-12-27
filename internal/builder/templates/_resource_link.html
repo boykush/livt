@@ -1,0 +1,33 @@
+{{/*
+A link to a livt resource that is not text, in the shape of the place it stands
+in. Its dot (.) is a resourceLink. The kind goes before the name, because a story
+map is often called what its opportunity is, and the name alone would read as a
+link back to the page it is on.
+*/}}
+{{define "resource-chip"}}
+{{/*
+In a list. The chip stands above the overlay that makes its whole card a link.
+Its colour says the kind and its fill that it can be opened, so it has no arrow.
+*/}}
+{{if .Href}}<a href="{{.Href}}" class="relative z-20 text-xs border rounded-full px-2 py-0.5 {{.Face}}">{{template "resource-link-text" .}}</a>
+{{- else}}<span class="text-xs border rounded-full px-2 py-0.5 {{.Face}}">{{template "resource-link-text" .}}</span>{{end}}
+{{end}}
+
+{{define "resource-button"}}
+<a href="{{.Href}}" class="inline-flex items-center gap-1.5 text-sm font-medium px-4 py-2 rounded-lg border {{.Face}}"><span>{{template "resource-link-text" .}}</span><span>&rarr;</span></a>
+{{end}}
+
+{{define "resource-sticky"}}
+{{/*
+On a board. The whole sticky is the link; the kind stands above the name, as on
+the board's other stickies. A story with no page is the same sticky, unlinked.
+*/}}
+{{if .Href}}<a href="{{.Href}}" class="resource-sticky flex items-center justify-between border-l-4 rounded shadow {{.Class}} {{.Face}}">
+  <span>{{template "resource-sticky-text" .}}</span><span>&rarr;</span>
+</a>
+{{- else}}<div class="resource-sticky border-l-4 rounded shadow {{.Class}} {{.Face}}">{{template "resource-sticky-text" .}}</div>{{end}}
+{{end}}
+
+{{define "resource-sticky-text"}}{{if .Label}}<span class="block mb-0.5 text-[11px] font-semibold {{.LabelFace}}">{{.Label}}</span>{{end}}{{.Name}}{{end}}
+
+{{define "resource-link-text"}}{{if and .Label .Name}}<span class="mr-1.5 text-[11px] font-semibold {{.LabelFace}}">{{.Label}}</span>{{.Name}}{{else}}{{.Label}}{{.Name}}{{end}}{{end}}

@@ -95,13 +95,9 @@ sticky colour the item carries on that board.
   <span class="text-base text-gray-900 break-words">{{.Text}}</span>
   <div class="flex items-center gap-2 mt-2 flex-wrap">
     {{if .ID}}{{template "copy-url" (copyURL .MappingPath .ID "text-xs text-gray-500")}}{{end}}
-    {{if .StoryPath}}
-    <a href="{{.StoryPath}}" class="relative z-20 text-xs text-yellow-800 bg-yellow-50 border border-yellow-200 rounded-full px-2 py-0.5 hover:bg-yellow-100 transition">{{.MappingName}}</a>
-    {{else}}
-    <span class="text-xs text-yellow-800 bg-yellow-50 border border-yellow-200 rounded-full px-2 py-0.5">{{.MappingName}}</span>
-    {{end}}
+    {{template "resource-chip" (resourceLink "story" "" .MappingName .StoryPath)}}
     {{range .DecisionMakers}}<span title="{{t "diff.field.decision-maker"}}" class="decision-maker font-mono text-xs text-gray-500 border border-gray-300 rounded-sm px-1">{{.}}</span>{{end}}
-    {{range .Opportunities}}<a href="{{.Path}}" class="relative z-20 text-xs text-orange-700 bg-orange-50 border border-orange-200 rounded-full px-2 py-0.5 hover:bg-orange-100 transition">{{.Name}}</a>{{end}}
+    {{range .Opportunities}}{{template "resource-chip" (resourceLink "opportunity" "" .Name .Path)}}{{end}}
   </div>
 </div>
 {{end}}

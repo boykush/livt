@@ -16,7 +16,8 @@ import (
 // shows, one at a time. The resources are made up, and the two forms show the
 // same ones.
 
-// stickyStates lists the stickies of the boards.
+// stickyStates lists the stickies read on the board itself. One that is as a whole
+// a link to another page is a resource link.
 func stickyStates() []ComponentState {
 	sticky := func(state, name string, dot any) ComponentState {
 		return resourceState("sticky", state, `<div class="w-[180px]">`, `</div>`, name, dot)
@@ -27,7 +28,6 @@ func stickyStates() []ComponentState {
 	proposed := alone
 	proposed.Status = domain.RuleProposed
 	return []ComponentState{
-		sticky("story", "story-card", storyMapViewStory{Name: sampleStory, Key: sampleStoryKey, Path: "../story/" + sampleStoryKey + ".html"}),
 		sticky("rule", "rule-group", board.RuleGroup(0, alone)),
 		sticky("proposed-rule", "rule-group", board.RuleGroup(0, proposed)),
 		sticky("example", "example-sticky", board.ExampleSticky(rule, rule.Examples[0])),
@@ -78,6 +78,74 @@ func listItemStates() []ComponentState {
 	}
 }
 
+// resourceLinkStates lists the links to a resource that are not text, one state for
+// each shape.
+func resourceLinkStates() []ComponentState {
+	links := func(state, partial string, all ...[4]string) ComponentState {
+		return ComponentState{Component: "resource-link", State: state, render: func(set *template.Template, cat i18n.Catalog) (template.HTML, error) {
+			var buf bytes.Buffer
+			buf.WriteString(`<div class="flex flex-wrap items-center gap-3">`)
+			for _, l := range all {
+				label := ""
+				if l[1] != "" {
+					var err error
+					if label, err = cat.T(l[1]); err != nil {
+						return "", err
+					}
+				}
+				link, err := newResourceLink(uri.Kind(l[0]), label, l[2], l[3])
+				if err != nil {
+					return "", err
+				}
+				if err := set.ExecuteTemplate(&buf, partial, link); err != nil {
+					return "", err
+				}
+			}
+			buf.WriteString(`</div>`)
+			return template.HTML(buf.String()), nil
+		}}
+	}
+	opportunity, storyMap, story, mapping := string(uri.KindOpportunity), string(uri.KindStoryMap), string(uri.KindStory), string(uri.KindMapping)
+	return []ComponentState{
+		links("in-a-list", "resource-chip",
+			[4]string{opportunity, "", sampleOpportunity, "#opportunity"},
+			[4]string{story, "", sampleStory, "#story"},
+			[4]string{storyMap, "label.story-map", sampleStoryMap, "#story-map"}),
+		links("on-a-page", "resource-button",
+			[4]string{opportunity, "label.opportunity", sampleOpportunity, "#opportunity"},
+			[4]string{storyMap, "label.story-map", sampleStoryMap, "#story-map"},
+			[4]string{mapping, "label.example-mapping", "", "#mapping"}),
+		{Component: "resource-link", State: "on-a-board", render: func(set *template.Template, cat i18n.Catalog) (template.HTML, error) {
+			label, err := cat.T("label.opportunity")
+			if err != nil {
+				return "", err
+			}
+			head, err := newHeadSticky(uri.KindOpportunity, label, sampleOpportunity, "#opportunity")
+			if err != nil {
+				return "", err
+			}
+			var buf bytes.Buffer
+			for _, part := range []struct {
+				name string
+				dot  any
+			}{
+				{"resource-sticky", head},
+				{"story-card", storyMapViewStory{Name: sampleStory, Key: sampleStoryKey, Path: "#story"}},
+			} {
+				buf.WriteString(`<div class="w-[180px] mb-3">`)
+				if err := set.ExecuteTemplate(&buf, part.name, part.dot); err != nil {
+					return "", err
+				}
+				buf.WriteString(`</div>`)
+			}
+			if err := set.ExecuteTemplate(&buf, "copy-url-script", nil); err != nil {
+				return "", err
+			}
+			return template.HTML(buf.String()), nil
+		}},
+	}
+}
+
 // resourceState shows one resource through the template the site's pages use for
 // it, between what the page puts around it.
 func resourceState(component, state, before, after, name string, dot any) ComponentState {
@@ -103,6 +171,7 @@ func resourceState(component, state, before, after, name string, dot any) Compon
 
 const (
 	sampleOpportunity   = "注文したあとの変更"
+	sampleStoryMap      = "注文から受け取りまで"
 	sampleStoryKey      = "cancel-an-order"
 	sampleStory         = "注文をキャンセルする"
 	sampleQuestion      = "一部だけをキャンセルしたら、送料は計算し直す？"
