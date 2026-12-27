@@ -57,6 +57,8 @@ var en = Catalog{
 	"label.example-mapping":       "Example Mapping",
 
 	"filter.all": "All",
+	// The button at the end of a filter that opens the values past its limit.
+	"filter.more": "%d more",
 
 	"badge.copy-link": "Copy link",
 	"badge.copied":    "✓ Copied",

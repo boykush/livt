@@ -5,7 +5,8 @@ Example Mappings by opportunity, the glossary by context. Its dot (.) is a
 filterView. Each button carries its value in data-filter-value; the empty "All"
 button clears the filter. The pressed look is keyed on aria-pressed so it
 survives the client-side toggle without depending on Tailwind's runtime class
-scan.
+scan. The values past the limit are hidden until the button at the end opens
+them.
 */}}
 {{if .Values}}
 <style>
@@ -19,6 +20,14 @@ scan.
   {{range .Values}}
   <button type="button" data-filter-value="{{.}}" aria-pressed="false"
     class="filter-chip text-xs {{$.Chip}} rounded-full px-3 py-1 transition">{{.}}</button>
+  {{end}}
+  {{range .Folded}}
+  <button type="button" data-filter-value="{{.}}" aria-pressed="false" hidden
+    class="filter-chip text-xs {{$.Chip}} rounded-full px-3 py-1 transition">{{.}}</button>
+  {{end}}
+  {{with .Folded}}
+  <button type="button" data-filter-more="{{t "filter.more"}}"
+    class="text-xs text-gray-600 hover:text-gray-900 hover:underline px-1 py-1">{{printf (t "filter.more") (len .)}}</button>
   {{end}}
 </div>
 {{end}}
@@ -38,6 +47,7 @@ the bar rather than passed in a second time.
   if (!bar) return;
   var cards = document.querySelectorAll('[data-filter-values]');
   var chips = bar.querySelectorAll('[data-filter-value]');
+  var more = bar.querySelector('[data-filter-more]');
   var PARAM = bar.getAttribute('data-filter-param') || 'filter';
 
   function valuesOf(card) {
@@ -53,7 +63,10 @@ the bar rather than passed in a second time.
     chips.forEach(function (chip) {
       var on = (chip.getAttribute('data-filter-value') || '') === selected;
       chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+      // A shared URL can select a folded value, which then has to be in sight.
+      if (on) chip.hidden = false;
     });
+    countFolded();
     // A page that groups its cards marks each group data-filter-scope, so a
     // filtered group reports what is actually showing instead of the number it
     // was built with, and says that the filter — not the livt repository — emptied it.
@@ -68,6 +81,17 @@ the bar rather than passed in a second time.
       var empty = scope.querySelector('[data-filter-empty]');
       if (empty) empty.style.display = (shown === 0 && scoped.length > 0) ? '' : 'none';
     });
+  }
+
+  function folded() {
+    return Array.prototype.filter.call(chips, function (chip) { return chip.hidden; });
+  }
+
+  function countFolded() {
+    if (!more) return;
+    var count = folded().length;
+    more.textContent = more.getAttribute('data-filter-more').replace('%d', count);
+    more.hidden = count === 0;
   }
 
   function fromURL() {
@@ -88,6 +112,14 @@ the bar rather than passed in a second time.
       apply(value);
       toURL(value);
     });
+  });
+
+  if (more) more.addEventListener('click', function () {
+    var opened = folded();
+    opened.forEach(function (chip) { chip.hidden = false; });
+    countFolded();
+    // The button is gone now, so the focus it held moves to what it opened.
+    if (opened.length) opened[0].focus();
   });
 
   apply(fromURL());

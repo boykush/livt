@@ -54,7 +54,8 @@ var ja = Catalog{
 	"label.context":               "文脈",
 	"label.example-mapping":       "実例マッピング",
 
-	"filter.all": "すべて",
+	"filter.all":  "すべて",
+	"filter.more": "ほか %d 件",
 
 	"badge.copy-link": "リンクをコピー",
 	"badge.copied":    "✓ コピーしました",

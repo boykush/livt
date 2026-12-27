@@ -32,6 +32,7 @@ func ComponentStates() []ComponentState {
 		filterState("many-values", "opportunity", "label.opportunity", []string{
 			"discovery-development-gap", "onboarding", "billing", "search", "notifications",
 			"team-management", "import-and-export", "audit-log", "single-sign-on", "mobile",
+			"reporting", "webhooks", "localization", "accessibility",
 		}),
 		// A list item, a sticky whose key is too long for it, and a page's bar,
 		// which has room for the icon alone on a phone.

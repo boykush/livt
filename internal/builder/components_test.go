@@ -35,3 +35,26 @@ func TestComponentStatesAreWrittenFromTheSitesOwnTemplates(t *testing.T) {
 		}
 	}
 }
+
+// A filter shows ten values, and the rest stay on the page for its button to
+// open.
+func TestFilterFoldsTheValuesPastTheTenth(t *testing.T) {
+	dir := t.TempDir()
+	if err := WriteComponentStates(dir, i18n.Ja); err != nil {
+		t.Fatal(err)
+	}
+	for state, want := range map[string]struct{ shown, folded int }{
+		"many-values":    {10, 4},
+		"by-opportunity": {3, 0},
+	} {
+		html := readRendered(t, filepath.Join(dir, "filter", state+".html"))
+		shown := strings.Count(html, `aria-pressed="false"`) - strings.Count(html, `aria-pressed="false" hidden`)
+		folded := strings.Count(html, `aria-pressed="false" hidden`)
+		if shown != want.shown || folded != want.folded {
+			t.Errorf("%s: %d values shown and %d folded, want %d and %d", state, shown, folded, want.shown, want.folded)
+		}
+		if got := strings.Contains(html, "ほか 4 件</button>"); got != (want.folded > 0) {
+			t.Errorf("%s: button that opens the rest on the page = %v", state, got)
+		}
+	}
+}
