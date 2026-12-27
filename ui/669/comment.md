@@ -1,10 +1,18 @@
-**[UI diff]({{report}}/index.html)**: 56 pages look different, 3 new, 1 gone, from 70ec58b0ae667ee9924f5c7d9f5b4e5ee64e047e.
+**[UI diff]({{report}}/index.html)**: 97 pages look different, 8 new, 4 gone, from 70ec58b0ae667ee9924f5c7d9f5b4e5ee64e047e.
 
 <details open><summary><code>site/index</code></summary>
 
 | Before | After |
 | --- | --- |
 | <img src="{{images}}/img/site--index.wide.before.png" alt="site/index, before"> | <img src="{{images}}/img/site--index.wide.after.png" alt="site/index, after"> |
+
+</details>
+
+<details open><summary><code>site/mapping/filter-lists-by-opportunity</code>, and 29 more like it</summary>
+
+| Before | After |
+| --- | --- |
+| <img src="{{images}}/img/site--mapping--filter-lists-by-opportunity.wide.before.png" alt="site/mapping/filter-lists-by-opportunity, before"> | <img src="{{images}}/img/site--mapping--filter-lists-by-opportunity.wide.after.png" alt="site/mapping/filter-lists-by-opportunity, after"> |
 
 </details>
 
@@ -16,6 +24,22 @@
 
 </details>
 
+<details open><summary><code>site/opportunity-canvas/collaborative-discovery</code>, and 2 more like it</summary>
+
+| Before | After |
+| --- | --- |
+| <img src="{{images}}/img/site--opportunity-canvas--collaborative-discovery.wide.before.png" alt="site/opportunity-canvas/collaborative-discovery, before"> | <img src="{{images}}/img/site--opportunity-canvas--collaborative-discovery.wide.after.png" alt="site/opportunity-canvas/collaborative-discovery, after"> |
+
+</details>
+
+<details open><summary><code>site/opportunity-progress/collaborative-discovery</code>, and 2 more like it</summary>
+
+| Before | After |
+| --- | --- |
+| <img src="{{images}}/img/site--opportunity-progress--collaborative-discovery.wide.before.png" alt="site/opportunity-progress/collaborative-discovery, before"> | <img src="{{images}}/img/site--opportunity-progress--collaborative-discovery.wide.after.png" alt="site/opportunity-progress/collaborative-discovery, after"> |
+
+</details>
+
 <details open><summary><code>site/opportunity/collaborative-discovery</code>, and 2 more like it</summary>
 
 | Before | After |
@@ -24,30 +48,6 @@
 
 </details>
 
-<details open><summary><code>site/story-map/collaborative-discovery</code>, and 2 more like it</summary>
+13 more are pictured in [the report]({{report}}/index.html).
 
-| Before | After |
-| --- | --- |
-| <img src="{{images}}/img/site--story-map--collaborative-discovery.wide.before.png" alt="site/story-map/collaborative-discovery, before"> | <img src="{{images}}/img/site--story-map--collaborative-discovery.wide.after.png" alt="site/story-map/collaborative-discovery, after"> |
-
-</details>
-
-<details open><summary><code>site/story/carry-proposals-to-agreement-with-skill</code>, and 37 more like it</summary>
-
-| Before | After |
-| --- | --- |
-| <img src="{{images}}/img/site--story--carry-proposals-to-agreement-with-skill.wide.before.png" alt="site/story/carry-proposals-to-agreement-with-skill, before"> | <img src="{{images}}/img/site--story--carry-proposals-to-agreement-with-skill.wide.after.png" alt="site/story/carry-proposals-to-agreement-with-skill, after"> |
-
-</details>
-
-<details open><summary><code>site/term/bdd/automation</code>, and 2 more like it</summary>
-
-| Before | After |
-| --- | --- |
-| <img src="{{images}}/img/site--term--bdd--automation.wide.before.png" alt="site/term/bdd/automation, before"> | <img src="{{images}}/img/site--term--bdd--automation.wide.after.png" alt="site/term/bdd/automation, after"> |
-
-</details>
-
-5 more are pictured in [the report]({{report}}/index.html).
-
-Gone: `storybook/sticky/story`
+Gone: `storybook/copy-url/in-the-bar`, `storybook/sticky/design-rule`, `storybook/sticky/domain-rule`, `storybook/sticky/story`
