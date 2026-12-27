@@ -18,7 +18,7 @@ It is apart from the skills of BDD. A design rule is not a rule of an example ma
 
 ## What it teaches, and what it leaves to you
 
-- **The practice's** — Kholmatova's "Design Systems": a functional pattern is named for what it lets a user do, has a purpose, and is added to the system only when it has earned its place. It is advice to consult, and it is named so the summary can be traded for the book.
+- **The practice's** — Kholmatova's "Design Systems": principles, functional and perceptual patterns, a shared language, and how a team keeps them. It is advice to consult, and it cites the book by page so the summary can be traded for the book.
 - **livt's** — what a design rule is on file: one YAML file named by its key, holding the `interfaces` it is kept at, a `name` that is the rule itself, a `purpose`, and optional `behaviors`. And what a reference is: the marker `livt:design-rule` followed by the rule's livt URI.
 - **These skills', as a default** — when a decision is worth a design rule, and which place points at one. Your own `AGENTS.md` or skill overrides it.
 - **Yours** — every rule. A skill shows a candidate and its wording and asks before writing it; rules are settled a little at a time.
@@ -27,7 +27,7 @@ It is apart from the skills of BDD. A design rule is not a rule of an example ma
 
 - **`/write-design-rule`** — add or reword a design rule in the livt repository. It looks for a decision that has really recurred, shows the wording and asks before writing it. A rule may start with a name and a purpose and grow later. Needs a livt that reads `design-rules/{key}.yaml`.
 - **`/point-at-design-rules`** — point at a design rule once, from the definition of the design component that keeps it, such as its page in Storybook, or from the shared code when no component does. Needs a livt that collects the mark.
-- **`/design-system-expert`** — consult on principles, functional and perceptual patterns, naming, how strict a system should be, and when a pattern earns its place. It says which of its advice rests on the author's own text and which on readers' summaries of the book.
+- **`/design-system-expert`** — consult on principles, functional and perceptual patterns, naming, how strict a system should be, and when a pattern earns its place. It cites the book by page, and says which of its advice is not the book's.
 
 ## Install
 

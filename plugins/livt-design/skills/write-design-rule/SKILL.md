@@ -21,15 +21,15 @@ Answer in the language the user is using, not this skill's English. A rule's `na
 
 - It is kept at **one interface or more**: `gui`, `mcp`, `cli`, or another the product has, such as a second application's `admin-gui`. A rule that says the same thing at two is one rule with both.
 - It holds **whatever concept is shown**. A rule about how one concept behaves is a domain rule, kept by the domain code.
-- It can be **answered as kept or not** by looking at the interface. A goal such as "easy to use" is a principle: it may be the reason for a rule, and is not one.
+- It can be **answered as kept or not** by looking at the interface. A goal such as "easy to use" cannot be. A design principle, such as "clear before beautiful", guides choices while designing: it may be the reason for a rule, and is not one.
 - It **belongs to no story**. A decision about one story's behaviour is a rule of that story's example mapping.
 
-It draws on the functional pattern of Alla Kholmatova's "Design Systems": a concrete part of the interface together with its purpose. A design rule holds the purpose and the promise that is kept. The part itself, its name and its looks are the component catalogue's, not livt's.
+It is a promise the interface keeps everywhere, and why. Alla Kholmatova's "Design Systems" describes consistency as keeping such small promises. A part that keeps the promise, a functional pattern in the book's words, has a name, a purpose and looks of its own; those are the component catalogue's, not livt's.
 
 ## When to Add One
 
 - **Once it is reused.** The usual way in is a decision about an interface that several stories' example mappings already state, or one somebody made again while building. A rule that would be nice to have, with nothing yet that follows it, waits.
-- **After three questions**: what is it, what is it for, and how does it achieve that? They become the `name`, `purpose` and `behaviors`.
+- **When it is general.** Ask whether it would hold on a screen, tool or command nobody has built yet. A decision that makes sense in one place only stays with that place.
 - **When no rule there already says it.** Call `list_design_rules` on the livt MCP server, or read `design-rules/`, and reword a similar one instead of doubling it.
 
 A rule may start with a name and a purpose and grow later. A team that wants a stricter or looser way in says so in its `AGENTS.md`.

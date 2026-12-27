@@ -46,7 +46,7 @@ The menu has two groups, after the [Digital Agency Design System](https://design
 
 Only the classification is borrowed; the looks are livt's own. To choose between the two: a single material goes in Foundations, and anything that puts materials together, such as a sticky, is a component. Add only what is used in more than one place, and name it by its role and not by its looks: `story`, not `yellow`. The names are the language the project shares when it talks about the UI.
 
-The two groups sort by what a thing is made of. What it is for is another question, and Storybook does not answer it: the purpose and the promise of a functional pattern, in the word of Alla Kholmatova's *Design Systems*, are a [design rule](design-rules/) in livt. A component points at the design rules it keeps and does not restate them. It may point at several or at none. A rule is pointed at once, from the component that keeps it, and not from the components or pages that use that one.
+The two groups sort by what a thing is made of. What the interface promises wherever it is used, and why, is a [design rule](design-rules/) in livt. A component points at the design rules it keeps and does not restate them. It may point at several or at none. A rule is pointed at once, from the component that keeps it, and not from the components or pages that use that one.
 
 A whole page has no story; the [demo](https://boykush.github.io/livt/demo/) and `livt serve` show those.
 
