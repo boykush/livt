@@ -33,6 +33,7 @@ Deciding what is worth building. It ends where a release slice is cut.
 BDD's Discovery: how one story should behave, held as an Example Mapping, and the rules it leaves behind.
 
 - **`/write-story-card`** — create `stories/{story-key}.md` for a story picked to develop, and stamp the key back onto the map, so its own conversation can be held and recorded against it. A story taken straight to its examples, such as a bug fix, can go without one: its mapping carries the name instead.
+- **`/prepare-example-mapping`** — before people talk, put on file what the team already has on one story: what is decided, then provisional rules to go ahead on, then questions. It ends with who has to agree to what, and adds no rule of its own.
 - **`/record-example-mapping`** — record a session into `discoveries/example-mappings/{story-key}.yaml`: rules, examples, questions, and terms, the board verbatim. It never changes what the room agreed. Re-recording a reworked board keeps every ID.
 - **`/bdd-expert`** — Behaviour-Driven Development as its community teaches it: the three phases, Matt Wynne's Example Mapping, and Gherkin syntax.
 

@@ -76,6 +76,21 @@ dependencies:
   source: local
   local_path: ./plugins/livt-repository/skills/product-discovery/opportunity-expert
   content_hash: sha256:b71e5b95a415c425b545da9dceaff7ca79513684604c73e9397e54e7d0c4a8fd
+- repo_url: _local/prepare-example-mapping
+  name: prepare-example-mapping
+  version: unknown
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/prepare-example-mapping
+  - .agents/skills/prepare-example-mapping/SKILL.md
+  - .claude/skills/prepare-example-mapping
+  - .claude/skills/prepare-example-mapping/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/prepare-example-mapping/SKILL.md: sha256:afd4599cd118ea0b75d30963ffd280c052cdc649b5f1520cae7646048440567a
+    .claude/skills/prepare-example-mapping/SKILL.md: sha256:afd4599cd118ea0b75d30963ffd280c052cdc649b5f1520cae7646048440567a
+  source: local
+  local_path: ./plugins/livt-repository/skills/discovery/prepare-example-mapping
+  content_hash: sha256:0da67844a18dc47507f7c69134b5a9a0bfda84266e0c1562c925bfe20377d837
 - repo_url: _local/preview-changes
   name: preview-changes
   version: unknown
@@ -423,6 +438,24 @@ deployments:
   content_hash: sha256:a4a2f7b38991e4a694793ac81e5aac3919d1bb239508b6d533be91a3eff22cfb
 - kind: project-relative
   target: claude
+  value: .claude/skills/prepare-example-mapping
+  runtime: null
+  scope: project
+  owners:
+  - ./plugins/livt-repository/skills/discovery/prepare-example-mapping
+  active_owner: ./plugins/livt-repository/skills/discovery/prepare-example-mapping
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/prepare-example-mapping/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ./plugins/livt-repository/skills/discovery/prepare-example-mapping
+  active_owner: ./plugins/livt-repository/skills/discovery/prepare-example-mapping
+  content_hash: sha256:afd4599cd118ea0b75d30963ffd280c052cdc649b5f1520cae7646048440567a
+- kind: project-relative
+  target: claude
   value: .claude/skills/preview-changes
   runtime: null
   scope: project
@@ -745,6 +778,24 @@ deployments:
   - ./plugins/livt-repository/skills/product-discovery/opportunity-expert
   active_owner: ./plugins/livt-repository/skills/product-discovery/opportunity-expert
   content_hash: sha256:a4a2f7b38991e4a694793ac81e5aac3919d1bb239508b6d533be91a3eff22cfb
+- kind: project-relative
+  target: codex
+  value: .agents/skills/prepare-example-mapping
+  runtime: null
+  scope: project
+  owners:
+  - ./plugins/livt-repository/skills/discovery/prepare-example-mapping
+  active_owner: ./plugins/livt-repository/skills/discovery/prepare-example-mapping
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/prepare-example-mapping/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ./plugins/livt-repository/skills/discovery/prepare-example-mapping
+  active_owner: ./plugins/livt-repository/skills/discovery/prepare-example-mapping
+  content_hash: sha256:afd4599cd118ea0b75d30963ffd280c052cdc649b5f1520cae7646048440567a
 - kind: project-relative
   target: codex
   value: .agents/skills/preview-changes

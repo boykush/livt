@@ -16,6 +16,7 @@ dependencies:
     - ./plugins/livt-repository/skills/formulation/formulate-example-mapping
     - ./plugins/livt-repository/skills/product-discovery/opportunity-expert
     - ./plugins/livt-repository/skills/common/preview-changes
+    - ./plugins/livt-repository/skills/discovery/prepare-example-mapping
     - ./plugins/livt-repository/skills/discovery/record-example-mapping
     - ./plugins/livt-repository/skills/product-discovery/record-story-map
     - ./plugins/livt-repository/skills/product-discovery/usm-expert
