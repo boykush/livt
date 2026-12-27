@@ -67,13 +67,13 @@ What depends on the implementation is in English: a component's name and the gro
 
 ## UI diff
 
-A pull request that changes livt's code gets a comment picturing each page that looks different, before and after, and a link to the whole report. To see the same before pushing:
+A pull request that changes livt's code gets a comment picturing each of Storybook's stories that looks different, before and after, and a link to the whole report. It is there to show a reviewer how a component's look was changed, not to catch a change nobody meant. To see the same before pushing:
 
 ```bash
 mise run ui-diff    # writes ui-diff/out/index.html
 ```
 
-It renders this repository's own site, and the states Storybook lists, with the livt of `main` and with yours, at the width of a desktop and of a phone, in Japanese. Both read the livt repository as your branch has it, so what differs is the look and not what the pages say. A state that neither the site nor Storybook shows is not compared: add it to Storybook to have it pictured from then on.
+It draws the stories with the livt of `main` and with yours, in Japanese, at the width of a desktop and of a phone, and shows the phone's only where it differs from the desktop's. The site's own pages and the Foundations pages are not compared: to have a look pictured, give it a story.
 
 The comment never fails a check. A pull request from a fork gets no comment, since its token cannot write one: the report is the `ui-diff` artifact of the workflow's run.
 

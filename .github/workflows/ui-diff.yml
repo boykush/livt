@@ -1,12 +1,12 @@
 name: UI diff
 
-# A change to a template reads as markup. This pictures the pages it makes look
-# different, before and after, in a comment on the pull request.
+# A change to a template reads as markup. This pictures the stories of Storybook
+# it makes look different, before and after, in a comment on the pull request.
 on:
   pull_request:
     types: [opened, reopened, synchronize, closed]
     paths:
-      # The templates and assets the pages are made from, beside the Go code.
+      # The templates and assets the stories are made from, beside the Go code.
       - "internal/**"
       - "**.go"
       - "go.mod"
@@ -36,7 +36,7 @@ jobs:
     steps:
       # The merge commit, which has the script even where the branch left main
       # before the script came. Its first parent is main as it is now, so the
-      # comparison is what merging does to the site.
+      # comparison is what merging does to the components.
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -55,7 +55,7 @@ jobs:
           npm ci
           npx playwright install --with-deps chromium-headless-shell
 
-      - name: Compare the pages
+      - name: Compare the stories
         id: compare
         working-directory: ui-diff
         run: |
@@ -93,7 +93,7 @@ jobs:
       pr: ${{ github.event.pull_request.number }}
       kind: ui
 
-  # One comment edited in place. A pull request that never changed how a page
+  # One comment edited in place. A pull request that never changed how a story
   # looks gets none. Closing leaves it as it is: its pictures are read from the
   # commit that published them, so they outlive the report.
   comment:
@@ -132,7 +132,7 @@ jobs:
               -e "s|{{images}}|https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$COMMIT/$PUBLISHED|g" \
               "$COMMENT")
           else
-            text="**UI diff**: no page looks different as of $HEAD_SHA."
+            text="**UI diff**: no story looks different as of $HEAD_SHA."
           fi
           body=$(printf '%s\n%s' "$marker" "$text")
           id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/comments" \
