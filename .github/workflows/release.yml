@@ -87,3 +87,14 @@ jobs:
             dist/*.tar.gz
             dist/*.zip
             dist/checksums.txt
+
+  # livt's own glossary, served to people who use livt. After the release, so a
+  # failure here leaves the binaries published.
+  mcp-image:
+    needs: goreleaser
+    permissions:
+      contents: read # checkout
+      packages: write # push to GHCR
+      id-token: write # sign the build provenance
+      attestations: write # persist the provenance attestation
+    uses: $/.github/workflows/mcp-image.yml

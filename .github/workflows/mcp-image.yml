@@ -1,0 +1,107 @@
+name: MCP image
+
+# The image that serves livt's own glossary and domain rules (Dockerfile). A
+# release pushes it, called from release.yml, so what is served is what the
+# released livt means by its words. A pull request only builds and tests it.
+on:
+  pull_request:
+    paths:
+      - "Dockerfile"
+      - ".github/workflows/mcp-image.yml"
+  workflow_call:
+
+permissions: {}
+
+env:
+  IMAGE: ghcr.io/boykush/livt-mcp-server
+
+jobs:
+  image:
+    name: image
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read # checkout
+      packages: write # push to GHCR
+      id-token: write # keyless (Sigstore) signing of the build provenance
+      attestations: write # persist the provenance attestation
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build
+        run: |
+          set -euo pipefail
+          go_version=$(sed -n 's/^go *= *"\(.*\)"$/\1/p' .mise.toml)
+          : "${go_version:?no go version in .mise.toml}"
+          docker build \
+            --platform linux/amd64 \
+            --build-arg "GO_VERSION=$go_version" \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --tag "$IMAGE:build" \
+            .
+
+      # Asks the running image for both lists, so a build that left either
+      # directory out fails here rather than answering with nothing.
+      - name: Smoke test
+        run: |
+          set -euo pipefail
+          trap 'docker rm --force livt-mcp >/dev/null 2>&1 || true' EXIT
+          docker run --detach --name livt-mcp --read-only --publish 8080:8080 "$IMAGE:build"
+          ask() {
+            curl -fsS --retry 30 --retry-delay 1 --retry-all-errors http://127.0.0.1:8080/mcp \
+              -H 'Content-Type: application/json' \
+              -H 'Accept: application/json, text/event-stream' \
+              -d "$1"
+          }
+          call() {
+            ask "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"$1\",\"arguments\":{}}}"
+          }
+          call list_terms | jq -e '.result.structuredContent.terms | length > 0'
+          call list_domain_rules | jq -e '.result.structuredContent.domain_rules | length > 0'
+          version=$(ask '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"smoke","version":"0"}}}' \
+            | jq -r '.result.serverInfo.version')
+          echo "Served by livt $version"
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::the image says it is $version, not $GITHUB_REF_NAME"
+            exit 1
+          fi
+
+      - name: Setup trivy
+        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+        with:
+          install: false
+          cache: false
+
+      # Before the push, so a build with a HIGH or CRITICAL that has a fix never
+      # reaches GHCR.
+      - name: Scan
+        run: mise exec trivy@0.77.0 -- trivy image --no-progress --ignore-unfixed --severity HIGH,CRITICAL --exit-code 1 "$IMAGE:build"
+
+      # `release` moves with each release, for a deployment that follows it.
+      - name: Push
+        id: push
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for tag in "$GITHUB_REF_NAME" release; do
+            docker tag "$IMAGE:build" "$IMAGE:$tag"
+            docker push "$IMAGE:$tag"
+          done
+          digest=$(docker inspect --format '{{index .RepoDigests 0}}' "$IMAGE:release")
+          echo "digest=${digest#*@}" >> "$GITHUB_OUTPUT"
+
+      - name: Attest build provenance
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
+          create-storage-record: false # only an organization's repository has them
