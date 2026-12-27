@@ -47,11 +47,14 @@ rules:
         retired: true
   - id: R-05
     name: ストーリーにUS Issueが紐づいていれば、ルールIssueはそのsub-issueとして起票する
+    status: retired
     examples:
       - id: EX-01
         name: US Issueがあるストーリーのルールは、起票時にsub-issueとして親へ紐づく
+        retired: true
       - id: EX-02
         name: US Issueがなくてもルール単位の起票は成立する
+        retired: true
   - id: R-06
     name: 起票は実装リポジトリのコードを読まず、Issueというポインタだけを送る
     examples:
