@@ -1,11 +1,14 @@
 rules:
   - id: R-01
     name: ルールメンテナーはlivtリポジトリのルールを指定して、対象実装リポジトリへ自動化Issueを起票できる
+    status: retired
     examples:
       - id: EX-01
         name: story-keyとrule-idを指定すると、そのルール1件分のIssueが起票される
+        retired: true
       - id: EX-02
         name: story-keyのみ指定すると、そのストーリーの未起票ルール全件が起票される
+        retired: true
   - id: R-02
     name: 起票したIssueのURLは、スキルがマッピングYAMLのruleに書き戻す
     examples:
