@@ -89,7 +89,7 @@ func (b *Builder) buildMappings() (map[string]mappingView, taskSet, map[string]m
 		}, name, storyPath, ubiquitous, nil, nil)
 		// The Tasks page renders at the output root, so its links resolve from
 		// there, not from the mapping/ directory.
-		open.add(collectTasks(em, name, strings.TrimPrefix(storyPath, "../"), b.automationKnown))
+		open.add(b.collectTasks(em, name, strings.TrimPrefix(storyPath, "../")))
 		t := tally(em, b.automationKnown)
 		t.Name = name
 		tallies[em.StoryKey.Value] = t
@@ -143,7 +143,7 @@ func (o *taskSet) add(other taskSet) {
 // collectTasks lifts one mapping's open questions, proposed rules, and
 // un-automated rules onto the Tasks page, each deep-linked to its own sticky on
 // the board through the same derivation the board itself anchors by.
-func collectTasks(em *domain.ExampleMapping, mappingName, storyPath string, known bool) taskSet {
+func (b *Builder) collectTasks(em *domain.ExampleMapping, mappingName, storyPath string) taskSet {
 	// Retired items are not unfinished work: a retired question is not open, and
 	// a retired rule is not waiting for a test. Left in, they would sit on this
 	// page forever, since nothing can happen to close them.
@@ -152,13 +152,11 @@ func collectTasks(em *domain.ExampleMapping, mappingName, storyPath string, know
 	key := active.StoryKey.Value
 	// An item without an ID has no anchor to aim at (the board only renders one
 	// for keyed stickies), so it links to the board itself.
-	sticky := func(id string, locate func(string, string) string) string {
+	item := func(kind, text string, sticky uri.Parsed) taskItem {
+		id := sticky.RuleID + sticky.QuestionID
 		if id == "" {
-			return uri.MappingPage(key)
+			sticky = mappingPoint(key)
 		}
-		return locate(key, id)
-	}
-	item := func(kind, id, text, mappingPath string) taskItem {
 		return taskItem{
 			Kind:        kind,
 			ID:          id,
@@ -166,24 +164,25 @@ func collectTasks(em *domain.ExampleMapping, mappingName, storyPath string, know
 			StoryKey:    key,
 			MappingName: mappingName,
 			StoryPath:   storyPath,
-			MappingPath: mappingPath,
+			BoardPath:   b.onBoard(sticky),
+			Page:        sticky.Page(),
 		}
 	}
 
 	var out taskSet
 	for _, q := range active.Questions {
-		out.Questions = append(out.Questions, item("question", q.ID, q.Text, sticky(q.ID, uri.QuestionPage)))
+		out.Questions = append(out.Questions, item("question", q.Text, uri.Parsed{Kind: uri.KindQuestion, StoryKey: key, QuestionID: q.ID}))
 	}
 	for _, r := range active.Rules {
 		// Agreement is what closes a proposed rule, so it waits for one even when
 		// a test already covers it.
 		switch {
 		case r.Proposed():
-			proposed := item("proposed-rule", r.ID, r.Name, sticky(r.ID, uri.RulePage))
+			proposed := item("proposed-rule", r.Name, uri.Parsed{Kind: uri.KindRule, StoryKey: key, RuleID: r.ID})
 			proposed.DecisionMakers = r.DecisionMakers
 			out.ProposedRules = append(out.ProposedRules, proposed)
-		case known && !r.Automated():
-			out.UnautomatedRules = append(out.UnautomatedRules, item("rule", r.ID, r.Name, sticky(r.ID, uri.RulePage)))
+		case b.automationKnown && !r.Automated():
+			out.UnautomatedRules = append(out.UnautomatedRules, item("rule", r.Name, uri.Parsed{Kind: uri.KindRule, StoryKey: key, RuleID: r.ID}))
 		}
 	}
 	return out

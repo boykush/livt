@@ -205,3 +205,43 @@ func TestSinglePagesLeadBackToTheirBoard(t *testing.T) {
 		t.Error("the board reads which view the reader chose for a single mapping")
 	}
 }
+
+// livt:automates livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-08/example/EX-01
+// livt:automates livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-08/example/EX-02
+// Every link lands on an id its board has: one that misses opens the board on
+// the whole of it, which looks like a link that works.
+func TestLinksFromOtherPagesLandOnTheirPlaceOnTheBoard(t *testing.T) {
+	b := boardsBuilder(t)
+	writeAutomations(t, b)
+	writeFile(t, filepath.Join(b.StoriesDir, "z-first.md"), "---\nname: 最初\n---\n\n[EX](livt://mapping/a-second/rule/R-01/example/EX-01)\n")
+	writeFile(t, filepath.Join(b.MappingsDir, "a-second.yaml"),
+		"name: 二つめ\nrules:\n  - id: R-01\n    name: ルール\n    examples:\n      - id: EX-01\n        name: 具体例\nquestions:\n  - id: Q-01\n    text: 疑問\n")
+	if err := b.Build(); err != nil {
+		t.Fatal(err)
+	}
+	board := readPage(t, b, "board/demo.html")
+	for _, c := range []struct{ page, up, anchor string }{
+		{"opportunities.html", "", "frame-canvas-demo"},
+		{"opportunities.html", "", "frame-map-demo"},
+		{"opportunity/demo.html", "../", "frame-canvas-demo"},
+		{"opportunity/demo.html", "../", "frame-map-demo"},
+		{"opportunity-progress/demo.html", "../", "frame-mapping-a-second"},
+		{"story/z-first.html", "../", "frame-mapping-z-first"},
+		{"story/z-first.html", "../", "story-z-first"},
+		{"story/z-first.html", "../", "frame-mapping-a-second-rule-R-01-example-EX-01"},
+		{"tasks.html", "", "frame-mapping-a-second-rule-R-01"},
+		// livt:automates livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-08/example/EX-03
+		{"tasks.html", "", "frame-mapping-a-second-question-Q-01"},
+	} {
+		if _, ok := linkText(readPage(t, b, c.page), c.up+"board/demo.html#"+c.anchor); !ok {
+			t.Errorf("%s does not lead to %s on the board", c.page, c.anchor)
+		}
+		if !strings.Contains(board, `id="`+c.anchor+`"`) {
+			t.Errorf("the board has no %s to land on", c.anchor)
+		}
+	}
+	// livt:automates livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-08/example/EX-04
+	if !strings.Contains(readPage(t, b, "tasks.html"), `<a href="mapping/a-second.html#question-Q-01" data-copy-link`) {
+		t.Error("the URL copied from a task is not the sticky's own")
+	}
+}

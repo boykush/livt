@@ -528,7 +528,8 @@ type storiesIndexView struct {
 // page. It carries no status derived from an issue: the build may not ask GitHub
 // (livt://mapping/show-automation-status-per-rule/rule/R-02). Kind ("question",
 // "proposed-rule" or "rule") picks the sticky colour it wears on its board;
-// MappingPath deep-links to that sticky, and StoryPath is empty with no page.
+// BoardPath leads to that sticky on the opportunity's board, Page is the sticky's own
+// URL to copy, and StoryPath is empty with no page.
 type taskItem struct {
 	Kind     string
 	ID       string
@@ -538,7 +539,8 @@ type taskItem struct {
 	// sticky it stands for cannot name the same board two ways.
 	MappingName string
 	StoryPath   string
-	MappingPath string
+	BoardPath   string
+	Page        string
 	// DecisionMakers says who a proposed rule is waiting on, where the rule
 	// names them. Empty for every other kind of item.
 	DecisionMakers []string
@@ -857,6 +859,15 @@ func renderMapping(w io.Writer, lang i18n.Lang, bd board, name, storyPath string
 // Issued says whether any rule has an issue, which the legend then explains.
 func (v mappingView) Issued() bool {
 	return v.Mapping != nil && slices.ContainsFunc(v.Mapping.Rules, func(r domain.Rule) bool { return len(r.Issues) > 0 })
+}
+
+// StickyID is a sticky's id where the mapping is drawn: its anchor on the mapping's
+// own page, and within the mapping's frame on a board.
+func (v mappingView) StickyID(anchor string) string {
+	if v.Page == "" {
+		return anchor
+	}
+	return uri.FrameAnchor(uri.KindMapping, v.Mapping.StoryKey.Value) + "-" + anchor
 }
 
 func newMappingView(bd board, name, storyPath string, ubiquitous []termCard, diff *diffMarkView, marks map[string]*diffMarkView) mappingView {

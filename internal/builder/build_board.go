@@ -19,6 +19,8 @@ type boardIndex struct {
 	boards []domain.Board
 	names  []string
 	frames map[string]backLink
+	// pages is the board each frame lies on, by the frame's anchor.
+	pages map[string]string
 }
 
 // deriveBoards reads which boards the livt repository makes.
@@ -56,6 +58,7 @@ func (b *Builder) deriveBoards() (*boardIndex, error) {
 	index := &boardIndex{
 		boards: domain.DeriveBoards(opportunities, canvasKeys, storyMaps, mappingKeys, stories, order),
 		frames: map[string]backLink{},
+		pages:  map[string]string{},
 	}
 	for _, bd := range index.boards {
 		name := bd.Name()
@@ -67,10 +70,14 @@ func (b *Builder) deriveBoards() (*boardIndex, error) {
 		lead := func(kind uri.Kind, key string) {
 			anchor := uri.FrameAnchor(kind, key)
 			if _, seen := index.frames[anchor]; !seen {
+				index.pages[anchor] = boardPage(bd)
 				index.frames[anchor] = backLink{Href: "../" + boardPage(bd) + "#" + anchor, Text: text}
 			}
 		}
 		for _, g := range bd.Groups {
+			if g.Canvas {
+				lead(uri.KindOpportunityCanvas, g.Key.Value)
+			}
 			if g.Map != nil {
 				lead(uri.KindStoryMap, g.Key.Value)
 			}
@@ -91,6 +98,39 @@ func (b *Builder) backToFrame(kind uri.Kind, key string) backLink {
 		}
 	}
 	return backLink{Href: "../index.html", Text: i18n.Of(b.Lang).Msg("back.boards")}
+}
+
+// onBoard is where the site leads for a point of the livt repository, from the
+// output root: its place on the board that frames it, so a reader arrives with what
+// is around it in sight. A point on no board has its own page, which is also what a
+// copied URL and a livt URI resolve to.
+func (b *Builder) onBoard(p uri.Parsed) string {
+	frame := uri.BoardAnchor(p)
+	switch p.Kind {
+	case uri.KindRule, uri.KindExample, uri.KindQuestion:
+		frame = uri.FrameAnchor(uri.KindMapping, p.StoryKey)
+	}
+	if b.boards != nil {
+		if page, ok := b.boards.pages[frame]; ok {
+			return page + "#" + uri.BoardAnchor(p)
+		}
+	}
+	return p.Page()
+}
+
+// cardOnBoard is where a story's card lies on the board that frames its map.
+func (b *Builder) cardOnBoard(opportunityKey, storyKey string) string {
+	page := uri.StoryMapPage(opportunityKey)
+	if b.boards != nil {
+		if board, ok := b.boards.pages[uri.FrameAnchor(uri.KindStoryMap, opportunityKey)]; ok {
+			page = board
+		}
+	}
+	return page + "#" + uri.StoryCardAnchor(storyKey)
+}
+
+func mappingPoint(storyKey string) uri.Parsed {
+	return uri.Parsed{Kind: uri.KindMapping, StoryKey: storyKey}
 }
 
 func boardPage(bd domain.Board) string {

@@ -80,7 +80,7 @@ leads to it.
   .frame-name:focus-visible { outline: calc(3px / var(--zoom)) solid #7c3aed; }
   [data-far] .frame-name { display: flex; }
   [data-far] .frame-title { visibility: hidden; }
-  .frame.reached .board-frame, .story-card.reached { box-shadow: 0 0 0 2px #fff, 0 0 0 calc(5px / var(--zoom)) #7c3aed; }
+  .frame.reached .board-frame, .frame .reached { box-shadow: 0 0 0 2px #fff, 0 0 0 calc(5px / var(--zoom)) #7c3aed; }
   @media (prefers-reduced-motion: no-preference) { .frame .board-frame { transition: box-shadow 0.4s; } }
   [data-picture] { overflow: hidden; --name: 20px; }
   [data-picture] :is(header, #board-tools) { display: none; }
@@ -210,12 +210,15 @@ trackpad sends, zooms at the pointer.
     var id = hash.slice(1);
     try { id = decodeURIComponent(id); } catch (e) {}
     var el = id && document.getElementById(id);
+    // A sticky no longer on the board still has the frame it was in.
+    if (!el) el = frames.find(function (f) { return id.indexOf(f.id + "-rule-") === 0 || id.indexOf(f.id + "-question-") === 0; });
     if (!el || !content.contains(el)) return go(whole);
     go(function () { reach(el); });
     if (reached) reached.classList.remove("reached");
     reached = el;
     el.classList.add("reached");
-    setTimeout(function () { el.classList.remove("reached"); }, 1600);
+    // A sticky among many stays marked. A frame is plain to see once it is reached.
+    if (frames.indexOf(el) >= 0) setTimeout(function () { el.classList.remove("reached"); }, 1600);
   }
 
   // Going back returns to the view that was left, not only to the frame.
@@ -234,11 +237,11 @@ trackpad sends, zooms at the pointer.
     addEventListener("popstate", function (e) { open(e.state); });
     addEventListener("pagehide", keep);
     content.addEventListener("click", function (e) {
-      var link = e.target.closest('a[href^="#"]');
-      if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var link = e.target.closest("a[href]");
+      if (!link || !link.hash || link.pathname !== location.pathname || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       keep();
-      history.pushState(null, "", link.getAttribute("href"));
+      history.pushState(null, "", link.hash);
       goTo(location.hash);
     });
     ["wheel", "pointerdown", "keydown"].forEach(function (kind) {

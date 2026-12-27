@@ -37,11 +37,11 @@ func (b *Builder) opportunityIndex() (map[string]*domain.Opportunity, error) {
 // the output root). A map whose key names no committed opportunity falls back to
 // standing in as its own opportunity, named by the map — which is what every
 // opportunity chip meant before opportunities became files of their own.
-func mapOpportunity(sm *domain.StoryMap, index map[string]*domain.Opportunity) opportunityRef {
+func (b *Builder) mapOpportunity(sm *domain.StoryMap, index map[string]*domain.Opportunity) opportunityRef {
 	if o, ok := index[sm.OpportunityKey.Value]; ok {
 		return opportunityRef{Key: sm.OpportunityKey, Name: o.DisplayName(), Path: "../" + uri.OpportunityPage(o.Key.Value)}
 	}
-	return opportunityRef{Key: sm.OpportunityKey, Name: sm.DisplayName(), Path: "../" + uri.StoryMapPage(sm.OpportunityKey.Value)}
+	return opportunityRef{Key: sm.OpportunityKey, Name: sm.DisplayName(), Path: "../" + b.onBoard(uri.Parsed{Kind: uri.KindStoryMap, OpportunityKey: sm.OpportunityKey.Value})}
 }
 
 // buildOpportunities builds a page per opportunity, and returns a tile
@@ -59,7 +59,7 @@ func (b *Builder) buildOpportunities(mapByKey map[string]storyMapRef, storiesByK
 	for _, o := range opportunities {
 		canvasPath := ""
 		if b.hasOpportunityCanvas(o.Key) {
-			canvasPath = "../" + uri.OpportunityCanvasPage(o.Key.Value)
+			canvasPath = "../" + b.onBoard(uri.Parsed{Kind: uri.KindOpportunityCanvas, OpportunityKey: o.Key.Value})
 		}
 
 		progress := b.progressOf(o, storiesByKey[o.Key.Value], tallies)
@@ -240,7 +240,7 @@ func (b *Builder) progressOf(o *domain.Opportunity, slices []opportunityReleaseS
 			switch {
 			case mapped:
 				story.Name = t.Name
-				story.Path = "../" + uri.MappingPage(key)
+				story.Path = "../" + b.onBoard(mappingPoint(key))
 				row.MappedStories++
 				row.Rules += t.Rules
 				row.Automated += t.Automated

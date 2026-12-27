@@ -527,7 +527,7 @@ func TestKeyWithOnlyAMappingLeadsToIt(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if html := readFile(t, filepath.Join(b.OutDir, "story-map", "fixes.html")); !strings.Contains(html, `href="../mapping/fix-login-with-full-width-space.html"`) {
+	if html := readFile(t, filepath.Join(b.OutDir, "story-map", "fixes.html")); !strings.Contains(html, `href="../board/fixes.html#frame-mapping-fix-login-with-full-width-space"`) {
 		t.Error("the card does not lead to the mapping filed under its key")
 	}
 	progress := readFile(t, filepath.Join(b.OutDir, "opportunity-progress", "fixes.html"))

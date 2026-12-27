@@ -133,7 +133,7 @@ func TestBoardNamesTheDesignRuleARulePointsAtAndTheDesignRuleListsItBack(t *test
 	}
 
 	rules := readPage(t, b, "design-rules.html")
-	if !strings.Contains(rules, `href="mapping/checkout.html#rule-R-01"`) {
+	if !strings.Contains(rules, `href="other-board/index.html#frame-mapping-checkout-rule-R-01"`) {
 		t.Error("the design rule does not list the rule that points at it")
 	}
 }

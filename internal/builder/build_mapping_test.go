@@ -90,7 +90,7 @@ func TestRenderMappingFlashesEveryLinkableStickyKind(t *testing.T) {
 	html := buf.String()
 
 	for _, kind := range []string{"rule-card", "example-card", "question-card"} {
-		if !strings.Contains(html, "."+kind+":target") {
+		if !strings.Contains(html, "."+kind) || !strings.Contains(html, "-card):target {") {
 			t.Errorf("expected a %s to flash when a deep link lands on it", kind)
 		}
 		if !strings.Contains(html, `class="`+kind+` relative`) {
@@ -477,7 +477,7 @@ func TestCollectTasksSplitsQuestionsFromUnautomatedRules(t *testing.T) {
 		Questions: []domain.Question{{ID: "Q-01", Text: "An open question"}},
 	}
 
-	out := collectTasks(em, "疑問を見渡す", "story/overview-open-questions.html", true)
+	out := (&Builder{automationKnown: true}).collectTasks(em, "疑問を見渡す", "story/overview-open-questions.html")
 
 	if len(out.Questions) != 1 || out.Questions[0].Text != "An open question" {
 		t.Fatalf("questions = %+v, want the one open question", out.Questions)
@@ -503,16 +503,16 @@ func TestCollectTasksLinksItemsToTheirStickies(t *testing.T) {
 		Questions: []domain.Question{{ID: "Q-01", Text: "A question"}},
 	}
 
-	out := collectTasks(em, "Checkout", "story/checkout.html", true)
+	out := (&Builder{automationKnown: true}).collectTasks(em, "Checkout", "story/checkout.html")
 
-	if got := out.Questions[0].MappingPath; got != "mapping/checkout.html#question-Q-01" {
+	if got := out.Questions[0].Page; got != "mapping/checkout.html#question-Q-01" {
 		t.Errorf("question link = %q, want the question sticky's anchor", got)
 	}
-	if got := out.UnautomatedRules[0].MappingPath; got != "mapping/checkout.html#rule-R-02" {
+	if got := out.UnautomatedRules[0].Page; got != "mapping/checkout.html#rule-R-02" {
 		t.Errorf("rule link = %q, want the rule sticky's anchor", got)
 	}
 	// An unkeyed sticky renders no anchor, so its card aims at the board itself.
-	if got := out.UnautomatedRules[1].MappingPath; got != "mapping/checkout.html" {
+	if got := out.UnautomatedRules[1].Page; got != "mapping/checkout.html" {
 		t.Errorf("unkeyed rule link = %q, want the board with no fragment", got)
 	}
 }
@@ -595,7 +595,7 @@ func TestCollectTasksSkipsRetiredItems(t *testing.T) {
 		},
 	}
 
-	out := collectTasks(em, "テストからルールを辿る", "story/trace-test-to-rule.html", true)
+	out := (&Builder{automationKnown: true}).collectTasks(em, "テストからルールを辿る", "story/trace-test-to-rule.html")
 
 	if len(out.Questions) != 1 || out.Questions[0].ID != "Q-01" {
 		t.Errorf("questions = %+v, want only the live Q-01", out.Questions)
@@ -668,7 +668,7 @@ func TestCollectTasksListsProposedRulesApart(t *testing.T) {
 		},
 	}
 
-	out := collectTasks(em, "Checkout", "story/checkout.html", true)
+	out := (&Builder{automationKnown: true}).collectTasks(em, "Checkout", "story/checkout.html")
 
 	if len(out.UnautomatedRules) != 1 || out.UnautomatedRules[0].ID != "R-01" {
 		t.Errorf("un-automated rules = %+v, want only the accepted R-01", out.UnautomatedRules)
@@ -676,7 +676,7 @@ func TestCollectTasksListsProposedRulesApart(t *testing.T) {
 	var ids []string
 	for _, item := range out.ProposedRules {
 		ids = append(ids, item.ID)
-		if item.Kind != "proposed-rule" || item.MappingPath != "mapping/checkout.html#rule-"+item.ID {
+		if item.Kind != "proposed-rule" || item.Page != "mapping/checkout.html#rule-"+item.ID {
 			t.Errorf("proposed item = %+v, want a proposed-rule linked to its own sticky", item)
 		}
 	}
@@ -1024,7 +1024,7 @@ func TestCollectTasksCarriesDecisionMakersOfProposedRules(t *testing.T) {
 		},
 	}
 
-	out := collectTasks(em, "Checkout", "story/checkout.html", true)
+	out := (&Builder{automationKnown: true}).collectTasks(em, "Checkout", "story/checkout.html")
 
 	if len(out.ProposedRules) != 2 {
 		t.Fatalf("proposed rules = %+v, want both", out.ProposedRules)

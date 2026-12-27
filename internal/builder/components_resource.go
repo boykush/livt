@@ -53,7 +53,7 @@ func listItemStates() []ComponentState {
 	opportunities := []opportunityRef{{Name: sampleOpportunity, Path: "../opportunity/after-the-order.html"}}
 	task := func(kind, id, text string) taskItem {
 		return taskItem{Kind: kind, ID: id, Text: text, MappingName: sampleStory, StoryPath: "../story/" + sampleStoryKey + ".html",
-			MappingPath: "../mapping/" + sampleStoryKey + ".html", Opportunities: opportunities}
+			BoardPath: "#board", Page: "../mapping/" + sampleStoryKey + ".html", Opportunities: opportunities}
 	}
 	return []ComponentState{
 		item("story", "story-item", storyItem{Key: sampleStoryKey, Name: sampleStory, Opportunities: opportunities, MappingPath: "../mapping/" + sampleStoryKey + ".html"}),

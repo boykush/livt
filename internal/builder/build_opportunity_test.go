@@ -139,8 +139,8 @@ func TestOpportunityAndStoryMapLinkEachOtherByKindAndName(t *testing.T) {
 
 	en := i18n.Of(i18n.En)
 	for _, c := range []struct{ page, href, label string }{
-		{filepath.Join("opportunity", "demo.html"), "../story-map/demo.html", en.Msg("label.story-map")},
-		{"opportunities.html", "story-map/demo.html", en.Msg("label.story-map")},
+		{filepath.Join("opportunity", "demo.html"), "../board/demo.html#frame-map-demo", en.Msg("label.story-map")},
+		{"opportunities.html", "board/demo.html#frame-map-demo", en.Msg("label.story-map")},
 		{filepath.Join("story-map", "demo.html"), "../opportunity/demo.html", en.Msg("label.opportunity")},
 	} {
 		text, ok := linkText(readFile(t, filepath.Join(b.OutDir, c.page)), c.href)
@@ -171,10 +171,10 @@ func TestOpportunitiesListLinksToTheCanvasWithoutPreviewingIt(t *testing.T) {
 	if strings.Contains(html, "<iframe") {
 		t.Error("the opportunities list previews a board")
 	}
-	if text, _ := linkText(html, "opportunity-canvas/demo.html"); text != i18n.Of(i18n.En).Msg("label.opportunity-canvas") {
+	if text, _ := linkText(html, "board/demo.html#frame-canvas-demo"); text != i18n.Of(i18n.En).Msg("label.opportunity-canvas") {
 		t.Errorf("the link to the canvas reads %q", text)
 	}
-	if strings.Contains(html, "opportunity-canvas/no-canvas.html") {
+	if strings.Contains(html, "frame-canvas-no-canvas") {
 		t.Error("an opportunity with no canvas links to one")
 	}
 }

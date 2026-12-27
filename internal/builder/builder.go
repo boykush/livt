@@ -279,10 +279,10 @@ func (b *Builder) Build() error {
 	for _, story := range stories {
 		mappingPath := ""
 		if b.hasExampleMapping(story.Key) {
-			mappingPath = "../mapping/" + story.Key.Value + ".html"
+			mappingPath = "../" + b.onBoard(mappingPoint(story.Key.Value))
 		}
 
-		// Story-page links resolve from the story/ directory ("../story-map/..").
+		// Story-page links resolve from the story/ directory ("../board/..").
 		opportunities := storyToMaps[story.Key.Value]
 
 		storyOutPath := filepath.Join(b.OutDir, "story", story.Key.Value+".html")
@@ -294,7 +294,7 @@ func (b *Builder) Build() error {
 		// List links resolve from the output root, not the story/ directory.
 		listMappingPath := ""
 		if mappingPath != "" {
-			listMappingPath = "mapping/" + story.Key.Value + ".html"
+			listMappingPath = b.onBoard(mappingPoint(story.Key.Value))
 		}
 		listOpportunities := rootRelativeOpportunities(opportunities)
 		storyOpportunitySets = append(storyOpportunitySets, listOpportunities)
