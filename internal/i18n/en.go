@@ -158,7 +158,6 @@ var en = Catalog{
 
 	"mapping.automated-legend": "Automated by a test",
 	"mapping.automated-title":  "Automated by tests",
-	"mapping.proposed-legend":  "Provisional rule",
 	"mapping.proposed-badge":   "provisional",
 	"mapping.proposed-title":   "A rule not yet agreed",
 	"nav.opportunities":        "Opportunities",

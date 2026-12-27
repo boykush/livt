@@ -572,7 +572,7 @@ func TestRenderMappingDropsQuestionsColumnWhenEveryQuestionIsRetired(t *testing.
 		t.Fatal(err)
 	}
 
-	// "Questions" is the column header; the legend says "Question".
+	// "Questions" names the column; the legend says "Question".
 	if strings.Contains(buf.String(), "Questions") {
 		t.Fatal("expected no Questions column when every question is retired")
 	}
@@ -620,7 +620,8 @@ func stickyClass(t *testing.T, html, id string) string {
 // livt:automates livt://mapping/propose-rule-before-agreement/rule/R-02
 // A provisional rule is drawn in the red of a question, and its examples like
 // those of an agreed rule. The rule is stamped so telling it apart never rests
-// on colour alone. The legend explains the look.
+// on colour alone. Red means a question in the legend, which has no entry of its
+// own for the rule.
 func TestRenderMappingSetsProposedRulesApart(t *testing.T) {
 	em := &domain.ExampleMapping{
 		Rules: []domain.Rule{
@@ -649,8 +650,26 @@ func TestRenderMappingSetsProposedRulesApart(t *testing.T) {
 	if got := strings.Count(html, ">provisional</span>"); got != 1 {
 		t.Errorf("proposed stamp rendered %d times, want once (only on the proposed rule)", got)
 	}
-	if !strings.Contains(html, "Provisional rule") {
-		t.Error("expected the legend to explain the proposed look")
+	// livt:automates livt://mapping/propose-rule-before-agreement/rule/R-02/example/EX-07
+	if got := strings.Count(html, `h-3 bg-red-100`); got != 1 {
+		t.Errorf("the legend has %d red entries, want the one of a question", got)
+	}
+}
+
+// A red sticky is a question, so the board puts no heading above the questions.
+// The column keeps its name for a screen reader.
+func TestQuestionsStandOnTheBoardWithoutAHeading(t *testing.T) {
+	var buf bytes.Buffer
+	if err := renderMapping(&buf, i18n.En, board{Mapping: keyedBoard().Active()}, "Story", "", nil, nil, nil); err != nil {
+		t.Fatal(err)
+	}
+	html := buf.String()
+	if !strings.Contains(html, `class="question-stack" role="group" aria-label="Questions"`) {
+		t.Error("the column of questions has no name")
+	}
+	// The one heading left is the list's.
+	if got := strings.Count(html, ">Questions<"); got != 1 {
+		t.Errorf("Questions is written %d times, want once", got)
 	}
 }
 

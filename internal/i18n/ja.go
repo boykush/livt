@@ -149,7 +149,6 @@ var ja = Catalog{
 
 	"mapping.automated-legend": "テストが自動化している",
 	"mapping.automated-title":  "テストで自動化済み",
-	"mapping.proposed-legend":  "仮ルール",
 	"mapping.proposed-badge":   "仮ルール",
 	"mapping.proposed-title":   "まだ合意されていないルール",
 	"nav.opportunities":        "オポチュニティ",
