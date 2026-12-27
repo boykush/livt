@@ -68,19 +68,7 @@ stays one row however many there are.
 {{end}}
 {{with .Diff}}<div class="mt-2">{{template "diff-mark" .}}</div>{{end}}
 </div>
-{{if .Ubiquitous}}
-<div class="board-terms w-[180px] bg-pink-100 border-l-4 border-pink-400 p-3 rounded shadow flex flex-col gap-0.5">
-  <div class="text-[11px] font-semibold text-pink-700">{{t "nav.ubiquitous"}}</div>
-  <ul class="flex flex-col">
-  {{range .Ubiquitous}}
-    <li>
-      {{if .Href}}<a href="{{.Href}}" class="flex flex-wrap items-baseline gap-x-2 py-0.5 text-sm text-gray-700 hover:underline">{{if .Ctx}}<span class="font-mono text-[11px] text-pink-700">{{.Ctx}}</span>{{end}}<span>{{.Name}}</span><span>&rarr;</span></a>
-      {{else}}<span class="flex flex-wrap items-baseline gap-x-2 py-0.5 text-sm text-gray-700">{{if .Ctx}}<span class="font-mono text-[11px] text-pink-700">{{.Ctx}}</span>{{end}}<span>{{.Name}}</span></span>{{end}}
-    </li>
-  {{end}}
-  </ul>
-</div>
-{{end}}
+{{template "terms-sticky" .Ubiquitous}}
 </div>
 
 <div class="board-wall overflow-x-auto pt-3 px-3 pb-4">

@@ -762,9 +762,9 @@ type storyView struct {
 	Diff       *diffMarkView
 }
 
-// termCard is a referenced ubiquitous language term rendered as a pink sticky on
-// a board. Href is the link to its page, or empty when the reference
-// resolves to no term file (then it renders as a plain card). Ctx is shown on
+// termCard is a referenced ubiquitous language term, one line of the pink sticky
+// a board lists its terms on. Href is the link to its page, or empty when the reference
+// resolves to no term file (then it is shown without a link). Ctx is shown on
 // the sticky when the term has one: the display name alone would not say which
 // context's meaning a board is reaching for.
 type termCard struct {

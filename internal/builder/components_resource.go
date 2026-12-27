@@ -32,7 +32,11 @@ func stickyStates() []ComponentState {
 		sticky("proposed-rule", "rule-group", board.RuleGroup(0, proposed)),
 		sticky("example", "example-sticky", board.ExampleSticky(rule, rule.Examples[0])),
 		sticky("question", "question-sticky", board.QuestionSticky(domain.Question{ID: "Q-01", Text: sampleQuestion})),
-		sticky("term", "term-card", termCard{Name: sampleTerm, Ctx: "sales", Href: "../ubiquitous/sales/order.html"}),
+		sticky("terms", "terms-sticky", []termCard{
+			{Name: sampleTerm, Ctx: "sales", Href: "../ubiquitous/sales/order.html"},
+			{Name: sampleOtherTerm, Href: "../ubiquitous/customer.html"},
+		}),
+		sticky("undefined-term", "terms-sticky", []termCard{{Name: "shipping-fee"}}),
 		sticky("design-rule", "premise-sticky", boardPremise{Key: sampleDesignRuleKey, Name: sampleDesignRule, Href: "../" + uri.DesignRulePage(sampleDesignRuleKey)}),
 		sticky("domain-rule", "premise-sticky", boardPremise{Domain: true, Key: sampleDomainRuleKey, Name: sampleDomainRule, Term: sampleTerm, Href: "../ubiquitous/sales/order.html"}),
 	}
@@ -103,6 +107,7 @@ const (
 	sampleStory         = "注文をキャンセルする"
 	sampleQuestion      = "一部だけをキャンセルしたら、送料は計算し直す？"
 	sampleTerm          = "注文"
+	sampleOtherTerm     = "購入者"
 	sampleDesignRuleKey = "confirm-what-cannot-be-undone"
 	sampleDesignRule    = "取り消せない操作の前に、結果を確かめられる"
 	sampleDomainRuleKey = "shipped-order-is-final"

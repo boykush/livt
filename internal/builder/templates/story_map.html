@@ -36,7 +36,7 @@
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-yellow-100 border-l-2 border-yellow-400 rounded-sm"></span>{{t "label.story"}}</span>
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-pink-100 border-l-2 border-pink-400 rounded-sm"></span>{{t "nav.ubiquitous"}}</span>
 </div>
-<div class="flex items-center gap-3 mb-6 flex-wrap">
+<div class="flex items-start gap-4 mb-6 flex-wrap">
   <div class="bg-purple-100 border-l-4 border-purple-400 p-3 rounded shadow font-bold text-gray-800 w-[180px]">
     {{.StoryMap.Name}}
   </div>
@@ -50,6 +50,7 @@
     {{t "label.opportunity"}} &rarr;
   </a>
   {{end}}
+  {{template "terms-sticky" .StoryMap.Ubiquitous}}
 </div>
 
 <div class="overflow-x-auto pb-4">
@@ -105,15 +106,6 @@
 {{end}}
 </div>
 </div>
-
-{{if .StoryMap.Ubiquitous}}
-<div class="mt-8">
-  <div class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">{{t "nav.ubiquitous"}}</div>
-  <div class="flex flex-wrap gap-2">
-  {{range .StoryMap.Ubiquitous}}{{template "term-card" .}}{{end}}
-  </div>
-</div>
-{{end}}
 </main>
 {{template "copy-url-script"}}
 </body>

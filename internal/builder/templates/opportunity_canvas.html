@@ -49,6 +49,8 @@
   </div>
 </div>
 
+{{with .Ubiquitous}}<div class="mb-4">{{template "terms-sticky" .}}</div>{{end}}
+
 {{/*
 Left to right the sheet walks back from the idea to the problem it solves, then
 forward to the value it would create — which is why the boxes are not in the
@@ -65,15 +67,6 @@ order they are filled in.
     {{range .Panels.Value}}{{template "canvas-box" .}}{{end}}
   </div>
 </div>
-
-{{if .Ubiquitous}}
-<div class="mt-8">
-  <div class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">{{t "nav.ubiquitous"}}</div>
-  <div class="flex flex-wrap gap-2">
-  {{range .Ubiquitous}}{{template "term-card" .}}{{end}}
-  </div>
-</div>
-{{end}}
 </main>
 {{template "copy-url-script"}}
 </body>
