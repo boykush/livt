@@ -51,7 +51,6 @@ func funcs(lang i18n.Lang) template.FuncMap {
 		"storyCardSticky":   newStoryCardSticky,
 		"backLink":          newBackLink,
 		"boardTitle":        newBoardTitle,
-		"boardPreview":      newBoardPreview,
 		"pageSubject":       newPageSubject,
 
 		"opportunityCanvasPage": uri.OpportunityCanvasPage,

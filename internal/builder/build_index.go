@@ -65,7 +65,7 @@ func (b *Builder) buildStoryMapsIndex(tiles []storyMapTile) error {
 
 // buildOpportunitiesIndex renders opportunities.html: the Opportunities hub,
 // where each opportunity shows its statement and links to the boards made for
-// it. An opportunity is not a board itself, so the hub previews none.
+// it.
 func (b *Builder) buildOpportunitiesIndex(tiles []opportunityTile) error {
 	sb, err := b.sidebar("opportunity", "")
 	if err != nil {

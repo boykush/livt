@@ -156,9 +156,9 @@ func TestOpportunityAndStoryMapLinkEachOtherByKindAndName(t *testing.T) {
 
 // livt:automates livt://mapping/reflect-every-artifact-edit-in-preview/rule/R-06/example/EX-01
 // livt:automates livt://mapping/reflect-every-artifact-edit-in-preview/rule/R-06/example/EX-02
-// A list of boards previews each board. An opportunity only has a board, its
-// canvas, so its list previews nothing and links there.
-func TestOnlyListsOfBoardsPreviewThem(t *testing.T) {
+// The mappings and story maps lists preview each board. The opportunities list
+// previews nothing and links to the canvas.
+func TestOpportunitiesListLinksToTheCanvasWithoutPreviewingIt(t *testing.T) {
 	b := emptyDirsBuilder(t)
 	writeFile(t, filepath.Join(b.OpportunitiesDir, "demo.md"), "---\nname: デモ\n---\n\n一文\n")
 	writeFile(t, filepath.Join(b.OpportunitiesDir, "no-canvas.md"), "---\nname: まだ\n---\n\n一文\n")
