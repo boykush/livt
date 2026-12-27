@@ -82,3 +82,15 @@ func TestPagesCarryNoDeployment(t *testing.T) {
 		}
 	}
 }
+
+// livt:automates livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-07/example/EX-01
+// A board holds several resources and has no livt URI of its own, so it takes a
+// path no resource's page is under.
+func TestBoardsTakeNoResourcesPage(t *testing.T) {
+	if got, want := BoardPage("discovery"), "board/discovery.html"; got != want {
+		t.Errorf("board lands on %q, want %q", got, want)
+	}
+	if got, want := FrameAnchor(KindMapping, "checkout"), "frame-mapping-checkout"; got != want {
+		t.Errorf("frame anchor = %q, want %q", got, want)
+	}
+}
