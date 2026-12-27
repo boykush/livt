@@ -1,0 +1,10 @@
+{
+  "name": "livt-formulation",
+  "version": "8.1.0",
+  "description": "Formulation in a livt repository: during development, rewrite the examples of agreed rules so that every reader takes the same behaviour from them, propose the examples a rule lacks, and send what is not decided back to discovery",
+  "author": {
+    "name": "boykush",
+    "email": "boykush315@gmail.com"
+  },
+  "repository": "https://github.com/boykush/livt"
+}

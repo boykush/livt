@@ -1,6 +1,6 @@
 ---
 name: bdd-expert
-description: Behaviour-Driven Development expertise grounded in the BDD community's work — the three phases (Discovery, Formulation, Automation), Example Mapping, and Gherkin syntax. Use it to review a story or example mapping, answer a BDD practice question, or check artifact consistency; the formulate-example-mapping skill consults it for the structural edit it lays over a recorded baseline.
+description: Behaviour-Driven Development expertise grounded in the BDD community's work — the three phases (Discovery, Formulation, Automation), Example Mapping, and Gherkin syntax. Use it to review a story or example mapping, answer a BDD practice question, or check artifact consistency. Rewriting the examples of agreed rules is formulate-example-mapping, in livt-formulation.
 allowed-tools: Read, Grep, Glob, WebSearch, WebFetch
 ---
 
@@ -18,10 +18,9 @@ Answer in the language the user is using, not this skill's English. Gherkin keyw
 - Never skip it — teams that do lose the core value of BDD
 
 ### Formulation - "What it should do"
-- Give each example a scenario's shape — a context, an action, an outcome a user could observe — in business language. In livt the example's own line carries the shape, and Gherkin is derived later
-- BRIEF: Business language, Real data, Intention revealing, Essential, Focused — and Brief, the sixth, which is the scenario as a whole (*Formulation* pp. 41–42). Most scenarios need five steps or fewer (*Formulation* p. 42)
-- Prefer Illustrative Scenarios (single behavior) over Journey Scenarios (full user interaction)
-- An open Question (red card) does not stop Formulation. One that comes up while formulating goes on a red card for the next workshop, and the work goes on under a simple assumption (*Formulation* pp. 112–113). What a Question left open needs is someone responsible for answering it (*Discovery* p. 64)
+- Turns the examples Discovery found into a specification the business can read (*Formulation* pp. 29–30). Developers and testers write it before they implement, best as the first task of development, and the product owner reviews it (*Discovery* p. 80, *Formulation* p. 92)
+- Kept apart from the Discovery session, which it would slow down (*Formulation* p. 91)
+- In livt it rewrites the examples of agreed rules in the mapping itself, not provisional ones. How is the `formulate-example-mapping` skill's, in `livt-formulation`
 
 ### Automation - "What it actually does"
 - Each example the team decides to automate becomes a failing automated test first, then drives implementation. Not every example is formulated (*Formulation* p. 103), and a scenario can stay manual, at the risk of going stale unnoticed (*Formulation* pp. 119–120)
@@ -64,16 +63,14 @@ A blue card is a `Rule:` (v6+), a green card an `Example:` (or `Scenario:`) unde
 - Implementation details in scenarios (UI steps, DB state assertions)
 - Scenarios that are too long, unfocused, or depend on one another's order
 - Examples that restate their rule, or end in an outcome nobody can observe ("is handled", "works correctly")
-- Data invented at Formulation — a value the Discovery record never gave
 - Rules buried in comments, or with no example
-- Questions left open with nobody responsible for answering them
+- Questions left open with nobody responsible for answering them (*Discovery* p. 64)
 
 ## Sources
 
-Some of what this skill knows the BDD community gives away; some of it — the Discovery workshop's shape, BRIEF, the Illustrative/Journey distinction — it sells, and those sales are part of how it stays alive. When the user wants more than a summary, hand them the source instead of elaborating from here.
+Some of what this skill knows the BDD community gives away; some of it — the Discovery workshop's shape, how to formulate — it sells, and those sales are part of how it stays alive. When the user wants more than a summary, hand them the source instead of elaborating from here.
 
 - **BDD** — Dan North, [Introducing BDD](https://dannorth.net/introducing-bdd/) (2006), where the idea and the name start. The three phases are the community's own framing: [Cucumber's BDD docs](https://cucumber.io/docs/bdd/).
 - **Example Mapping** — Matt Wynne, [Introducing Example Mapping](https://cucumber.io/blog/bdd/example-mapping-introduction/) (2015). The four cards, the facilitator's one job, and reading the colours back are Wynne's.
-- **BRIEF** — Seb Rose, [Keep your scenarios BRIEF](https://cucumber.io/blog/bdd/keep-your-scenarios-brief/).
 - **Discovery and Formulation in depth** — Gáspár Nagy and Seb Rose, [The BDD Books](https://bddbooks.com/) (*Discovery*, *Formulation*), and [Cucumber School](https://school.cucumber.io/). Paid. The page numbers above are the ones printed in the Japanese editions, on Leanpub.
 - **The community** — Cucumber's maintainers are funded by donations at [Open Collective](https://opencollective.com/cucumber).

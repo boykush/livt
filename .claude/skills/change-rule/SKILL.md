@@ -13,7 +13,7 @@ Answer in the language the user is using, not this skill's English. Structural k
 
 ## What Is Yours
 
-- **You change meaning, because the business changed it.** A session's outcome is `record-example-mapping`'s, and how the record reads is `formulate-example-mapping`'s; neither changes agreed meaning, and you do no tidying of theirs in your diff.
+- **You change meaning, because the business changed it.** A session's outcome is `record-example-mapping`'s, and how an agreed rule's examples read is `formulate-example-mapping`'s, in `livt-formulation`; neither changes agreed meaning, and you do no tidying of theirs in your diff.
 - **The merge is the agreement.** On its branch the change is a proposal, however it was reached: settled in a meeting, or thought of by one person. The people it concerns agree to it, or don't, in the pull request. So a rule you write carries no `status`.
 - **A rule the team goes ahead with before agreeing is `propose-rule`'s.** It merges as a provisional rule, `status: proposed`. Changing a rule that has that status is `propose-rule`'s too: hand it there. With no candidate answer on the table, it is a Question card.
 - **The card stays as it was.** `stories/{story-key}.md` is not brought in line with a rule that changed after it.

@@ -8,7 +8,7 @@ title: livt と BDD - livt
 
 ### 定式化：実例マッピングをそのまま仕様にする
 
-主流の BDD では、開発者とテスターがルールと具体例を feature file（Gherkin）に書き起こし、それが仕様になります。livt では実例マッピング形式の YAML ファイルが仕様で、[定式化](https://boykush.github.io/livt/demo/ubiquitous.html#bdd/formulation)はそのファイルを書き換えることです。feature file は要るならそこから生成するもので、今の livt はまだ生成しません。
+主流の BDD では、開発者とテスターがルールと具体例を feature file（Gherkin）に書き起こし、それが仕様になります。livt では実例マッピング形式の YAML ファイルが仕様で、[定式化](https://boykush.github.io/livt/demo/ubiquitous.html#bdd/formulation)は、開発のあいだ、そのファイルの具体例を書き直すことです。feature file は要るならそこから生成するもので、今の livt はまだ生成しません。
 
 PdM やデザイナーも、その後の疑問点の解消やルールの変更に実例マッピングとして加われるので、学習コストが下がります。
 

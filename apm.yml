@@ -13,7 +13,7 @@ dependencies:
     - ./plugins/livt-discovery/skills/bdd-expert
     - ./plugins/livt-discovery/skills/change-rule
     - ./plugins/livt-discovery/skills/define-term
-    - ./plugins/livt-discovery/skills/formulate-example-mapping
+    - ./plugins/livt-formulation/skills/formulate-example-mapping
     - ./plugins/livt-discovery/skills/opportunity-expert
     - ./plugins/livt-discovery/skills/preview-changes
     - ./plugins/livt-discovery/skills/record-example-mapping
