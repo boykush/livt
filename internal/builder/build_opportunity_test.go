@@ -144,7 +144,6 @@ func TestOpportunityAndStoryMapLinkEachOtherByKindAndName(t *testing.T) {
 	for _, c := range []struct{ page, href, label string }{
 		{filepath.Join("opportunity", "demo.html"), "../board/demo.html#frame-map-demo", en.Msg("label.story-map")},
 		{"opportunities.html", "board/demo.html#frame-map-demo", en.Msg("label.story-map")},
-		{filepath.Join("story-map", "demo.html"), "../opportunity/demo.html", en.Msg("label.opportunity")},
 	} {
 		text, ok := linkText(readFile(t, filepath.Join(b.OutDir, c.page)), c.href)
 		if !ok {
@@ -153,6 +152,15 @@ func TestOpportunityAndStoryMapLinkEachOtherByKindAndName(t *testing.T) {
 		}
 		if !strings.Contains(text, c.label) || !strings.Contains(text, "デモ") {
 			t.Errorf("%s names its link to %s %q, want %q and its name", c.page, c.href, text, c.label)
+		}
+	}
+	// On the map the opportunity is a sticky, which reads both, and the link is a mark on it.
+	storyMap := readFile(t, filepath.Join(b.OutDir, "story-map", "demo.html"))
+	_, sticky, _ := strings.Cut(storyMap, `<div class="resource-sticky `)
+	sticky, _, _ = strings.Cut(sticky, "</div>")
+	for _, want := range []string{`href="../opportunity/demo.html"`, "<span>" + en.Msg("label.opportunity") + "</span>", "</span>デモ"} {
+		if !strings.Contains(sticky, want) {
+			t.Errorf("the opportunity's sticky on the map lacks %q", want)
 		}
 	}
 }

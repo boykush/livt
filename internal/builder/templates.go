@@ -49,6 +49,7 @@ func funcs(lang i18n.Lang) template.FuncMap {
 		"headSticky":        newHeadSticky,
 		"premiseSticky":     newPremiseSticky,
 		"stickyLink":        newStickyLink,
+		"pageLink":          newPageLink,
 		"storyCardSticky":   newStoryCardSticky,
 		"backLink":          newBackLink,
 		"boardTitle":        newBoardTitle,

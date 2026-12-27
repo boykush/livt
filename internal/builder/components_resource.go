@@ -16,8 +16,8 @@ import (
 // shows, one at a time. The resources are made up, and the two forms show the
 // same ones.
 
-// stickyStates lists the stickies read on the board itself. One that is as a whole
-// a link to another page is a resource link.
+// stickyStates lists the stickies of what is written on the board itself. Those of
+// what has a page of its own are among pageLinkStates, with the mark that opens it.
 func stickyStates() []ComponentState {
 	sticky := func(state, name string, dot any) ComponentState {
 		return resourceState("sticky", state, `<div class="w-[180px]">`, `</div>`, name, dot)
@@ -259,27 +259,25 @@ func resourceLinkStates() []ComponentState {
 			[4]string{opportunity, "label.opportunity", sampleOpportunity, "#opportunity"},
 			[4]string{storyMap, "label.story-map", sampleStoryMap, "#story-map"},
 			[4]string{mapping, "label.example-mapping", "", "#mapping"}),
-		{Component: "resource-link", State: "on-a-board", render: func(set *template.Template, cat i18n.Catalog) (template.HTML, error) {
-			label, err := cat.T("label.opportunity")
-			if err != nil {
-				return "", err
-			}
-			head, err := newHeadSticky(uri.KindOpportunity, label, sampleOpportunity, "#opportunity")
+	}
+}
+
+// pageLinkStates lists the mark on a sticky that opens a page, on each kind of
+// sticky that has one and then in each way it can look.
+func pageLinkStates() []ComponentState {
+	type part struct {
+		name string
+		dot  any
+	}
+	stickies := func(state string, parts func(i18n.Catalog) ([]part, error)) ComponentState {
+		return ComponentState{Component: "page-link", State: state, render: func(set *template.Template, cat i18n.Catalog) (template.HTML, error) {
+			all, err := parts(cat)
 			if err != nil {
 				return "", err
 			}
 			var buf bytes.Buffer
 			buf.WriteString(`<div class="flex flex-wrap items-start gap-4">`)
-			for _, part := range []struct {
-				name string
-				dot  any
-			}{
-				{"resource-sticky", head},
-				{"story-card", storyMapViewStory{Name: sampleStory, Key: sampleStoryKey, Path: "#story"}},
-				{"premise-sticky", boardPremise{Key: sampleDesignRuleKey, Name: sampleDesignRule, Href: "#../" + uri.DesignRulePage(sampleDesignRuleKey)}},
-				{"premise-sticky", boardPremise{Domain: true, Key: sampleDomainRuleKey, Name: sampleDomainRule, Term: sampleTerm, Href: "#../ubiquitous/sales/order.html"}},
-				{"premise-sticky", boardPremise{Key: "not-written-yet"}},
-			} {
+			for _, part := range all {
 				buf.WriteString(`<div class="w-[180px]">`)
 				if err := set.ExecuteTemplate(&buf, part.name, part.dot); err != nil {
 					return "", err
@@ -291,7 +289,48 @@ func resourceLinkStates() []ComponentState {
 				return "", err
 			}
 			return template.HTML(buf.String()), nil
+		}}
+	}
+	return []ComponentState{
+		stickies("on-each-sticky", func(cat i18n.Catalog) ([]part, error) {
+			label, err := cat.T("label.opportunity")
+			if err != nil {
+				return nil, err
+			}
+			head, err := newHeadSticky(uri.KindOpportunity, label, sampleOpportunity, "#opportunity")
+			return []part{
+				{"resource-sticky", head},
+				{"story-card", storyMapViewStory{Name: sampleStory, Key: sampleStoryKey, Path: "#story"}},
+				{"terms-sticky", []termCard{
+					{Name: sampleTerm, Ctx: "sales", Href: "#../ubiquitous/sales/order.html"},
+					{Name: sampleOtherTerm, Href: "#../ubiquitous/customer.html"},
+				}},
+				{"premise-sticky", boardPremise{Key: sampleDesignRuleKey, Name: sampleDesignRule, Href: "#../" + uri.DesignRulePage(sampleDesignRuleKey)}},
+				{"premise-sticky", boardPremise{Domain: true, Key: sampleDomainRuleKey, Name: sampleDomainRule, Term: sampleTerm, Href: "#../ubiquitous/sales/order.html"}},
+			}, err
+		}),
+		{Component: "page-link", State: "pointed-at-and-focused", render: func(set *template.Template, _ i18n.Catalog) (template.HTML, error) {
+			var buf bytes.Buffer
+			buf.WriteString(`<div class="flex gap-8 w-[180px] bg-yellow-100 border-l-4 border-yellow-400 rounded shadow p-3">`)
+			link := newPageLink("#story", sampleStory)
+			for _, dot := range []pageLink{link, link.as("hover:"), link.as("focus-visible:")} {
+				if err := set.ExecuteTemplate(&buf, "page-link", dot); err != nil {
+					return "", err
+				}
+			}
+			buf.WriteString(`</div>`)
+			if err := set.ExecuteTemplate(&buf, "copy-url-script", nil); err != nil {
+				return "", err
+			}
+			return template.HTML(buf.String()), nil
 		}},
+		stickies("no-page", func(i18n.Catalog) ([]part, error) {
+			return []part{
+				{"story-card", storyMapViewStory{Name: sampleStory, Key: sampleStoryKey}},
+				{"terms-sticky", []termCard{{Name: "shipping-fee"}}},
+				{"premise-sticky", boardPremise{Key: "not-written-yet"}},
+			}, nil
+		}),
 	}
 }
 

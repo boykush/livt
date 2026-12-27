@@ -45,7 +45,12 @@ visible record of a question the opportunity has not answered yet.
 A canvas as it lies in its frame, on its own page and on a board of several. Its
 dot (.) is an opportunityCanvasView.
 */}}
-{{if or .StoryMap.Path .Ubiquitous}}<div class="flex flex-wrap items-start gap-4 mb-4">
+{{if or .OpportunityPath .StoryMap.Path .Ubiquitous}}<div class="flex flex-wrap items-start gap-4 mb-4">
+  {{/*
+  The opportunity stands here as it does above its story map. A canvas may be
+  written before its opportunity, and then has no sticky for it.
+  */}}
+  {{if .OpportunityPath}}<div class="w-[180px]">{{template "resource-sticky" (headSticky "opportunity" (t "label.opportunity") .OpportunityName .OpportunityPath)}}</div>{{end}}
   {{with .StoryMap}}{{template "sticky-link" (stickyLink "story map" (t "label.story-map") .Name .Path)}}{{end}}
   {{template "terms-sticky" .Ubiquitous}}
 </div>{{end}}

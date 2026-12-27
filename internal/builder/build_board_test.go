@@ -199,6 +199,39 @@ func TestOpportunityLeadsBetweenItsCanvasAndItsMap(t *testing.T) {
 	}
 }
 
+// livt:automates livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-11
+// A canvas and a map may be written before their opportunity. They are joined to it
+// by the file name alone, so its sticky appears once it is written, with neither changed.
+func TestCanvasOpensItsOpportunityOnceThatIsWritten(t *testing.T) {
+	b := emptyDirsBuilder(t)
+	writeFile(t, filepath.Join(b.CanvasesDir, "demo.yaml"), demoCanvasYAML)
+	writeFile(t, filepath.Join(b.USMDir, "demo.yaml"), storyMapYAML("協働する", "z-first"))
+	if err := b.Build(); err != nil {
+		t.Fatal(err)
+	}
+	before := readPage(t, b, sharedBoard)
+	if !strings.Contains(before, `href="#frame-map-demo"`) || !strings.Contains(before, `href="#frame-canvas-demo"`) {
+		t.Error("a canvas and a map with no opportunity do not lead to each other")
+	}
+	if strings.Contains(before, `<div class="resource-sticky border-l-4 rounded shadow p-3 font-bold`) {
+		t.Error("an opportunity nobody has written has a sticky")
+	}
+
+	writeFile(t, filepath.Join(b.OpportunitiesDir, "demo.md"), "---\nname: 揮発する会話\n---\n\n会話が残らない。\n")
+	if err := b.Build(); err != nil {
+		t.Fatal(err)
+	}
+	canvas, storyMap, ok := strings.Cut(readPage(t, b, "board/demo.html"), `<section id="frame-map-demo"`)
+	if !ok {
+		t.Fatal("the board has no frame for the map")
+	}
+	for frame, html := range map[string]string{"canvas": canvas, "map": storyMap} {
+		if !strings.Contains(html, `href="../opportunity/demo.html"`) {
+			t.Errorf("the %s does not open its opportunity's page", frame)
+		}
+	}
+}
+
 // livt:automates livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-06/example/EX-04
 // A map with no opportunity lies on the shared board, and its mappings lead back to
 // it there. A mapping whose story is on no map has nowhere to lead.

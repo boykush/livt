@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"bytes"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -154,6 +155,25 @@ func TestLintWarnsAboutWhatADesignRuleLeavesOut(t *testing.T) {
 	}
 	if strings.Contains(out, "in-order") {
 		t.Errorf("output = %q, want nothing about a rule that is in order", out)
+	}
+}
+
+// A canvas may be written before its opportunity.
+func TestLintSaysNothingAboutACanvasWithNoOpportunity(t *testing.T) {
+	root := t.TempDir()
+	dir := filepath.Join(root, "discoveries", "opportunity-canvases")
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "demo.yaml"), []byte("canvas:\n  problems:\n    - 共通理解が失われる\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	var out bytes.Buffer
+	if err := lintRepository(&out, root); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(out.String(), "warning") {
+		t.Errorf("lint warns about a canvas with no opportunity: %s", out.String())
 	}
 }
 

@@ -43,6 +43,7 @@ func ComponentStates() []ComponentState {
 	}
 	states = append(states, pageHeadingStates()...)
 	states = append(states, stickyLinkStates()...)
+	states = append(states, pageLinkStates()...)
 	states = append(states, resourceLinkStates()...)
 	states = append(states, listItemStates()...)
 	return append(states, stickyStates()...)

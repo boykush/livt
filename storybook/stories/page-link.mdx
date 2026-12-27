@@ -1,0 +1,35 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import { name, purpose } from "design-rule:stickies-open-the-page-with-the-details";
+import * as PageLink from "./page-link.stories.js";
+
+<Meta of={PageLink} />
+
+# Page link
+
+{/*
+livt:design-rule livt://design-rule/stickies-open-the-page-with-the-details
+*/}
+
+目的：{purpose}
+
+- [{name}](https://boykush.github.io/livt/demo/design-rules.html#stickies-open-the-page-with-the-details)
+
+付箋はボードの上で読むもので、付箋そのものはリンクにしない。右上（用語では行の右端）にある小さなページの印だけがリンクで、ボードを離れて、その付箋が指すもののページを開く。
+
+ボードの中で移る先や、livtの外へは使わない。違いは[Icons](?path=/docs/foundations-icons--docs)の「リンクの印」にある。
+
+## 状態
+
+### {PageLink.OnEachSticky.name}
+
+<Canvas of={PageLink.OnEachSticky} />
+
+### {PageLink.PointedAtAndFocused.name}
+
+<Canvas of={PageLink.PointedAtAndFocused} />
+
+### {PageLink.NoPage.name}
+
+置かない。
+
+<Canvas of={PageLink.NoPage} />

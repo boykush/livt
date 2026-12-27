@@ -1,5 +1,4 @@
 import { Canvas, Meta } from "@storybook/addon-docs/blocks";
-import { name, purpose } from "design-rule:stickies-open-the-page-with-the-details";
 import * as ResourceLink from "./resource-link.stories.js";
 
 <Meta of={ResourceLink} />
@@ -8,7 +7,7 @@ import * as ResourceLink from "./resource-link.stories.js";
 
 livtリソースへのリンクのうち、文字だけではないもの。行き先の名前を必ず出す。名前を持たない行き先は、種類で呼ぶ。
 
-形は置く場所で決まる。一覧ではチップ、1件のページではボタン、ボードでは全体がリンクになった付箋にする。ひとつの付箋にいくつもリンクが並ぶものと、ボードの上で読む付箋は[Sticky](?path=/docs/components-sticky--docs)に、ボードの中を動くリンクは[Sticky link](?path=/docs/components-sticky-link--docs)にある。
+形は置く場所で決まる。一覧ではチップ、1件のページではボタンにする。ボードの上には置かない。ボードの中を動くリンクは[Sticky link](?path=/docs/components-sticky-link--docs)、ボードからページを開くリンクは[Page link](?path=/docs/components-page-link--docs)にある。
 
 色は[Colour](?path=/docs/foundations-colour--docs)、角の丸みは[Corner](?path=/docs/foundations-corner--docs)、矢印は[Icons](?path=/docs/foundations-icons--docs)に従う。
 
@@ -21,15 +20,3 @@ livtリソースへのリンクのうち、文字だけではないもの。行�
 ### {ResourceLink.OnAPage.name}
 
 <Canvas of={ResourceLink.OnAPage} />
-
-### {ResourceLink.OnABoard.name}
-
-{/*
-livt:design-rule livt://design-rule/stickies-open-the-page-with-the-details
-*/}
-
-目的：{purpose}
-
-- [{name}](https://boykush.github.io/livt/demo/design-rules.html#stickies-open-the-page-with-the-details)
-
-<Canvas of={ResourceLink.OnABoard} />
