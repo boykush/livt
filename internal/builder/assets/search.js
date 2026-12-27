@@ -103,23 +103,30 @@
     show("clear", input.value !== "");
     show("found", some);
     show("some", some);
+    part("kinds").querySelectorAll("button").forEach(function (chip) { chip.setAttribute("aria-pressed", chip.value === kind); });
     show("none", items && words.length > 0 && !some);
     show("rest", items && words.length > 0 && !some);
     part("none-title").textContent = part("none-title").dataset.searchNoneTitle.replace("%s", function () { return input.value.trim(); });
-    part("total").textContent = part("total").dataset.searchTotal.replace("%d", shown.length);
+    part("total").textContent = some ? part("total").dataset.searchTotal.replace("%d", shown.length) : "";
   }
 
   // The kinds there are among the results, to narrow them to one.
   function kinds() {
-    var select = part("kind"), counts = {};
+    var bar = part("kinds"), counts = {};
     found.forEach(function (hit) { counts[hit.item.kind] = (counts[hit.item.kind] || 0) + 1; });
     if (!counts[kind]) kind = "";
-    select.replaceChildren(new Option(select.dataset.all + " (" + found.length + ")", ""));
+    bar.querySelectorAll("button").forEach(function (chip) { chip.remove(); });
+    function add(id, label, count) {
+      var chip = document.getElementById("search-kind").content.firstElementChild.cloneNode(true);
+      chip.value = id;
+      chip.textContent = label + " " + count;
+      bar.appendChild(chip);
+    }
+    add("", bar.dataset.searchKinds, found.length);
     document.querySelectorAll("[data-search-kind-of]").forEach(function (t) {
       var id = t.dataset.searchKindOf;
-      if (counts[id]) select.add(new Option(t.content.textContent.trim() + " (" + counts[id] + ")", id));
+      if (counts[id]) add(id, t.content.textContent.trim(), counts[id]);
     });
-    select.value = kind;
   }
 
   function run() {
@@ -171,7 +178,12 @@
   // Opened again it is another search, which a kind left chosen would hide results from.
   root.addEventListener("close", function () { if (kind) { kind = ""; run(); } });
 
-  part("kind").addEventListener("change", function (e) { kind = e.target.value; at = 0; limit = step; draw(); });
+  part("kinds").addEventListener("click", function (e) {
+    var chip = e.target.closest("button");
+    if (chip) { kind = chip.value; at = 0; limit = step; draw(); }
+  });
+  // Pressed with a pointer, a kind leaves the arrow keys with the results.
+  part("kinds").addEventListener("mousedown", function (e) { e.preventDefault(); });
   list.addEventListener("scroll", function () { if (list.scrollTop + list.clientHeight > list.scrollHeight - 200) grow(); });
   // A result on this same page moves it without leaving, so the window makes way.
   list.addEventListener("click", function (e) {
