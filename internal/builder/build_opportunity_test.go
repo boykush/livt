@@ -388,7 +388,7 @@ func progressBuilder(t *testing.T) Builder {
 	writeFile(t, filepath.Join(b.MappingsDir, "half-story.yaml"),
 		"rules:\n"+
 			"  - id: R-01\n    name: まだのルール\n"+
-			"  - id: R-02\n    name: 提案中のルール\n    status: proposed\n"+
+			"  - id: R-02\n    name: 仮ルール\n    status: proposed\n"+
 			"questions:\n"+
 			"  - id: Q-01\n    text: 開いている疑問\n"+
 			"  - id: Q-02\n    text: 片付いた疑問\n    retired: true\n")
@@ -594,7 +594,7 @@ func TestOpportunityAutomationFiguresLeaveOutProvisionalRules(t *testing.T) {
 	writeFile(t, filepath.Join(b.MappingsDir, "half-story.yaml"),
 		"rules:\n"+
 			"  - id: R-01\n    name: まだのルール\n"+
-			"  - id: R-02\n    name: 提案中のルール\n    status: proposed\n"+
+			"  - id: R-02\n    name: 仮ルール\n    status: proposed\n"+
 			"  - id: R-03\n    name: 先にテストのある提案\n    status: proposed\n"+
 			"questions: []\n")
 	writeAutomations(t, b,

@@ -218,7 +218,7 @@ func TestBuildDiffPutsTheSitesOwnWordsOnLivtsFields(t *testing.T) {
 	}
 	page := string(out)
 
-	for _, want := range []string{"状態: 提案中", "状態: 合意済み", "テストで自動化済み: acme/api"} {
+	for _, want := range []string{"状態: 仮ルール", "状態: 合意済み", "テストで自動化済み: acme/api"} {
 		if !strings.Contains(page, want) {
 			t.Errorf("the page does not read %q", want)
 		}

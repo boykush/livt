@@ -162,8 +162,12 @@ func (b idBadge) CopyURL() copyURL {
 	}
 }
 
-func ruleBadge(page, ruleID string) idBadge {
-	return idBadge{Page: page, Anchor: uri.RuleAnchor(ruleID), Label: ruleID, Tint: "text-blue-400/70 hover:text-blue-600"}
+func ruleBadge(page, ruleID string, provisional bool) idBadge {
+	tint := "text-blue-400/70 hover:text-blue-600"
+	if provisional {
+		tint = "text-red-400/70 hover:text-red-600"
+	}
+	return idBadge{Page: page, Anchor: uri.RuleAnchor(ruleID), Label: ruleID, Tint: tint}
 }
 
 func exampleBadge(page, ruleID, exampleID string) idBadge {

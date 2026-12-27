@@ -94,10 +94,10 @@ var en = Catalog{
 	"tasks.questions-hint":           "closed by a conversation",
 	"tasks.questions-empty":          "No open questions.",
 	"tasks.questions-empty-filtered": "No open questions for this opportunity.",
-	"tasks.proposed":                 "Proposed Rules",
+	"tasks.proposed":                 "Provisional Rules",
 	"tasks.proposed-hint":            "closed by agreement",
-	"tasks.proposed-empty":           "No proposed rules.",
-	"tasks.proposed-empty-filtered":  "No proposed rules for this opportunity.",
+	"tasks.proposed-empty":           "No provisional rules.",
+	"tasks.proposed-empty-filtered":  "No provisional rules for this opportunity.",
 	"tasks.rules":                    "Un-automated Rules",
 	"tasks.rules-hint":               "closed by a test",
 	"tasks.rules-empty":              "Every accepted rule is automated.",
@@ -135,7 +135,7 @@ var en = Catalog{
 
 	// A rule's status as a word. "accepted" is how the file spells it, not how
 	// the rule is read.
-	"diff.status.proposed": "Proposed",
+	"diff.status.proposed": "Provisional",
 	"diff.status.accepted": "Agreed",
 	"diff.status.rejected": "Rejected",
 	"diff.status.retired":  "Retired",
@@ -158,9 +158,9 @@ var en = Catalog{
 
 	"mapping.automated-legend": "Automated by a test",
 	"mapping.automated-title":  "Automated by tests",
-	"mapping.proposed-legend":  "Proposed rule",
-	"mapping.proposed-badge":   "proposed",
-	"mapping.proposed-title":   "A proposal not yet agreed",
+	"mapping.proposed-legend":  "Provisional rule",
+	"mapping.proposed-badge":   "provisional",
+	"mapping.proposed-title":   "A rule not yet agreed",
 	"nav.opportunities":        "Opportunities",
 
 	"label.story-map":            "Story Map",
@@ -181,7 +181,7 @@ var en = Catalog{
 	"opportunity.stories":           "Stories",
 	"opportunity.unmapped":          "No example mapping yet",
 	"opportunity.open-questions":    "Open questions",
-	"opportunity.proposed-rules":    "Proposed rules",
+	"opportunity.proposed-rules":    "Provisional rules",
 	"opportunity.automated-rules":   "Automated rules",
 	"opportunity.unautomated-rules": "Un-automated rules",
 	// The dashboard's two groups, named by the way their counts move: a

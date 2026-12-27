@@ -13,9 +13,8 @@ import (
 // one reading a review is for — and a count of what went says nothing about
 // what it said.
 //
-// Such a sticky goes back in the language the board already has for one that is
-// not agreed: a proposal is pale, dashed and stamped because it is not agreed yet,
-// and this is the same statement inverted.
+// Such a sticky goes back pale, dashed and struck through, so that it stands
+// apart from everything the board still asks about.
 
 // board is what a mapping page renders, and which of its stickies are only
 // there because they were withdrawn in this diff. What became of one is on its

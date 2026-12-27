@@ -117,7 +117,7 @@ func TestParseExampleMappingReadsStatus(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "story.yaml")
 	data := []byte("rules:\n" +
 		"  - id: R-01\n" +
-		"    name: 提案中のルール\n" +
+		"    name: 仮ルール\n" +
 		"    status: proposed\n" +
 		"  - id: R-02\n" +
 		"    name: 合意済みのルール\n" +
@@ -314,7 +314,7 @@ func TestParseExampleMappingReadsDecisionMakers(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "story.yaml")
 	data := []byte("rules:\n" +
 		"  - id: R-01\n" +
-		"    name: 提案中のルール\n" +
+		"    name: 仮ルール\n" +
 		"    status: proposed\n" +
 		"    decision_makers: [\"@alice\", \"@acme/design\"]\n" +
 		"  - id: R-02\n" +
@@ -349,7 +349,7 @@ func TestParseExampleMappingReadsRulesWithoutDecisionMakers(t *testing.T) {
 		"  - id: R-01\n" +
 		"    name: 合意済みのルール\n" +
 		"  - id: R-02\n" +
-		"    name: 提案中のルール\n" +
+		"    name: 仮ルール\n" +
 		"    status: proposed\n")
 	if err := os.WriteFile(path, data, 0o644); err != nil {
 		t.Fatal(err)

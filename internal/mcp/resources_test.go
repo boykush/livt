@@ -253,7 +253,7 @@ func TestRulesAlwaysCarryTheirStatus(t *testing.T) {
 	writeFile(t, filepath.Join(root, "discoveries", "example-mappings", "demo.yaml"),
 		"rules:\n"+
 			"  - id: R-01\n"+
-			"    name: 提案中のルール\n"+
+			"    name: 仮ルール\n"+
 			"    status: proposed\n"+
 			"  - id: R-02\n"+
 			"    name: 合意済みのルール\n"+

@@ -51,7 +51,7 @@ var resourceWords = map[string]resourceWording{
 	uri.RuleTemplate: {
 		Name:        "rule",
 		Title:       "Rule",
-		Description: "A single rule, its status, its examples, and its automation record (issues, automated) from a story's example mapping. status is proposed while the rule is put forward but not yet agreed — a candidate to discuss, not a decision to automate — accepted once it is, and rejected or retired once it has closed. Rule ids restart in every mapping, so the whole uri — story key included — is what addresses this rule. A closed rule resolves too, carrying retired: true and, when something took its place, superseded_by: the uris to read next.",
+		Description: "A single rule, its status, its examples, and its automation record (issues, automated) from a story's example mapping. status is proposed while the rule is provisional, put forward but not yet agreed — a candidate to discuss, not a decision to automate — accepted once it is, and rejected or retired once it has closed. Rule ids restart in every mapping, so the whole uri — story key included — is what addresses this rule. A closed rule resolves too, carrying retired: true and, when something took its place, superseded_by: the uris to read next.",
 	},
 	uri.ExampleTemplate: {
 		Name:        "example",

@@ -92,7 +92,7 @@ func TestBuildTasksEmptyStatesReadPerList(t *testing.T) {
 	}
 	html := readRendered(t, filepath.Join(b.OutDir, "tasks.html"))
 
-	for _, want := range []string{"No open questions.", "No proposed rules.", "Every accepted rule is automated."} {
+	for _, want := range []string{"No open questions.", "No provisional rules.", "Every accepted rule is automated."} {
 		if !strings.Contains(html, want) {
 			t.Fatalf("tasks.html missing empty state %q", want)
 		}
@@ -118,7 +118,7 @@ func TestBuildTasksLeavesAutomationOffWhenNothingWasCollected(t *testing.T) {
 	}
 	// The other two lists close by a conversation and by agreement, and neither
 	// waits on a report.
-	for _, want := range []string{"Open Questions", "A question", "Proposed Rules", "A proposal"} {
+	for _, want := range []string{"Open Questions", "A question", "Provisional Rules", "A proposal"} {
 		if !strings.Contains(html, want) {
 			t.Fatalf("tasks.html dropped %q, which does not depend on a report", want)
 		}
@@ -199,7 +199,7 @@ func TestBuildTasksSectionsStayHonestWhenAFilterEmptiesThem(t *testing.T) {
 	// "Every accepted rule is automated." would be a lie about the livt repository.
 	for _, msg := range []string{
 		"No open questions for this opportunity.",
-		"No proposed rules for this opportunity.",
+		"No provisional rules for this opportunity.",
 		"Every accepted rule for this opportunity is automated.",
 	} {
 		if !strings.Contains(html, msg) {
@@ -386,7 +386,7 @@ func TestBuildStoriesIndexFilterIsClientSideAndSyncsURL(t *testing.T) {
 func TestBuildTasksListsProposedRulesApart(t *testing.T) {
 	b := emptyDirsBuilder(t)
 	proposed := []taskItem{{
-		Kind: "proposed-rule", ID: "R-02", Text: "提案中のルール",
+		Kind: "proposed-rule", ID: "R-02", Text: "仮ルール",
 		StoryKey: "checkout", MappingName: "Checkout", BoardPath: "mapping/checkout.html#rule-R-02", Page: "mapping/checkout.html#rule-R-02",
 	}}
 	if err := b.buildTasks(taskSet{ProposedRules: proposed}, nil, true); err != nil {
@@ -395,9 +395,9 @@ func TestBuildTasksListsProposedRulesApart(t *testing.T) {
 	html := readRendered(t, filepath.Join(b.OutDir, "tasks.html"))
 
 	for _, want := range []string{
-		"Proposed Rules",
+		"Provisional Rules",
 		"closed by agreement",
-		"提案中のルール",
+		"仮ルール",
 		`href="mapping/checkout.html#rule-R-02"`,
 		// livt:automates livt://mapping/propose-rule-before-agreement/rule/R-03/example/EX-03
 		// With only a proposal on file, the un-automated list's empty line must not
@@ -415,7 +415,7 @@ func TestBuildTasksListsProposedRulesApart(t *testing.T) {
 func TestBuildTasksShowsDecisionMakersOnProposedRules(t *testing.T) {
 	b := emptyDirsBuilder(t)
 	proposed := []taskItem{{
-		Kind: "proposed-rule", ID: "R-02", Text: "提案中のルール",
+		Kind: "proposed-rule", ID: "R-02", Text: "仮ルール",
 		StoryKey: "checkout", MappingName: "チェックアウト",
 		BoardPath: "mapping/checkout.html#rule-R-02", Page: "mapping/checkout.html#rule-R-02", DecisionMakers: []string{"@alice", "@bob"},
 	}}

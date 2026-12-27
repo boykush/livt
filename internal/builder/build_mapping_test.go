@@ -618,14 +618,14 @@ func stickyClass(t *testing.T, html, id string) string {
 }
 
 // livt:automates livt://mapping/propose-rule-before-agreement/rule/R-02
-// A proposed rule and its examples are drawn pale beside an agreed pair, and
-// the rule is stamped so telling them apart never rests on colour alone. The
-// legend explains the look.
+// A provisional rule is drawn in the red of a question, and its examples like
+// those of an agreed rule. The rule is stamped so telling it apart never rests
+// on colour alone. The legend explains the look.
 func TestRenderMappingSetsProposedRulesApart(t *testing.T) {
 	em := &domain.ExampleMapping{
 		Rules: []domain.Rule{
 			{ID: "R-01", Name: "合意済みのルール", Examples: []domain.Example{{ID: "EX-01", Name: "合意済みの具体例"}}},
-			{ID: "R-02", Name: "提案中のルール", Status: domain.RuleProposed, Examples: []domain.Example{{ID: "EX-01", Name: "提案中の具体例"}}},
+			{ID: "R-02", Name: "仮ルール", Status: domain.RuleProposed, Examples: []domain.Example{{ID: "EX-01", Name: "仮ルールの具体例"}}},
 		},
 	}
 
@@ -635,20 +635,21 @@ func TestRenderMappingSetsProposedRulesApart(t *testing.T) {
 	}
 	html := buf.String()
 
-	for _, id := range []string{"rule-R-02", "rule-R-02-example-EX-01"} {
-		if class := stickyClass(t, html, id); !strings.Contains(class, "border-dashed") || strings.Contains(class, "shadow") {
-			t.Errorf("%s class = %q, want the pale, unpinned look of a proposal", id, class)
-		}
+	// livt:automates livt://mapping/propose-rule-before-agreement/rule/R-02/example/EX-05
+	if class := stickyClass(t, html, "rule-R-02"); !strings.Contains(class, "bg-red-100") || strings.Contains(class, "blue") {
+		t.Errorf("rule-R-02 class = %q, want the red of a question", class)
 	}
-	for _, id := range []string{"rule-R-01", "rule-R-01-example-EX-01"} {
-		if class := stickyClass(t, html, id); strings.Contains(class, "border-dashed") {
-			t.Errorf("%s class = %q, want the pinned look of an agreed sticky", id, class)
-		}
+	if class := stickyClass(t, html, "rule-R-01"); !strings.Contains(class, "bg-blue-100") {
+		t.Errorf("rule-R-01 class = %q, want the blue of an agreed rule", class)
 	}
-	if got := strings.Count(html, ">proposed</span>"); got != 1 {
+	// livt:automates livt://mapping/propose-rule-before-agreement/rule/R-02/example/EX-06
+	if of, agreed := stickyClass(t, html, "rule-R-02-example-EX-01"), stickyClass(t, html, "rule-R-01-example-EX-01"); of != agreed {
+		t.Errorf("example of a provisional rule = %q, want it drawn like one of an agreed rule, %q", of, agreed)
+	}
+	if got := strings.Count(html, ">provisional</span>"); got != 1 {
 		t.Errorf("proposed stamp rendered %d times, want once (only on the proposed rule)", got)
 	}
-	if !strings.Contains(html, "Proposed rule") {
+	if !strings.Contains(html, "Provisional rule") {
 		t.Error("expected the legend to explain the proposed look")
 	}
 }
@@ -663,7 +664,7 @@ func TestCollectTasksListsProposedRulesApart(t *testing.T) {
 		StoryKey: domain.StoryKey{Value: "checkout"},
 		Rules: []domain.Rule{
 			{ID: "R-01", Name: "未自動化のルール"},
-			{ID: "R-02", Name: "提案中のルール", Status: domain.RuleProposed},
+			{ID: "R-02", Name: "仮ルール", Status: domain.RuleProposed},
 			{ID: "R-03", Name: "テストが先に書かれた提案", Status: domain.RuleProposed, Automations: []domain.Automation{{Repo: "acme/impl", File: "x_test.go", Line: 1}}},
 			{ID: "R-04", Name: "却下された提案", Status: domain.RuleRejected},
 		},

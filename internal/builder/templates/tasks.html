@@ -17,7 +17,7 @@
   {{$anchors := tasksAnchors}}
   {{/*
   What the livt repository leaves unfinished, one list per way of closing it: a
-  question by a conversation, a proposed rule by agreement, an un-automated rule
+  question by a conversation, a provisional rule by agreement, an un-automated rule
   by a test. One filter bar drives every [data-filter-values] card on the page.
   */}}
   {{template "filter" (filter "opportunity" (t "label.opportunity") .FilterOpportunities)}}
@@ -46,7 +46,7 @@
 
   <section id="{{index $anchors "proposed"}}" data-filter-scope class="scroll-mt-6 mb-10">
     <div class="flex flex-wrap items-baseline gap-2 mb-3">
-      <span class="w-2.5 h-2.5 rounded-sm bg-blue-100 border border-dashed border-blue-400"></span>
+      <span class="w-2.5 h-2.5 rounded-sm bg-red-400"></span>
       <h3 class="text-sm font-semibold text-gray-800">{{t "tasks.proposed"}}</h3>
       <span data-filter-count class="text-xs text-gray-400">{{len .ProposedRules}}</span>
       <span class="text-xs text-gray-400 ml-1">&mdash; {{t "tasks.proposed-hint"}}</span>
@@ -90,7 +90,7 @@ whole card linking to its sticky on the mapping board while the story and
 opportunity chips stay their own links (anchors cannot nest). Accent is the
 sticky colour the item carries on that board.
 */}}
-<div data-filter-values="{{opportunityValues .Opportunities}}" class="relative bg-white rounded-lg border border-gray-200 border-l-4 {{if eq .Kind "question"}}border-l-red-400 hover:border-l-red-500{{else if eq .Kind "proposed-rule"}}border-dashed border-l-blue-300 hover:border-l-blue-400{{else}}border-l-blue-400 hover:border-l-blue-500{{end}} px-5 py-4 mb-3 hover:shadow-sm transition">
+<div data-filter-values="{{opportunityValues .Opportunities}}" class="relative bg-white rounded-lg border border-gray-200 border-l-4 {{if or (eq .Kind "question") (eq .Kind "proposed-rule")}}border-l-red-400 hover:border-l-red-500{{else}}border-l-blue-400 hover:border-l-blue-500{{end}} px-5 py-4 mb-3 hover:shadow-sm transition">
   <a href="{{.BoardPath}}" class="absolute inset-0 z-10 rounded-lg" aria-label="{{.Text}}"></a>
   <span class="text-base text-gray-900 break-words">{{.Text}}</span>
   <div class="flex items-center gap-2 mt-2 flex-wrap">
