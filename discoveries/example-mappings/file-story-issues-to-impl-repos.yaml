@@ -34,13 +34,17 @@ rules:
         retired: true
   - id: R-04
     name: ストーリー単位のIssueはルールIssueなしでも成立し、両方あるときだけ親子になる
+    status: retired
     examples:
       - id: EX-01
         name: ルールIssueが1件もないストーリーでも、ストーリー単位のIssueは単独で起票できる
+        retired: true
       - id: EX-02
         name: 同じストーリー・同じリポジトリにルールIssueがあれば、sub-issueとして束ねられる（起票の順序に依存しない）
+        retired: true
       - id: EX-03
         name: 以後のルールIssueは起票時にこのIssueへ紐づく（file-automation-issues-to-impl-repos側のルール）
+        retired: true
   - id: R-05
     name: 本ストーリーはAIスキルとして提供し、livtのCLIコマンドやMCPツールは追加しない
     examples:
