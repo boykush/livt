@@ -1,0 +1,26 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Search from "./search.stories.js";
+
+<Meta of={Search} />
+
+# Search
+
+どの種類のものも、同じ見た目で1つの一覧に並ぶ。ホームには検索そのものがあり、ほかのページではメニューか⌘Kで窓として開く。窓には近いものだけが出て、残りはホームで見る。
+
+## 状態
+
+### {Search.Home.name}
+
+<Canvas of={Search.Home} />
+
+### {Search.HomeWithResults.name}
+
+<Canvas of={Search.HomeWithResults} />
+
+### {Search.HomeWithNothingFound.name}
+
+<Canvas of={Search.HomeWithNothingFound} />
+
+### {Search.Window.name}
+
+<Canvas of={Search.Window} />

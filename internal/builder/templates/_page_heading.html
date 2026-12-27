@@ -3,6 +3,15 @@
 <a href="{{.Href}}" class="min-w-0 max-sm:max-w-[13.5rem] truncate text-sm text-gray-500 hover:text-gray-700">&larr; {{.Text}}</a>
 {{end}}
 
+{{define "bar-home"}}
+{{/*
+The end of a page's bar: the way to the home page, and to the search over this
+one. Its dot (.) is the way back to the output root.
+*/}}
+<a href="{{.}}index.html" title="{{t "nav.home"}}" class="text-xl font-bold text-gray-900 tracking-tight">livt</a>
+<div class="ml-auto shrink-0">{{template "search-button" "bar"}}</div>
+{{end}}
+
 {{define "board-bar"}}
 {{/*
 The bar over a board. Its dot (.) is a backLink. It is as wide as the board, and
@@ -12,7 +21,7 @@ what it says stays at the left of the window while the board moves sideways.
   <div class="sticky left-0 w-max max-w-[100vw] px-6 py-4 flex items-center gap-3">
     {{template "back-link" .}}
     <span class="text-gray-300">|</span>
-    <span class="text-xl font-bold text-gray-900 tracking-tight">livt</span>
+    {{template "bar-home" "../"}}
   </div>
 </header>
 {{end}}

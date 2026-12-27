@@ -11,7 +11,7 @@
   <div class="max-w-3xl mx-auto px-6 py-4 flex items-center gap-3">
     {{template "back-link" (backLink (print .Prefix "ubiquitous.html") (t "back.ubiquitous"))}}
     <span class="text-gray-300">|</span>
-    <span class="text-xl font-bold text-gray-900 tracking-tight">livt</span>
+    {{template "bar-home" .Prefix}}
   </div>
 </header>
 
@@ -71,5 +71,6 @@
   </section>
 </main>
 {{template "copy-url-script"}}
+{{template "search-window" (searchWindow .Prefix)}}
 </body>
 </html>
