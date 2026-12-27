@@ -8,18 +8,31 @@ found no rules.
 */}}
 <span class="text-sm text-gray-900 min-w-0">{{.Name}}</span>
 {{if .Mapped}}
-{{if .AutomationKnown}}
-<span class="ml-auto flex items-center gap-2.5 shrink-0">
-  <span class="block w-16 h-1.5 rounded-sm bg-gray-200 overflow-hidden" aria-hidden="true">
-    <span class="block h-full bg-blue-500" style="width: {{percent .Automated .Rules}}%"></span>
-  </span>
-  <span class="font-mono text-xs text-gray-500 whitespace-nowrap">{{.Automated}}<span class="text-gray-400">/{{.Rules}}</span></span>
-</span>
-{{end}}
+{{if .AutomationKnown}}{{template "opportunity-coverage" .}}{{end}}
 {{else}}
 <span class="ml-auto text-xs text-gray-400 whitespace-nowrap">{{t "opportunity.unmapped"}}</span>
 {{end}}
 {{end}}
+
+{{define "opportunity-coverage"}}
+{{/*
+The coverage of a story or of a release slice. Where every rule is provisional
+there is none to automate, and 0/0 would read as rules found to be missing, so
+the count of provisional rules stands in its place.
+*/}}
+{{if and .Proposed (not .ToAutomate)}}
+<span class="ml-auto flex items-center shrink-0">{{template "provisional-count" .Proposed}}</span>
+{{else}}
+<span class="ml-auto flex items-center gap-2.5 shrink-0">
+  <span class="block w-16 h-1.5 rounded-sm bg-gray-200 overflow-hidden" aria-hidden="true">
+    <span class="block h-full bg-blue-500" style="width: {{percent .Automated .ToAutomate}}%"></span>
+  </span>
+  <span class="font-mono text-xs text-gray-500 whitespace-nowrap">{{.Automated}}<span class="text-gray-400">/{{.ToAutomate}}</span></span>
+</span>
+{{end}}
+{{end}}
+
+{{define "provisional-count"}}<span class="text-xs text-gray-500 whitespace-nowrap">{{t "opportunity.proposed-rules"}} <span class="font-mono">{{.}}</span></span>{{end}}
 
 {{define "opportunity-meter"}}
 {{/*

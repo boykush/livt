@@ -70,3 +70,12 @@ func (r Rule) Automated() bool { return len(r.Automations) > 0 }
 func (r Rule) Proposed() bool {
 	return r.Status.OrDefault() == RuleProposed
 }
+
+// ToAutomate reports whether the rule is one a test is meant to hold: agreed,
+// and not closed since. A provisional rule is not, even where a test already
+// cites it, because what it says may still change.
+//
+// livt:domain-rule provisional-rule-is-not-counted-for-automation "仮ルールは、自動化の対象に数えない" livt://ubiquitous/bdd/provisional-rule
+func (r Rule) ToAutomate() bool {
+	return r.Status.OrDefault() == RuleAccepted
+}

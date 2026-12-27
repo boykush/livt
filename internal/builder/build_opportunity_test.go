@@ -413,9 +413,13 @@ func TestOpportunityProgressCountsStoriesAndLiveRules(t *testing.T) {
 		t.Errorf("mapped stories = %d/%d, want 2/3", p.MappedStories, p.TotalStories)
 	}
 	// held-story contributes its one live rule, half-story both of its; the
-	// retired rule is in neither total.
-	if p.Rules != 3 || p.Automated != 1 {
-		t.Errorf("automated rules = %d/%d, want 1/3", p.Automated, p.Rules)
+	// retired rule is in neither total, and the provisional one is not a rule
+	// to automate.
+	if p.Rules != 3 {
+		t.Errorf("rules = %d, want 3", p.Rules)
+	}
+	if p.ToAutomate != 2 || p.Automated != 1 {
+		t.Errorf("automated rules = %d/%d, want 1/2", p.Automated, p.ToAutomate)
 	}
 	if p.Proposed != 1 || p.Questions != 1 {
 		t.Errorf("proposed = %d, questions = %d, want 1 and 1", p.Proposed, p.Questions)
@@ -558,12 +562,12 @@ func TestOpportunityDashboardMetersCarryTheirWhole(t *testing.T) {
 	html := readFile(t, filepath.Join(b.OutDir, "opportunity-progress", "demo.html"))
 
 	en := i18n.Of(i18n.En)
-	// Two of three stories mapped; of three live rules one is automated, one is
-	// proposed and one is left waiting for a test — the proposal is not counted
-	// as waiting for one; one of the two questions the boards asked is open.
+	// Two of three stories mapped; of three live rules one is provisional, and
+	// of the two to automate one is left waiting for a test; one of the two
+	// questions the boards asked is open.
 	for label, want := range map[string]string{
 		"opportunity.mapped-stories":    `>2<span class="font-normal text-gray-400">/3<`,
-		"opportunity.unautomated-rules": `>1<span class="font-normal text-gray-400">/3<`,
+		"opportunity.unautomated-rules": `>1<span class="font-normal text-gray-400">/2<`,
 		"opportunity.proposed-rules":    `>1<span class="font-normal text-gray-400">/3<`,
 		"opportunity.open-questions":    `>1<span class="font-normal text-gray-400">/2<`,
 	} {
@@ -572,18 +576,18 @@ func TestOpportunityDashboardMetersCarryTheirWhole(t *testing.T) {
 			t.Errorf("%s has no meter of its own", msg)
 			continue
 		}
-		if !strings.Contains(html[strings.Index(html, msg):], want) {
+		meter, _, _ := strings.Cut(html[strings.Index(html, msg):], "rounded-sm bg-gray-200")
+		if !strings.Contains(meter, want) {
 			t.Errorf("the %s meter is missing its whole: expected %q", msg, want)
 		}
 	}
 }
 
-// livt:automates livt://mapping/show-opportunity-progress/rule/R-02
-// A proposal can carry a test ahead of its agreement, and then it is both
-// proposed and automated. The un-automated meter counts what the Tasks page
-// lists as waiting for a test — neither — rather than subtracting both counts
-// from the whole, which took such a rule out twice and could go below zero.
-func TestOpportunityUnautomatedMeterDoesNotSubtractAProposalTwice(t *testing.T) {
+// livt:automates livt://mapping/show-opportunity-progress/rule/R-02/example/EX-08
+// A provisional rule is not one to automate, so the figures of automation leave
+// it out of both the part and the whole, also when a test already cites it. It
+// is counted among all the rules, as the provisional meter shows.
+func TestOpportunityAutomationFiguresLeaveOutProvisionalRules(t *testing.T) {
 	b := progressBuilder(t)
 	// half-story: one plain rule, one bare proposal, and one proposal whose
 	// test was written first.
@@ -603,9 +607,12 @@ func TestOpportunityUnautomatedMeterDoesNotSubtractAProposalTwice(t *testing.T) 
 	o := &domain.Opportunity{Key: domain.OpportunityKey{Value: "demo"}, Name: "デモ機会"}
 	p := b.progressOf(o, oneSlice("held-story", "half-story"), tallies)
 	// Four live rules across the two boards: one automated, one plain, two
-	// proposed of which one is also automated.
-	if p.Rules != 4 || p.Automated != 2 || p.Proposed != 2 {
-		t.Fatalf("rules/automated/proposed = %d/%d/%d, want 4/2/2", p.Rules, p.Automated, p.Proposed)
+	// provisional of which one is cited by a test.
+	if p.Rules != 4 || p.Proposed != 2 {
+		t.Fatalf("rules/provisional = %d/%d, want 4/2", p.Rules, p.Proposed)
+	}
+	if p.ToAutomate != 2 || p.Automated != 1 {
+		t.Errorf("automated rules = %d/%d, want 1/2", p.Automated, p.ToAutomate)
 	}
 	if p.Unautomated != 1 {
 		t.Errorf("un-automated = %d, want 1: the plain rule alone is waiting for a test", p.Unautomated)
@@ -618,8 +625,42 @@ func TestOpportunityUnautomatedMeterDoesNotSubtractAProposalTwice(t *testing.T) 
 	msg := i18n.Of(i18n.En).Msg("opportunity.unautomated-rules")
 	if at := strings.Index(html, msg); at < 0 {
 		t.Fatalf("%s has no meter", msg)
-	} else if want := `>1<span class="font-normal text-gray-400">/4<`; !strings.Contains(html[at:], want) {
-		t.Errorf("the %s meter should read 1/4: expected %q", msg, want)
+	} else if want := `>1<span class="font-normal text-gray-400">/2<`; !strings.Contains(html[at:], want) {
+		t.Errorf("the %s meter should read 1/2: expected %q", msg, want)
+	}
+}
+
+// livt:automates livt://mapping/show-opportunity-progress/rule/R-02/example/EX-09
+// With only provisional rules there is nothing to automate, and 0/0 would read
+// as rules that are missing. The row, its slice and the tile count the
+// provisional rules instead.
+func TestOpportunityWithOnlyProvisionalRulesShowsTheirCount(t *testing.T) {
+	b := progressBuilder(t)
+	for _, key := range []string{"held-story", "half-story"} {
+		writeFile(t, filepath.Join(b.MappingsDir, key+".yaml"),
+			"rules:\n  - id: R-01\n    name: 仮のルール\n    status: proposed\nquestions:\n  - id: Q-01\n    text: 開いている疑問\n")
+	}
+	if err := b.Build(); err != nil {
+		t.Fatal(err)
+	}
+	en := i18n.Of(i18n.En)
+	count := en.Msg("opportunity.proposed-rules") + ` <span class="font-mono">`
+
+	page := readFile(t, filepath.Join(b.OutDir, "opportunity-progress", "demo.html"))
+	if got := strings.Count(page, count+"1<"); got != 2 {
+		t.Errorf("got %d story rows with the count of provisional rules, want 2", got)
+	}
+	tile := readFile(t, filepath.Join(b.OutDir, "opportunities.html"))
+	if !strings.Contains(tile, count+"2<") {
+		t.Error("the tile does not count the provisional rules")
+	}
+	for name, html := range map[string]string{"page": page, "tile": tile} {
+		if strings.Contains(html, ">/0<") {
+			t.Errorf("the %s shows a share of no rules", name)
+		}
+	}
+	if strings.Contains(page, en.Msg("opportunity.unautomated-rules")) {
+		t.Error("the page has a meter for un-automated rules with none to automate")
 	}
 }
 

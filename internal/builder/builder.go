@@ -175,7 +175,7 @@ func (b *Builder) computeCounts() (sidebarCounts, error) {
 		tasks += len(active.Questions)
 		for _, r := range active.Rules {
 			// A proposed rule is listed until it is agreed, automated or not.
-			if r.Proposed() || (automationKnown && !r.Automated()) {
+			if r.Proposed() || (automationKnown && r.ToAutomate() && !r.Automated()) {
 				tasks++
 			}
 		}

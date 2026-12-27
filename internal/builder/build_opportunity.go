@@ -150,12 +150,13 @@ type opportunityProgress struct {
 	Releases      []opportunityReleaseRow
 	TotalStories  int
 	MappedStories int
-	Rules         int
-	Automated     int
-	Proposed      int
-	// Unautomated is what the Tasks page lists as waiting for a test: neither
-	// automated nor proposed. Not derived from the three above, since a
-	// proposal that already carries a test is in two of them.
+	// Rules are all the live rules, of which Proposed are provisional.
+	Rules    int
+	Proposed int
+	// ToAutomate are the rules a test is meant to hold: Automated, and
+	// Unautomated, which the Tasks page lists. No provisional rule is in them.
+	ToAutomate     int
+	Automated      int
 	Unautomated    int
 	Questions      int
 	QuestionsAsked int
@@ -187,7 +188,8 @@ type opportunityReleaseRow struct {
 	Name          string
 	Stories       []opportunityStoryRow
 	MappedStories int
-	Rules         int
+	Proposed      int
+	ToAutomate    int
 	Automated     int
 	// AutomationKnown says whether the slice's coverage bar is drawn.
 	AutomationKnown bool
@@ -201,11 +203,12 @@ func (r opportunityReleaseRow) Unscoped() bool { return r.ID == "" }
 // example mapping once it has one and its story page until then, because that
 // is where a reader can act on the row in either state.
 type opportunityStoryRow struct {
-	Name      string
-	Path      string
-	Mapped    bool
-	Rules     int
-	Automated int
+	Name       string
+	Path       string
+	Mapped     bool
+	Proposed   int
+	ToAutomate int
+	Automated  int
 	// AutomationKnown says whether the row's coverage bar is drawn.
 	AutomationKnown bool
 }
@@ -233,7 +236,8 @@ func (b *Builder) progressOf(o *domain.Opportunity, slices []opportunityReleaseS
 			story := opportunityStoryRow{
 				Name:            b.resolveStoryName(storyKey),
 				Mapped:          mapped,
-				Rules:           t.Rules,
+				Proposed:        t.Proposed,
+				ToAutomate:      t.ToAutomate,
 				Automated:       t.Automated,
 				AutomationKnown: b.automationKnown,
 			}
@@ -242,8 +246,10 @@ func (b *Builder) progressOf(o *domain.Opportunity, slices []opportunityReleaseS
 				story.Name = t.Name
 				story.Path = "../" + b.onBoard(mappingPoint(key))
 				row.MappedStories++
-				row.Rules += t.Rules
+				row.Proposed += t.Proposed
+				row.ToAutomate += t.ToAutomate
 				row.Automated += t.Automated
+				p.Rules += t.Rules
 				p.Proposed += t.Proposed
 				p.Unautomated += t.Unautomated
 				p.Questions += t.Questions
@@ -255,7 +261,7 @@ func (b *Builder) progressOf(o *domain.Opportunity, slices []opportunityReleaseS
 		}
 		p.TotalStories += len(row.Stories)
 		p.MappedStories += row.MappedStories
-		p.Rules += row.Rules
+		p.ToAutomate += row.ToAutomate
 		p.Automated += row.Automated
 		p.Releases = append(p.Releases, row)
 	}

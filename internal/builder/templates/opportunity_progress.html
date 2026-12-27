@@ -36,7 +36,7 @@ a claim about that count.
 One meter per figure, because what closes each of them differs: a story by a
 conversation on its board, an un-automated rule by a test, a proposal by an
 agreement, a question by a conversation. Folding the three rule figures into one
-stacked bar said their arithmetic — they share a denominator — at the cost of
+stacked bar said their arithmetic at the cost of
 saying what anyone should do about them, and the counts that move are the ones a
 team following a release comes here for.
 
@@ -47,7 +47,10 @@ and it was the one meter with nowhere to lead, since the site lists no automated
 rules anywhere.
 
 The two rule counts that remain are split the way the Tasks page splits them, so
-a proposal is never also counted as something waiting for a test.
+a provisional rule is never also counted as something waiting for a test. Nor is
+it in the whole the un-automated count is a share of: that whole is the rules to
+automate, while the provisional ones are a share of all the rules. With only
+provisional rules there is nothing to automate, and that meter is left out.
 
 The meters sit in two groups, split by the way their count moves. A fraction
 over a whole does not say which way: 2/3 stories mapped is a count that climbs
@@ -73,7 +76,7 @@ the split as well as within it.
     <span class="text-xs text-gray-400">{{t "opportunity.burn-down-hint"}}</span>
   </div>
   <div class="grid gap-3 sm:grid-cols-3">
-    {{if .Progress.AutomationKnown}}{{template "opportunity-meter" meter (t "opportunity.unautomated-rules") .Progress.Unautomated .Progress.Rules "bg-gray-500" true (t "nav.tasks") .Progress.UnautomatedPath}}{{end}}
+    {{if and .Progress.AutomationKnown (or .Progress.ToAutomate (not .Progress.Proposed))}}{{template "opportunity-meter" meter (t "opportunity.unautomated-rules") .Progress.Unautomated .Progress.ToAutomate "bg-gray-500" true (t "nav.tasks") .Progress.UnautomatedPath}}{{end}}
     {{template "opportunity-meter" meter (t "opportunity.proposed-rules") .Progress.Proposed .Progress.Rules "bg-blue-300" true (t "nav.tasks") .Progress.ProposedPath}}
     {{template "opportunity-meter" meter (t "opportunity.open-questions") .Progress.Questions .Progress.QuestionsAsked "bg-red-400" true (t "nav.tasks") .Progress.QuestionsPath}}
   </div>
@@ -112,14 +115,7 @@ without it a row reads as a name and two numbers with no unit.
       {{if .Unscoped}}{{t "opportunity.unscoped-release"}}{{else}}{{.Name}}{{end}}
     </h3>
     {{if not .Unscoped}}<span class="font-mono text-[11px] text-gray-400">{{.ID}}</span>{{end}}
-    {{if .AutomationKnown}}
-    <span class="ml-auto flex items-center gap-2.5 shrink-0">
-      <span class="block w-16 h-1.5 rounded-sm bg-gray-200 overflow-hidden" aria-hidden="true">
-        <span class="block h-full bg-blue-500" style="width: {{percent .Automated .Rules}}%"></span>
-      </span>
-      <span class="font-mono text-xs text-gray-500 whitespace-nowrap">{{.Automated}}<span class="text-gray-400">/{{.Rules}}</span></span>
-    </span>
-    {{end}}
+    {{if .AutomationKnown}}{{template "opportunity-coverage" .}}{{end}}
   </div>
   {{end}}
   <div class="space-y-2">
