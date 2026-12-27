@@ -22,11 +22,19 @@ rules:
       - id: EX-02
         name: 合意された状態にするコミットは、statusの1行だけを変える
       - id: EX-03
-        name: 却下するコミットは、statusをrejectedにし、具体例を退役させる
+        name: mainに入った仮ルールを却下するコミットは、statusをrejectedにし、具体例を退役させる
       - id: EX-04
         name: 2つのルールを提案するなら、コミットは2つになる
       - id: EX-05
-        name: 合意の中で意味が変わったルールは、却下して、新しいIDで提案し直す
+        name: mainに入ったあと、合意の中で意味が変わった仮ルールは、却下して、新しいIDで提案し直す
+      - id: EX-06
+        name: まだmainに入っていない仮ルールを、そのPRの中で合意したら、statusを消さずにacceptedに変える
+      - id: EX-07
+        name: まだmainに入っていない仮ルールの意味が変わったら、proposedのまま、同じIDで書き直す
+      - id: EX-08
+        name: まだmainに入っていない仮ルールが合意に至らなければ、rejectedにせずに消す
+      - id: EX-09
+        name: まだmainに入っていなくても、agreements/ に承認が残っている仮ルールの意味が変わったら、却下して新しいIDで提案し直す
   - id: R-03
     name: 誰の合意が要るかは、スキルが推測せずに尋ねて、decision_makersに書く
     examples:
