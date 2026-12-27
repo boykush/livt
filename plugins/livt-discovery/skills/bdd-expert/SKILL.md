@@ -39,7 +39,7 @@ Answer in the language the user is using, not this skill's English. Gherkin keyw
 - With the story on a yellow card, start from either side: from the rules when the story is well prepared, from examples when it is still vague. Go back and forth between them, each example ending up under the rule it illustrates (*Discovery* p. 59)
 - Every rule gets at least one example, however obvious the rule looks (*Discovery* p. 26, *Formulation* p. 12)
 - An example whose outcome nobody can state is a question, not an example
-- livt keeps an assumption by what it is about: one about behaviour is a provisional rule, `status: proposed`, with its examples, and `propose-rule` writes it; one about a fact is a Question
+- livt keeps an assumption by what it is about: one about behaviour is a provisional rule, `status: proposed`, with its examples, and `propose-rule` writes it. livt's board draws it in light blue, as a rule not agreed yet, and keeps red for questions. One about a fact is a Question
 - Going round in circles means information is missing — a person, some research, a spike. Capture the question rather than trading opinions about the answer
 - Do NOT write Gherkin during the session. Name examples like Friends episodes: "The one where the customer forgot his receipt"
 - A facilitator, where the group has one, has one job: making sure everything said ends up on a card
@@ -49,7 +49,7 @@ Answer in the language the user is using, not this skill's English. Gherkin keyw
 - Too many blue cards → story is too large, consider slicing
 - Too many red cards → too many unknowns, not ready for development
 - Many examples under one rule → the rule may be several rules at play; tease them apart
-- No red cards, neither a question nor a provisional rule → the story is well understood, and in livt Discovery of it is over
+- No questions left → the story is well understood, and in livt Discovery of it is over, even while a provisional rule waits to be agreed
 
 ## Stories and Rules
 
