@@ -11,13 +11,17 @@ rules:
         retired: true
   - id: R-02
     name: 起票したIssueのURLは、スキルがストーリーのfrontmatterのissuesに書き戻す
+    status: retired
     examples:
       - id: EX-01
         name: 起票に成功すると、frontmatterのissues（URLのリスト）にそのURLが追記される
+        retired: true
       - id: EX-02
         name: 書き戻しがそのまま紐づけになり、手作業を要しない
+        retired: true
       - id: EX-03
         name: 既存の任意メタissue（単数）はissuesとは別物で、移行せずそのまま残す
+        retired: true
   - id: R-03
     name: dedupeはlivtリポジトリ側の記録で判定し、同じストーリー×対象リポジトリに二重起票しない
     examples:
