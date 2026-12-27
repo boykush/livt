@@ -1,4 +1,4 @@
-**[UI diff]({{report}}/index.html)**: 97 pages look different, 8 new, 4 gone, from 70ec58b0ae667ee9924f5c7d9f5b4e5ee64e047e.
+**[UI diff]({{report}}/index.html)**: 97 pages look different, 10 new, 5 gone, from 2e68a82381eb00bfef705d14848348b6e663b306.
 
 <details open><summary><code>site/index</code></summary>
 
@@ -24,11 +24,11 @@
 
 </details>
 
-<details open><summary><code>site/opportunity-canvas/collaborative-discovery</code>, and 2 more like it</summary>
+<details open><summary><code>site/opportunity-canvas/discovery-development-gap</code>, and 2 more like it</summary>
 
 | Before | After |
 | --- | --- |
-| <img src="{{images}}/img/site--opportunity-canvas--collaborative-discovery.wide.before.png" alt="site/opportunity-canvas/collaborative-discovery, before"> | <img src="{{images}}/img/site--opportunity-canvas--collaborative-discovery.wide.after.png" alt="site/opportunity-canvas/collaborative-discovery, after"> |
+| <img src="{{images}}/img/site--opportunity-canvas--discovery-development-gap.wide.before.png" alt="site/opportunity-canvas/discovery-development-gap, before"> | <img src="{{images}}/img/site--opportunity-canvas--discovery-development-gap.wide.after.png" alt="site/opportunity-canvas/discovery-development-gap, after"> |
 
 </details>
 
@@ -48,6 +48,6 @@
 
 </details>
 
-13 more are pictured in [the report]({{report}}/index.html).
+15 more are pictured in [the report]({{report}}/index.html).
 
-Gone: `storybook/copy-url/in-the-bar`, `storybook/sticky/design-rule`, `storybook/sticky/domain-rule`, `storybook/sticky/story`
+Gone: `storybook/copy-url/in-the-bar`, `storybook/sticky/design-rule`, `storybook/sticky/domain-rule`, `storybook/sticky/story`, `storybook/sticky/term`
