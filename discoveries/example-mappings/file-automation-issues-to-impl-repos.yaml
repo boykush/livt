@@ -57,9 +57,11 @@ rules:
         retired: true
   - id: R-06
     name: 起票は実装リポジトリのコードを読まず、Issueというポインタだけを送る
+    status: retired
     examples:
       - id: EX-01
         name: 起票は対象リポジトリのチェックアウトを必要としない
+        retired: true
   - id: R-07
     name: 本ストーリーはAIスキルとして提供し、livtのCLIコマンドやMCPツールは追加しない
     examples:
