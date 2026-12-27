@@ -79,6 +79,7 @@ rules:
         name: 1つのルールが複数の実装リポジトリで自動化される場合、issuesに複数のURLを列挙する
       - id: EX-02
         name: issuesに置くのはIssueのURLに統一し、PR・テストへの直リンクは置かない
+        retired: true
       - id: EX-03
         name: issuesのないruleは未紐づけとして扱われる
   - id: R-09
