@@ -1,6 +1,6 @@
 ---
 name: opportunity-expert
-description: Opportunity Canvas expertise grounded in Jeff Patton's work — framing a product opportunity, separating verifiable facts from assumptions about value, and deciding whether to take it on at all. Use it to write or review an opportunity and its canvas, pressure-test an opportunity before mapping it, or answer a product discovery question.
+description: Opportunity Canvas expertise grounded in Jeff Patton's work — framing a product opportunity, separating verifiable facts from assumptions about value, and deciding whether to take it on. Use it to write or review an opportunity canvas, pressure-test an opportunity before mapping it, or answer a product discovery question.
 allowed-tools: Read, Grep, Glob, WebSearch, WebFetch
 ---
 

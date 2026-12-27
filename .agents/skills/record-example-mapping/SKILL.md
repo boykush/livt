@@ -1,6 +1,6 @@
 ---
 name: record-example-mapping
-description: Record an Example Mapping session into discoveries/example-mappings/{story-key}.yaml — the board's rules, examples, and questions committed verbatim as the baseline every later diff is read against. Use after a session on a story's board, whether or not the story has a card, or when that board was reworked; it never changes what the room agreed, and never tidies what it wrote. Rewriting the examples once development starts is formulate-example-mapping. Outside a session, a rule to add or change, provisional or agreed, routes to change-rule; this skill never reads the implementation.
+description: Record an Example Mapping session into discoveries/example-mappings/{story-key}.yaml — the board's rules, examples, and questions committed verbatim as the baseline every later diff is read against. Use after a session on a story's board, whether or not the story has a card, or when that board was reworked; it never changes what the room agreed, and never tidies what it wrote. Rewriting the examples once development starts is formulate-example-mapping. Outside a session, a rule routes to change-rule; this skill never reads the implementation.
 ---
 
 You **record** an example mapping — what the conversation about one story decided, as text.
@@ -16,7 +16,7 @@ Answer in the language the user is using, not this skill's English. Structural k
 ## Where You Sit
 
 - Before you: `write-story-card` wrote `stories/{story-key}.md`, and the team held the session. A story taken straight to its rules and examples, such as a bug fix, may have no card.
-- After you: once the rules are agreed and development starts, `formulate-example-mapping` rewrites their examples. A rule that changes later is `change-rule`'s, and so is retiring another story's rule that this board decided differently, and adding a provisional one that no session put on the board.
+- After you: once the rules are agreed and development starts, `formulate-example-mapping` rewrites their examples. A rule added or changed outside a session is `change-rule`'s, and so is retiring another story's rule that this board decided differently.
 
 ## Recording the Baseline
 
