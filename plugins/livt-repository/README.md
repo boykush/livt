@@ -2,7 +2,7 @@
 
 Skills for **writing a livt repository**, where a product's text is kept: from deciding what to build, through the conversation about each story, to the examples development builds against.
 
-Install it in the livt repository. The repository your code lives in has [livt-implementation](../livt-implementation/README.md) instead.
+Install it in the livt repository. The repository your code lives in has [livt-implementation](../livt-implementation/README.md) instead. To let your agent look up what livt's own words mean, add [livt-docs](../livt-docs/README.md) beside it.
 
 ## Where it sits
 
