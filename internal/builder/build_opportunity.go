@@ -44,7 +44,7 @@ func mapOpportunity(sm *domain.StoryMap, index map[string]*domain.Opportunity) o
 	return opportunityRef{Key: sm.OpportunityKey, Name: sm.DisplayName(), Path: "../" + uri.StoryMapPage(sm.OpportunityKey.Value)}
 }
 
-// buildOpportunities builds a page per opportunity, and returns a preview tile
+// buildOpportunities builds a page per opportunity, and returns a tile
 // for each on the Opportunities hub. mapByKey names the story map filed under an
 // opportunity's key, so the opportunity links the journey drawn for it;
 // storiesByKey and tallies are what its progress is summed from, which is why
@@ -85,13 +85,13 @@ func (b *Builder) buildOpportunities(mapByKey map[string]storyMapRef, storiesByK
 		fmt.Printf("  %s\n", strings.TrimPrefix(outPath, b.OutDir+"/"))
 
 		tiles = append(tiles, opportunityTile{
-			Key:       o.Key.Value,
-			Name:      o.DisplayName(),
-			Statement: b.markdown(o.Body, b.OpportunitiesDir, ""),
-			HasCanvas: canvasPath != "",
-			StoryMap:  rootRelativeMap(storyMap),
-			Links:     urlMetaFieldViews(o.Meta),
-			Progress:  progress,
+			Key:        o.Key.Value,
+			Name:       o.DisplayName(),
+			Statement:  b.markdown(o.Body, b.OpportunitiesDir, ""),
+			CanvasPath: strings.TrimPrefix(canvasPath, "../"),
+			StoryMap:   rootRelativeMap(storyMap),
+			Links:      urlMetaFieldViews(o.Meta),
+			Progress:   progress,
 		})
 	}
 

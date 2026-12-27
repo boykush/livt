@@ -434,15 +434,14 @@ func rootRelativeMap(ref *storyMapRef) *storyMapRef {
 
 // opportunityTile is one card on the Opportunities hub. Statement is the
 // opportunity's own body — the one thing a reader scanning the list needs —
-// and HasCanvas drives the preview, since an opportunity may be committed
-// before any canvas session has been held for it.
+// and CanvasPath is empty where no canvas session has been held for it yet.
 type opportunityTile struct {
-	Key       string
-	Name      string
-	Statement template.HTML
-	HasCanvas bool
-	StoryMap  *storyMapRef
-	Links     []metaFieldView
+	Key        string
+	Name       string
+	Statement  template.HTML
+	CanvasPath string
+	StoryMap   *storyMapRef
+	Links      []metaFieldView
 	// Progress is the same reading the opportunity's own page leads with, so a
 	// reader scanning the hub sees which opportunity is moving without opening
 	// each one. Its paths are written for that page and are not followed here.

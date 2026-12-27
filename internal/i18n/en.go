@@ -157,8 +157,7 @@ var en = Catalog{
 	"label.opportunity-canvas":   "Opportunity Canvas",
 	"label.opportunity-progress": "Dashboard",
 
-	"empty.opportunities":      "No opportunities yet.",
-	"empty.opportunity-canvas": "No opportunity canvas yet.",
+	"empty.opportunities": "No opportunities yet.",
 
 	"opportunity.opportunity": "Opportunity",
 

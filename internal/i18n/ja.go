@@ -148,8 +148,7 @@ var ja = Catalog{
 	"label.opportunity-canvas":   "オポチュニティキャンバス",
 	"label.opportunity-progress": "ダッシュボード",
 
-	"empty.opportunities":      "オポチュニティはまだありません。",
-	"empty.opportunity-canvas": "オポチュニティキャンバスはまだありません。",
+	"empty.opportunities": "オポチュニティはまだありません。",
 
 	"opportunity.opportunity": "オポチュニティ",
 
