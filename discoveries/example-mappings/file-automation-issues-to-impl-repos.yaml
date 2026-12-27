@@ -94,13 +94,17 @@ rules:
         retired: true
   - id: R-10
     name: 対象実装リポジトリは、ストーリーのfrontmatterのreposで宣言する
+    status: retired
     examples:
       - id: EX-01
         name: reposはowner/repo形式のリポジトリのリストで、複数の実装リポジトリを宣言できる
+        retired: true
       - id: EX-02
         name: ルールIssueの起票先は、所属ストーリーのreposを参照する
+        retired: true
       - id: EX-03
         name: livtリポジトリ自身もreposに宣言でき、自リポジトリへの起票も同じ手順で成立する
+        retired: true
   - id: R-11
     name: Issue本文の一次参照はlivt URIで、デプロイ済みURLは補助にとどめる
     examples:
