@@ -46,6 +46,21 @@ dependencies:
   source: local
   local_path: ./plugins/livt-discovery/skills/define-term
   content_hash: sha256:fff8bca730e23c55ed5ca38f756543b8d34abaf5312ca4c7173f49dbbca8348e
+- repo_url: _local/facilitate-example-mapping
+  name: facilitate-example-mapping
+  version: unknown
+  package_type: claude_skill
+  deployed_files:
+  - .agents/skills/facilitate-example-mapping
+  - .agents/skills/facilitate-example-mapping/SKILL.md
+  - .claude/skills/facilitate-example-mapping
+  - .claude/skills/facilitate-example-mapping/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/facilitate-example-mapping/SKILL.md: sha256:0015df81228a18a64faa847fe836e808f2d32477ac9cd3e724e9ce25c415f474
+    .claude/skills/facilitate-example-mapping/SKILL.md: sha256:0015df81228a18a64faa847fe836e808f2d32477ac9cd3e724e9ce25c415f474
+  source: local
+  local_path: ./plugins/livt-discovery/skills/facilitate-example-mapping
+  content_hash: sha256:51aecba7af5c7c1bff9781290e6f18b82329e0e473f18ac3cc8193940577ffd9
 - repo_url: _local/formulate-example-mapping
   name: formulate-example-mapping
   version: unknown
@@ -101,11 +116,11 @@ dependencies:
   - .claude/skills/record-example-mapping
   - .claude/skills/record-example-mapping/SKILL.md
   deployed_file_hashes:
-    .agents/skills/record-example-mapping/SKILL.md: sha256:22380781e09e1f84a65057067274caa8bfb07d58c53f1a4e3bea26eab2e035c6
-    .claude/skills/record-example-mapping/SKILL.md: sha256:22380781e09e1f84a65057067274caa8bfb07d58c53f1a4e3bea26eab2e035c6
+    .agents/skills/record-example-mapping/SKILL.md: sha256:ef8402c9fc2dc3dde050e067bbbdb83bce7863e13b4830d14b3ba310550281d6
+    .claude/skills/record-example-mapping/SKILL.md: sha256:ef8402c9fc2dc3dde050e067bbbdb83bce7863e13b4830d14b3ba310550281d6
   source: local
   local_path: ./plugins/livt-discovery/skills/record-example-mapping
-  content_hash: sha256:4faf416f692722f74b355eba7acfc8d0b2355715025d6bf8d9615609f230d332
+  content_hash: sha256:fad50a49738089191c076216bf4a8bf48d0d72563dde8ad667fbcbedb66128ad
 - repo_url: _local/record-story-map
   name: record-story-map
   version: unknown
@@ -387,6 +402,24 @@ deployments:
   content_hash: sha256:7b9f422e24f12dacae18b12e34688e5246939534b3e2905c1296234f4274ac34
 - kind: project-relative
   target: claude
+  value: .claude/skills/facilitate-example-mapping
+  runtime: null
+  scope: project
+  owners:
+  - ./plugins/livt-discovery/skills/facilitate-example-mapping
+  active_owner: ./plugins/livt-discovery/skills/facilitate-example-mapping
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/facilitate-example-mapping/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ./plugins/livt-discovery/skills/facilitate-example-mapping
+  active_owner: ./plugins/livt-discovery/skills/facilitate-example-mapping
+  content_hash: sha256:0015df81228a18a64faa847fe836e808f2d32477ac9cd3e724e9ce25c415f474
+- kind: project-relative
+  target: claude
   value: .claude/skills/formulate-example-mapping
   runtime: null
   scope: project
@@ -456,7 +489,7 @@ deployments:
   owners:
   - ./plugins/livt-discovery/skills/record-example-mapping
   active_owner: ./plugins/livt-discovery/skills/record-example-mapping
-  content_hash: sha256:22380781e09e1f84a65057067274caa8bfb07d58c53f1a4e3bea26eab2e035c6
+  content_hash: sha256:ef8402c9fc2dc3dde050e067bbbdb83bce7863e13b4830d14b3ba310550281d6
 - kind: project-relative
   target: claude
   value: .claude/skills/record-story-map
@@ -711,6 +744,24 @@ deployments:
   content_hash: sha256:7b9f422e24f12dacae18b12e34688e5246939534b3e2905c1296234f4274ac34
 - kind: project-relative
   target: codex
+  value: .agents/skills/facilitate-example-mapping
+  runtime: null
+  scope: project
+  owners:
+  - ./plugins/livt-discovery/skills/facilitate-example-mapping
+  active_owner: ./plugins/livt-discovery/skills/facilitate-example-mapping
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/facilitate-example-mapping/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ./plugins/livt-discovery/skills/facilitate-example-mapping
+  active_owner: ./plugins/livt-discovery/skills/facilitate-example-mapping
+  content_hash: sha256:0015df81228a18a64faa847fe836e808f2d32477ac9cd3e724e9ce25c415f474
+- kind: project-relative
+  target: codex
   value: .agents/skills/formulate-example-mapping
   runtime: null
   scope: project
@@ -780,7 +831,7 @@ deployments:
   owners:
   - ./plugins/livt-discovery/skills/record-example-mapping
   active_owner: ./plugins/livt-discovery/skills/record-example-mapping
-  content_hash: sha256:22380781e09e1f84a65057067274caa8bfb07d58c53f1a4e3bea26eab2e035c6
+  content_hash: sha256:ef8402c9fc2dc3dde050e067bbbdb83bce7863e13b4830d14b3ba310550281d6
 - kind: project-relative
   target: codex
   value: .agents/skills/record-story-map
