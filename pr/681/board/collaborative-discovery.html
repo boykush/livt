@@ -35,15 +35,14 @@
   .board-arrow { opacity: 0.8; }
   .board-arrow path { stroke-width: 1.75; stroke-linejoin: round; }
   @media (min-width: 768px) {
-    html:not([data-view="list"]) .board-links { display: block; }
-    html:not([data-view="list"]) .rule-premises { display: none; }
+    .board-links { display: block; }
+    .rule-premises { display: none; }
   }
   [data-board] .board-links { display: block; }
   [data-board] .rule-premises { display: none; }
+  [data-view="list"] .rule-premises { display: flex; }
   .rule-fold .chevron { display: inline-block; transition: transform 0.15s; }
   .rule-fold[aria-expanded="true"] .chevron { transform: rotate(90deg); }
-  html:not([data-view="list"]) [data-view-toggle="board"],
-  html[data-view="list"] [data-view-toggle="list"] { background-color: #4b5563; border-color: #4b5563; color: #fff; }
 
   
   [data-view="list"] .mapping { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; max-width: 48rem; }
@@ -100,8 +99,6 @@
 <style>
   .board-surface { width: min-content; min-width: 100%; }
   .board-frame { background-color: #fff; border: 1px solid #d1d5db; border-radius: 2px; padding: 1.25rem; }
-  [data-view="list"] .board-surface { width: auto; }
-  [data-view="list"] .board-frame { background-color: transparent; border: 0; padding: 0.5rem 0 0; }
 </style>
 
 
@@ -1165,6 +1162,7 @@
 </div>
 
 
+
 <div class="mapping">
 
 <div class="list-head items-baseline gap-2">
@@ -1639,6 +1637,7 @@
 
 
 </div>
+
 </div>
 
   </div>
@@ -1712,6 +1711,7 @@
     
   </svg>
 </div>
+
 
 
 <div class="mapping">
@@ -2209,6 +2209,7 @@
 
 
 </div>
+
 </div>
 
   </div>
@@ -2269,6 +2270,7 @@
 </div>
 
 <div class="board-wall">
+
 
 
 
@@ -2853,6 +2855,7 @@
 
 
 </div>
+
 </div>
 
   </div>
@@ -2917,6 +2920,7 @@
 </div>
 
 <div class="board-wall">
+
 
 
 
@@ -3452,6 +3456,7 @@
 
 
 </div>
+
 </div>
 
   </div>
@@ -3508,6 +3513,7 @@
 </div>
 
 <div class="board-wall">
+
 
 
 
@@ -4037,6 +4043,7 @@
 
 
 </div>
+
 </div>
 
   </div>
@@ -4097,6 +4104,7 @@
 </div>
 
 <div class="board-wall">
+
 
 
 
@@ -4957,6 +4965,7 @@
 
 
 </div>
+
 </div>
 
   </div>
@@ -5012,6 +5021,7 @@
 </div>
 
 <div class="board-wall">
+
 
 
 
@@ -5798,6 +5808,7 @@
 
 
 </div>
+
 </div>
 
   </div>
@@ -5881,6 +5892,7 @@
     
   </svg>
 </div>
+
 
 
 <div class="mapping">
@@ -6285,6 +6297,7 @@
 
 
 </div>
+
 </div>
 
   </div>
@@ -6343,8 +6356,8 @@
 
 
 <style>
-  html:not([data-view="list"]) .board-surface { cursor: grab; }
-  html:not([data-view="list"]) .board-surface :is(a, button) { cursor: pointer; }
+  .board-surface { cursor: grab; }
+  .board-surface :is(a, button) { cursor: pointer; }
   html.dragging .board-surface, html.dragging .board-surface * { cursor: grabbing; user-select: none; }
 </style>
 <script>
@@ -6358,7 +6371,7 @@
     moved = false;
     start = null;
     if (e.pointerType !== "mouse" || e.button !== 0 || e.ctrlKey) return;
-    if (root.getAttribute("data-view") === "list" || e.target.closest("header, button")) return;
+    if (e.target.closest("header, button")) return;
     
     if (e.clientX >= root.clientWidth || e.clientY >= root.clientHeight) return;
     start = { x: e.clientX, y: e.clientY, left: scrollX, top: scrollY };

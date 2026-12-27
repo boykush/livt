@@ -6,14 +6,6 @@
 <title>合意前のルールを提案中として実例マッピングに載せる - livt</title>
 <script src="https://cdn.tailwindcss.com"></script>
 
-<script>
-  try {
-    if (window.self === window.top && localStorage.getItem("livt.mapping-view") === "list") {
-      document.documentElement.setAttribute("data-view", "list");
-    }
-  } catch (e) {}
-</script>
-
 
 <style>
   
@@ -39,15 +31,14 @@
   .board-arrow { opacity: 0.8; }
   .board-arrow path { stroke-width: 1.75; stroke-linejoin: round; }
   @media (min-width: 768px) {
-    html:not([data-view="list"]) .board-links { display: block; }
-    html:not([data-view="list"]) .rule-premises { display: none; }
+    .board-links { display: block; }
+    .rule-premises { display: none; }
   }
   [data-board] .board-links { display: block; }
   [data-board] .rule-premises { display: none; }
+  [data-view="list"] .rule-premises { display: flex; }
   .rule-fold .chevron { display: inline-block; transition: transform 0.15s; }
   .rule-fold[aria-expanded="true"] .chevron { transform: rotate(90deg); }
-  html:not([data-view="list"]) [data-view-toggle="board"],
-  html[data-view="list"] [data-view-toggle="list"] { background-color: #4b5563; border-color: #4b5563; color: #fff; }
 
   
   [data-view="list"] .mapping { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; max-width: 48rem; }
@@ -88,8 +79,6 @@
 <style>
   .board-surface { width: min-content; min-width: 100%; }
   .board-frame { background-color: #fff; border: 1px solid #d1d5db; border-radius: 2px; padding: 1.25rem; }
-  [data-view="list"] .board-surface { width: auto; }
-  [data-view="list"] .board-frame { background-color: transparent; border: 0; padding: 0.5rem 0 0; }
 </style>
 
 </head>
@@ -109,7 +98,7 @@
 
 
 <main class="px-6 py-8">
-<div class="mb-2 flex max-sm:flex-col sm:items-center gap-x-4 gap-y-2">
+<div class="mb-2">
 
 
 <div class="board-title sticky left-6 w-max max-w-[calc(100vw-3rem)] sm:max-w-[calc(100vw-16rem)] flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -122,12 +111,6 @@
   
 </div>
 
-
-<div role="group" aria-labelledby="view-label" class="sticky left-6 sm:left-auto sm:right-6 sm:ml-auto w-max shrink-0 flex items-center gap-1">
-  <span id="view-label" class="text-xs font-semibold uppercase tracking-wide text-gray-400 mr-1">表示</span>
-  <button type="button" data-view-toggle="board" aria-pressed="true" class="text-xs text-gray-700 bg-gray-50 border border-gray-200 hover:bg-gray-100 rounded-full px-3 py-1 transition">ボード</button>
-  <button type="button" data-view-toggle="list" aria-pressed="false" class="text-xs text-gray-700 bg-gray-50 border border-gray-200 hover:bg-gray-100 rounded-full px-3 py-1 transition">リスト</button>
-</div>
 </div>
 <div class="board-frame">
 
@@ -180,6 +163,7 @@
 
 
 
+
 <div class="mapping">
 
 <div class="list-head items-baseline gap-2">
@@ -197,7 +181,6 @@
   
   <div id="rule-R-01" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
     
-    <button type="button" data-fold aria-expanded="false" aria-controls="examples-0" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
     
 
@@ -231,7 +214,7 @@
     
   </div>
   
-  <div id="examples-0" class="example-stack">
+  <div class="example-stack">
   
   
 
@@ -431,7 +414,6 @@
   
   <div id="rule-R-02" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
     
-    <button type="button" data-fold aria-expanded="false" aria-controls="examples-1" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
     
 
@@ -465,7 +447,7 @@
     
   </div>
   
-  <div id="examples-1" class="example-stack">
+  <div class="example-stack">
   
   
 
@@ -576,7 +558,6 @@
   
   <div id="rule-R-03" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
     
-    <button type="button" data-fold aria-expanded="false" aria-controls="examples-2" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
     
 
@@ -610,7 +591,7 @@
     
   </div>
   
-  <div id="examples-2" class="example-stack">
+  <div class="example-stack">
   
   
 
@@ -711,7 +692,6 @@
   
   <div id="rule-R-04" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
     
-    <button type="button" data-fold aria-expanded="false" aria-controls="examples-3" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
     
 
@@ -738,7 +718,7 @@
     
   </div>
   
-  <div id="examples-3" class="example-stack">
+  <div class="example-stack">
   
   
 
@@ -808,7 +788,6 @@
   
   <div id="rule-R-05" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
     
-    <button type="button" data-fold aria-expanded="false" aria-controls="examples-4" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
     
 
@@ -835,7 +814,7 @@
     
   </div>
   
-  <div id="examples-4" class="example-stack">
+  <div class="example-stack">
   
   
 
@@ -968,6 +947,7 @@
 
 
 </div>
+
 </div>
 
 </div>
@@ -1011,8 +991,8 @@
 
 
 <style>
-  html:not([data-view="list"]) .board-surface { cursor: grab; }
-  html:not([data-view="list"]) .board-surface :is(a, button) { cursor: pointer; }
+  .board-surface { cursor: grab; }
+  .board-surface :is(a, button) { cursor: pointer; }
   html.dragging .board-surface, html.dragging .board-surface * { cursor: grabbing; user-select: none; }
 </style>
 <script>
@@ -1026,7 +1006,7 @@
     moved = false;
     start = null;
     if (e.pointerType !== "mouse" || e.button !== 0 || e.ctrlKey) return;
-    if (root.getAttribute("data-view") === "list" || e.target.closest("header, button")) return;
+    if (e.target.closest("header, button")) return;
     
     if (e.clientX >= root.clientWidth || e.clientY >= root.clientHeight) return;
     start = { x: e.clientX, y: e.clientY, left: scrollX, top: scrollY };
@@ -1071,66 +1051,6 @@
     e.preventDefault();
     e.stopImmediatePropagation();
   }, true);
-})();
-</script>
-
-
-
-<script>
-(function () {
-  var root = document.documentElement;
-  var foldable = document.querySelectorAll("[data-foldable]");
-
-  function listing() {
-    return root.getAttribute("data-view") === "list";
-  }
-
-  function show(view) {
-    if (view === "list") root.setAttribute("data-view", "list");
-    else root.removeAttribute("data-view");
-    document.querySelectorAll("[data-view-toggle]").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-view-toggle") === view));
-    });
-  }
-
-  function fold(group, open) {
-    if (open) group.setAttribute("data-open", "");
-    else group.removeAttribute("data-open");
-    group.querySelector("[data-fold]").setAttribute("aria-expanded", String(open));
-  }
-
-  
-  
-  function reveal() {
-    var id = location.hash.slice(1);
-    try { id = decodeURIComponent(id); } catch (e) {}
-    var target = id && document.getElementById(id);
-    var group = target && target.closest(".example-stack") && target.closest("[data-foldable]");
-    if (!group || group.hasAttribute("data-open")) return;
-    fold(group, true);
-    target.scrollIntoView();
-  }
-
-  document.querySelectorAll("[data-view-toggle]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var view = b.getAttribute("data-view-toggle");
-      show(view);
-      try { localStorage.setItem("livt.mapping-view", view); } catch (e) {}
-    });
-  });
-
-  
-  
-  foldable.forEach(function (group) {
-    group.querySelector(".rule-card").addEventListener("click", function (e) {
-      if (!listing() || e.target.closest("a") || String(window.getSelection())) return;
-      fold(group, !group.hasAttribute("data-open"));
-    });
-  });
-
-  window.addEventListener("hashchange", reveal);
-  show(listing() ? "list" : "board");
-  reveal();
 })();
 </script>
 

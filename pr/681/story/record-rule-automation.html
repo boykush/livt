@@ -5,6 +5,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ルールの自動化をlivtリポジトリに記録する - livt</title>
 <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+
+
+<style>
+  
+  body:not([data-board]) :is(.rule-card, .example-card, .question-card):target {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 5px #7c3aed;
+    animation: ruleFlash 1.1s ease-out 1;
+  }
+  @keyframes ruleFlash {
+    0%       { box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(124, 58, 237, 0); }
+    30%, 65% { box-shadow: 0 0 0 2px #fff, 0 0 0 9px rgba(124, 58, 237, 0.9); }
+    100%     { box-shadow: 0 0 0 2px #fff, 0 0 0 5px #7c3aed; }
+  }
+
+  .mapping { display: grid; grid-auto-flow: column; grid-auto-columns: 180px; gap: 0.5rem 1rem; min-width: max-content; }
+  .rule-group, .question-group { display: contents; }
+  .rule-card, .question-head { grid-row: 1; }
+  .example-stack, .question-stack { grid-row: 2; align-self: start; display: flex; flex-direction: column; gap: 0.5rem; }
+  .rule-fold, .example-count, .list-head { display: none; }
+
+  
+  .premise-row { display: grid; grid-auto-flow: column; grid-auto-columns: 180px; gap: 0 1rem; min-width: max-content; align-items: stretch; }
+  .board-links { display: none; }
+  .board-arrow { opacity: 0.8; }
+  .board-arrow path { stroke-width: 1.75; stroke-linejoin: round; }
+  @media (min-width: 768px) {
+    .board-links { display: block; }
+    .rule-premises { display: none; }
+  }
+  [data-board] .board-links { display: block; }
+  [data-board] .rule-premises { display: none; }
+  [data-view="list"] .rule-premises { display: flex; }
+  .rule-fold .chevron { display: inline-block; transition: transform 0.15s; }
+  .rule-fold[aria-expanded="true"] .chevron { transform: rotate(90deg); }
+
+  
+  [data-view="list"] .mapping { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; max-width: 48rem; }
+  [data-view="list"] .rule-group, [data-view="list"] .question-group { display: block; }
+  [data-view="list"] .list-head { display: flex; }
+  [data-view="list"] .question-group .list-head { margin-top: 1.5rem; }
+  [data-view="list"] .question-head { display: none; }
+  [data-view="list"] :is(.rule-card, .example-card, .question-card) {
+    display: flex; align-items: baseline; gap: 0.5rem; padding: 1rem 1.25rem;
+    background-color: #fff; border-width: 1px 1px 1px 4px; border-radius: 0.5rem;
+    border-top-color: #e5e7eb; border-right-color: #e5e7eb; border-bottom-color: #e5e7eb;
+  }
+  [data-view="list"] :is(.rule-card, .example-card, .question-card):not(:target) { box-shadow: none; }
+  [data-view="list"] [data-foldable] > .rule-card:hover { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+  
+  [data-view="list"] .proposed, [data-view="list"] .ghost { border-style: solid solid solid dashed; }
+  
+  .ghost .sticky-text { text-decoration: line-through; text-decoration-color: #9ca3af; }
+  
+  .unchanged { opacity: 0.4; }
+  [data-view="list"] :is(.rule-card, .question-card):not(.proposed) { color: #111827; }
+  [data-view="list"] .question-card { font-size: 1rem; }
+  [data-view="list"] .example-card { padding: 0.625rem 1.25rem; }
+  [data-view="list"] .mapping [data-copy-link],
+  [data-view="list"] .proposed-badge { position: static; flex-shrink: 0; box-shadow: none; }
+  [data-view="list"] .mapping [data-copy-link], [data-view="list"] :is(.rule-automations, .rule-decision-makers, .rule-issues, .example-automations) { font-size: 0.75rem; }
+  [data-view="list"] .proposed-badge { font-size: 0.75rem; padding: 0.125rem 0.5rem; }
+  [data-view="list"] :is(.rule-body, .example-body) { flex: 1; min-width: 0; }
+  [data-view="list"] .rule-fold, [data-view="list"] .example-count { display: inline-flex; }
+  [data-view="list"] [data-foldable] > .rule-card { cursor: pointer; }
+  [data-view="list"] .example-stack { display: none; margin: 0.5rem 0 0 1.75rem; gap: 0.5rem; }
+  [data-view="list"] [data-open] > .example-stack { display: flex; }
+  [data-view="list"] .question-stack { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.75rem; }
+</style>
+
 </head>
 <body class="bg-gray-50 min-h-screen">
 <header class="bg-white border-b border-gray-200">
@@ -79,6 +148,20 @@
     </div>
   </section>
   
+
+  
+  <section class="mt-7">
+    <h2 class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-3">実例マッピング</h2>
+    <div data-view="list">
+
+<div class="mapping">
+
+
+
+</div>
+</div>
+  </section>
+  
 </main>
 
 <script>
@@ -114,6 +197,26 @@
       });
     });
   })();
+</script>
+
+
+
+<script>
+(function () {
+  function fold(group, open) {
+    group.toggleAttribute("data-open", open);
+    group.querySelector("[data-fold]").setAttribute("aria-expanded", String(open));
+  }
+
+  
+  
+  document.querySelectorAll('[data-view="list"] [data-foldable]').forEach(function (group) {
+    group.querySelector(".rule-card").addEventListener("click", function (e) {
+      if (e.target.closest("a") || String(window.getSelection())) return;
+      fold(group, !group.hasAttribute("data-open"));
+    });
+  });
+})();
 </script>
 
 </body>
