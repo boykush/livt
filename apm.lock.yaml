@@ -146,11 +146,11 @@ dependencies:
   - .claude/skills/write-design-rule
   - .claude/skills/write-design-rule/SKILL.md
   deployed_file_hashes:
-    .agents/skills/write-design-rule/SKILL.md: sha256:0caf6996c4aca4f07450a8a68b8ec711b9b28cce79de931b0d9049f78de7cbd4
-    .claude/skills/write-design-rule/SKILL.md: sha256:0caf6996c4aca4f07450a8a68b8ec711b9b28cce79de931b0d9049f78de7cbd4
+    .agents/skills/write-design-rule/SKILL.md: sha256:d36ed376fb22fe5f73bcb371c42544f6a641cb602e862d1e83d2a229d4e56263
+    .claude/skills/write-design-rule/SKILL.md: sha256:d36ed376fb22fe5f73bcb371c42544f6a641cb602e862d1e83d2a229d4e56263
   source: local
   local_path: ./plugins/livt-design/skills/write-design-rule
-  content_hash: sha256:11214627a979deca2cbf36abff3fb7b42fd4cb200117b45cc9211890549311e2
+  content_hash: sha256:6f6ac2728302dacab42c077ac524def381a730cdd5098fdc18291749a3d012c1
 - repo_url: _local/write-story-card
   name: write-story-card
   version: unknown
@@ -528,7 +528,7 @@ deployments:
   owners:
   - ./plugins/livt-design/skills/write-design-rule
   active_owner: ./plugins/livt-design/skills/write-design-rule
-  content_hash: sha256:0caf6996c4aca4f07450a8a68b8ec711b9b28cce79de931b0d9049f78de7cbd4
+  content_hash: sha256:d36ed376fb22fe5f73bcb371c42544f6a641cb602e862d1e83d2a229d4e56263
 - kind: project-relative
   target: claude
   value: .claude/skills/write-story-card
@@ -852,7 +852,7 @@ deployments:
   owners:
   - ./plugins/livt-design/skills/write-design-rule
   active_owner: ./plugins/livt-design/skills/write-design-rule
-  content_hash: sha256:0caf6996c4aca4f07450a8a68b8ec711b9b28cce79de931b0d9049f78de7cbd4
+  content_hash: sha256:d36ed376fb22fe5f73bcb371c42544f6a641cb602e862d1e83d2a229d4e56263
 - kind: project-relative
   target: codex
   value: .agents/skills/write-story-card
