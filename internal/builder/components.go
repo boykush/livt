@@ -42,7 +42,7 @@ func ComponentStates() []ComponentState {
 		sideMenuState("nothing-yet", Sidebar{}),
 	}
 	states = append(states, pageHeadingStates()...)
-	states = append(states, boardLinkStates()...)
+	states = append(states, stickyLinkStates()...)
 	states = append(states, resourceLinkStates()...)
 	states = append(states, listItemStates()...)
 	return append(states, stickyStates()...)

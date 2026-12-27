@@ -184,10 +184,10 @@ func TestOpportunityLeadsBetweenItsCanvasAndItsMap(t *testing.T) {
 	if !ok {
 		t.Fatal("the board has no frame for the map")
 	}
-	if !strings.Contains(canvas, `<a href="#frame-map-demo" class="board-link `) {
+	if !strings.Contains(canvas, `<a href="#frame-map-demo" class="sticky-link `) {
 		t.Error("the canvas does not lead to the map")
 	}
-	if !strings.Contains(storyMap, `<a href="#frame-canvas-demo" class="board-link `) {
+	if !strings.Contains(storyMap, `<a href="#frame-canvas-demo" class="sticky-link `) {
 		t.Error("the map does not lead to the canvas")
 	}
 	bare := readPage(t, b, "board/bare.html")

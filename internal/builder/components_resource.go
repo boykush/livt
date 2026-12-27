@@ -162,15 +162,15 @@ func withCopyScript(set *template.Template, name string, dot any) (template.HTML
 	return template.HTML(buf.String()), nil
 }
 
-// boardLinkStates lists the link that moves within a board, one state for each way
+// stickyLinkStates lists the link that moves within a board, one state for each way
 // it can look.
-func boardLinkStates() []ComponentState {
+func stickyLinkStates() []ComponentState {
 	type link struct {
 		kind        uri.Kind
 		label, name string
 	}
 	links := func(state string, all []link, held ...string) ComponentState {
-		return ComponentState{Component: "board-link", State: state, render: func(set *template.Template, cat i18n.Catalog) (template.HTML, error) {
+		return ComponentState{Component: "sticky-link", State: state, render: func(set *template.Template, cat i18n.Catalog) (template.HTML, error) {
 			var buf bytes.Buffer
 			buf.WriteString(`<div class="flex flex-wrap items-start gap-4">`)
 			for i, l := range all {
@@ -178,14 +178,14 @@ func boardLinkStates() []ComponentState {
 				if err != nil {
 					return "", err
 				}
-				dot, err := newBoardLink(l.kind, label, l.name, "#frame")
+				dot, err := newStickyLink(l.kind, label, l.name, "#frame")
 				if err != nil {
 					return "", err
 				}
 				if i < len(held) {
 					dot = dot.as(held[i])
 				}
-				if err := set.ExecuteTemplate(&buf, "board-link", dot); err != nil {
+				if err := set.ExecuteTemplate(&buf, "sticky-link", dot); err != nil {
 					return "", err
 				}
 			}
@@ -200,7 +200,7 @@ func boardLinkStates() []ComponentState {
 		links("to-each-kind", []link{storyMap, mapping, canvas}),
 		links("pointed-at-and-focused", []link{storyMap, storyMap, storyMap}, "none", "hover:", "focus-visible:"),
 		links("long-name", []link{{uri.KindStoryMap, "label.story-map", "注文を受けてから、商品がお客さまの手元に届き、返品の期限が過ぎるまで"}}),
-		{Component: "board-link", State: "nowhere-to-lead", render: func(set *template.Template, _ i18n.Catalog) (template.HTML, error) {
+		{Component: "sticky-link", State: "nowhere-to-lead", render: func(set *template.Template, _ i18n.Catalog) (template.HTML, error) {
 			var buf bytes.Buffer
 			buf.WriteString(`<div class="flex items-start gap-2">`)
 			for _, card := range []storyMapViewStory{

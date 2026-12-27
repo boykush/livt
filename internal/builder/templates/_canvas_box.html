@@ -46,7 +46,7 @@ A canvas as it lies in its frame, on its own page and on a board of several. Its
 dot (.) is an opportunityCanvasView.
 */}}
 {{if or .StoryMap.Path .Ubiquitous}}<div class="flex flex-wrap items-start gap-4 mb-4">
-  {{with .StoryMap}}{{template "board-link" (boardLink "story map" (t "label.story-map") .Name .Path)}}{{end}}
+  {{with .StoryMap}}{{template "sticky-link" (stickyLink "story map" (t "label.story-map") .Name .Path)}}{{end}}
   {{template "terms-sticky" .Ubiquitous}}
 </div>{{end}}
 

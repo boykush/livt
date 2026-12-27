@@ -1,5 +1,6 @@
 import { Canvas, Meta } from "@storybook/addon-docs/blocks";
 import { name, purpose } from "design-rule:sticky-labels-say-what-the-sticky-is";
+import { name as pageName, purpose as pagePurpose } from "design-rule:stickies-open-the-page-with-the-details";
 import * as Sticky from "./sticky.stories.js";
 
 <Meta of={Sticky} />
@@ -33,6 +34,14 @@ livt:design-rule livt://design-rule/sticky-labels-say-what-the-sticky-is
 <Canvas of={Sticky.Question} />
 
 ### {Sticky.Terms.name}
+
+{/*
+livt:design-rule livt://design-rule/stickies-open-the-page-with-the-details
+*/}
+
+目的：{pagePurpose}
+
+- [{pageName}](https://boykush.github.io/livt/demo/design-rules.html#stickies-open-the-page-with-the-details)
 
 <Canvas of={Sticky.Terms} />
 

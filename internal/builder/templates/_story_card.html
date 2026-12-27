@@ -11,7 +11,7 @@ mapping is one of them has a sticky under its card that leads to it.
   {{template "resource-sticky" (storyCardSticky .)}}
   {{template "id-badge" storyBadge .Page .Key}}
 </div>
-{{with .Frame}}{{template "board-link" (boardLink "example mapping" (t "label.example-mapping") "" .)}}{{end}}
+{{with .Frame}}{{template "sticky-link" (stickyLink "example mapping" (t "label.example-mapping") "" .)}}{{end}}
 {{else}}
 {{template "resource-sticky" (storyCardSticky .)}}
 {{end}}
@@ -28,7 +28,7 @@ Its dot (.) is a storyMapView.
   above the frame often has the same name.
   */}}
   {{with .StoryMap.Opportunity}}<div class="w-[180px]">{{template "resource-sticky" (headSticky "opportunity" (t "label.opportunity") .Name .Path)}}</div>{{end}}
-  {{with .StoryMap.Canvas}}{{template "board-link" (boardLink "opportunity canvas" (t "label.opportunity-canvas") "" .)}}{{end}}
+  {{with .StoryMap.Canvas}}{{template "sticky-link" (stickyLink "opportunity canvas" (t "label.opportunity-canvas") "" .)}}{{end}}
   {{template "terms-sticky" .StoryMap.Ubiquitous}}
 </div>{{end}}
 

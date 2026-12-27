@@ -104,7 +104,7 @@ stays one row however many there are.
 {{template "resource-sticky" (headSticky "story" (and .StoryPath (t "label.story")) .Name .StoryPath)}}
 {{with .Diff}}<div class="mt-2">{{template "diff-mark" .}}</div>{{end}}
 </div>
-{{with .OnMap}}{{template "board-link" (boardLink "story map" (t "label.story-map") .Name .Path)}}{{end}}
+{{with .OnMap}}{{template "sticky-link" (stickyLink "story map" (t "label.story-map") .Name .Path)}}{{end}}
 {{template "terms-sticky" .Ubiquitous}}
 </div>
 
