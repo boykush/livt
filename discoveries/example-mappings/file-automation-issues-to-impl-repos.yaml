@@ -84,11 +84,14 @@ rules:
         name: issuesのないruleは未紐づけとして扱われる
   - id: R-09
     name: 紐づけの正はlivtリポジトリが持ち、GitHub側の構造には依存しない
+    status: retired
     examples:
       - id: EX-01
         name: 親子関係はstory⊃ruleというlivtリポジトリの構造から把握し、GitHubのsub-issueグラフは読まない
+        retired: true
       - id: EX-02
         name: livt経由でないIssueも、URLをruleに貼れば同じ紐づけになる
+        retired: true
   - id: R-10
     name: 対象実装リポジトリは、ストーリーのfrontmatterのreposで宣言する
     examples:
