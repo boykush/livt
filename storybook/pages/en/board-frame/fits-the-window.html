@@ -87,7 +87,7 @@
     moved = false;
     start = null;
     if (e.pointerType !== "mouse" || e.button !== 0 || e.ctrlKey) return;
-    if (e.target.closest("header, button")) return;
+    if (e.target.closest("header, button, dialog")) return;
     
     if (e.clientX >= root.clientWidth || e.clientY >= root.clientHeight) return;
     start = { x: e.clientX, y: e.clientY, left: scrollX, top: scrollY };

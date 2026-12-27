@@ -14,7 +14,16 @@
 <a href="../ubiquitous.html" class="min-w-0 max-sm:max-w-[13.5rem] truncate text-sm text-gray-500 hover:text-gray-700">&larr; ユビキタス言語一覧</a>
 
     <span class="text-gray-300">|</span>
-    <span class="text-xl font-bold text-gray-900 tracking-tight">livt</span>
+    
+
+<a href="../index.html" title="ホーム" class="text-xl font-bold text-gray-900 tracking-tight">livt</a>
+<div class="ml-auto shrink-0">
+
+<button type="button" command="show-modal" commandfor="search-window" class="flex items-center gap-2.5 h-9 pl-3 pr-2.5 border border-gray-300 rounded-lg bg-white text-sm text-gray-600 hover:bg-gray-50 ">
+  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" class="shrink-0"><circle cx="7" cy="7" r="4.75"/><path d="M10.6 10.6 14 14"/></svg>検索<kbd data-search-key class="ml-auto border border-gray-300 rounded px-1.5 text-[11px] leading-4 font-sans">⌘K</kbd>
+</button>
+</div>
+
   </div>
 </header>
 
@@ -161,6 +170,69 @@
     });
   })();
 </script>
+
+
+
+<dialog id="search-window" closedby="any" aria-label="検索" data-search="window" data-index="../search.json" data-prefix="../" data-step="6" class="mx-auto mt-[88px] w-[640px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl bg-white text-gray-900 shadow-2xl backdrop:bg-gray-900/35">
+  <div class="flex items-center h-[60px] pr-1">
+
+<label class="flex-1 min-w-0 flex items-center gap-3 h-full pl-4 text-gray-500">
+  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" class="shrink-0"><circle cx="7" cy="7" r="4.75"/><path d="M10.6 10.6 14 14"/></svg>
+  <input type="text" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" aria-label="検索" placeholder="検索" value="" autofocus autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" class="flex-1 min-w-0 h-full bg-transparent outline-none text-base text-gray-900 placeholder:text-gray-500">
+</label>
+<button type="button" data-search-clear hidden aria-label="入力を消す" class="p-3 text-gray-600 hover:text-gray-900"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
+</div>
+  <div data-search-found hidden class="border-t border-gray-200 p-2">
+    <div id="search-results" role="listbox" aria-label="検索結果" class="max-h-[calc(100vh-14rem)] overflow-y-auto"></div>
+  </div>
+  <div data-search-rest hidden class="border-t border-gray-200 p-5">
+<div data-search-none hidden role="status">
+  <p data-search-none-title="「%s」は見つかりませんでした" class="font-semibold text-gray-900"></p>
+  <p class="mt-1 text-sm text-gray-600">別の言葉か、短い言葉で試してください。</p>
+</div>
+<p data-search-failed hidden role="alert" class="text-sm text-gray-700">検索を読み込めませんでした。ページを開き直してください。</p>
+</div>
+  <div class="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-gray-200 bg-gray-50 px-4 py-2 text-xs text-gray-600">
+    <span><kbd class="border border-gray-300 rounded bg-white px-1.5 text-[11px] font-sans">↑↓</kbd> 選ぶ</span>
+    <span><kbd class="border border-gray-300 rounded bg-white px-1.5 text-[11px] font-sans">Enter</kbd> 開く</span>
+    <button type="button" command="close" commandfor="search-window" class="hover:text-gray-900"><kbd class="border border-gray-300 rounded bg-white px-1.5 text-[11px] font-sans">Esc</kbd> 閉じる</button>
+    <a data-search-all="%d 件をホームで見る" hidden href="../index.html" class="ml-auto text-gray-800 underline underline-offset-2 hover:text-gray-900"></a>
+  </div>
+</dialog>
+
+
+
+<template data-search-kind-of="board"><span class="shrink-0 w-2.5 h-2.5 rounded-sm bg-gray-400"></span><span class="shrink-0">ボード</span></template>
+
+<template data-search-kind-of="opportunity"><span class="shrink-0 w-2.5 h-2.5 rounded-sm bg-orange-400"></span><span class="shrink-0">オポチュニティ</span></template>
+
+<template data-search-kind-of="story"><span class="shrink-0 w-2.5 h-2.5 rounded-sm bg-yellow-400"></span><span class="shrink-0">ストーリー</span></template>
+
+<template data-search-kind-of="mapping"><span class="shrink-0 w-2.5 h-2.5 rounded-sm bg-yellow-400"></span><span class="shrink-0">実例マッピング</span></template>
+
+<template data-search-kind-of="term"><span class="shrink-0 w-2.5 h-2.5 rounded-sm bg-pink-400"></span><span class="shrink-0">用語</span></template>
+
+<template data-search-kind-of="design-rule"><span class="shrink-0 w-2.5 h-2.5 rounded-sm bg-teal-400"></span><span class="shrink-0">デザインルール</span></template>
+
+<template data-search-kind-of="domain-rule"><span class="shrink-0 w-2.5 h-2.5 rounded-sm bg-slate-400"></span><span class="shrink-0">ドメインルール</span></template>
+
+<template data-search-kind-of="rule"><span class="shrink-0 w-2.5 h-2.5 rounded-sm bg-blue-400"></span><span class="shrink-0">ルール</span></template>
+
+<template data-search-kind-of="provisional-rule"><span class="shrink-0 w-2.5 h-2.5 rounded-sm bg-red-400"></span><span class="shrink-0">仮ルール</span></template>
+
+<template data-search-kind-of="question"><span class="shrink-0 w-2.5 h-2.5 rounded-sm bg-red-400"></span><span class="shrink-0">疑問点</span></template>
+
+<template data-search-kind-of="example"><span class="shrink-0 w-2.5 h-2.5 rounded-sm bg-green-400"></span><span class="shrink-0">具体例</span></template>
+
+<template id="search-result">
+  <a role="option" class="block rounded-lg px-3 py-2 hover:bg-gray-50 aria-selected:bg-gray-100">
+    <span data-kind class="flex items-center gap-1.5 text-xs text-gray-600"></span>
+    <span data-name class="block text-[15px] leading-6 font-medium text-gray-900"></span>
+    <span data-line class="block truncate text-[13px] leading-5 text-gray-600"></span>
+  </a>
+</template>
+<script src="../search.js" defer></script>
+
 
 </body>
 </html>
