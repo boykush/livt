@@ -9,21 +9,14 @@
 <body class="bg-gray-50 min-h-screen">
 <header class="bg-white border-b border-gray-200">
   <div class="max-w-3xl mx-auto px-6 py-4 flex items-center gap-3">
-    <a href="{{.Prefix}}ubiquitous.html" class="text-sm text-gray-400 hover:text-gray-600">&larr; {{t "nav.ubiquitous"}}</a>
+    {{template "back-link" (backLink (print .Prefix "ubiquitous.html") (t "back.ubiquitous"))}}
     <span class="text-gray-300">|</span>
     <span class="text-xl font-bold text-gray-900 tracking-tight">livt</span>
   </div>
 </header>
 
 <main class="max-w-3xl mx-auto px-6 py-8">
-  <div class="bg-pink-100 border-l-4 border-pink-400 rounded shadow px-5 py-4">
-    <h1 class="text-2xl font-bold text-pink-900 leading-snug">{{.Name}}</h1>
-    {{with .Diff}}<div class="mt-2">{{template "diff-mark" .}}</div>{{end}}
-    <div class="mt-2 flex flex-wrap items-center gap-2">
-      {{template "copy-url" (copyURL (print .Prefix (termPage .Ctx .Key)) .Key "text-xs text-pink-700")}}
-      {{if .Ctx}}<span class="term-context text-[11px] text-purple-700 bg-purple-50 border border-purple-200 rounded-full px-2 py-0.5">{{.Ctx}}</span>{{end}}
-    </div>
-  </div>
+  {{template "page-subject" (pageSubject "ubiquitous language term" .Name (print .Prefix (termPage .Ctx .Key)) .Key .Ctx .Diff)}}
 
   {{if .Definition}}
   <section class="mt-7">
@@ -62,11 +55,11 @@
     {{if .Boards}}
     <div class="space-y-4">
     {{range .Boards}}
-      {{$tint := .Tint}}
+      {{$kind := .Kind}}
       <div>
         <h3 class="text-xs text-gray-500 mb-2">{{t .Label}}</h3>
         <ul class="flex flex-wrap gap-2">
-        {{range .Boards}}<li><a href="{{.Href}}" class="inline-flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-lg border transition {{$tint}}">{{.Name}} &rarr;</a></li>
+        {{range .Boards}}<li>{{template "resource-button" (resourceLink $kind "" .Name .Href)}}</li>
         {{end}}
         </ul>
       </div>

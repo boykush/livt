@@ -45,7 +45,13 @@ func funcs(lang i18n.Lang) template.FuncMap {
 		"opportunityPage":   uri.OpportunityPage,
 		"termPage":          uri.TermPage,
 		"copyURL":           newCopyURL,
-		"copyPageURL":       newCopyPageURL,
+		"resourceLink":      newResourceLink,
+		"headSticky":        newHeadSticky,
+		"premiseSticky":     newPremiseSticky,
+		"storyCardSticky":   newStoryCardSticky,
+		"backLink":          newBackLink,
+		"boardTitle":        newBoardTitle,
+		"pageSubject":       newPageSubject,
 
 		"opportunityCanvasPage": uri.OpportunityCanvasPage,
 		"ruleURI":               uri.Rule,
@@ -131,7 +137,7 @@ func newCopyURL(href, label, class string) copyURL {
 }
 
 func newCopyPageURL(href, label string) copyURL {
-	return copyURL{Href: href, Label: label, Class: "text-xs text-gray-500 max-sm:p-2 ml-auto sm:-ml-1.5", Page: true}
+	return copyURL{Href: href, Label: label, Class: "text-xs text-gray-500 max-sm:p-2 -ml-1.5", Page: true}
 }
 
 // idBadge is a sticky's own ID rendered bottom-right by the id-badge partial.
@@ -428,15 +434,14 @@ func rootRelativeMap(ref *storyMapRef) *storyMapRef {
 
 // opportunityTile is one card on the Opportunities hub. Statement is the
 // opportunity's own body — the one thing a reader scanning the list needs —
-// and HasCanvas drives the preview, since an opportunity may be committed
-// before any canvas session has been held for it.
+// and CanvasPath is empty where no canvas session has been held for it yet.
 type opportunityTile struct {
-	Key       string
-	Name      string
-	Statement template.HTML
-	HasCanvas bool
-	StoryMap  *storyMapRef
-	Links     []metaFieldView
+	Key        string
+	Name       string
+	Statement  template.HTML
+	CanvasPath string
+	StoryMap   *storyMapRef
+	Links      []metaFieldView
 	// Progress is the same reading the opportunity's own page leads with, so a
 	// reader scanning the hub sees which opportunity is moving without opening
 	// each one. Its paths are written for that page and are not followed here.
@@ -621,9 +626,8 @@ type termView struct {
 // termBoardGroup is the boards of one kind that list a term.
 type termBoardGroup struct {
 	// Label is the message id of the kind's name.
-	Label string
-	// Tint is the colour the kind wears wherever else the site links to it.
-	Tint   string
+	Label  string
+	Kind   uri.Kind
 	Boards []termBoardLink
 }
 
@@ -771,9 +775,9 @@ type storyView struct {
 	Diff       *diffMarkView
 }
 
-// termCard is a referenced ubiquitous language term rendered as a pink sticky on
-// a board. Href is the link to its page, or empty when the reference
-// resolves to no term file (then it renders as a plain card). Ctx is shown on
+// termCard is a referenced ubiquitous language term, one line of the pink sticky
+// a board lists its terms on. Href is the link to its page, or empty when the reference
+// resolves to no term file (then it is shown without a link). Ctx is shown on
 // the sticky when the term has one: the display name alone would not say which
 // context's meaning a board is reaching for.
 type termCard struct {

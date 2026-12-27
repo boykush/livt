@@ -40,9 +40,8 @@ func TestRenderStoryLinksEachOpportunityByName(t *testing.T) {
 }
 
 // An opportunity link says what it leads to, in the opportunity's colour: purple
-// is the story map's, and would read as a way to the board. The kind alone does
-// for a story on one map; on several, each link is named too, since the kind
-// would not tell them apart.
+// is the story map's, and would read as a way to the board. It names the
+// opportunity too, on one map or on several.
 func TestRenderStoryOpportunityLinkSaysItsKind(t *testing.T) {
 	story := &domain.Story{Key: domain.StoryKey{Value: "s"}, Name: "S"}
 	label := i18n.Of(i18n.En).Msg("label.opportunity")
@@ -55,7 +54,6 @@ func TestRenderStoryOpportunityLinkSaysItsKind(t *testing.T) {
 			t.Fatal(err)
 		}
 		html := buf.String()
-		named := len(opportunities) > 1
 
 		for _, o := range opportunities {
 			at := strings.Index(html, `href="`+o.Path+`"`)
@@ -66,8 +64,8 @@ func TestRenderStoryOpportunityLinkSaysItsKind(t *testing.T) {
 				t.Errorf("the link to %s wears %q, want the opportunity's orange", o.Path, tag)
 			}
 			text, _ := linkText(html, o.Path)
-			if !strings.Contains(text, label) || strings.Contains(text, o.Name) != named {
-				t.Errorf("with %d opportunities the link to %s reads %q, want %q, named: %v", len(opportunities), o.Path, text, label, named)
+			if !strings.Contains(text, label) || !strings.Contains(text, o.Name) {
+				t.Errorf("with %d opportunities the link to %s reads %q, want %q and %q", len(opportunities), o.Path, text, label, o.Name)
 			}
 		}
 	}
@@ -106,9 +104,8 @@ func TestRenderStoryWithoutNameShowsTheKey(t *testing.T) {
 }
 
 // livt:automates livt://mapping/preview-story-map-in-browser/rule/R-06
-// The story page leads back to its card in the story map's purple. The kind
-// alone does for a story on one map; on several, each link names its map, and a
-// story on none has no link at all.
+// The story page leads back to its card in the story map's purple. Each
+// link names its map, and a story on none has no link at all.
 func TestRenderStoryLinksItsCardOnEachStoryMap(t *testing.T) {
 	story := &domain.Story{Key: domain.StoryKey{Value: "s"}, Name: "S"}
 	label := i18n.Of(i18n.En).Msg("label.story-map")
@@ -121,7 +118,6 @@ func TestRenderStoryLinksItsCardOnEachStoryMap(t *testing.T) {
 			t.Fatal(err)
 		}
 		html := buf.String()
-		named := len(cards) > 1
 
 		if len(cards) == 0 && strings.Contains(html, "../story-map/") {
 			t.Error("expected no story map link for a story on no map")
@@ -135,8 +131,8 @@ func TestRenderStoryLinksItsCardOnEachStoryMap(t *testing.T) {
 				t.Errorf("the link to %s wears %q, want the story map's purple", c.Path, tag)
 			}
 			text, _ := linkText(html, c.Path)
-			if !strings.Contains(text, label) || strings.Contains(text, c.Name) != named {
-				t.Errorf("with %d maps the link to %s reads %q, want %q, named: %v", len(cards), c.Path, text, label, named)
+			if !strings.Contains(text, label) || !strings.Contains(text, c.Name) {
+				t.Errorf("with %d maps the link to %s reads %q, want %q and %q", len(cards), c.Path, text, label, c.Name)
 			}
 		}
 	}

@@ -73,7 +73,7 @@ func TestCanvasWithNoOpportunityFileStillRenders(t *testing.T) {
 	}
 
 	html := readFile(t, filepath.Join(b.OutDir, "opportunity-canvas", "unframed.html"))
-	if !strings.Contains(html, ">unframed</h1>") {
+	if !strings.Contains(html, " unframed</h1>") {
 		t.Error("the sheet is not called by its key")
 	}
 	if strings.Contains(html, "opportunity/unframed.html") {
@@ -95,11 +95,11 @@ func TestCanvasLeadsBackToItsOpportunity(t *testing.T) {
 	}
 
 	html := readFile(t, filepath.Join(b.OutDir, "opportunity-canvas", "demo.html"))
-	if !strings.Contains(html, ">デモ</h1>") {
-		t.Error("the sheet is not called by its opportunity's name")
+	if text, _ := linkText(html, "../opportunity/demo.html"); !strings.Contains(text, "デモ") {
+		t.Errorf("the sheet leads back to its opportunity as %q, want its name", text)
 	}
-	if !strings.Contains(html, `href="../opportunity/demo.html"`) {
-		t.Error("the sheet does not lead back to its opportunity")
+	if want := i18n.Of(i18n.En).Msg("label.opportunity-canvas") + "</h1>"; !strings.Contains(html, want) {
+		t.Error("the bar does not say the sheet is a canvas")
 	}
 }
 
@@ -125,10 +125,10 @@ func TestRenderOpportunityLinksItsCanvasAndStoryMap(t *testing.T) {
 }
 
 // A map is often named as its opportunity is, so a link reading the other's
-// name would sit beside the same name as if it led nowhere new. Each link says
-// what it leads to instead, as a story's link to its example mapping does, in
-// both directions and on the hub's tile alike.
-func TestOpportunityAndStoryMapLinkEachOtherByKind(t *testing.T) {
+// name alone would sit beside the same name as if it led nowhere new. Each link
+// says the kind and then the name, in both directions and on the hub's tile
+// alike.
+func TestOpportunityAndStoryMapLinkEachOtherByKindAndName(t *testing.T) {
 	b := emptyDirsBuilder(t)
 	writeFile(t, filepath.Join(b.OpportunitiesDir, "demo.md"), "---\nname: デモ\n---\n\n一文\n")
 	writeFile(t, filepath.Join(b.USMDir, "demo.yaml"),
@@ -148,9 +148,43 @@ func TestOpportunityAndStoryMapLinkEachOtherByKind(t *testing.T) {
 			t.Errorf("%s has no link to %s", c.page, c.href)
 			continue
 		}
-		if !strings.Contains(text, c.label) || strings.Contains(text, "デモ") {
-			t.Errorf("%s names its link to %s %q, want %q", c.page, c.href, text, c.label)
+		if !strings.Contains(text, c.label) || !strings.Contains(text, "デモ") {
+			t.Errorf("%s names its link to %s %q, want %q and its name", c.page, c.href, text, c.label)
 		}
+	}
+}
+
+// livt:automates livt://mapping/reflect-every-artifact-edit-in-preview/rule/R-06/example/EX-01
+// livt:automates livt://mapping/reflect-every-artifact-edit-in-preview/rule/R-06/example/EX-02
+// The mappings and story maps lists preview each board. The opportunities list
+// previews nothing and links to the canvas.
+func TestOpportunitiesListLinksToTheCanvasWithoutPreviewingIt(t *testing.T) {
+	b := emptyDirsBuilder(t)
+	writeFile(t, filepath.Join(b.OpportunitiesDir, "demo.md"), "---\nname: デモ\n---\n\n一文\n")
+	writeFile(t, filepath.Join(b.OpportunitiesDir, "no-canvas.md"), "---\nname: まだ\n---\n\n一文\n")
+	writeFile(t, filepath.Join(b.CanvasesDir, "demo.yaml"), demoCanvasYAML)
+	writeFile(t, filepath.Join(b.USMDir, "demo.yaml"),
+		"name: デモ\nactivities:\n  - key: a\n    name: A\n    steps:\n      - key: s\n        name: S\n")
+	writeFile(t, filepath.Join(b.MappingsDir, "demo.yaml"), "name: デモ\nrules:\n  - id: R-01\n    name: ルール\n")
+	if err := b.Build(); err != nil {
+		t.Fatal(err)
+	}
+
+	for page, board := range map[string]string{"index.html": "mapping/demo.html", "story-maps.html": "story-map/demo.html"} {
+		html := readFile(t, filepath.Join(b.OutDir, page))
+		if !strings.Contains(html, `<iframe src="`+board+`"`) || !strings.Contains(html, `<a href="`+board+`"`) {
+			t.Errorf("%s does not preview %s and link to it", page, board)
+		}
+	}
+	html := readFile(t, filepath.Join(b.OutDir, "opportunities.html"))
+	if strings.Contains(html, "<iframe") {
+		t.Error("the opportunities list previews a board")
+	}
+	if text, _ := linkText(html, "opportunity-canvas/demo.html"); text != i18n.Of(i18n.En).Msg("label.opportunity-canvas") {
+		t.Errorf("the link to the canvas reads %q", text)
+	}
+	if strings.Contains(html, "opportunity-canvas/no-canvas.html") {
+		t.Error("an opportunity with no canvas links to one")
 	}
 }
 

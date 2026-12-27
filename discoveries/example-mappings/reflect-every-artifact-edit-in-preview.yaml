@@ -29,10 +29,29 @@ rules:
         name: 一覧ページに埋め込まれたプレビューは、埋め込み先のリロードに連れて反映される
   - id: R-05
     name: どの成果物の一覧も、現在の内容を映したプレビュー付きのタイルで並ぶ
+    status: retired
+    superseded_by:
+      - livt://mapping/reflect-every-artifact-edit-in-preview/rule/R-06
     examples:
       - id: EX-01
         name: 実例マッピング・ユーザーストーリーマップ・オポチュニティのどの一覧も、プレビュー付きのタイルで並び各ボードへ辿れる
+        retired: true
+        superseded_by:
+          - livt://mapping/reflect-every-artifact-edit-in-preview/rule/R-06/example/EX-01
+          - livt://mapping/reflect-every-artifact-edit-in-preview/rule/R-06/example/EX-02
       - id: EX-02
+        name: どのボードもヘッダーに戻り先を持つ（一覧、オポチュニティキャンバスなら属するオポチュニティ）
+        retired: true
+        superseded_by:
+          - livt://mapping/reflect-every-artifact-edit-in-preview/rule/R-06/example/EX-03
+  - id: R-06
+    name: 実例マッピングとユーザーストーリーマップの一覧は、現在の内容を映したプレビュー付きのタイルで並ぶ
+    examples:
+      - id: EX-01
+        name: どちらの一覧も、プレビュー付きのタイルで並び各ボードへ辿れる
+      - id: EX-02
+        name: オポチュニティの一覧にはプレビューがなく、オポチュニティキャンバスへはリンクで辿れる
+      - id: EX-03
         name: どのボードもヘッダーに戻り先を持つ（一覧、オポチュニティキャンバスなら属するオポチュニティ）
 
 questions: []

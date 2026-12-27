@@ -5,14 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>livt - {{t "nav.opportunities"}}</title>
 <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
-<style>
-  /* iframe preview: crop the page header so only the canvas shows. The canvas is
-     a reading-width page, not a wide board, so it is scaled half as far as the
-     story map thumbs — at 4x it would sit as a stripe between two margins. */
-  .thumb { position: relative; overflow: hidden; background: #fff; }
-  .thumb iframe { position: absolute; left: 0; border: 0; pointer-events: none; transform-origin: top left;
-    width: 200%; height: 1400px; transform: scale(0.5); top: -34px; }
-</style>
 </head>
 <body class="bg-gray-50 min-h-screen">
 <div class="md:flex min-h-screen">
@@ -61,18 +53,10 @@
       {{end}}
       <div class="px-4 pb-3 flex items-center gap-2 flex-wrap">
         {{template "copy-url" (copyURL (opportunityPage .Key) .Key "text-xs text-gray-500")}}
-        {{with .StoryMap}}<a href="{{.Path}}" class="text-xs text-purple-700 bg-purple-50 border border-purple-200 rounded-full px-2 py-0.5 hover:bg-purple-100 transition">{{t "label.story-map"}}</a>{{end}}
+        {{with .CanvasPath}}{{template "resource-chip" (resourceLink "opportunity canvas" (t "label.opportunity-canvas") "" .)}}{{end}}
+        {{with .StoryMap}}{{template "resource-chip" (resourceLink "story map" (t "label.story-map") .Name .Path)}}{{end}}
         {{range .Links}}<a href="{{.Href}}" class="text-xs text-gray-600 bg-white border border-gray-200 rounded-full px-2 py-0.5 hover:bg-gray-50 transition">&#128279; {{.Key}}</a>{{end}}
       </div>
-      {{if .HasCanvas}}
-      <a href="opportunity-canvas/{{.Key}}.html" class="block border-t border-orange-100 hover:opacity-90 transition">
-        <div class="thumb" style="height: 370px;">
-          <iframe src="opportunity-canvas/{{.Key}}.html" scrolling="no" loading="lazy"></iframe>
-        </div>
-      </a>
-      {{else}}
-      <p class="px-4 pb-4 text-xs text-gray-400">{{t "empty.opportunity-canvas"}}</p>
-      {{end}}
     </div>
   {{else}}
     <p class="text-gray-400 text-sm">{{t "empty.opportunities"}}</p>

@@ -3,6 +3,7 @@ package builder
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/boykush/livt/internal/domain"
@@ -120,5 +121,46 @@ func TestStoryMapViewResolvesReferencedTerms(t *testing.T) {
 	}
 	if view.StoryMap.Ubiquitous[1].Href != "" {
 		t.Fatal("expected the unresolved term to render without a link")
+	}
+}
+
+// Every board shows its terms the same way: one sticky, above what the board
+// itself lays out, with a term the glossary does not hold left without a link.
+func TestEveryBoardShowsItsTermsOnOneSticky(t *testing.T) {
+	b := outDirsBuilder(t)
+	const terms = "ubiquitous:\n  - order\n  - missing\n"
+	writeFile(t, filepath.Join(b.UbiquitousDir, "order.md"), "---\nname: 注文\n---\n\n買う約束。\n")
+	writeFile(t, filepath.Join(b.OpportunitiesDir, "demo.md"), "---\nname: デモ\n---\n\n一文\n")
+	writeFile(t, filepath.Join(b.CanvasesDir, "demo.yaml"), terms+demoCanvasYAML)
+	writeFile(t, filepath.Join(b.USMDir, "demo.yaml"), terms+
+		"activities:\n  - key: buy\n    name: 買う\n    steps:\n      - key: pay\n        name: 払う\n")
+	writeFile(t, filepath.Join(b.MappingsDir, "checkout.yaml"), terms+
+		"rules:\n  - id: R-01\n    name: 在庫があれば買える\n    examples: []\nquestions: []\n")
+	if err := b.Build(); err != nil {
+		t.Fatal(err)
+	}
+
+	for page, body := range map[string]string{
+		"opportunity-canvas/demo.html": `<div class="canvas `,
+		"story-map/demo.html":          "買う",
+		"mapping/checkout.html":        `<div class="board-wall"`,
+	} {
+		html := readFile(t, filepath.Join(b.OutDir, page))
+		if got := strings.Count(html, `<div class="board-terms `); got != 1 {
+			t.Errorf("%s: got %d stickies of terms, want one", page, got)
+			continue
+		}
+		start := strings.Index(html, `<div class="board-terms `)
+		if end := strings.Index(html, body); end < start {
+			t.Errorf("%s: the terms do not stand above the board", page)
+			continue
+		}
+		sticky := html[start : start+strings.Index(html[start:], "</ul>")]
+		if !strings.Contains(sticky, `href="../term/order.html"`) || !strings.Contains(sticky, ">missing</span>") {
+			t.Errorf("%s: the sticky does not hold both terms: %s", page, sticky)
+		}
+		if got := strings.Count(sticky, "<a "); got != 1 {
+			t.Errorf("%s: got %d links on the sticky, want only the defined term's", page, got)
+		}
 	}
 }

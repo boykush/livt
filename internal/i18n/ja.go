@@ -9,6 +9,15 @@ package i18n
 var ja = Catalog{
 	"lang.code": "ja",
 
+	// The way back from a page: to a list, which says it is one, or to the
+	// opportunity a board belongs to, whose name follows.
+	"back.example-mappings": "実例マッピング一覧",
+	"back.story-maps":       "ユーザーストーリーマップ一覧",
+	"back.stories":          "ストーリー一覧",
+	"back.opportunities":    "オポチュニティ一覧",
+	"back.ubiquitous":       "ユビキタス言語一覧",
+	"back.opportunity":      "オポチュニティ：",
+
 	"nav.example-mappings":    "実例マッピング",
 	"nav.story-maps":          "ユーザーストーリーマップ",
 	"nav.stories":             "ストーリー",
@@ -139,8 +148,7 @@ var ja = Catalog{
 	"label.opportunity-canvas":   "オポチュニティキャンバス",
 	"label.opportunity-progress": "ダッシュボード",
 
-	"empty.opportunities":      "オポチュニティはまだありません。",
-	"empty.opportunity-canvas": "オポチュニティキャンバスはまだありません。",
+	"empty.opportunities": "オポチュニティはまだありません。",
 
 	"opportunity.opportunity": "オポチュニティ",
 

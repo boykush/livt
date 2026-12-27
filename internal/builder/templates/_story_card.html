@@ -7,20 +7,10 @@ anchors cannot nest.
 */}}
 {{if .Key}}
 <div id="{{storyCardAnchor .Key}}" class="story-card relative scroll-mt-24">
-  {{if .Path}}
-  <a href="{{.Path}}" class="flex items-center justify-between bg-yellow-100 border-l-4 border-yellow-400 p-3 pb-6 rounded shadow text-sm text-gray-700 hover:bg-yellow-200 transition">
-    <span>{{.Name}}</span><span>&rarr;</span>
-  </a>
-  {{else}}
-  <div class="block bg-yellow-100 border-l-4 border-yellow-400 p-3 pb-6 rounded shadow text-sm text-gray-700">
-    {{.Name}}
-  </div>
-  {{end}}
+  {{template "resource-sticky" (storyCardSticky .)}}
   {{template "id-badge" storyBadge .Key}}
 </div>
 {{else}}
-<div class="block bg-yellow-100 border-l-4 border-yellow-400 p-3 rounded shadow text-sm text-gray-700">
-  {{.Name}}
-</div>
+{{template "resource-sticky" (storyCardSticky .)}}
 {{end}}
 {{end}}

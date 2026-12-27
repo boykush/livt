@@ -1,0 +1,59 @@
+{{define "back-link"}}
+{{/* The way back, first in a page's bar. Its dot (.) is a backLink. */}}
+<a href="{{.Href}}" class="min-w-0 max-sm:max-w-[13.5rem] truncate text-sm text-gray-500 hover:text-gray-700">&larr; {{.Text}}</a>
+{{end}}
+
+{{define "board-bar"}}
+{{/*
+The bar over a board. Its dot (.) is a backLink. It is as wide as the board, and
+what it says stays at the left of the window while the board moves sideways.
+*/}}
+<header class="bg-white border-b border-gray-200">
+  <div class="sticky left-0 w-max max-w-[100vw] px-6 py-4 flex items-center gap-3">
+    {{template "back-link" .}}
+    <span class="text-gray-300">|</span>
+    <span class="text-xl font-bold text-gray-900 tracking-tight">livt</span>
+  </div>
+</header>
+{{end}}
+
+{{define "board-frame-style"}}
+{{/*
+A board lies on a surface, in a frame that holds every sticky of it. The surface
+grows with the widest board, so the page is what scrolls and the frame moves as a
+whole: a board scrolling inside its frame would have its stickies cut at the edge.
+A list is not a board, so where the root element says data-view="list" there is no
+frame and the page is as wide as the window again.
+*/}}
+<style>
+  .board-surface { width: min-content; min-width: 100%; }
+  .board-frame { background-color: #fff; border: 1px solid #d1d5db; border-radius: 2px; padding: 1.25rem; }
+  [data-view="list"] .board-surface { width: auto; }
+  [data-view="list"] .board-frame { background-color: transparent; border: 0; padding: 0.5rem 0 0; }
+</style>
+{{end}}
+
+{{define "board-title"}}
+{{/*
+Its dot (.) is a boardTitle. It stands right before the frame, and stays at the left
+of the window while the frame moves sideways. The room it leaves at the right is for
+what a board puts beside it.
+*/}}
+<div class="board-title sticky left-6 w-max max-w-[calc(100vw-3rem)] sm:max-w-[calc(100vw-16rem)] flex flex-wrap items-center gap-x-3 gap-y-1">
+  <h1 class="min-w-0 text-sm font-semibold text-gray-700">{{.Name}}</h1>
+  {{template "copy-url" .CopyURL}}
+  {{with .Diff}}{{template "diff-mark" .}}{{end}}
+</div>
+{{end}}
+
+{{define "page-subject"}}
+{{/* Its dot (.) is a pageSubject. */}}
+<div class="page-subject border-l-4 rounded shadow px-5 py-4 {{.Face}}">
+  <h1 class="text-2xl font-bold leading-snug {{.Text}}">{{.Name}}</h1>
+  {{with .Diff}}<div class="mt-2">{{template "diff-mark" .}}</div>{{end}}
+  <div class="mt-2 flex flex-wrap items-center gap-2">
+    {{template "copy-url" .CopyURL}}
+    {{if .Ctx}}<span class="term-context text-[11px] text-purple-700 bg-purple-50 border border-purple-200 rounded-full px-2 py-0.5">{{.Ctx}}</span>{{end}}
+  </div>
+</div>
+{{end}}

@@ -72,11 +72,12 @@ func (b *Builder) buildGlossary() error {
 	return nil
 }
 
-// resolveTermCards turns referenced term references (from a story map or example
-// mapping) into pink sticky cards. A reference with a matching term file links
-// to the term's page; an unresolved one renders as a plain card showing the
-// reference, mirroring how keyless story cards degrade. prefix is the way back
-// to the output root from the page the cards are drawn on.
+// resolveTermCards turns the term references of a board (an opportunity canvas, a
+// story map or an example mapping) into the lines of its terms' sticky. A
+// reference with a matching term file links to the term's page; an unresolved
+// one shows the reference without a link, mirroring how keyless story cards
+// degrade. prefix is the way back to the output root from the page the sticky is
+// drawn on.
 func (b *Builder) resolveTermCards(refs []string, prefix string) []termCard {
 	var cards []termCard
 	for _, ref := range refs {
