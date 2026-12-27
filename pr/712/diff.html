@@ -34,7 +34,7 @@
   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" class="shrink-0"><circle cx="7" cy="7" r="4.75"/><path d="M10.6 10.6 14 14"/></svg>検索<kbd data-search-key class="ml-auto border border-gray-300 rounded px-1.5 text-[11px] leading-4 font-sans">⌘K</kbd>
 </button>
 
-    <span class="text-sm font-mono text-gray-500">0be6010b &rarr; 3084c203</span>
+    <span class="text-sm font-mono text-gray-500">0be6010b &rarr; d7de4424</span>
     <div class="ml-auto flex items-center gap-2 text-xs">
       <span class="rounded-full px-2.5 py-1 bg-green-50 text-green-700 border border-green-200">追加 0</span>
       <span class="rounded-full px-2.5 py-1 bg-amber-50 text-amber-700 border border-amber-200">変更 3</span>
@@ -108,8 +108,8 @@
   
   
   
-  <div class="prose prose-sm max-w-none text-gray-800 font-normal"><p>AI開発が進むほど、仕様の意思決定がボトルネックになっていく。<br>
-<span class="diff-del">フロー効率を重視してスピードを上げたいが、AIが絡むのは記録からで、<br>
+  <div class="prose prose-sm max-w-none text-gray-800 font-normal"><p><span class="diff-del">AI開発が進むほど、仕様の意思決定がボトルネックになっていく。<br>
+</span><span class="diff-del">フロー効率を重視してスピードを上げたいが、AIが絡むのは記録からで、<br>
 </span><span class="diff-del">決める工程が人間だけで回っているかぎりスピードは上がらない。<br>
 </span><span class="diff-del">これからの時代は、AIにも協働セッションに参加してもらわないといけない。</span></p>
 </div>
@@ -144,11 +144,10 @@
   
   
   
-  <div class="prose prose-sm max-w-none text-gray-800 font-normal"><p>AI開発が進むほど、仕様の意思決定がボトルネックになっていく。<br>
-<span class="diff-add">フロー効率を考えれば、同期で集まってその場で合意するのがいい。<br>
-</span><span class="diff-add">だが作る量が増えて会議ばかりはできず、1人がAIと書いてレビューに回すと、元の要件定義に戻ってしまう。<br>
-</span><span class="diff-add">コアのユースケースは同期で合意し、それ以外は非同期でもできる限り同期に近い形で合意する。<br>
-</span><span class="diff-add">手戻りのコストが昔より低いいまは、合意の前でも仮ルールのまま作って動かせる。それでもクリティカルな手戻りは漏らさない。</span></p>
+  <div class="prose prose-sm max-w-none text-gray-800 font-normal"><p><span class="diff-add">AI開発が進むほど作る量が増え、仕様の意思決定がボトルネックになっていく。<br>
+</span><span class="diff-add">同期で集まってその場で合意するのがいいが、会議ばかりはできず、合意が追いつかない。<br>
+</span><span class="diff-add">手戻りのコストが昔より低いいまなら、コアのユースケースは同期で決め、それ以外は仮ルールのまま作りながら合意できる。<br>
+</span><span class="diff-add">そうすると、クリティカルな手戻りを漏らさずに、作る速さに合意が追いつくようになる。</span></p>
 </div>
   
   
@@ -197,7 +196,7 @@
   
   
   
-  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-del">解決策のアイデア: 協働セッションにAIを招く</span></div>
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">解決策のアイデア: 協働セッションにAIを招く</span></div>
   
   
   
@@ -275,32 +274,17 @@
   
   
   
-  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-add">解決策のアイデア: コアのユースケースは同期で、それ以外は非同期で実例マッピングをする</span></div>
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-add">解決策のアイデア: コアのユースケースは同期で、それ以外は非同期でもできる限り同期に近く実例マッピングをする</span></div>
   
   
   
   
-  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-add">解決策のアイデア: 非同期でも、できる限り同期に近い実例マッピングをする</span></div>
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-add">解決策のアイデア: 非同期では仮ルールで準備し、動かしてフィードバックを得ながら、PR上で合意する</span></div>
   
   
   
   
-  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-add">解決策のアイデア: 仮ルールで誰かが準備し、PR上で合意する</span></div>
-  
-  
-  
-  
-  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-add">解決策のアイデア: 手戻りのコストが昔より低いので、仮ルールのまま動かしてフィードバックを得る</span></div>
-  
-  
-  
-  
-  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-add">解決策のアイデア: 仮ルールは進めてもよいが自動化の対象としては数えない</span></div>
-  
-  
-  
-  
-  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-add">解決策のアイデア: 協働セッションにAIを招き、進行に徹してもらう</span></div>
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">解決策のアイデア: 協働セッションにAIを招く</span></div>
   
   
   
@@ -315,22 +299,12 @@
   
   
   
-  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-add">課題: 作る量が増えて、同期で集まる会議ばかりはできない</span></div>
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-add">課題: 作る量が増えて、同期で集まる会議だけでは合意が追いつかない</span></div>
   
   
   
   
-  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-add">課題: AIが疑問点を無限に出してくる</span></div>
-  
-  
-  
-  
-  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-add">課題: AIと書いたものをレビューする人の負荷が大きい</span></div>
-  
-  
-  
-  
-  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-add">課題: 1人でウォーターフォール的に仕様書を書くのと変わらない体験になり、元の要件定義に戻ってしまう</span></div>
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-add">顧客とユーザー: 実例マッピングで仕様を合意しながら、AIで開発を進めるチーム</span></div>
   
   
   
@@ -345,12 +319,17 @@
   
   
   
-  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-add">現在の解決手段: 1人がAIセッションと実例マッピングをして、人間間でレビューして合意する</span></div>
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-add">ユーザーは価値を得るために何をするか: 会議を待たずに作り始め、動くものを見ながら合意する</span></div>
   
   
   
   
-  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-add">ユーザーは価値を得るために何をするか: 合意を待たずに作り進めながら、クリティカルな手戻りは漏らさない</span></div>
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-add">ユーザーは価値を得るために何をするか: コアのユースケースは集まって決め、クリティカルな手戻りを漏らさない</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-add">指標: AIなしでMiro等で意思決定するときと比べた、合意までにかかる時間</span></div>
   
   
   
@@ -561,7 +540,7 @@
   
   
   
-  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-add">ユーザータスク: コアのユースケースは同期、それ以外は非同期と決める</span></div>
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-add">ユーザータスク: 同期で集まるか、非同期で進めるかを決める</span></div>
   
   
   
@@ -571,7 +550,7 @@
   
   
   
-  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-add">ユーザータスク: 非同期で進めるなら、仮ルールで準備する</span></div>
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-add">ユーザータスク: 仮ルールで準備する</span></div>
   
   
   
@@ -646,7 +625,7 @@
   
   
   
-  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-add">ユーザータスク: PR上で、できる限り同期に近く話す</span></div>
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words diff-add">ユーザータスク: PR上で合意に向けて話す</span></div>
   
   
   
