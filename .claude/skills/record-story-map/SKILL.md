@@ -1,9 +1,9 @@
 ---
 name: record-story-map
-description: Record a User Story Mapping session into discoveries/usm/{opportunity-key}.yaml as two commits — the board as it stands, committed verbatim as the baseline, then a structural edit consulting the usm-expert skill, whose diff is what the review reads. Use after a story-mapping session, or when a mapped board was reworked; it never changes what the room agreed. A story's card routes to write-story-card, a rule-level change to change-rule.
+description: Record a User Story Mapping session into discoveries/usm/{opportunity-key}.yaml as two commits — the board as it stands, committed verbatim as the baseline, then a structural edit consulting the usm-expert skill, whose diff is what the review reads. Use after a story-mapping session, or when a mapped board was reworked; it never changes what the room agreed. A story's card routes to write-story-card and a rule-level change to change-rule, both in livt-discovery.
 ---
 
-You **record** a story map — the record station of the discovery ring.
+You **record** a story map — what product discovery decided, as text.
 
 The mapping session already happened: people built the map together on a board (Miro, sticky notes, a photo), and the narrative was worked out in the room. Your job is not to facilitate, challenge scope, or re-discover the journey. It is what Patton calls *talk, then record*: write the board out, then tidy its structure where that helps a reader, as a visible diff.
 
@@ -18,7 +18,7 @@ Answer in the language the user is using, not this skill's English. Structural k
 
 Never fold the edit into the baseline: that hides it from the review. When the board needs nothing, the record is the baseline alone — an empty edit is a fine outcome, a disguised one is not.
 
-After you, `write-story-card` gives a candidate its card and stamps its `key:` onto the map. You never touch the example mappings; a rule that changes is `change-rule`'s.
+You end at the map. A candidate gets its card, and its `key:` on the map, when the team picks it to develop: that is `write-story-card`, in `livt-discovery`. You never touch the example mappings.
 
 ## Recording the Baseline
 
@@ -62,7 +62,7 @@ The edit never touches:
 
 - What was mapped: don't add activities, tasks, or stories.
 - Releases and priorities the team decided. Raise a concern in the edit commit's message instead.
-- Keys: don't mint a `key:` the baseline did not intend; that is `write-story-card`'s job.
+- Keys: don't mint a `key:` the baseline did not intend; a key comes with the story's card.
 
 ## YAML Format
 
@@ -94,11 +94,11 @@ A card without a `key:` can still carry a `release:`.
 
 ## Ubiquitous Language
 
-Pink stickies are the words the room agreed on, and the record is their only path off the board. `record-example-mapping` carries this section verbatim. Change one, change both.
+Pink stickies are the words the room agreed on, and the record is their only path off the board. `record-example-mapping`, in `livt-discovery`, carries this section verbatim. Change one, change both.
 
 - Capture every pink sticky as an `ubiquitous:` entry, a **term reference** and not a display name: kebab-case English, `{ctx}/{term-key}` when the board scopes the word to a context. Ask the user when the wording gives no obvious key.
 - When the board carries the term's agreed **definition**, write `ubiquitous/{term-key}.md` with the board's word as `name:` and the definition as the body.
-- When it carries only the word, never invent a definition. A reference without a file is a safe and visible state; tell the user which terms are still undefined, and that `define-term` is where one gets its definition.
+- When it carries only the word, never invent a definition. A reference without a file is a safe and visible state; tell the user which terms are still undefined, and that `define-term`, in `livt-discovery`, is where one gets its definition.
 - A term already in `ubiquitous/` keeps its definition.
 
 ## Commit Contract

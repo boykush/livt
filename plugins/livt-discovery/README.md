@@ -1,22 +1,24 @@
 # livt-discovery
 
-Skills for the **discovery ring** of a livt repository: the conversations that decide what to build — Opportunity Canvas, User Story Mapping, Example Mapping — and their record as text.
+Skills for BDD's **Discovery** in a livt repository: the conversation that explores how one story should behave, held as an Example Mapping, and the rules it leaves behind.
 
-## The ring
+Deciding *what* to build comes before it and is another activity, with the Opportunity Canvas and the story map: [livt-product-discovery](../livt-product-discovery/README.md) is the plugin for that. Neither needs the other installed. A story can come from a map, or straight from a request or a bug.
+
+## Where it sits
 
 ```
-opportunity ─▶ story map ─▶ card ─▶ conversation ─▶ record ─▶ livt repository
-                                        ▲                            │
-                                        └── what remains open ◀──────┘
+card ─▶ conversation ─▶ record ─▶ livt repository
+             ▲                          │
+             └── what remains open ◀────┘
 ```
 
-Live facilitation happens with people on a board (Miro, sticky notes). These skills start where the board ends, and each is named for the **station** it serves rather than for how it edits a file:
+Live facilitation happens with people on a board (Miro, sticky notes). These skills start where the board ends, and each is named for what it serves rather than for how it edits a file:
 
-- **Record** — *talk, then record* (Patton). A session's outcome is written out as text and committed, and the record never changes what the room agreed. On a story map that is two commits, the board verbatim and a structural edit consulting `usm-expert`; on an example mapping it is the board alone.
-- **Card** — the Card of Ron Jeffries' three Cs. A story candidate picked from the map gets `stories/{story-key}.md` and a stable key, so its own conversation — an Example Mapping — can be held and recorded against it. A story taken straight to its examples, such as a bug fix, can go without one: its mapping carries the name instead.
+- **Card** — the Card of Ron Jeffries' three Cs. A story picked to be developed gets `stories/{story-key}.md` and a stable key, so its own conversation — an Example Mapping — can be held and recorded against it. A story taken straight to its examples, such as a bug fix, can go without one: its mapping carries the name instead.
+- **Record** — the session's outcome is written out as text and committed, the board verbatim. The record never changes what the room agreed.
 - **Change** — an added, reworded, or retired rule, as its own fine-grained commit. The team agrees to it in the pull request, and merging it is the agreement.
-- **Propose** — a rule the team goes ahead with before the people who have to agree to it have. It goes on the record as a provisional rule, with `status: proposed` and the people whose agreement it needs, and is accepted or turned down later, each step its own commit. A team that maps its examples together in one room agrees before it records, and has no use for this station; neither has someone who decides their rules alone, since a provisional rule waits for somebody.
-- **Define** — a word the team uses, given its meaning. Boards leave behind more words than definitions, so this station has no session of its own: it runs whenever a term turns out to be undefined or unclear.
+- **Propose** — a rule the team goes ahead with before the people who have to agree to it have. It goes on the record as a provisional rule, with `status: proposed` and the people whose agreement it needs, and is accepted or turned down later, each step its own commit. A team that maps its examples together in one room agrees before it records, and has no use for this; neither has someone who decides their rules alone, since a provisional rule waits for somebody.
+- **Define** — a word the team uses, given its meaning. Boards leave behind more words than definitions, so this has no session of its own: it runs whenever a term turns out to be undefined or unclear.
 
 Once development starts, the examples of agreed rules are formulated, in the same livt repository: [livt-formulation](../livt-formulation/README.md) is the plugin for that. No skill here reads the implementation. The code is first read in automation, in the implementation repository; [livt-automation](../livt-automation/README.md) is the plugin for that side.
 
@@ -24,12 +26,12 @@ Once development starts, the examples of agreed rules are formulated, in the sam
 
 Two authorities make a discovery skill true, and neither of them is your team:
 
-- **livt's** — the YAML the record writes, the ID contract (numbering past retired IDs, immutability, retire-don't-delete, `superseded_by`, and the merge to the default branch as the point all four start to bind), the key contract, the name contract (a story and its mapping, when both are named, carry one name — livt never compares them, so the skills keep them together), and the line between what a record may change and what only an agreed decision may. `change-rule` holds the canonical statement of the ID contract; `record-example-mapping`, `propose-rule` and livt-formulation's `formulate-example-mapping` repeat it verbatim, as does `record-story-map` for the ubiquitous-language section it shares with the record. `write-story-card` holds the name contract, and `record-example-mapping` repeats it. This half moves when livt moves.
-- **The practice's** — Patton on opportunities and story maps, Jeffries' three Cs, North on BDD and Wynne on Example Mapping. The expert skills below are that knowledge and nothing else, which is why they are the part of this plugin that is worth reading even without livt: they do not move when livt moves. Each names its sources, so the summary can be checked against — and traded for — the original.
+- **livt's** — the YAML the record writes, the ID contract (numbering past retired IDs, immutability, retire-don't-delete, `superseded_by`, and the merge to the default branch as the point all four start to bind), the key contract, the name contract (a story and its mapping, when both are named, carry one name — livt never compares them, so the skills keep them together), and the line between what a record may change and what only an agreed decision may. `change-rule` holds the canonical statement of the ID contract; `record-example-mapping`, `propose-rule` and livt-formulation's `formulate-example-mapping` repeat it verbatim, and livt-product-discovery's `record-story-map` repeats the ubiquitous-language section it shares with the record. `write-story-card` holds the name contract, and `record-example-mapping` repeats it. This half moves when livt moves.
+- **The practice's** — Jeffries' three Cs, North on BDD and Wynne on Example Mapping. `bdd-expert` is that knowledge, and the part of this plugin worth reading even without livt. It names its sources, so the summary can be checked against — and traded for — the original.
 
-**Yours** is the board and the session: which tool the room uses, how facilitation is run, what else a card carries once it exists, and your own branch and review conventions — livt's unit of change is the commit, and how commits are grouped into pull requests is a decision no skill here makes for you. The record skills take a board as a photo, an export, or pasted text, and no skill here assumes a board tool — a session held on paper records the same way.
+**Yours** is the board and the session: which tool the room uses, how facilitation is run, what else a card carries once it exists, and your own branch and review conventions — livt's unit of change is the commit, and how commits are grouped into pull requests is a decision no skill here makes for you. `record-example-mapping` takes a board as a photo, an export, or pasted text, and no skill here assumes a board tool — a session held on paper records the same way.
 
-Every skill here is a plain [Agent Skill](https://agentskills.io) — no subagents, no hooks, no slash-command-only behaviour — so the whole discovery ring works in any conformant runtime, and the runtime-specific glue stays on your side of the line. `record-story-map` consults `usm-expert` as a peer skill for exactly that reason.
+Every skill here is a plain [Agent Skill](https://agentskills.io) — no subagents, no hooks, no slash-command-only behaviour — so they work in any conformant runtime, and the runtime-specific glue stays on your side of the line.
 
 ## Holding accepted rules to the people they name
 
@@ -79,7 +81,6 @@ What stays yours is the trigger, the ruleset, and the token. An action can ship 
 
 ### Record
 
-- **`/record-story-map`** — record a User Story Mapping session into `discoveries/usm/{opportunity-key}.yaml`, the one map of the opportunity it serves: backbone (activities, user tasks), story cards, release slices, and the board's ubiquitous terms, as a verbatim baseline plus a structural edit consulting `usm-expert`.
 - **`/record-example-mapping`** — record an Example Mapping session into `discoveries/example-mappings/{story-key}.yaml`: rules, examples, questions, and terms, committed verbatim as the baseline. Re-recording a reworked board keeps every ID.
 
 ### Card
@@ -102,13 +103,9 @@ What stays yours is the trigger, the ruleset, and the token. An action can ship 
 
 - **`/preview-changes`** — serve the livt site with the diff of the current branch and open it in a browser, from the start of the work rather than at its end, so every edit is read as livt renders it. It opens the site with what the platform it runs on gives it and hands over the URL where nothing does; it is the one skill here that names platforms, because how a browser gets opened is a fact about each of them.
 
-## Expert skills
+### Consult
 
-The expert skills are for consulting (`/opportunity-expert`, `/usm-expert`, `/bdd-expert`), and `record-story-map` consults `usm-expert` for its structural edit.
-
-- **`opportunity-expert`** — Jeff Patton's Opportunity Canvas: framing an opportunity, keeping verifiable facts apart from assumptions about value, and supporting the decision of whether to take it on at all, including the decision not to.
-- **`usm-expert`** — Jeff Patton's User Story Mapping: narrative flow, backbone structure, release slicing, and story scope.
-- **`bdd-expert`** — Behaviour-Driven Development as its community teaches it: the three phases (Discovery, Formulation, Automation), Matt Wynne's Example Mapping, and Gherkin syntax. Its `Sources` section is where to send anyone who wants more than the summary.
+- **`/bdd-expert`** — Behaviour-Driven Development as its community teaches it: the three phases (Discovery, Formulation, Automation), Matt Wynne's Example Mapping, and Gherkin syntax. Its `Sources` section is where to send anyone who wants more than the summary.
 
 ## Install
 
@@ -136,7 +133,14 @@ dependencies:
 
 ## Coming from 8.1
 
-`/formulate-example-mapping` moved to a plugin of its own, [livt-formulation](../livt-formulation/README.md), and updating this one takes it away. Install that plugin beside this one to keep it. What it does changed too: its README says how.
+Two plugins came out of this one. Updating it takes their skills away, so install the ones you use beside it:
+
+| Skills | Now in |
+|-----|-----|
+| `/opportunity-expert`, `/usm-expert`, `/record-story-map` | [livt-product-discovery](../livt-product-discovery/README.md) |
+| `/formulate-example-mapping` | [livt-formulation](../livt-formulation/README.md) |
+
+The first three do what they did. Formulation changed with the move: its README says how.
 
 ## Coming from 4.x
 

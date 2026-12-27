@@ -4,7 +4,7 @@ Connect an implementation repository's coding agent to a locally running livt MC
 
 ## Where it sits
 
-This is BDD's **Automation**, where an agreed rule becomes a failing test and then passing code, and it happens in the implementation repository. [livt-discovery](../livt-discovery/README.md) authors the livt repository; this plugin lets your repository read it. It bundles an MCP server configuration pointing your agent at a livt server you run locally, and one skill, [`cite-automations`](skills/cite-automations/SKILL.md), for where a test's citation goes.
+This is BDD's **Automation**, where an agreed rule becomes a failing test and then passing code, and it happens in the implementation repository. [livt-discovery](../livt-discovery/README.md) and the plugins around it author the livt repository; this plugin lets your repository read it. It bundles an MCP server configuration pointing your agent at a livt server you run locally, and one skill, [`cite-automations`](skills/cite-automations/SKILL.md), for where a test's citation goes.
 
 ```
  livt mcp --http localhost:5488      ← one local server, holds the livt repository

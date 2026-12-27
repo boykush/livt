@@ -5,6 +5,18 @@
   },
   "plugins": [
     {
+      "name": "livt-product-discovery",
+      "source": {
+        "source": "local",
+        "path": "./plugins/livt-product-discovery"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Engineering"
+    },
+    {
       "name": "livt-discovery",
       "source": {
         "source": "local",

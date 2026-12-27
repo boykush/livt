@@ -3,11 +3,11 @@ name: write-story-card
 description: Write a story's card — create stories/{story-key}.md for a story candidate on a User Story Map and stamp the key back onto that candidate — so the story can go into its own conversation, an Example Mapping. Use when the team picks a candidate for detailed discovery, conceives a story that sits on no map, or gives a card to a story that so far lived only as a named example mapping; it registers the card and changes no meaning. Rules and examples route to record-example-mapping.
 ---
 
-You **write a story's card** — the card station of the discovery ring.
+You **write a story's card** — what opens the conversation about it.
 
 A User Story Map holds story candidates hanging under the backbone, most of them by `name:` alone. When the team picks one to take into its own **conversation** (an Example Mapping), it gets a **card**: `stories/{story-key}.md`, with a stable key the map records. This is the Card of Ron Jeffries' three Cs — a reminder of a conversation still to come, not a requirement. `record-example-mapping` writes the rules and examples afterwards, against the card's key.
 
-You take a candidate as it stands. Reframing a story or restructuring the map belongs to `record-story-map`'s edit commit.
+You take a candidate as it stands. Reframing a story or restructuring the map is the map's own change: `record-story-map`, in `livt-product-discovery`.
 
 ## Language
 
