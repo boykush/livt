@@ -91,6 +91,7 @@ func pageHeadingStates() []ComponentState {
 	return []ComponentState{
 		boardFrameState("fits-the-window", 3),
 		boardFrameState("wider-than-the-window", 12),
+		boardState("several-frames"),
 		subject("story", uri.KindStory, sampleStory, sampleStoryKey, ""),
 		subject("opportunity", uri.KindOpportunity, sampleOpportunity, "after-the-order", ""),
 		subject("term", uri.KindTerm, sampleTerm, "order", "sales"),
@@ -114,6 +115,37 @@ func boardFrameState(state string, steps int) ComponentState {
 		step := `<div class="shrink-0 w-[180px] bg-blue-100 border-l-4 border-blue-400 p-3 rounded shadow text-sm font-semibold text-gray-800">` + sampleStory + `</div>`
 		return template.HTML(style.String() + `<div class="board-surface"><div class="px-6 py-4"><div class="mb-2">` + string(title) +
 			`</div><div class="board-frame"><div class="flex gap-2 w-max">` + strings.Repeat(step, steps) + `</div></div></div></div>` + drag.String()), nil
+	}}
+}
+
+// boardState is a board of several frames, zoomed out until the whole of it shows.
+func boardState(state string) ComponentState {
+	return ComponentState{Component: "board", State: state, render: func(set *template.Template, _ i18n.Catalog) (template.HTML, error) {
+		row := boardRow{Wraps: true}
+		for _, key := range []string{"cancel-order", "change-address", "reorder", "track-parcel"} {
+			mapping := sampleMapping()
+			mapping.Name, mapping.Page = sampleStory, "#"+key
+			for range 5 + 2*len(row.Frames) {
+				mapping.Mapping.Rules = append(mapping.Mapping.Rules, sampleRule())
+			}
+			row.Frames = append(row.Frames, boardFrame{
+				Anchor: uri.FrameAnchor(uri.KindMapping, key), Kind: i18n.Of(i18n.Ja).Msg("label.example-mapping"),
+				Name: sampleStory, Key: key, Page: mapping.Page, Mapping: &mapping,
+			})
+		}
+		var buf bytes.Buffer
+		for _, part := range []string{"mapping-style", "board-frame-style", "board-zoom-style"} {
+			if err := set.ExecuteTemplate(&buf, part, nil); err != nil {
+				return "", err
+			}
+		}
+		// The board takes the window, as the side menu does.
+		buf.WriteString(`<div data-board class="board-surface -mx-4 md:-mx-8 -my-6 md:-my-8">`)
+		if err := set.ExecuteTemplate(&buf, "board-surface", boardView{Rows: []boardRow{row}}); err != nil {
+			return "", err
+		}
+		buf.WriteString(`</div>`)
+		return template.HTML(buf.String()), nil
 	}}
 }
 

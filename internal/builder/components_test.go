@@ -32,6 +32,9 @@ func TestComponentStatesAreWrittenFromTheSitesOwnTemplates(t *testing.T) {
 			if (state.Component == "board-frame" || state.Component == "page-subject") && !strings.Contains(string(html), "</h1>") {
 				t.Errorf("%s/%s (%s): the name is not on the page", state.Component, state.State, lang)
 			}
+			if state.Component == "board" && strings.Count(string(html), `class="frame-name"`) != 4 {
+				t.Errorf("%s/%s (%s): the frames are not on the page", state.Component, state.State, lang)
+			}
 			if state.Component == "copy-url" && !strings.Contains(string(html), "data-copy-link title=") {
 				t.Errorf("%s/%s (%s): the control is not on the page", state.Component, state.State, lang)
 			}

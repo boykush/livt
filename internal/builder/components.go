@@ -36,9 +36,9 @@ func ComponentStates() []ComponentState {
 		}),
 		// A list item, and a sticky whose key is too long for it.
 		copyURLState("in-a-list", newCopyURL("#cancel-an-order", "cancel-an-order", "text-xs text-gray-500")),
-		copyURLState("on-a-sticky", storyBadge("cancel-an-order-before-it-is-shipped").CopyURL()),
-		sideMenuState("every-kind", Sidebar{Mappings: 24, Opportunities: 3, StoryMaps: 3, Stories: 31, Terms: 14, DesignRules: 2, Tasks: 8}),
-		sideMenuState("some-kinds", Sidebar{Mappings: 2, Stories: 5}),
+		copyURLState("on-a-sticky", storyBadge("", "cancel-an-order-before-it-is-shipped").CopyURL()),
+		sideMenuState("every-kind", Sidebar{Boards: 4, Opportunities: 3, Stories: 31, Terms: 14, DesignRules: 2, Tasks: 8}),
+		sideMenuState("some-kinds", Sidebar{Boards: 1, Stories: 5}),
 		sideMenuState("nothing-yet", Sidebar{}),
 	}
 	states = append(states, pageHeadingStates()...)

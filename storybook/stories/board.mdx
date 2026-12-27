@@ -1,0 +1,18 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as Board from "./board.stories.js";
+
+<Meta of={Board} />
+
+# Board
+
+複数のフレームを1つの面に並べたボード。フレーム1つずつの枠は[Board frame](?path=/docs/components-board-frame--docs)と同じ。
+
+## 状態
+
+### {Board.SeveralFrames.name}
+
+開いたときは、全体が見える大きさで始まる。付箋が読めないほど縮小しているあいだは、フレームに名前を重ねて出し、選ぶとそのフレームに元の大きさで寄る。
+
+マウスでつかんで動かし、CtrlかCommandを押しながらのホイール、トラックパッドのピンチ、右下のボタンで拡大と縮小をする。ブラウザの「戻る」で、寄る前の見え方に戻る。
+
+<Canvas of={Board.SeveralFrames} />

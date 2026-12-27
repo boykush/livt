@@ -11,12 +11,26 @@ var ja = Catalog{
 
 	// The way back from a page: to a list, which says it is one, or to the
 	// opportunity a board belongs to, whose name follows.
-	"back.example-mappings": "実例マッピング一覧",
-	"back.story-maps":       "ユーザーストーリーマップ一覧",
-	"back.stories":          "ストーリー一覧",
-	"back.opportunities":    "オポチュニティ一覧",
-	"back.ubiquitous":       "ユビキタス言語一覧",
-	"back.opportunity":      "オポチュニティ：",
+	"back.board":         "ボード：",
+	"back.boards":        "ボード一覧",
+	"back.stories":       "ストーリー一覧",
+	"back.opportunities": "オポチュニティ一覧",
+	"back.ubiquitous":    "ユビキタス言語一覧",
+	"back.opportunity":   "オポチュニティ：",
+
+	// A board: one surface with several frames on it.
+	"nav.boards":     "ボード",
+	"label.board":    "ボード",
+	"board.other":    "その他のボード",
+	"board.own-page": "このフレームだけのページ",
+	"board.on-map":   "マップでの位置",
+	"board.legend":   "凡例",
+	"board.tools":    "ボードの表示",
+	"board.whole":    "全体",
+	"board.zoom-out": "縮小",
+	"board.zoom-in":  "拡大",
+	"board.actual":   "元の大きさに戻す",
+	"page.moved":     "このページは移動しました。",
 
 	"nav.example-mappings":    "実例マッピング",
 	"nav.story-maps":          "ユーザーストーリーマップ",
@@ -69,10 +83,9 @@ var ja = Catalog{
 	"badge.copy-link": "リンクをコピー",
 	"badge.copied":    "✓ コピーしました",
 
-	"empty.example-mappings": "実例マッピングはまだありません。",
-	"empty.story-maps":       "ユーザーストーリーマップはまだありません。",
-	"empty.stories":          "ストーリーが見つかりません。",
-	"empty.terms":            "用語が見つかりません。",
+	"empty.boards":  "まだボードがありません。",
+	"empty.stories": "ストーリーが見つかりません。",
+	"empty.terms":   "用語が見つかりません。",
 
 	"tasks.questions":                "未解決の疑問点",
 	"tasks.questions-hint":           "会話で閉じる",

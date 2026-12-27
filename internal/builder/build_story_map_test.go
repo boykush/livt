@@ -305,7 +305,7 @@ func TestRenderStoryMapKeylessCardHasNoCopyLink(t *testing.T) {
 	}
 }
 
-func TestStoryMapHeaderLinksBackToStoryMapsIndex(t *testing.T) {
+func TestStoryMapHeaderLinksBackToTheBoards(t *testing.T) {
 	b := Builder{}
 	view := b.toStoryMapView(&domain.StoryMap{
 		Name: "discovery",
@@ -322,10 +322,10 @@ func TestStoryMapHeaderLinksBackToStoryMapsIndex(t *testing.T) {
 	if err := renderStoryMap(&buf, i18n.En, view); err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(buf.String(), `href="../story-maps.html"`) {
-		t.Fatal("expected board header to link back to the story maps index")
+	if !strings.Contains(buf.String(), `href="../index.html"`) {
+		t.Fatal("expected board header to link back to the boards")
 	}
-	if text, _ := linkText(buf.String(), "../story-maps.html"); !strings.Contains(text, i18n.Of(i18n.En).Msg("back.story-maps")) {
+	if text, _ := linkText(buf.String(), "../index.html"); !strings.Contains(text, i18n.Of(i18n.En).Msg("back.boards")) {
 		t.Errorf("the way back reads %q, want it to say it is a list", text)
 	}
 	if name := ">discovery</h1>"; !strings.Contains(buf.String(), name) || strings.Count(buf.String(), "discovery") != 2 {
@@ -355,7 +355,6 @@ func TestStoryMapLegendKeysOnlyTheBoard(t *testing.T) {
 	}
 }
 
-// livt:automates livt://mapping/filter-lists-by-opportunity/rule/R-02/example/EX-04
 // At the source: a story key that appears on two maps collects an opportunity
 // ref per map, so its card can carry a chip for each.
 func TestBuildStoryMapsCollectsMultipleOpportunitiesPerStory(t *testing.T) {

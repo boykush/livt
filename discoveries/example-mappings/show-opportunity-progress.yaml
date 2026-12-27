@@ -51,6 +51,11 @@ rules:
         name: 現況のページからオポチュニティのページへ戻れる
       - id: EX-06
         name: ダッシュボードから、そのオポチュニティで絞り込んだ実例マッピング一覧へ辿れる
+        retired: true
+        superseded_by:
+          - livt://mapping/show-opportunity-progress/rule/R-03/example/EX-07
+      - id: EX-07
+        name: ダッシュボードから、そのオポチュニティのボードへ辿れる
   - id: R-04
     name: オポチュニティ一覧のタイルは、開かずに進み具合が分かる
     examples:

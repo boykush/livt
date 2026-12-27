@@ -45,44 +45,6 @@ func writeAutomations(t *testing.T, b Builder, uris ...string) {
 	writeFile(t, filepath.Join(b.AutomationsDir, "impl.json"), string(data))
 }
 
-func TestBuildMappingsIndexRendersPreviewCards(t *testing.T) {
-	b := emptyDirsBuilder(t)
-	if err := b.buildMappingsIndex([]mappingTile{{Key: "checkout", Name: "Checkout flow"}}, nil); err != nil {
-		t.Fatal(err)
-	}
-
-	out, err := os.ReadFile(filepath.Join(b.OutDir, "index.html"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	html := string(out)
-
-	for _, want := range []string{
-		"Example Mappings",            // section / sidebar label
-		"Checkout flow",               // tile title
-		`src="mapping/checkout.html"`, // iframe preview source
-	} {
-		if !strings.Contains(html, want) {
-			t.Fatalf("index.html missing %q", want)
-		}
-	}
-}
-
-func TestBuildMappingsIndexEmptyState(t *testing.T) {
-	b := emptyDirsBuilder(t)
-	if err := b.buildMappingsIndex(nil, nil); err != nil {
-		t.Fatal(err)
-	}
-
-	out, err := os.ReadFile(filepath.Join(b.OutDir, "index.html"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if !strings.Contains(string(out), "No example mappings yet.") {
-		t.Fatal("expected English empty-state message when no mappings exist")
-	}
-}
-
 // livt:automates livt://mapping/overview-open-questions/rule/R-01/example/EX-01
 // livt:automates livt://mapping/overview-open-questions/rule/R-02/example/EX-01
 // And R-02/EX-01, and their mirrors in overview-unautomated-rules: the Tasks
@@ -270,32 +232,6 @@ func TestBuildTasksItemWithoutStoryPageStillNamesItsStory(t *testing.T) {
 	}
 }
 
-func TestBuildStoryMapsIndexRendersPreviewCards(t *testing.T) {
-	b := emptyDirsBuilder(t)
-	if err := b.buildStoryMapsIndex([]storyMapTile{{Key: "discovery", Name: "協働ディスカバリー"}}); err != nil {
-		t.Fatal(err)
-	}
-
-	out, err := os.ReadFile(filepath.Join(b.OutDir, "story-maps.html"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	html := string(out)
-	// The board is filed under the key; the name is only what the tile shows.
-	if !strings.Contains(html, `href="story-map/discovery.html"`) {
-		t.Fatal("expected tile to link to the story map board")
-	}
-	if !strings.Contains(html, "協働ディスカバリー") {
-		t.Fatal("expected the tile to show the map's name")
-	}
-	if !strings.Contains(html, `src="story-map/discovery.html"`) {
-		t.Fatal("expected story map preview iframe source")
-	}
-	if !strings.Contains(html, "Story Maps") {
-		t.Fatal("expected Story Maps label")
-	}
-}
-
 func TestBuildStoriesIndexRendersList(t *testing.T) {
 	b := emptyDirsBuilder(t)
 	if err := b.buildStoriesIndex([]storyItem{{Key: "first-story", Name: "First story"}}, nil); err != nil {
@@ -352,7 +288,6 @@ func TestBuildStoriesIndexShowsOpportunityChipNamedAfterTheMap(t *testing.T) {
 	}
 }
 
-// livt:automates livt://mapping/filter-lists-by-opportunity/rule/R-02/example/EX-04
 // A story on several maps carries one chip per map.
 func TestBuildStoriesIndexShowsAChipPerMapForMultiMapStory(t *testing.T) {
 	b := emptyDirsBuilder(t)
@@ -442,47 +377,6 @@ func TestBuildStoriesIndexFilterIsClientSideAndSyncsURL(t *testing.T) {
 		if strings.Contains(html, network) {
 			t.Fatalf("filter must stay client-side, found %q", network)
 		}
-	}
-}
-
-// livt:automates livt://mapping/filter-lists-by-opportunity/rule/R-01/example/EX-02
-// And R-02: the Example Mappings list carries the same opportunity chip and
-// filter, resolved through mapping → story → map.
-func TestBuildMappingsIndexShowsOpportunityChipsAndFilter(t *testing.T) {
-	b := emptyDirsBuilder(t)
-	tiles := []mappingTile{{
-		Key:  "filter-lists-by-opportunity",
-		Name: "Filter lists by opportunity",
-		Opportunities: []opportunityRef{
-			{Name: "協働ディスカバリー", Path: "story-map/collaborative-discovery.html"},
-		},
-	}}
-	if err := b.buildMappingsIndex(tiles, []string{"協働ディスカバリー"}); err != nil {
-		t.Fatal(err)
-	}
-	html := readRendered(t, filepath.Join(b.OutDir, "index.html"))
-
-	if !strings.Contains(html, `data-filter-values="[&#34;協働ディスカバリー&#34;]"`) {
-		t.Fatal("expected the tile to carry its opportunity set as the filter hook")
-	}
-	if !strings.Contains(html, `href="story-map/collaborative-discovery.html"`) {
-		t.Fatal("expected the mapping tile's opportunity chip to link to the map board")
-	}
-	if !strings.Contains(html, "data-filter-bar") {
-		t.Fatal("expected an opportunity filter bar on the Example Mappings list")
-	}
-}
-
-// A mapping tile on no map has an empty filter set, matching no opportunity axis.
-func TestBuildMappingsIndexTileOnNoMapHasEmptyFilterData(t *testing.T) {
-	b := emptyDirsBuilder(t)
-	tiles := []mappingTile{{Key: "orphan", Name: "Orphan"}}
-	if err := b.buildMappingsIndex(tiles, nil); err != nil {
-		t.Fatal(err)
-	}
-	html := readRendered(t, filepath.Join(b.OutDir, "index.html"))
-	if !strings.Contains(html, `data-filter-values="[]"`) {
-		t.Fatal("expected an empty opportunity set on a mapping with no map")
 	}
 }
 

@@ -73,6 +73,7 @@ var pages = []string{
 	"index.html",
 	"opportunities.html",
 	"story-maps.html",
+	filepath.Join("board", "shopping.html"),
 	"stories.html",
 	"ubiquitous.html",
 	"tasks.html",
@@ -129,12 +130,12 @@ func TestBuildTranslatesTheChromeAndLeavesTheProseAlone(t *testing.T) {
 	}
 
 	for page, wants := range map[string][]string{
-		"index.html":                            {"実例マッピング"},
-		"story-maps.html":                       {"ユーザーストーリーマップ"},
-		"stories.html":                          {"オポチュニティ", "すべて"},
-		"ubiquitous.html":                       {"用語", "キー", "定義", "文脈"},
-		"tasks.html":                            {"未解決の疑問", "会話で閉じる", "提案中のルール", "合意で閉じる", "未自動化のルール", "テストで閉じる"},
-		filepath.Join("story", "checkout.html"): {"メタデータ", "関連", "説明"},
+		"index.html":                                           {"ボード"},
+		filepath.Join("board", "shopping.html"):                {"ボード一覧", "凡例", "全体", "オポチュニティキャンバス", "ユーザーストーリーマップ", "実例マッピング", "このフレームだけのページ", "マップでの位置"},
+		"stories.html":                                         {"オポチュニティ", "すべて"},
+		"ubiquitous.html":                                      {"用語", "キー", "定義", "文脈"},
+		"tasks.html":                                           {"未解決の疑問", "会話で閉じる", "提案中のルール", "合意で閉じる", "未自動化のルール", "テストで閉じる"},
+		filepath.Join("story", "checkout.html"):                {"メタデータ", "関連", "説明"},
 		filepath.Join("mapping", "checkout.html"):              {"ルール", "具体例", "疑問点", "テストが自動化している", "提案中のルール", "まだ合意されていない提案", "ユビキタス言語", "ボード", "リスト"},
 		filepath.Join("story-map", "shopping.html"):            {"オポチュニティ", "アクティビティ", "ユーザータスク", "ストーリー"},
 		filepath.Join("term", "cart.html"):                     {"定義", "使われているボード", "実例マッピング", "ユーザーストーリーマップ"},
@@ -170,7 +171,7 @@ func TestBuildFallsBackToTheDefaultLanguage(t *testing.T) {
 	if want := `<html lang="` + i18n.Of(i18n.Default)["lang.code"] + `">`; !strings.Contains(html, want) {
 		t.Fatalf("index.html does not declare %s", want)
 	}
-	if !strings.Contains(html, "Example Mappings") {
+	if !strings.Contains(html, "Boards") {
 		t.Fatal("index.html is not in the default language")
 	}
 }

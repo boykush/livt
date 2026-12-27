@@ -110,3 +110,26 @@ func QuestionAnchor(questionID string) string {
 func StoryCardAnchor(storyKey string) string {
 	return "story-" + storyKey
 }
+
+// BoardPage is the board of one opportunity, with everything made for it as
+// frames. It is no livt URI's page: each frame's own is.
+func BoardPage(opportunityKey string) string {
+	return "board/" + opportunityKey + ".html"
+}
+
+// SharedBoardPage is the board of what has no opportunity. It has a directory of
+// its own, so that no opportunity's key can take its place.
+const SharedBoardPage = "other-board/index.html"
+
+// FrameAnchor is the id of a frame on a board: the canvas or story map filed
+// under an opportunity's key, or the example mapping under a story's.
+func FrameAnchor(kind Kind, key string) string {
+	switch kind {
+	case KindOpportunityCanvas:
+		return "frame-canvas-" + key
+	case KindStoryMap:
+		return "frame-map-" + key
+	default:
+		return "frame-mapping-" + key
+	}
+}

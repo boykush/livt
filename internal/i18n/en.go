@@ -8,12 +8,26 @@ var en = Catalog{
 
 	// The way back from a page: to a list, which says it is one, or to the
 	// opportunity a board belongs to, whose name follows.
-	"back.example-mappings": "All example mappings",
-	"back.story-maps":       "All story maps",
-	"back.stories":          "All stories",
-	"back.opportunities":    "All opportunities",
-	"back.ubiquitous":       "All ubiquitous language",
-	"back.opportunity":      "Opportunity: ",
+	"back.board":         "Board: ",
+	"back.boards":        "All boards",
+	"back.stories":       "All stories",
+	"back.opportunities": "All opportunities",
+	"back.ubiquitous":    "All ubiquitous language",
+	"back.opportunity":   "Opportunity: ",
+
+	// A board: one surface with several frames on it.
+	"nav.boards":     "Boards",
+	"label.board":    "Board",
+	"board.other":    "Other board",
+	"board.own-page": "On its own page",
+	"board.on-map":   "On the story map",
+	"board.legend":   "Legend",
+	"board.tools":    "Board tools",
+	"board.whole":    "Whole board",
+	"board.zoom-out": "Zoom out",
+	"board.zoom-in":  "Zoom in",
+	"board.actual":   "Actual size",
+	"page.moved":     "This page has moved.",
 
 	"nav.example-mappings":    "Example Mappings",
 	"nav.story-maps":          "Story Maps",
@@ -72,10 +86,9 @@ var en = Catalog{
 	"badge.copy-link": "Copy link",
 	"badge.copied":    "✓ Copied",
 
-	"empty.example-mappings": "No example mappings yet.",
-	"empty.story-maps":       "No story maps yet.",
-	"empty.stories":          "No stories found.",
-	"empty.terms":            "No terms found.",
+	"empty.boards":  "No boards yet.",
+	"empty.stories": "No stories found.",
+	"empty.terms":   "No terms found.",
 
 	"tasks.questions":                "Open Questions",
 	"tasks.questions-hint":           "closed by a conversation",

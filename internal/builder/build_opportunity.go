@@ -166,10 +166,10 @@ type opportunityProgress struct {
 	// anchor of the list it counts, since that page keeps three and landing on
 	// the first leaves the reader to find the other two.
 	StoriesPath string
-	// MappingsPath is the opportunity's boards, and belongs to no meter: a
-	// reader who came to look at the mappings themselves is not answering a
-	// figure, and hanging it off one would make it a claim about that count.
-	MappingsPath    string
+	// BoardPath is the opportunity's board, and belongs to no meter: a reader
+	// who came to look at the mappings themselves is not answering a figure, and
+	// hanging it off one would make it a claim about that count.
+	BoardPath       string
 	QuestionsPath   string
 	ProposedPath    string
 	UnautomatedPath string
@@ -220,7 +220,7 @@ func (b *Builder) progressOf(o *domain.Opportunity, slices []opportunityReleaseS
 	p := opportunityProgress{
 		AutomationKnown: b.automationKnown,
 		StoriesPath:     "../stories.html" + narrow,
-		MappingsPath:    "../index.html" + narrow,
+		BoardPath:       "../" + uri.BoardPage(o.Key.Value),
 		QuestionsPath:   tasks + tasksQuestionsAnchor,
 		ProposedPath:    tasks + tasksProposedAnchor,
 		UnautomatedPath: tasks + tasksRulesAnchor,
@@ -264,29 +264,34 @@ func (b *Builder) progressOf(o *domain.Opportunity, slices []opportunityReleaseS
 
 // buildOpportunityCanvases renders a sheet for every canvas file, whether or not
 // an opportunity file shares its key: the canvas sits beside its opportunity the
-// way a mapping sits beside its story, and either stands without the other.
-func (b *Builder) buildOpportunityCanvases(opportunities map[string]*domain.Opportunity) error {
+// way a mapping sits beside its story, and either stands without the other. It
+// returns each sheet as drawn, by opportunity key.
+func (b *Builder) buildOpportunityCanvases(opportunities map[string]*domain.Opportunity) (map[string]opportunityCanvasView, error) {
 	files, err := filepath.Glob(filepath.Join(b.CanvasesDir, "*.yaml"))
 	if err != nil {
-		return err
+		return nil, err
 	}
+	views := make(map[string]opportunityCanvasView, len(files))
 	for _, f := range files {
 		canvas, err := parser.ParseOpportunityCanvas(f)
 		if err != nil {
-			return fmt.Errorf("parse %s: %w", f, err)
+			return nil, fmt.Errorf("parse %s: %w", f, err)
 		}
-		if err := b.buildOpportunityCanvas(canvas, opportunities[canvas.OpportunityKey.Value]); err != nil {
-			return err
+		view, err := b.buildOpportunityCanvas(canvas, opportunities[canvas.OpportunityKey.Value])
+		if err != nil {
+			return nil, err
 		}
+		view.Diff = nil
+		views[canvas.OpportunityKey.Value] = view
 	}
-	return nil
+	return views, nil
 }
 
 // buildOpportunityCanvas renders the ten-box board for one canvas. o is nil
 // when no opportunity file shares the canvas's key; the key still names the
 // opportunity, so the sheet is called by it, as a mapping with neither a name
 // nor a story is called by its key.
-func (b *Builder) buildOpportunityCanvas(canvas *domain.OpportunityCanvas, o *domain.Opportunity) error {
+func (b *Builder) buildOpportunityCanvas(canvas *domain.OpportunityCanvas, o *domain.Opportunity) (opportunityCanvasView, error) {
 	key := canvas.OpportunityKey.Value
 	view := opportunityCanvasView{
 		Diff:            b.diffMark("../", uri.OpportunityCanvas(key)),
@@ -303,12 +308,12 @@ func (b *Builder) buildOpportunityCanvas(canvas *domain.OpportunityCanvas, o *do
 	outPath := filepath.Join(b.OutDir, uri.OpportunityCanvasPage(key))
 	f, err := os.Create(outPath)
 	if err != nil {
-		return err
+		return view, err
 	}
 	defer f.Close()
 	if err := renderOpportunityCanvas(f, b.Lang, view); err != nil {
-		return err
+		return view, err
 	}
 	fmt.Printf("  %s\n", strings.TrimPrefix(outPath, b.OutDir+"/"))
-	return nil
+	return view, nil
 }

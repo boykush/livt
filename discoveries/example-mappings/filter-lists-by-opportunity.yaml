@@ -11,6 +11,7 @@ rules:
           - livt://mapping/filter-lists-by-opportunity/rule/R-01/example/EX-04
       - id: EX-02
         name: Example Mappings一覧でも同じ軸で絞り込める
+        retired: true
       - id: EX-03
         name: 絞り込みを解除すると全件表示に戻る
       - id: EX-04
@@ -34,6 +35,7 @@ rules:
           - livt://mapping/filter-lists-by-opportunity/rule/R-02/example/EX-05
       - id: EX-04
         name: 複数のオポチュニティのストーリーは、その数だけチップを持つ
+        retired: true
       - id: EX-05
         name: どのオポチュニティのストーリーでもないストーリーはチップを持たず、どのオポチュニティの絞り込みにも現れない
       - id: EX-06
