@@ -35,6 +35,7 @@ rules:
           - livt://mapping/filter-lists-by-opportunity/rule/R-02/example/EX-05
       - id: EX-04
         name: 複数のオポチュニティのストーリーは、その数だけチップを持つ
+        retired: true
       - id: EX-05
         name: どのオポチュニティのストーリーでもないストーリーはチップを持たず、どのオポチュニティの絞り込みにも現れない
       - id: EX-06
