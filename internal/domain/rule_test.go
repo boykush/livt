@@ -26,3 +26,26 @@ func TestRuleIsNotAutomatedByItsExamples(t *testing.T) {
 		t.Error("an example a test cites is automated")
 	}
 }
+
+func TestOnlyAnAgreedRuleIsToAutomate(t *testing.T) {
+	cited := []Automation{{Repo: "acme/shop", File: "cart_test.go", Line: 3}}
+	tests := map[string]struct {
+		rule Rule
+		want bool
+	}{
+		"no status":                {Rule{}, true},
+		"agreed":                   {Rule{Status: RuleAccepted}, true},
+		"agreed, with a test":      {Rule{Status: RuleAccepted, Automations: cited}, true},
+		"provisional":              {Rule{Status: RuleProposed}, false},
+		"provisional, with a test": {Rule{Status: RuleProposed, Automations: cited}, false},
+		"rejected":                 {Rule{Status: RuleRejected}, false},
+		"retired":                  {Rule{Status: RuleRetired}, false},
+	}
+	for name, tt := range tests {
+		t.Run(name, func(t *testing.T) {
+			if got := tt.rule.ToAutomate(); got != tt.want {
+				t.Errorf("ToAutomate() = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}

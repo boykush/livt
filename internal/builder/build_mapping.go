@@ -20,14 +20,14 @@ import (
 type mappingTally struct {
 	// Name is what the board is called, so a row naming a story with no story
 	// file reads as the board it leads to does rather than as its bare key.
-	Name      string
-	Rules     int
-	Automated int
-	Proposed  int
-	// Unautomated counts the rules waiting for a test the way the Tasks page
-	// lists them: neither automated nor proposed. It is not Rules less the
-	// other two, because a proposal can carry a test ahead of its agreement
-	// and then sits in both counts — subtracting both takes it out twice.
+	Name string
+	// Rules are all the live ones, of which Proposed are provisional.
+	Rules    int
+	Proposed int
+	// ToAutomate are the rules a test is meant to hold, split into the two
+	// below. A provisional rule is in none of the three.
+	ToAutomate  int
+	Automated   int
 	Unautomated int
 	Questions   int
 	// QuestionsAsked counts the retired ones too — the whole an open question
@@ -98,9 +98,9 @@ func (b *Builder) buildMappings() (map[string]mappingView, taskSet, map[string]m
 	return views, open, tallies, nil
 }
 
-// tally counts one mapping's live rules, questions, and the two standings an
-// opportunity reports on. With nothing known about automation the two stay at
-// zero, and the surfaces that read them are not drawn.
+// tally counts one mapping's live rules and questions, and how far its rules are
+// automated. With nothing known about automation the counts of it stay at zero,
+// and the surfaces that read them are not drawn.
 func tally(em *domain.ExampleMapping, known bool) mappingTally {
 	active := em.Active()
 	t := mappingTally{
@@ -112,13 +112,13 @@ func tally(em *domain.ExampleMapping, known bool) mappingTally {
 		if r.Proposed() {
 			t.Proposed++
 		}
-		if !known {
+		if !known || !r.ToAutomate() {
 			continue
 		}
+		t.ToAutomate++
 		if r.Automated() {
 			t.Automated++
-		}
-		if !r.Proposed() && !r.Automated() {
+		} else {
 			t.Unautomated++
 		}
 	}
@@ -181,7 +181,7 @@ func (b *Builder) collectTasks(em *domain.ExampleMapping, mappingName, storyPath
 			proposed := item("proposed-rule", r.Name, uri.Parsed{Kind: uri.KindRule, StoryKey: key, RuleID: r.ID})
 			proposed.DecisionMakers = r.DecisionMakers
 			out.ProposedRules = append(out.ProposedRules, proposed)
-		case b.automationKnown && !r.Automated():
+		case b.automationKnown && r.ToAutomate() && !r.Automated():
 			out.UnautomatedRules = append(out.UnautomatedRules, item("rule", r.Name, uri.Parsed{Kind: uri.KindRule, StoryKey: key, RuleID: r.ID}))
 		}
 	}
