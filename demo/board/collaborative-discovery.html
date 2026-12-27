@@ -23,10 +23,13 @@
     100%     { box-shadow: 0 0 0 2px #fff, 0 0 0 5px #7c3aed; }
   }
 
-  .mapping { display: grid; grid-auto-flow: column; grid-auto-columns: 180px; gap: 0.5rem 1rem; min-width: max-content; }
+  .mapping { display: grid; grid-template-rows: auto 1fr; grid-auto-flow: column; grid-auto-columns: 180px; gap: 0.5rem 1rem; min-width: max-content; }
   .rule-group, .question-group { display: contents; }
-  .rule-card, .question-head { grid-row: 1; }
-  .example-stack, .question-stack { grid-row: 2; align-self: start; display: flex; flex-direction: column; gap: 0.5rem; }
+  .rule-card { grid-row: 1; }
+  .example-stack { grid-row: 2; }
+  
+  .question-stack { grid-row: 1 / span 2; }
+  .example-stack, .question-stack { align-self: start; display: flex; flex-direction: column; gap: 0.5rem; }
   .rule-fold, .example-count, .list-head { display: none; }
 
   
@@ -49,7 +52,6 @@
   [data-view="list"] .rule-group, [data-view="list"] .question-group { display: block; }
   [data-view="list"] .list-head { display: flex; }
   [data-view="list"] .question-group .list-head { margin-top: 1.5rem; }
-  [data-view="list"] .question-head { display: none; }
   [data-view="list"] :is(.rule-card, .example-card, .question-card) {
     display: flex; align-items: baseline; gap: 0.5rem; padding: 1rem 1.25rem;
     background-color: #fff; border-width: 1px 1px 1px 4px; border-radius: 0.5rem;
@@ -58,12 +60,12 @@
   [data-view="list"] :is(.rule-card, .example-card, .question-card):not(:target) { box-shadow: none; }
   [data-view="list"] [data-foldable] > .rule-card:hover { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
   
-  [data-view="list"] .proposed, [data-view="list"] .ghost { border-style: solid solid solid dashed; }
+  [data-view="list"] .ghost { border-style: solid solid solid dashed; }
   
   .ghost .sticky-text { text-decoration: line-through; text-decoration-color: #9ca3af; }
   
   .unchanged { opacity: 0.4; }
-  [data-view="list"] :is(.rule-card, .question-card):not(.proposed) { color: #111827; }
+  [data-view="list"] :is(.rule-card, .question-card) { color: #111827; }
   [data-view="list"] .question-card { font-size: 1rem; }
   [data-view="list"] .example-card { padding: 0.625rem 1.25rem; }
   [data-view="list"] .mapping [data-copy-link],
@@ -174,7 +176,6 @@
 <div class="flex flex-wrap items-center gap-4 text-xs text-gray-500 mb-4">
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-yellow-100 border-l-2 border-yellow-400 rounded-sm"></span>ストーリー</span>
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-blue-100 border-l-2 border-blue-400 rounded-sm"></span>ルール</span>
-  <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-blue-50 border border-dashed border-blue-400 rounded-sm"></span>提案中のルール</span>
   <span class="flex items-center gap-1"><span class="inline-flex items-center rounded-sm px-0.5 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg></span>テストが自動化している</span>
   <span class="flex items-center gap-1"><span class="inline-flex items-center rounded-sm px-0.5 border border-dashed border-current text-gray-500"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-issue"/></svg></span>自動化Issue</span>
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm"></span>具体例</span>
@@ -1016,7 +1017,7 @@
 <div id="story-propose-rule-before-agreement" class="story-card relative scroll-mt-24">
   
 
-<a href="../story/propose-rule-before-agreement.html" class="resource-sticky block border-l-4 rounded shadow p-3 pb-6 text-sm text-gray-700 bg-yellow-100 border-yellow-400 hover:bg-yellow-200 transition">合意前のルールを提案中として実例マッピングに載せる&nbsp;&rarr;</a>
+<a href="../story/propose-rule-before-agreement.html" class="resource-sticky block border-l-4 rounded shadow p-3 pb-6 text-sm text-gray-700 bg-yellow-100 border-yellow-400 hover:bg-yellow-200 transition">合意前のルールを仮ルールとして実例マッピングに載せる&nbsp;&rarr;</a>
 
   
 
@@ -4973,9 +4974,9 @@
 </section>
 
 
-<section id="frame-mapping-propose-rule-before-agreement" class="frame" aria-label="実例マッピング 合意前のルールを提案中として実例マッピングに載せる">
+<section id="frame-mapping-propose-rule-before-agreement" class="frame" aria-label="実例マッピング 合意前のルールを仮ルールとして実例マッピングに載せる">
   <div class="frame-title">
-    <h2 class="truncate text-sm font-semibold text-gray-700">合意前のルールを提案中として実例マッピングに載せる</h2>
+    <h2 class="truncate text-sm font-semibold text-gray-700">合意前のルールを仮ルールとして実例マッピングに載せる</h2>
     
 
 <a href="../mapping/propose-rule-before-agreement.html" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: propose-rule-before-agreement"
@@ -4994,7 +4995,7 @@
 <div class="w-[180px]">
 
 
-<a href="../story/propose-rule-before-agreement.html" class="resource-sticky block border-l-4 rounded shadow p-3 font-bold text-gray-800 bg-yellow-100 border-yellow-400 hover:bg-yellow-200 transition"><span class="flex items-center justify-between gap-2 mb-1 text-[11px] font-semibold text-yellow-800"><span class="flex items-center gap-1">ストーリー</span></span>合意前のルールを提案中として実例マッピングに載せる&nbsp;&rarr;</a>
+<a href="../story/propose-rule-before-agreement.html" class="resource-sticky block border-l-4 rounded shadow p-3 font-bold text-gray-800 bg-yellow-100 border-yellow-400 hover:bg-yellow-200 transition"><span class="flex items-center justify-between gap-2 mb-1 text-[11px] font-semibold text-yellow-800"><span class="flex items-center gap-1">ストーリー</span></span>合意前のルールを仮ルールとして実例マッピングに載せる&nbsp;&rarr;</a>
 
 
 </div>
@@ -5011,6 +5012,11 @@
   
     <li>
       <a href="../term/livt-repository.html" class="flex flex-wrap items-baseline gap-x-2 py-0.5 text-sm text-gray-700 hover:underline"><span>livtリポジトリ</span><span>&rarr;</span></a>
+      
+    </li>
+  
+    <li>
+      <a href="../term/bdd/provisional-rule.html" class="flex flex-wrap items-baseline gap-x-2 py-0.5 text-sm text-gray-700 hover:underline"><span class="font-mono text-[11px] text-pink-700">bdd</span><span>仮ルール</span><span>&rarr;</span></a>
       
     </li>
   
@@ -5092,7 +5098,7 @@
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">status: proposed のルールは提案中として読まれる</span>
+  <span class="sticky-text">status: proposed のルールは仮ルールとして読まれる</span>
   
   
   
@@ -5116,7 +5122,7 @@
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">statusのないルールは合意済みとして読まれ、既存の実例マッピングはそのまま読める</span>
+  <span class="sticky-text">statusのないルールは合意されたルールとして読まれ、既存の実例マッピングはそのまま読める</span>
   
   
   
@@ -5147,7 +5153,7 @@
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">4つ以外の値はビルドを失敗させる（打ち間違いが黙って合意済みに化けない）</span>
+  <span class="sticky-text">4つ以外の値はビルドを失敗させる（打ち間違いが黙って合意されたルールに化けない）</span>
   
   
   
@@ -5215,7 +5221,7 @@
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">旧来のretired: trueはもう読まれず、statusのないルールとして合意済みに戻る</span>
+  <span class="sticky-text">旧来のretired: trueはもう読まれず、statusのないルールとして合意されたルールに戻る</span>
   
   
   
@@ -5287,7 +5293,7 @@
     
     
     <div class="rule-body min-w-0">
-    <span class="rule-name sticky-text">提案中のルールは、ボード上で合意済みのルールと一目で見分けられる</span>
+    <span class="rule-name sticky-text">仮ルールは、ボード上で合意されたルールと一目で見分けられる</span>
     
     
     
@@ -5315,30 +5321,6 @@
 
 
 
-<div id="frame-mapping-propose-rule-before-agreement-rule-R-02-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
-  
-
-
-
-<a href="../mapping/propose-rule-before-agreement.html#rule-R-02-example-EX-01" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-01"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
-
-
-  <div class="example-body min-w-0">
-  <span class="sticky-text">提案中のルール付箋は、合意済みのものより淡く描かれる</span>
-  
-  
-  
-  </div>
-</div>
-
-
-  
-  
-
-
-
-
 <div id="frame-mapping-propose-rule-before-agreement-rule-R-02-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
   
 
@@ -5349,7 +5331,7 @@
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">色だけに頼らず、付箋に「提案中」のスタンプが付く</span>
+  <span class="sticky-text">色だけに頼らず、付箋に「仮ルール」のスタンプが付く</span>
   
   
   
@@ -5363,17 +5345,17 @@
 
 
 
-<div id="frame-mapping-propose-rule-before-agreement-rule-R-02-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div id="frame-mapping-propose-rule-before-agreement-rule-R-02-example-EX-05" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
   
 
 
 
-<a href="../mapping/propose-rule-before-agreement.html#rule-R-02-example-EX-03" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-03"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-03</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+<a href="../mapping/propose-rule-before-agreement.html#rule-R-02-example-EX-05" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-05"
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-05</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">提案中のルールの具体例も、ルールと一緒に淡く描かれる</span>
+  <span class="sticky-text">仮ルールの付箋は、疑問点と同じ赤で描かれる</span>
   
   
   
@@ -5387,17 +5369,41 @@
 
 
 
-<div id="frame-mapping-propose-rule-before-agreement-rule-R-02-example-EX-04" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div id="frame-mapping-propose-rule-before-agreement-rule-R-02-example-EX-06" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
   
 
 
 
-<a href="../mapping/propose-rule-before-agreement.html#rule-R-02-example-EX-04" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-04"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-04</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+<a href="../mapping/propose-rule-before-agreement.html#rule-R-02-example-EX-06" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-06"
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-06</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">凡例が見分け方を説明する</span>
+  <span class="sticky-text">仮ルールの具体例は、合意されたルールの具体例と同じ緑で描かれる</span>
+  
+  
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="frame-mapping-propose-rule-before-agreement-rule-R-02-example-EX-07" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
+
+
+
+<a href="../mapping/propose-rule-before-agreement.html#rule-R-02-example-EX-07" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-07"
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-07</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+
+
+  <div class="example-body min-w-0">
+  <span class="sticky-text">凡例の赤は「疑問点」の1つだけで、仮ルールは付箋のスタンプで分かる</span>
   
   
   
@@ -5431,7 +5437,7 @@
     
     
     <div class="rule-body min-w-0">
-    <span class="rule-name sticky-text">提案中のルールは、テストではなく合意で閉じる仕事としてTasksページに並ぶ</span>
+    <span class="rule-name sticky-text">仮ルールは、テストではなく合意で閉じる仕事としてTasksページに並ぶ</span>
     
     
     
@@ -5469,7 +5475,7 @@
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">提案中のルールは「提案中のルール」に並び、「未自動化のルール」には現れない</span>
+  <span class="sticky-text">仮ルールは「仮ルール」に並び、「未自動化のルール」には現れない</span>
   
   
   
@@ -5500,7 +5506,7 @@
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">先にテストが書かれていても、合意されるまでは提案中のルールに並ぶ</span>
+  <span class="sticky-text">先にテストが書かれていても、合意されるまでは仮ルールに並ぶ</span>
   
   
   
@@ -5524,7 +5530,7 @@
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">提案中のルールだけが残っているとき、未自動化の一覧は「合意済みのルールはすべて自動化されています」と言う</span>
+  <span class="sticky-text">仮ルールだけが残っているとき、未自動化の一覧は「合意されたルールはすべて自動化されています」と言う</span>
   
   
   
@@ -5627,7 +5633,7 @@
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">実装リポジトリのエージェントは、提案中のルールを自動化の対象から外せる</span>
+  <span class="sticky-text">実装リポジトリのエージェントは、仮ルールを自動化の対象から外せる</span>
   
   
   
@@ -5661,7 +5667,7 @@
     
     
     <div class="rule-body min-w-0">
-    <span class="rule-name sticky-text">提案はADRと同じ流れで閉じる — 合意されればaccepted、却下されればrejected</span>
+    <span class="rule-name sticky-text">仮ルールはADRと同じ流れで閉じる — 合意されればaccepted、却下されればrejected</span>
     
     
     
@@ -5692,7 +5698,7 @@
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">提案を採用するコミットは、statusの1行だけを変える</span>
+  <span class="sticky-text">仮ルールを合意された状態にするコミットは、statusの1行だけを変える</span>
   
   
   
@@ -5723,7 +5729,7 @@
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">却下された提案は削除せずrejectedにする（合意に至らなかった提案として読め、後から退役したルールと区別が付く）</span>
+  <span class="sticky-text">却下された仮ルールは削除せずrejectedにする（合意に至らなかった仮ルールとして読め、後から退役したルールと区別が付く）</span>
   
   
   
@@ -5754,7 +5760,7 @@
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">提案中のルールには自動化Issueを起票しない</span>
+  <span class="sticky-text">仮ルールには自動化Issueを起票しない</span>
   
   
   
@@ -5785,7 +5791,7 @@
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">提案が答えようとしている疑問点は、提案が合意されたコミットで退役させる</span>
+  <span class="sticky-text">仮ルールが答えようとしている疑問点は、その仮ルールが合意されたコミットで退役させる</span>
   
   
   
@@ -5812,7 +5818,7 @@
 </div>
 
   </div>
-  <a href="#frame-mapping-propose-rule-before-agreement" class="frame-name"><small>実例マッピング</small><span>合意前のルールを提案中として実例マッピングに載せる</span></a>
+  <a href="#frame-mapping-propose-rule-before-agreement" class="frame-name"><small>実例マッピング</small><span>合意前のルールを仮ルールとして実例マッピングに載せる</span></a>
 </section>
 
 

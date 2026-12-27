@@ -23,10 +23,13 @@
     100%     { box-shadow: 0 0 0 2px #fff, 0 0 0 5px #7c3aed; }
   }
 
-  .mapping { display: grid; grid-auto-flow: column; grid-auto-columns: 180px; gap: 0.5rem 1rem; min-width: max-content; }
+  .mapping { display: grid; grid-template-rows: auto 1fr; grid-auto-flow: column; grid-auto-columns: 180px; gap: 0.5rem 1rem; min-width: max-content; }
   .rule-group, .question-group { display: contents; }
-  .rule-card, .question-head { grid-row: 1; }
-  .example-stack, .question-stack { grid-row: 2; align-self: start; display: flex; flex-direction: column; gap: 0.5rem; }
+  .rule-card { grid-row: 1; }
+  .example-stack { grid-row: 2; }
+  
+  .question-stack { grid-row: 1 / span 2; }
+  .example-stack, .question-stack { align-self: start; display: flex; flex-direction: column; gap: 0.5rem; }
   .rule-fold, .example-count, .list-head { display: none; }
 
   
@@ -49,7 +52,6 @@
   [data-view="list"] .rule-group, [data-view="list"] .question-group { display: block; }
   [data-view="list"] .list-head { display: flex; }
   [data-view="list"] .question-group .list-head { margin-top: 1.5rem; }
-  [data-view="list"] .question-head { display: none; }
   [data-view="list"] :is(.rule-card, .example-card, .question-card) {
     display: flex; align-items: baseline; gap: 0.5rem; padding: 1rem 1.25rem;
     background-color: #fff; border-width: 1px 1px 1px 4px; border-radius: 0.5rem;
@@ -58,12 +60,12 @@
   [data-view="list"] :is(.rule-card, .example-card, .question-card):not(:target) { box-shadow: none; }
   [data-view="list"] [data-foldable] > .rule-card:hover { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
   
-  [data-view="list"] .proposed, [data-view="list"] .ghost { border-style: solid solid solid dashed; }
+  [data-view="list"] .ghost { border-style: solid solid solid dashed; }
   
   .ghost .sticky-text { text-decoration: line-through; text-decoration-color: #9ca3af; }
   
   .unchanged { opacity: 0.4; }
-  [data-view="list"] :is(.rule-card, .question-card):not(.proposed) { color: #111827; }
+  [data-view="list"] :is(.rule-card, .question-card) { color: #111827; }
   [data-view="list"] .question-card { font-size: 1rem; }
   [data-view="list"] .example-card { padding: 0.625rem 1.25rem; }
   [data-view="list"] .mapping [data-copy-link],
@@ -174,7 +176,6 @@
 <div class="flex flex-wrap items-center gap-4 text-xs text-gray-500 mb-4">
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-yellow-100 border-l-2 border-yellow-400 rounded-sm"></span>ストーリー</span>
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-blue-100 border-l-2 border-blue-400 rounded-sm"></span>ルール</span>
-  <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-blue-50 border border-dashed border-blue-400 rounded-sm"></span>提案中のルール</span>
   <span class="flex items-center gap-1"><span class="inline-flex items-center rounded-sm px-0.5 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg></span>テストが自動化している</span>
   
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm"></span>具体例</span>
@@ -502,7 +503,7 @@
       </div>
     
       <div class="bg-blue-100 border-l-4 border-blue-400 p-3 rounded shadow text-sm font-semibold text-gray-800 w-[180px]">
-        人間同士の合意が要るルールは提案中として置く
+        人間同士の合意が要るルールは仮ルールとして置く
       </div>
     
       <div class="bg-blue-100 border-l-4 border-blue-400 p-3 rounded shadow text-sm font-semibold text-gray-800 w-[180px]">
@@ -531,7 +532,7 @@
 
   <div class="flex flex-col gap-2">
     <div class="bg-indigo-100 border-l-4 border-indigo-400 p-3 rounded shadow font-semibold text-gray-800 w-[180px]">
-      提案を合意で閉じる
+      仮ルールを合意で閉じる
     </div>
     <div class="flex gap-2">
     
@@ -544,7 +545,7 @@
       </div>
     
       <div class="bg-blue-100 border-l-4 border-blue-400 p-3 rounded shadow text-sm font-semibold text-gray-800 w-[180px]">
-        合意に至らない提案を閉じる
+        合意に至らない仮ルールを閉じる
       </div>
     
     </div>
@@ -689,7 +690,7 @@
 <div id="story-require-decision-makers-approval-to-accept" class="story-card relative scroll-mt-24">
   
 
-<a href="../story/require-decision-makers-approval-to-accept.html" class="resource-sticky block border-l-4 rounded shadow p-3 pb-6 text-sm text-gray-700 bg-yellow-100 border-yellow-400 hover:bg-yellow-200 transition">合意済みにする変更に、合意が要る人の承認を求める&nbsp;&rarr;</a>
+<a href="../story/require-decision-makers-approval-to-accept.html" class="resource-sticky block border-l-4 rounded shadow p-3 pb-6 text-sm text-gray-700 bg-yellow-100 border-yellow-400 hover:bg-yellow-200 transition">ルールを合意された状態にする変更に、合意が要る人の承認を求める&nbsp;&rarr;</a>
 
   
 
@@ -903,7 +904,7 @@
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">ルールのstatusに関わらず書ける（提案中のルールにも、合意済みのルールにも）</span>
+  <span class="sticky-text">ルールのstatusに関わらず書ける（仮ルールにも、合意されたルールにも）</span>
   
   
   
@@ -1037,7 +1038,7 @@
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">提案中のルールにも書かなくてよい</span>
+  <span class="sticky-text">仮ルールにも書かなくてよい</span>
   
   
   
@@ -1147,7 +1148,7 @@
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">提案中のルールでも合意済みのルールでも、同じ出方をする</span>
+  <span class="sticky-text">仮ルールでも合意されたルールでも、同じ出方をする</span>
   
   
   
@@ -1178,7 +1179,7 @@
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">タスクページの提案中のルールにも、合意が要る人が並ぶ</span>
+  <span class="sticky-text">タスクページの仮ルールにも、合意が要る人が並ぶ</span>
   
   
   
@@ -1404,7 +1405,7 @@
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">提案中のままマージしたルールにあとから人を足すと、足した人が緑で並ぶ</span>
+  <span class="sticky-text">仮ルールのままマージしたルールにあとから人を足すと、足した人が緑で並ぶ</span>
   
   
   
@@ -1583,7 +1584,7 @@
     
     
     <div class="rule-body min-w-0">
-    <span class="rule-name sticky-text">提案から合意までは、合意済みのルールを変えるスキルとは別のスキル（propose-rule）が運ぶ</span>
+    <span class="rule-name sticky-text">提案から合意までは、合意されたルールを変えるスキルとは別のスキル（propose-rule）が運ぶ</span>
     
     
     
@@ -1614,7 +1615,7 @@
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">提案中のルールを載せる、合意済みにする、却下するのは、propose-ruleの仕事になる</span>
+  <span class="sticky-text">仮ルールを載せる、合意された状態にする、却下するのは、propose-ruleの仕事になる</span>
   
   
   
@@ -1645,7 +1646,7 @@
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">change-ruleは合意済みのルールの追加・変更・退役だけを扱い、書くルールにstatusを付けない</span>
+  <span class="sticky-text">change-ruleは合意されたルールの追加・変更・退役だけを扱い、書くルールにstatusを付けない</span>
   
   
   
@@ -1755,7 +1756,7 @@
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">ルールを決めるのが頼んだ本人1人で、ほかに合意が要る人がいなければ、提案にせずchange-ruleに回す</span>
+  <span class="sticky-text">ルールを決めるのが頼んだ本人1人で、ほかに合意が要る人がいなければ、仮ルールにせずchange-ruleに回す</span>
   
   
   
@@ -1789,7 +1790,7 @@
     
     
     <div class="rule-body min-w-0">
-    <span class="rule-name sticky-text">提案の一生の1歩が、1つのコミットになる</span>
+    <span class="rule-name sticky-text">仮ルールの一生の1歩が、1つのコミットになる</span>
     
     
     
@@ -1851,7 +1852,7 @@
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">合意済みにするコミットは、statusの1行だけを変える</span>
+  <span class="sticky-text">合意された状態にするコミットは、statusの1行だけを変える</span>
   
   
   
@@ -2133,7 +2134,7 @@
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">誰も挙がらなければ、decision_makersなしの提案として載せる</span>
+  <span class="sticky-text">誰も挙がらなければ、decision_makersなしの仮ルールとして載せる</span>
   
   
   
@@ -2605,9 +2606,9 @@
 </section>
 
 
-<section id="frame-mapping-require-decision-makers-approval-to-accept" class="frame" aria-label="実例マッピング 合意済みにする変更に、合意が要る人の承認を求める">
+<section id="frame-mapping-require-decision-makers-approval-to-accept" class="frame" aria-label="実例マッピング ルールを合意された状態にする変更に、合意が要る人の承認を求める">
   <div class="frame-title">
-    <h2 class="truncate text-sm font-semibold text-gray-700">合意済みにする変更に、合意が要る人の承認を求める</h2>
+    <h2 class="truncate text-sm font-semibold text-gray-700">ルールを合意された状態にする変更に、合意が要る人の承認を求める</h2>
     
 
 <a href="../mapping/require-decision-makers-approval-to-accept.html" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: require-decision-makers-approval-to-accept"
@@ -2626,7 +2627,7 @@
 <div class="w-[180px]">
 
 
-<a href="../story/require-decision-makers-approval-to-accept.html" class="resource-sticky block border-l-4 rounded shadow p-3 font-bold text-gray-800 bg-yellow-100 border-yellow-400 hover:bg-yellow-200 transition"><span class="flex items-center justify-between gap-2 mb-1 text-[11px] font-semibold text-yellow-800"><span class="flex items-center gap-1">ストーリー</span></span>合意済みにする変更に、合意が要る人の承認を求める&nbsp;&rarr;</a>
+<a href="../story/require-decision-makers-approval-to-accept.html" class="resource-sticky block border-l-4 rounded shadow p-3 font-bold text-gray-800 bg-yellow-100 border-yellow-400 hover:bg-yellow-200 transition"><span class="flex items-center justify-between gap-2 mb-1 text-[11px] font-semibold text-yellow-800"><span class="flex items-center gap-1">ストーリー</span></span>ルールを合意された状態にする変更に、合意が要る人の承認を求める&nbsp;&rarr;</a>
 
 
 </div>
@@ -3730,7 +3731,7 @@
 </div>
 
   </div>
-  <a href="#frame-mapping-require-decision-makers-approval-to-accept" class="frame-name"><small>実例マッピング</small><span>合意済みにする変更に、合意が要る人の承認を求める</span></a>
+  <a href="#frame-mapping-require-decision-makers-approval-to-accept" class="frame-name"><small>実例マッピング</small><span>ルールを合意された状態にする変更に、合意が要る人の承認を求める</span></a>
 </section>
 
 </div>

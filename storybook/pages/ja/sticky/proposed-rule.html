@@ -22,10 +22,13 @@
     100%     { box-shadow: 0 0 0 2px #fff, 0 0 0 5px #7c3aed; }
   }
 
-  .mapping { display: grid; grid-auto-flow: column; grid-auto-columns: 180px; gap: 0.5rem 1rem; min-width: max-content; }
+  .mapping { display: grid; grid-template-rows: auto 1fr; grid-auto-flow: column; grid-auto-columns: 180px; gap: 0.5rem 1rem; min-width: max-content; }
   .rule-group, .question-group { display: contents; }
-  .rule-card, .question-head { grid-row: 1; }
-  .example-stack, .question-stack { grid-row: 2; align-self: start; display: flex; flex-direction: column; gap: 0.5rem; }
+  .rule-card { grid-row: 1; }
+  .example-stack { grid-row: 2; }
+  
+  .question-stack { grid-row: 1 / span 2; }
+  .example-stack, .question-stack { align-self: start; display: flex; flex-direction: column; gap: 0.5rem; }
   .rule-fold, .example-count, .list-head { display: none; }
 
   
@@ -48,7 +51,6 @@
   [data-view="list"] .rule-group, [data-view="list"] .question-group { display: block; }
   [data-view="list"] .list-head { display: flex; }
   [data-view="list"] .question-group .list-head { margin-top: 1.5rem; }
-  [data-view="list"] .question-head { display: none; }
   [data-view="list"] :is(.rule-card, .example-card, .question-card) {
     display: flex; align-items: baseline; gap: 0.5rem; padding: 1rem 1.25rem;
     background-color: #fff; border-width: 1px 1px 1px 4px; border-radius: 0.5rem;
@@ -57,12 +59,12 @@
   [data-view="list"] :is(.rule-card, .example-card, .question-card):not(:target) { box-shadow: none; }
   [data-view="list"] [data-foldable] > .rule-card:hover { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
   
-  [data-view="list"] .proposed, [data-view="list"] .ghost { border-style: solid solid solid dashed; }
+  [data-view="list"] .ghost { border-style: solid solid solid dashed; }
   
   .ghost .sticky-text { text-decoration: line-through; text-decoration-color: #9ca3af; }
   
   .unchanged { opacity: 0.4; }
-  [data-view="list"] :is(.rule-card, .question-card):not(.proposed) { color: #111827; }
+  [data-view="list"] :is(.rule-card, .question-card) { color: #111827; }
   [data-view="list"] .question-card { font-size: 1rem; }
   [data-view="list"] .example-card { padding: 0.625rem 1.25rem; }
   [data-view="list"] .mapping [data-copy-link],
@@ -82,7 +84,7 @@
 <div class="rule-group" data-rule-group>
   
   
-  <div id="rule-R-01" class="rule-card relative proposed bg-blue-50 border-blue-300 border-dashed text-gray-500 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+  <div id="rule-R-01" class="rule-card relative bg-red-100 border-red-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
     
     
     
@@ -90,11 +92,11 @@
 
 
 <a href="#rule-R-01" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: R-01"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-400/70 hover:text-blue-600"><span data-copy-idle class="truncate">R-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-red-400/70 hover:text-red-600"><span data-copy-idle class="truncate">R-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
     
-    <span title="まだ合意されていない提案" class="proposed-badge absolute -top-2 left-2 rounded-full border border-dashed border-blue-400 bg-white text-blue-500 text-[10px] font-semibold px-1.5 py-0.5 select-none">提案中</span>
+    <span title="まだ合意されていないルール" class="proposed-badge absolute -top-3 left-2 rounded-full border border-red-400 bg-white text-red-700 text-xs font-bold px-2 py-0.5 select-none">仮ルール</span>
     
     
     <div class="rule-body min-w-0">
