@@ -64,11 +64,14 @@ rules:
         retired: true
   - id: R-07
     name: 本ストーリーはAIスキルとして提供し、livtのCLIコマンドやMCPツールは追加しない
+    status: retired
     examples:
       - id: EX-01
         name: スキルはlivtリポジトリを読み、gh CLI（既存の認証）で対象リポジトリへ起票する
+        retired: true
       - id: EX-02
         name: 書き戻しはワーキングツリーの編集までとし、コミットやPRは通常のレビューフローに委ねる
+        retired: true
   - id: R-08
     name: 実例マッピングYAMLの各ruleは、対応する自動化IssueのURLをissuesとして持てる
     examples:
