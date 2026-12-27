@@ -1,6 +1,6 @@
 ---
 name: record-example-mapping
-description: Record an Example Mapping session into discoveries/example-mappings/{story-key}.yaml — the board's rules, examples, and questions committed verbatim as the baseline every later diff is read against. Use after a session on a story's board, whether or not the story has a card, or when that board was reworked; it never changes what the room agreed, and never tidies what it wrote. Rewriting the examples once development starts is formulate-example-mapping, in livt-formulation. A rule changed or added outside a session routes to change-rule, and one put forward for agreement to propose-rule; this skill never reads the implementation.
+description: Record an Example Mapping session into discoveries/example-mappings/{story-key}.yaml — the board's rules, examples, and questions committed verbatim as the baseline every later diff is read against. Use after a session on a story's board, whether or not the story has a card, or when that board was reworked; it never changes what the room agreed, and never tidies what it wrote. Rewriting the examples once development starts is formulate-example-mapping, in livt-formulation. Outside a session, an agreed rule to add or change routes to change-rule, and one not agreed yet to propose-rule; this skill never reads the implementation.
 ---
 
 You **record** an example mapping — what the conversation about one story decided, as text.
@@ -16,7 +16,7 @@ Answer in the language the user is using, not this skill's English. Structural k
 ## Where You Sit
 
 - Before you: `write-story-card` wrote `stories/{story-key}.md`, and the team held the session. A story taken straight to its rules and examples, such as a bug fix, may have no card.
-- After you: once the rules are agreed and development starts, `formulate-example-mapping`, in `livt-formulation`, rewrites their examples. A rule that changes later is `change-rule`'s, and so is retiring another story's rule that this board decided differently; one put forward without a session is `propose-rule`'s.
+- After you: once the rules are agreed and development starts, `formulate-example-mapping`, in `livt-formulation`, rewrites their examples. A rule that changes later is `change-rule`'s, and so is retiring another story's rule that this board decided differently; one not agreed yet is `propose-rule`'s when no session put it on the board.
 
 ## Recording the Baseline
 
@@ -25,6 +25,7 @@ Answer in the language the user is using, not this skill's English. Structural k
 3. Walk the board card by card and capture every card, by color:
    - Yellow (Story) → with a card, nothing to write. With no card, its text becomes `name:`
    - Blue (Rule) → a `rules[]` entry
+   - Light blue, or however the board marks a rule not agreed yet (Provisional rule) → a `rules[]` entry with `status: proposed`
    - Green (Example) → an `examples[]` entry under its rule
    - Red (Question) → a `questions[]` entry
    - Pink (Ubiquitous language) → an `ubiquitous[]` term reference
@@ -37,7 +38,7 @@ Answer in the language the user is using, not this skill's English. Structural k
 - Dropping a card silently is the worst failure mode: when unsure whether something is a card, include it.
 - Record the team's phrasing, not your paraphrase, and don't merge near-duplicates. A gap or an awkward phrasing is recorded as-is.
 - A red card stays a Question; never answer it.
-- A rule the board itself marks as not yet agreed takes `status: proposed`; every other rule takes no status. Never mark one proposed on your own reading.
+- Only the board's own mark makes a rule `proposed`, never your reading; every other new rule takes no status. One already on file as `proposed` keeps it: accepting it is `propose-rule`'s.
 - If the board is ambiguous (illegible card, an example with no rule), ask the user rather than guessing.
 - New stories noted on the board are captured separately, not folded in here.
 - Never check the board against the implementation.
