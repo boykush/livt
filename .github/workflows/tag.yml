@@ -1,0 +1,71 @@
+name: Tag
+
+# Tags main and releases it, for whoever cannot push a tag, such as an agent in
+# a cloud session. Pushing the tag by hand still releases, through release.yml's
+# own trigger.
+#
+# It tags the commit it is started on, the head of main, and takes no other.
+# What a release waits for, the plugins' version bump, is merged last, so the
+# head is the commit to release; name an older one by pushing the tag by hand.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The version to release, e.g. v0.26.0
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: tag
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    name: tag
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create the tag ref
+      actions: write # read CI's result for the commit, and start the release
+    steps:
+      # The Go module proxy keeps what it first served for a version, so a tag
+      # cannot be taken back. All that can be known before it is asked first.
+      - name: Check the version and the commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo "::error::run this on main, not on $GITHUB_REF"
+            exit 1
+          fi
+          if ! [[ "$VERSION" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::not a version such as v0.26.0: $VERSION"
+            exit 1
+          fi
+          passed=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA&branch=main&event=push&status=success" --jq .total_count)
+          if [ "$passed" -eq 0 ]; then
+            echo "::error::CI has not passed on $GITHUB_SHA; run this again once it has"
+            exit 1
+          fi
+
+      # Creating a ref that exists fails, so a version is never moved.
+      - name: Tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$VERSION" -f sha="$GITHUB_SHA" --silent
+          echo "Tagged $VERSION at $GITHUB_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # A tag made with GITHUB_TOKEN starts no workflow, but a dispatch does. It
+      # runs on the tag, so the release and its provenance name the tag and its
+      # commit exactly as they do for a pushed one.
+      - name: Start the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref "$VERSION"
