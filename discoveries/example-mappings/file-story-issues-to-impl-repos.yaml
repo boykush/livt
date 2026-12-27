@@ -24,11 +24,14 @@ rules:
         retired: true
   - id: R-03
     name: dedupeはlivtリポジトリ側の記録で判定し、同じストーリー×対象リポジトリに二重起票しない
+    status: retired
     examples:
       - id: EX-01
         name: ストーリーに対象リポジトリのIssueが既に記録されていればスキップする
+        retired: true
       - id: EX-02
         name: 別の実装リポジトリへの起票は、既存の紐づけがあっても妨げない
+        retired: true
   - id: R-04
     name: ストーリー単位のIssueはルールIssueなしでも成立し、両方あるときだけ親子になる
     examples:
