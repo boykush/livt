@@ -60,9 +60,11 @@ rules:
         retired: true
   - id: R-06
     name: 対象実装リポジトリの宣言はfile-automation-issues-to-impl-reposと共通で、ストーリーのfrontmatterのreposを参照する
+    status: retired
     examples:
       - id: EX-01
         name: 同じreposの宣言が、ストーリー単位のIssueとルールIssueの両方の起票先になる
+        retired: true
 
 ubiquitous:
   - livt-repository
