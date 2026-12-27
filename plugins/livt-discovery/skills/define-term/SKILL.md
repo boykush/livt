@@ -47,7 +47,7 @@ A definition explains the concept and stops there. **The moment it starts to exp
 Look sentence by sentence. "A coupon is a promise of a discount, given to one customer" is the concept. "A coupon cannot be combined with another" is behaviour: it says what happens, when, or what is not allowed. Take that sentence out, and put it where behaviour is kept:
 
 - **A rule one story decided** stays in that story's example mapping. When it is not on file yet, `change-rule` records it
-- **A rule the domain code promises**, whatever the story, is written in that code. Marked there with the term's livt URI, it is listed by livt under the term. The livt-codification plugin has how a rule is marked
+- **A rule whose subject is the term**, whatever the story, is promised by the domain code and written there. Marked there with the term's livt URI, it is listed by livt under the term. The livt-codification plugin has how a rule is marked
 - **A rule no code keeps yet** is not made true by the glossary saying so. Tell the user, and let the team decide whether it is a rule
 
 ## Writing It

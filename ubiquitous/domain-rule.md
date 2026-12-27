@@ -2,4 +2,4 @@
 name: ドメインルール
 ---
 
-ドメインのコードが約束しているルール。[実装リポジトリ](livt://ubiquitous/implementation-repository)に書き、livt は[明文化](livt://ubiquitous/codification)して残す。
+[ユビキタス言語](livt://ubiquitous/ubiquitous-language)の用語に紐づき、その用語を使うどのストーリーにもまたがるルール。用語の定義を膨らませる代わりに、[実装リポジトリ](livt://ubiquitous/implementation-repository)のドメインのコードで約束する。

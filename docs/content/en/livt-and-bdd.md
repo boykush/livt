@@ -26,15 +26,17 @@ A rule the team wants to go ahead with before agreeing is merged as a [provision
 
 Coding agents can now take on automating what a team agreed. Following the test pyramid, one Example Mapping's rules and examples end up automated at different layers and in different languages. livt gives the agent a shape to follow and the tools to follow it, as a CLI and plugins. Tests cite rules and examples by their livt URI, and livt collects those citations into an automation report.
 
+Automation in *Discovery* (pp. 81–82 of the Japanese edition) turns scenarios into tests that run. In livt, a type or a proof that holds a rule counts as automation too.
+
 <!-- figure: One Example Mapping's rules and examples, cited by livt URI with `livt:automates` by a backend test (Go), a frontend test (TypeScript) and an end-to-end test; livt (`livt automations`) collects the citations and writes them out as the automation report. The tests are made up for the example. -->
 
 ### Rules: they outlive their story
 
 *Formulation* (pp. 127–128 of the Japanese edition) has a finished story deleted and the specification organised by feature.
 
-A user story is a snapshot of exploring value. What lives on is the rule a team agreed and automated with a test. livt keeps the rule under the story to show which story it was born in, and the rule lives on after that story is finished.
+A user story is a snapshot of exploring value. What lives on is the rule a team agreed and automated. livt keeps the rule under the story to show which story it was born in, and the rule lives on after that story is finished.
 
-When a later story decides differently, a new rule is born in that story, and the old one is retired and points at it.
+When a later story decides differently, a new rule is born in that story, and the old one is retired and points at it. A rule about a term of the ubiquitous language crosses every story that uses the term, so the domain code promises it, as a [domain rule](https://boykush.github.io/livt/demo/ubiquitous.html#domain-rule).
 
 ## Learn it from the people who wrote it down
 

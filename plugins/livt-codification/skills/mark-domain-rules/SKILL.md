@@ -3,7 +3,7 @@ name: mark-domain-rules
 description: Place the livt:domain-rule marks in an implementation repository — which rules get one, which line carries the name, where the key alone goes, and how to choose a key — so livt can read the rules the domain code promises. Use while writing or changing a domain model that holds such a rule, or to sweep a repository for rules worth naming. The mark and what livt collects are livt's; this skill holds the placement convention livt ships as a default.
 ---
 
-You **mark domain rules** — the rules the domain code promises, such as one every price or every order follows.
+You **mark domain rules** — the rules about a term of the ubiquitous language, such as one every price or every order follows. They cross every story that uses the term, so the domain code promises them.
 
 Such a rule is written in the implementation, and the livt repository holds no file for it: a rule written in the ubiquitous language's Markdown would swell it with nothing to govern it, while the code does govern. A comment line gives the rule a key, a name, and the term it is about; livt collects those lines and keeps the rule beside the term. Your job is to put each name on the domain code that promises the rule, so that a reader who follows it from livt lands on the code that answers for it.
 
@@ -40,10 +40,10 @@ The shapes are livt's. Which rules are marked and where the lines go is this ski
 All five have to be true:
 
 1. **It is a rule of the product.** Someone who uses the product or decides about it would care for it. How the code is organised — what may depend on what, a coding convention, an architecture decision — is not the product's rule.
-2. **It is about a term.** It says how a concept of the ubiquitous language behaves.
+2. **Its subject is a term.** It says how a concept of the ubiquitous language behaves. A rule that crosses stories with no term for a subject is a design rule, or stays the rule of its story.
 3. **The domain code keeps it.** Whoever goes through that code gets the rule, without writing it again. A rule each screen, endpoint, or other outer place has to keep anew is a design rule; leave it to the design system, a convention, or an example mapping.
 4. **It says something a reader would not already assume.** Not what the term's definition says, nor what nobody would think of breaking.
-5. **Something holds it.** The code would fail if the rule were broken: a type that cannot be built wrongly, a contract the language proves or checks, or a test. When only this is missing, say so and offer to write the test; do not mark it yet.
+5. **A type, a test or a proof keeps it**, so that breaking the rule fails. A domain rule is therefore automated by being one, and takes no `livt:automates`. When only this is missing, say so and offer to write the test; do not mark it yet.
 
 A rule agreed in an example mapping is decided in the livt repository, and its tests claim it with `livt:automates`. That stays so when domain code carries it out; whether to name a domain rule beside it, or retire it from the mapping, is the team's call.
 
