@@ -26,11 +26,11 @@ dependencies:
   - .claude/skills/change-rule
   - .claude/skills/change-rule/SKILL.md
   deployed_file_hashes:
-    .agents/skills/change-rule/SKILL.md: sha256:c0f244852fed364673e96b8e92d04db0dfbb28bb3c408ee45056f44d0de5602d
-    .claude/skills/change-rule/SKILL.md: sha256:c0f244852fed364673e96b8e92d04db0dfbb28bb3c408ee45056f44d0de5602d
+    .agents/skills/change-rule/SKILL.md: sha256:22619797ae915b2a7b811af7b2e566a020392e72f948697ae5772989758d4fdd
+    .claude/skills/change-rule/SKILL.md: sha256:22619797ae915b2a7b811af7b2e566a020392e72f948697ae5772989758d4fdd
   source: local
   local_path: ./plugins/livt-discovery/skills/change-rule
-  content_hash: sha256:e285809ce136e6e7b4ac65db92dc82ac82a3d1f243d92cc468edb831109d51ab
+  content_hash: sha256:7480f9cbf59dd300bcc049b2c0006f79a9ed78b003549011589a6bfe0180df95
 - repo_url: _local/define-term
   name: define-term
   version: unknown
@@ -348,7 +348,7 @@ deployments:
   owners:
   - ./plugins/livt-discovery/skills/change-rule
   active_owner: ./plugins/livt-discovery/skills/change-rule
-  content_hash: sha256:c0f244852fed364673e96b8e92d04db0dfbb28bb3c408ee45056f44d0de5602d
+  content_hash: sha256:22619797ae915b2a7b811af7b2e566a020392e72f948697ae5772989758d4fdd
 - kind: project-relative
   target: claude
   value: .claude/skills/define-term
@@ -672,7 +672,7 @@ deployments:
   owners:
   - ./plugins/livt-discovery/skills/change-rule
   active_owner: ./plugins/livt-discovery/skills/change-rule
-  content_hash: sha256:c0f244852fed364673e96b8e92d04db0dfbb28bb3c408ee45056f44d0de5602d
+  content_hash: sha256:22619797ae915b2a7b811af7b2e566a020392e72f948697ae5772989758d4fdd
 - kind: project-relative
   target: codex
   value: .agents/skills/define-term
