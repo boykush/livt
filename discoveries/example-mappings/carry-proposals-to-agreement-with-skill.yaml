@@ -59,6 +59,13 @@ rules:
         name: チェックのないリポジトリでは、合意が要る人が合意したとユーザーが言ってから、acceptedにする
       - id: EX-04
         name: チェックがacceptedに書き換えるリポジトリでは、proposedのまま承認を待つ
+  - id: R-05
+    name: 仮ルールにするかどうかは、合意の前にそのルールで先へ進むかで決まる
+    examples:
+      - id: EX-01
+        name: 合意を待たずに作り始めるルールは、同じPRの中で合意するつもりでも、仮ルールとして載せる
+      - id: EX-02
+        name: 合意してから作り始めるルールは、statusを付けずに載せ、PRのマージで合意する
 
 ubiquitous:
   - example-mapping
