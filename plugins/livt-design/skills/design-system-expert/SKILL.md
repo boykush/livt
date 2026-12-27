@@ -53,7 +53,7 @@ A functional pattern, or module, is a concrete part of the interface that enable
 2. **Take an interface inventory** (Brad Frost's exercise). Collect the interface's parts as screenshots, group them, and look for duplicates. Repeat it every few months, on one group at a time if need be (p. 61–62)
 3. **Describe the pattern as an action**: "promote a course", not "course banner". A noun ties it to one content and one place (p. 62–63)
 4. **Draw its structure.** List the content it cannot do without, then order and group it, before any visual design. Design, development and content do this together (p. 63–66)
-5. **Place similar patterns on a scale**, such as how loudly each asks for attention (Tom Osborn's idea). It shows two that compete, and two that are the same (p. 20, 66–67)
+5. **Place similar patterns on a scale**, such as how loudly each asks for attention (Tom Osborne's idea). It shows two that compete, and two that are the same (p. 20, 66–67)
 6. **Try it with real content.** Content that keeps not fitting means the purpose is wrong, the design does not serve it, or the content belongs in another pattern (p. 68)
 
 ### Systemising what exists
@@ -177,5 +177,5 @@ When the user wants more, or wants to argue with something here, hand over the s
 
 - **The book** — Alla Kholmatova, [Design Systems](https://www.smashingmagazine.com/design-systems/) (Smashing Magazine, 2017). The pages above are of the Japanese edition, [Design Systems ―デジタルプロダクトのためのデザインシステム実践ガイド](https://tatsu-zine.com/books/design-systems), supervised by Shinya Sato (Born Digital, first edition, 2018).
 - **Free to read, by the same author** — [the opening of chapter 1](https://www.sitepoint.com/premium/books/design-systems/read/1/); [The Language of Modular Design](https://alistapart.com/article/language-of-modular-design) (2015), on naming by function; [Integrating Animation into a Design System](https://alistapart.com/article/integrating-animation-into-a-design-system/) (2017).
-- **Others named here** — Brad Frost, [Conducting an Interface Inventory](https://bradfrost.com/blog/post/conducting-an-interface-inventory/); Tom Osborn, [Visual Loudness](https://www.viget.com/articles/visual-loudness/); Dan Saffer, *Microinteractions*.
+- **Others named here** — Brad Frost, [Conducting an Interface Inventory](https://bradfrost.com/blog/post/conducting-an-interface-inventory/); Tom Osborne, [Using Visual Loudness for Better Wayfinding](https://www.viget.com/articles/visual-loudness/); Dan Saffer, *Microinteractions*.
 - **This skill's own** — keeping pattern names apart from the words of the product, and what is under [In livt](#in-livt). Argue with them freely.
