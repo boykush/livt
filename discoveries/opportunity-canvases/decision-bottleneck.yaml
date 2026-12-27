@@ -17,4 +17,5 @@ canvas:
 ubiquitous:
   - usm/discovery
   - example-mapping
+  - ai-example-mapping
   - record
