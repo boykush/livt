@@ -36,10 +36,15 @@ rules:
           - livt://mapping/propose-rule-before-agreement/rule/R-02/example/EX-06
       - id: EX-04
         name: 凡例が見分け方を説明する
+        retired: true
+        superseded_by:
+          - livt://mapping/propose-rule-before-agreement/rule/R-02/example/EX-07
       - id: EX-05
         name: 仮ルールの付箋は、疑問点と同じ赤で描かれる
       - id: EX-06
         name: 仮ルールの具体例は、合意済みのルールの具体例と同じ緑で描かれる
+      - id: EX-07
+        name: 凡例の赤は「疑問点」の1つだけで、仮ルールは付箋のスタンプで分かる
   - id: R-03
     name: 仮ルールは、テストではなく合意で閉じる仕事としてTasksページに並ぶ
     examples:
