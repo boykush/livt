@@ -1,4 +1,4 @@
-import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as a,P as e,b as r,o,s}from"./blocks-BduR9jyj.js";import{n as i,t}from"./sample-e7tE1sMk.js";function c(n){let a={h1:`h1`,p:`p`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Icons`}),`
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as a,P as e,b as r,o,s}from"./blocks-HdBMe-Po.js";import{n as i,t}from"./sample-CIRppQIz.js";function c(n){let a={h1:`h1`,p:`p`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Icons`}),`
 `,u.jsx(a.h1,{id:`icons`,children:`Icons`}),`
 `,u.jsx(a.p,{children:`アイコンは、文字に添える小さな印に使う。行き先は矢印で示す。`}),`
 `,u.jsx(t,{html:`
