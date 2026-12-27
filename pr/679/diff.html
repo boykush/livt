@@ -1,0 +1,2424 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>livt - 差分</title>
+<script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+<style>
+  
+  .diff-del { background-color: #fee2e2; text-decoration: line-through; text-decoration-color: #b91c1c; }
+  .diff-add { background-color: #dcfce7; }
+  .diff-del .moved { background-color: #fca5a5; }
+  .diff-add .moved { background-color: #86efac; }
+  .diff-del .moved, .diff-add .moved { border-radius: 0.125rem; }
+  .diff-del .moved { text-decoration: line-through; text-decoration-color: #b91c1c; }
+  .reworded { background-color: transparent; text-decoration: none; }
+  .diff-fold { margin: 0.25rem 0; }
+  .diff-fold > summary { cursor: pointer; font-size: 0.75rem; color: #6b7280; list-style: none; border: 1px dashed #d1d5db; border-radius: 0.25rem; padding: 0.125rem 0.5rem; width: fit-content; }
+  .diff-fold[open] > summary { margin-bottom: 0.5rem; }
+  .ghost { border-style: dashed; box-shadow: none; opacity: 0.8; }
+  .diff-card.nested:target { box-shadow: 0 0 0 2px #fff, 0 0 0 5px #7c3aed; }
+  [data-nav][aria-current="true"] { background-color: #f5f3ff; box-shadow: inset 3px 0 0 #7c3aed; font-weight: 600; }
+</style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+<div class="min-h-screen flex flex-col">
+  <header class="bg-white border-b border-gray-200 px-8 py-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+    <a href="index.html" class="text-xl font-bold text-gray-900 tracking-tight">livt</a>
+    <h2 class="text-lg font-semibold text-gray-800">差分</h2>
+    <span class="text-sm font-mono text-gray-500">9be01bf7 &rarr; 0244cf98</span>
+    <div class="ml-auto flex items-center gap-2 text-xs">
+      <span class="rounded-full px-2.5 py-1 bg-green-50 text-green-700 border border-green-200">追加 35</span>
+      <span class="rounded-full px-2.5 py-1 bg-amber-50 text-amber-700 border border-amber-200">変更 0</span>
+      <span class="rounded-full px-2.5 py-1 bg-red-50 text-red-700 border border-red-200">廃止 11</span>
+    </div>
+  </header>
+  
+  <div class="flex-1 flex flex-col md:flex-row min-h-0">
+    
+    <nav aria-label="変更一覧" class="md:w-80 shrink-0 bg-white border-b md:border-b-0 md:border-r border-gray-200 py-4 text-sm md:sticky md:top-0 md:self-start md:max-h-screen md:overflow-y-auto">
+      
+      <div class="px-5 pt-3 pb-1 text-xs font-semibold uppercase tracking-wide text-gray-400">実例マッピング</div>
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">一覧をオポチュニティで絞り込む</span>
+        
+      </div>
+      
+<a href="#mapping/filter-lists-by-opportunity/rule/R-01" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">R-01 <span class="text-gray-500">一覧はオポチュニティで絞り込める</span></span>
+  <span class="shrink-0 text-[11px] text-gray-500">具体例 1</span>
+  
+</a>
+
+<a href="#mapping/filter-lists-by-opportunity/rule/R-02" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">R-02 <span class="text-gray-500">各カードは所属オポチュニティを映す</span></span>
+  <span class="shrink-0 text-[11px] text-gray-500">具体例 1</span>
+  
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">実例マッピング自体に名前を付ける</span>
+        
+      </div>
+      
+<a href="#mapping/name-example-mapping-itself/rule/R-01" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">R-01 <span class="text-gray-500">実例マッピングは自分の名前を持てる</span></span>
+  <span class="shrink-0 text-[11px] text-gray-500">具体例 2</span>
+  
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">未解決の疑問点を横断で見渡す</span>
+        
+      </div>
+      
+<a href="#mapping/overview-open-questions/rule/R-03" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">R-03 <span class="text-gray-500">一覧はオポチュニティで絞り込める</span></span>
+  <span class="shrink-0 text-[11px] text-gray-500">具体例 2</span>
+  
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">ブラウザでユーザーストーリーマップをプレビューする</span>
+        
+      </div>
+      
+<a href="#mapping/preview-story-map-in-browser/rule/R-06" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">R-06 <span class="text-gray-500">ストーリーの詳細ページから、ユーザーストーリーマップ上のそのカードへ辿れる</span></span>
+  <span class="shrink-0 text-[11px] text-gray-500">具体例 1</span>
+  
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">どの成果物の編集も即座にプレビューへ反映する</span>
+        
+      </div>
+      
+<a href="#mapping/reflect-every-artifact-edit-in-preview/rule/R-06" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">R-06 <span class="text-gray-500">実例マッピングとユーザーストーリーマップの一覧は、現在の内容を映したプレビュー付きのタイルで並ぶ</span></span>
+  <span class="shrink-0 text-[11px] text-gray-500">具体例 3</span>
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-red-100 text-red-800">廃止</span>
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">実例マッピングをリストで見返す</span>
+        
+      </div>
+      
+<a href="#mapping/review-example-mapping-as-list/rule/R-01" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">R-01 <span class="text-gray-500">実例マッピングはボードとリストを切り替えて読める</span></span>
+  <span class="shrink-0 text-[11px] text-gray-500">具体例 2</span>
+  
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">キャンバスから実例マッピングまでを1枚のボードで見渡す</span>
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+      </div>
+      
+<a href="#mapping/see-canvas-to-mappings-on-one-board" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">名前・ユビキタス言語 <span class="text-gray-500"></span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+</a>
+
+<a href="#mapping/see-canvas-to-mappings-on-one-board/rule/R-01" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">R-01 <span class="text-gray-500">同じオポチュニティのオポチュニティキャンバス・ユーザーストーリーマップ・実例マッピングは、1枚のボードにフレームとして並ぶ</span></span>
+  <span class="shrink-0 text-[11px] text-gray-500">具体例 3</span>
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+</a>
+
+<a href="#mapping/see-canvas-to-mappings-on-one-board/rule/R-02" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">R-02 <span class="text-gray-500">ボードは、ユーザーストーリーマップの名前で呼ばれる</span></span>
+  <span class="shrink-0 text-[11px] text-gray-500">具体例 3</span>
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+</a>
+
+<a href="#mapping/see-canvas-to-mappings-on-one-board/rule/R-03" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">R-03 <span class="text-gray-500">オポチュニティのないユーザーストーリーマップと実例マッピングは、「その他のボード」にまとまる</span></span>
+  <span class="shrink-0 text-[11px] text-gray-500">具体例 5</span>
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+</a>
+
+<a href="#mapping/see-canvas-to-mappings-on-one-board/rule/R-04" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">R-04 <span class="text-gray-500">ボードの一覧には、ボード全体の絵と名前が並ぶ</span></span>
+  <span class="shrink-0 text-[11px] text-gray-500">具体例 3</span>
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+</a>
+
+<a href="#mapping/see-canvas-to-mappings-on-one-board/rule/R-05" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">R-05 <span class="text-gray-500">ボードは全体が見えるまで縮小でき、選んだフレームに寄れる</span></span>
+  <span class="shrink-0 text-[11px] text-gray-500">具体例 3</span>
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+</a>
+
+<a href="#mapping/see-canvas-to-mappings-on-one-board/rule/R-06" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">R-06 <span class="text-gray-500">ユーザーストーリーマップのストーリーと、その実例マッピングは、ボードの中で行き来できる</span></span>
+  <span class="shrink-0 text-[11px] text-gray-500">具体例 2</span>
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+</a>
+
+<a href="#mapping/see-canvas-to-mappings-on-one-board/rule/R-07" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">R-07 <span class="text-gray-500">1件だけのページは、いまのURLのまま読める</span></span>
+  <span class="shrink-0 text-[11px] text-gray-500">具体例 3</span>
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">オポチュニティごとに現況を映す</span>
+        
+      </div>
+      
+<a href="#mapping/show-opportunity-progress/rule/R-03" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">R-03 <span class="text-gray-500">現況から既存のページへ辿れる</span></span>
+  <span class="shrink-0 text-[11px] text-gray-500">具体例 2</span>
+  
+</a>
+
+      
+      
+      
+      <div class="px-5 pt-3 pb-1 text-xs font-semibold uppercase tracking-wide text-gray-400">ストーリー</div>
+      
+      
+<a href="#story/see-canvas-to-mappings-on-one-board" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">キャンバスから実例マッピングまでを1枚のボードで見渡す <span class="text-gray-500">キャンバスから実例マッピングまでを1枚のボードで見渡す</span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+</a>
+
+      
+    </nav>
+    <main class="flex-1 min-w-0 px-8 py-6">
+      
+      <div class="sticky top-0 z-10 -mx-8 px-8 py-2 mb-4 bg-gray-50/95 border-b border-gray-200 flex items-center gap-4 text-sm" data-pager hidden>
+        <button type="button" data-step="-1" class="py-1.5 px-3 rounded border border-gray-300 bg-white text-gray-700 hover:bg-gray-100">&larr; 前の変更</button>
+        <button type="button" data-step="1" class="py-1.5 px-3 rounded border border-gray-300 bg-white text-gray-700 hover:bg-gray-100">次の変更 &rarr;</button>
+        <span class="text-gray-500" data-position></span>
+      </div>
+      
+<section data-item="mapping/filter-lists-by-opportunity/rule/R-01" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        
+        <span class="font-semibold text-gray-900">R-01</span>
+      </div>
+      
+      
+      <a href="mapping/filter-lists-by-opportunity.html#rule-R-01" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/filter-lists-by-opportunity/rule/R-01 &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-01</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">一覧はオポチュニティで絞り込める</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意済み</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">自動化Issue: <a href="https://github.com/boykush/livt/issues/76" class="text-blue-700 underline underline-offset-2 hover:text-blue-900">https://github.com/boykush/livt/issues/76</a></span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">テストで自動化済み: boykush/livt</span></div>
+  
+  
+  
+  
+</div>
+
+
+
+<div class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-01 EX-02</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">Example Mappings一覧でも同じ軸で絞り込める</span></div>
+  
+  
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-red-100 text-red-800">廃止</span>
+    <a href="mapping/filter-lists-by-opportunity.html#rule-R-01-example-EX-02" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/filter-lists-by-opportunity/rule/R-01/example/EX-02</a>
+  </div>
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/filter-lists-by-opportunity/rule/R-01" class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-01</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">一覧はオポチュニティで絞り込める</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意済み</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">自動化Issue: <a href="https://github.com/boykush/livt/issues/76" class="text-blue-700 underline underline-offset-2 hover:text-blue-900">https://github.com/boykush/livt/issues/76</a></span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">テストで自動化済み: boykush/livt</span></div>
+  
+  
+  
+  
+</div>
+
+
+
+<div id="mapping/filter-lists-by-opportunity/rule/R-01/example/EX-02" class="diff-card nested ml-5 bg-green-100 border-green-400 ghost border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-01 EX-02</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words diff-del">Example Mappings一覧でも同じ軸で絞り込める</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-234c0d4296a79ab4cfd81996b342ff82678e232e9b33b02133540012dcad4785R13" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-red-100 text-red-800">廃止</span>
+    <a href="mapping/filter-lists-by-opportunity.html#rule-R-01-example-EX-02" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/filter-lists-by-opportunity/rule/R-01/example/EX-02</a>
+  </div>
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/filter-lists-by-opportunity/rule/R-02" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        
+        <span class="font-semibold text-gray-900">R-02</span>
+      </div>
+      
+      
+      <a href="mapping/filter-lists-by-opportunity.html#rule-R-02" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/filter-lists-by-opportunity/rule/R-02 &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-02</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">各カードは所属オポチュニティを映す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意済み</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">自動化Issue: <a href="https://github.com/boykush/livt/issues/77" class="text-blue-700 underline underline-offset-2 hover:text-blue-900">https://github.com/boykush/livt/issues/77</a></span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">テストで自動化済み: boykush/livt</span></div>
+  
+  
+  
+  
+</div>
+
+
+
+<div class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-02 EX-04</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">複数のオポチュニティのストーリーは、その数だけチップを持つ</span></div>
+  
+  
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-red-100 text-red-800">廃止</span>
+    <a href="mapping/filter-lists-by-opportunity.html#rule-R-02-example-EX-04" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/filter-lists-by-opportunity/rule/R-02/example/EX-04</a>
+  </div>
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/filter-lists-by-opportunity/rule/R-02" class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-02</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">各カードは所属オポチュニティを映す</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意済み</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">自動化Issue: <a href="https://github.com/boykush/livt/issues/77" class="text-blue-700 underline underline-offset-2 hover:text-blue-900">https://github.com/boykush/livt/issues/77</a></span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">テストで自動化済み: boykush/livt</span></div>
+  
+  
+  
+  
+</div>
+
+
+
+<div id="mapping/filter-lists-by-opportunity/rule/R-02/example/EX-04" class="diff-card nested ml-5 bg-green-100 border-green-400 ghost border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-02 EX-04</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words diff-del">複数のオポチュニティのストーリーは、その数だけチップを持つ</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-234c0d4296a79ab4cfd81996b342ff82678e232e9b33b02133540012dcad4785R37" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-red-100 text-red-800">廃止</span>
+    <a href="mapping/filter-lists-by-opportunity.html#rule-R-02-example-EX-04" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/filter-lists-by-opportunity/rule/R-02/example/EX-04</a>
+  </div>
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/name-example-mapping-itself/rule/R-01" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        
+        <span class="font-semibold text-gray-900">R-01</span>
+      </div>
+      
+      
+      <a href="mapping/name-example-mapping-itself.html#rule-R-01" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/name-example-mapping-itself/rule/R-01 &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-01</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">実例マッピングは自分の名前を持てる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意済み</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">テストで自動化済み: boykush/livt</span></div>
+  
+  
+  
+  
+</div>
+
+
+
+<div class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-01 EX-01</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">ストーリーのない実例マッピングに付けた名前が、ボードの黄色い付箋・一覧のタイル・タスクページに出る</span></div>
+  
+  
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-red-100 text-red-800">廃止</span>
+    <a href="mapping/name-example-mapping-itself.html#rule-R-01-example-EX-01" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/name-example-mapping-itself/rule/R-01/example/EX-01</a>
+  </div>
+  
+</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-01 EX-03 なし</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/name-example-mapping-itself/rule/R-01" class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-01</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">実例マッピングは自分の名前を持てる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意済み</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">テストで自動化済み: boykush/livt</span></div>
+  
+  
+  
+  
+</div>
+
+
+
+<div id="mapping/name-example-mapping-itself/rule/R-01/example/EX-01" class="diff-card nested ml-5 bg-green-100 border-green-400 ghost border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-01 EX-01</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words diff-del">ストーリーのない実例マッピングに付けた名前が、ボードの黄色い付箋・一覧のタイル・タスクページに出る</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">後継: livt://mapping/name-example-mapping-itself/rule/R-01/example/EX-03</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-c29bf796b88364f38a5285d1cdd776c158dd9f8e489fc7109aa7b4724977e0dbR8" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-red-100 text-red-800">廃止</span>
+    <a href="mapping/name-example-mapping-itself.html#rule-R-01-example-EX-01" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/name-example-mapping-itself/rule/R-01/example/EX-01</a>
+  </div>
+  
+</div>
+
+
+
+<div id="mapping/name-example-mapping-itself/rule/R-01/example/EX-03" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-01 EX-03</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">ストーリーのない実例マッピングに付けた名前が、黄色い付箋・ボードのフレーム・タスクページに出る</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-c29bf796b88364f38a5285d1cdd776c158dd9f8e489fc7109aa7b4724977e0dbR15" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/name-example-mapping-itself.html#rule-R-01-example-EX-03" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/name-example-mapping-itself/rule/R-01/example/EX-03</a>
+  </div>
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/overview-open-questions/rule/R-03" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        
+        <span class="font-semibold text-gray-900">R-03</span>
+      </div>
+      
+      
+      <a href="mapping/overview-open-questions.html#rule-R-03" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/overview-open-questions/rule/R-03 &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-03</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">一覧はオポチュニティで絞り込める</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意済み</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">テストで自動化済み: boykush/livt</span></div>
+  
+  
+  
+  
+</div>
+
+
+
+<div class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-03 EX-02</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">Stories・Example Mappings一覧と同じ絞り込みUIで、同じ軸が使える</span></div>
+  
+  
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-red-100 text-red-800">廃止</span>
+    <a href="mapping/overview-open-questions.html#rule-R-03-example-EX-02" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/overview-open-questions/rule/R-03/example/EX-02</a>
+  </div>
+  
+</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-03 EX-05 なし</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/overview-open-questions/rule/R-03" class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-03</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">一覧はオポチュニティで絞り込める</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意済み</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">テストで自動化済み: boykush/livt</span></div>
+  
+  
+  
+  
+</div>
+
+
+
+<div id="mapping/overview-open-questions/rule/R-03/example/EX-02" class="diff-card nested ml-5 bg-green-100 border-green-400 ghost border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-03 EX-02</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words diff-del">Stories・Example Mappings一覧と同じ絞り込みUIで、同じ軸が使える</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">後継: livt://mapping/overview-open-questions/rule/R-03/example/EX-05</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-06f8f3f896e632dac1ef0a67fca19438ab41d87992e0cb79cf1188aa3859d814R31" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-red-100 text-red-800">廃止</span>
+    <a href="mapping/overview-open-questions.html#rule-R-03-example-EX-02" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/overview-open-questions/rule/R-03/example/EX-02</a>
+  </div>
+  
+</div>
+
+
+
+<div id="mapping/overview-open-questions/rule/R-03/example/EX-05" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-03 EX-05</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">ストーリーの一覧と同じ絞り込みUIで、同じ軸が使える</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-06f8f3f896e632dac1ef0a67fca19438ab41d87992e0cb79cf1188aa3859d814R40" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/overview-open-questions.html#rule-R-03-example-EX-05" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/overview-open-questions/rule/R-03/example/EX-05</a>
+  </div>
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/preview-story-map-in-browser/rule/R-06" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        
+        <span class="font-semibold text-gray-900">R-06</span>
+      </div>
+      
+      
+      <a href="mapping/preview-story-map-in-browser.html#rule-R-06" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/preview-story-map-in-browser/rule/R-06 &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-06</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">ストーリーの詳細ページから、ユーザーストーリーマップ上のそのカードへ辿れる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意済み</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">テストで自動化済み: boykush/livt</span></div>
+  
+  
+  
+  
+</div>
+
+
+
+<div class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-06 EX-02</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">複数のマップに載るストーリーは、マップごとにリンクを持ち、マップ名で見分けられる</span></div>
+  
+  
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-red-100 text-red-800">廃止</span>
+    <a href="mapping/preview-story-map-in-browser.html#rule-R-06-example-EX-02" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/preview-story-map-in-browser/rule/R-06/example/EX-02</a>
+  </div>
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/preview-story-map-in-browser/rule/R-06" class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-06</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">ストーリーの詳細ページから、ユーザーストーリーマップ上のそのカードへ辿れる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意済み</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">テストで自動化済み: boykush/livt</span></div>
+  
+  
+  
+  
+</div>
+
+
+
+<div id="mapping/preview-story-map-in-browser/rule/R-06/example/EX-02" class="diff-card nested ml-5 bg-green-100 border-green-400 ghost border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-06 EX-02</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words diff-del">複数のマップに載るストーリーは、マップごとにリンクを持ち、マップ名で見分けられる</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-fe3482658fc96685ecd5f51f4d17676392bf48100872f8b86541d4aa71a07268R50" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-red-100 text-red-800">廃止</span>
+    <a href="mapping/preview-story-map-in-browser.html#rule-R-06-example-EX-02" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/preview-story-map-in-browser/rule/R-06/example/EX-02</a>
+  </div>
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/reflect-every-artifact-edit-in-preview/rule/R-06" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-red-100 text-red-800">廃止</span>
+        <span class="font-semibold text-gray-900">R-06</span>
+      </div>
+      
+      
+      <a href="mapping/reflect-every-artifact-edit-in-preview.html#rule-R-06" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/reflect-every-artifact-edit-in-preview/rule/R-06 &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-06</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">実例マッピングとユーザーストーリーマップの一覧は、現在の内容を映したプレビュー付きのタイルで並ぶ</span></div>
+  
+  
+  
+  
+</div>
+
+
+
+<div class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-06 EX-01</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">どちらの一覧も、プレビュー付きのタイルで並び各ボードへ辿れる</span></div>
+  
+  
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-red-100 text-red-800">廃止</span>
+    <a href="mapping/reflect-every-artifact-edit-in-preview.html#rule-R-06-example-EX-01" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/reflect-every-artifact-edit-in-preview/rule/R-06/example/EX-01</a>
+  </div>
+  
+</div>
+
+
+
+<div class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-06 EX-02</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">オポチュニティの一覧にはプレビューがなく、オポチュニティキャンバスへはリンクで辿れる</span></div>
+  
+  
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-red-100 text-red-800">廃止</span>
+    <a href="mapping/reflect-every-artifact-edit-in-preview.html#rule-R-06-example-EX-02" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/reflect-every-artifact-edit-in-preview/rule/R-06/example/EX-02</a>
+  </div>
+  
+</div>
+
+
+
+<div class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-06 EX-03</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">どのボードもヘッダーに戻り先を持つ（一覧、オポチュニティキャンバスなら属するオポチュニティ）</span></div>
+  
+  
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-red-100 text-red-800">廃止</span>
+    <a href="mapping/reflect-every-artifact-edit-in-preview.html#rule-R-06-example-EX-03" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/reflect-every-artifact-edit-in-preview/rule/R-06/example/EX-03</a>
+  </div>
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/reflect-every-artifact-edit-in-preview/rule/R-06" class="diff-card bg-blue-100 border-blue-400 font-semibold ghost border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-06</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words diff-del">実例マッピングとユーザーストーリーマップの一覧は、現在の内容を映したプレビュー付きのタイルで並ぶ</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">後継: livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-04</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-12084fb8153d75bf9d140065b36da0b806bc1c2fcceca24f0ab077efada8496bR48" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+
+<div id="mapping/reflect-every-artifact-edit-in-preview/rule/R-06/example/EX-01" class="diff-card nested ml-5 bg-green-100 border-green-400 ghost border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-06 EX-01</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words diff-del">どちらの一覧も、プレビュー付きのタイルで並び各ボードへ辿れる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">後継: livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-04/example/EX-01</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-12084fb8153d75bf9d140065b36da0b806bc1c2fcceca24f0ab077efada8496bR54" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-red-100 text-red-800">廃止</span>
+    <a href="mapping/reflect-every-artifact-edit-in-preview.html#rule-R-06-example-EX-01" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/reflect-every-artifact-edit-in-preview/rule/R-06/example/EX-01</a>
+  </div>
+  
+</div>
+
+
+
+<div id="mapping/reflect-every-artifact-edit-in-preview/rule/R-06/example/EX-02" class="diff-card nested ml-5 bg-green-100 border-green-400 ghost border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-06 EX-02</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words diff-del">オポチュニティの一覧にはプレビューがなく、オポチュニティキャンバスへはリンクで辿れる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">後継: livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-04/example/EX-03</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-12084fb8153d75bf9d140065b36da0b806bc1c2fcceca24f0ab077efada8496bR59" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-red-100 text-red-800">廃止</span>
+    <a href="mapping/reflect-every-artifact-edit-in-preview.html#rule-R-06-example-EX-02" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/reflect-every-artifact-edit-in-preview/rule/R-06/example/EX-02</a>
+  </div>
+  
+</div>
+
+
+
+<div id="mapping/reflect-every-artifact-edit-in-preview/rule/R-06/example/EX-03" class="diff-card nested ml-5 bg-green-100 border-green-400 ghost border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-06 EX-03</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words diff-del">どのボードもヘッダーに戻り先を持つ（一覧、オポチュニティキャンバスなら属するオポチュニティ）</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">後継: livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-07/example/EX-03</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-12084fb8153d75bf9d140065b36da0b806bc1c2fcceca24f0ab077efada8496bR64" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-red-100 text-red-800">廃止</span>
+    <a href="mapping/reflect-every-artifact-edit-in-preview.html#rule-R-06-example-EX-03" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/reflect-every-artifact-edit-in-preview/rule/R-06/example/EX-03</a>
+  </div>
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/review-example-mapping-as-list/rule/R-01" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        
+        <span class="font-semibold text-gray-900">R-01</span>
+      </div>
+      
+      
+      <a href="mapping/review-example-mapping-as-list.html#rule-R-01" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/review-example-mapping-as-list/rule/R-01 &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-01</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">実例マッピングはボードとリストを切り替えて読める</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意済み</span></div>
+  
+  
+  
+  
+</div>
+
+
+
+<div class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-01 EX-03</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">一覧ページのプレビューは、閲覧者がどちらを選んでいてもボードで映る</span></div>
+  
+  
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-red-100 text-red-800">廃止</span>
+    <a href="mapping/review-example-mapping-as-list.html#rule-R-01-example-EX-03" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/review-example-mapping-as-list/rule/R-01/example/EX-03</a>
+  </div>
+  
+</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-01 EX-04 なし</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/review-example-mapping-as-list/rule/R-01" class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-01</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">実例マッピングはボードとリストを切り替えて読める</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意済み</span></div>
+  
+  
+  
+  
+</div>
+
+
+
+<div id="mapping/review-example-mapping-as-list/rule/R-01/example/EX-03" class="diff-card nested ml-5 bg-green-100 border-green-400 ghost border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-01 EX-03</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words diff-del">一覧ページのプレビューは、閲覧者がどちらを選んでいてもボードで映る</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">後継: livt://mapping/review-example-mapping-as-list/rule/R-01/example/EX-04</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-3e207a35bfa315342c31086e252731b4e1c57c962c0c6163ad4f127dae8a4f6aR10" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-red-100 text-red-800">廃止</span>
+    <a href="mapping/review-example-mapping-as-list.html#rule-R-01-example-EX-03" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/review-example-mapping-as-list/rule/R-01/example/EX-03</a>
+  </div>
+  
+</div>
+
+
+
+<div id="mapping/review-example-mapping-as-list/rule/R-01/example/EX-04" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-01 EX-04</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">閲覧者がどちらを選んでいても、オポチュニティのボードの中では付箋で映る</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-3e207a35bfa315342c31086e252731b4e1c57c962c0c6163ad4f127dae8a4f6aR15" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/review-example-mapping-as-list.html#rule-R-01-example-EX-04" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/review-example-mapping-as-list/rule/R-01/example/EX-04</a>
+  </div>
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/see-canvas-to-mappings-on-one-board" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+        <span class="font-semibold text-gray-900">名前・ユビキタス言語</span>
+      </div>
+      
+      
+      <a href="mapping/see-canvas-to-mappings-on-one-board.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/see-canvas-to-mappings-on-one-board &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500"> なし</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/see-canvas-to-mappings-on-one-board" class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1"></div>
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">ユビキタス言語: example-mapping</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R1" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/see-canvas-to-mappings-on-one-board/rule/R-01" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+        <span class="font-semibold text-gray-900">R-01</span>
+      </div>
+      
+      
+      <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-01" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-01 &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-01 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-01 EX-01 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-01 EX-02 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-01 EX-03 なし</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-01" class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-01</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">同じオポチュニティのオポチュニティキャンバス・ユーザーストーリーマップ・実例マッピングは、1枚のボードにフレームとして並ぶ</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意済み</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R3" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-01/example/EX-01" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-01 EX-01</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">オポチュニティキャンバスとユーザーストーリーマップと実例マッピング8件のあるオポチュニティのボードには、そのすべてが並ぶ</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R6" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-01-example-EX-01" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-01/example/EX-01</a>
+  </div>
+  
+</div>
+
+
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-01/example/EX-02" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-01 EX-02</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">実例マッピングは、ユーザーストーリーマップに載るストーリーの順に並ぶ</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R8" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-01-example-EX-02" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-01/example/EX-02</a>
+  </div>
+  
+</div>
+
+
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-01/example/EX-03" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-01 EX-03</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">実例マッピングのないストーリーは、ユーザーストーリーマップのカードだけで、フレームはない</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R10" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-01-example-EX-03" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-01/example/EX-03</a>
+  </div>
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/see-canvas-to-mappings-on-one-board/rule/R-02" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+        <span class="font-semibold text-gray-900">R-02</span>
+      </div>
+      
+      
+      <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-02" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-02 &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-02 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-02 EX-01 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-02 EX-02 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-02 EX-03 なし</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-02" class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-02</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">ボードは、ユーザーストーリーマップの名前で呼ばれる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意済み</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R12" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-02/example/EX-01" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-02 EX-01</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">オポチュニティ「揮発するディスカバリー」のボードは、ユーザーストーリーマップの名前「協働ディスカバリー」で呼ばれる</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R15" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-02-example-EX-01" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-02/example/EX-01</a>
+  </div>
+  
+</div>
+
+
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-02/example/EX-02" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-02 EX-02</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">名前のないユーザーストーリーマップのボードは、そのキーで呼ばれる</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R17" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-02-example-EX-02" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-02/example/EX-02</a>
+  </div>
+  
+</div>
+
+
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-02/example/EX-03" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-02 EX-03</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">ユーザーストーリーマップがなくオポチュニティキャンバスだけのボードは、オポチュニティの名前で呼ばれる</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R19" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-02-example-EX-03" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-02/example/EX-03</a>
+  </div>
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/see-canvas-to-mappings-on-one-board/rule/R-03" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+        <span class="font-semibold text-gray-900">R-03</span>
+      </div>
+      
+      
+      <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-03" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-03 &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-03 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-03 EX-01 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-03 EX-02 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-03 EX-03 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-03 EX-04 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-03 EX-05 なし</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-03" class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-03</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">オポチュニティのないユーザーストーリーマップと実例マッピングは、「その他のボード」にまとまる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意済み</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R21" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-03/example/EX-01" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-03 EX-01</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">どのユーザーストーリーマップにも載らない実例マッピングが8件あると、「その他のボード」1枚に並ぶ</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R24" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-03-example-EX-01" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-03/example/EX-01</a>
+  </div>
+  
+</div>
+
+
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-03/example/EX-02" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-03 EX-02</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">オポチュニティのないユーザーストーリーマップが2つあると、どちらも「その他のボード」に入り、それぞれのすぐ近くに、そこに載るストーリーの実例マッピングが並ぶ</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R26" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-03-example-EX-02" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-03/example/EX-02</a>
+  </div>
+  
+</div>
+
+
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-03/example/EX-03" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-03 EX-03</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">どのユーザーストーリーマップにも載らない実例マッピングは、ユーザーストーリーマップとその実例マッピングのまとまりの後に並ぶ</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R28" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-03-example-EX-03" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-03/example/EX-03</a>
+  </div>
+  
+</div>
+
+
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-03/example/EX-04" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-03 EX-04</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">「その他のボード」にある実例マッピングのストーリーを、オポチュニティのあるユーザーストーリーマップに載せると、実例マッピングはそのボードに移る</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R30" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-03-example-EX-04" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-03/example/EX-04</a>
+  </div>
+  
+</div>
+
+
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-03/example/EX-05" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-03 EX-05</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">オポチュニティのないユーザーストーリーマップも実例マッピングもなければ、「その他のボード」はない</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R32" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-03-example-EX-05" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-03/example/EX-05</a>
+  </div>
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/see-canvas-to-mappings-on-one-board/rule/R-04" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+        <span class="font-semibold text-gray-900">R-04</span>
+      </div>
+      
+      
+      <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-04" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-04 &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-04 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-04 EX-01 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-04 EX-02 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-04 EX-03 なし</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-04" class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-04</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">ボードの一覧には、ボード全体の絵と名前が並ぶ</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意済み</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R34" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-04/example/EX-01" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-04 EX-01</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">ボードが4枚あると、それぞれの全体を縮小した絵と名前が並び、選ぶとそのボードが開く</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R37" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-04-example-EX-01" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-04/example/EX-01</a>
+  </div>
+  
+</div>
+
+
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-04/example/EX-02" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-04 EX-02</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">オポチュニティの説明文は、ボードの一覧には出ず、オポチュニティの一覧で読む</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R39" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-04-example-EX-02" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-04/example/EX-02</a>
+  </div>
+  
+</div>
+
+
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-04/example/EX-03" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-04 EX-03</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">オポチュニティの一覧には絵がなく、オポチュニティキャンバスへはリンクで辿れる</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R41" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-04-example-EX-03" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-04/example/EX-03</a>
+  </div>
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/see-canvas-to-mappings-on-one-board/rule/R-05" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+        <span class="font-semibold text-gray-900">R-05</span>
+      </div>
+      
+      
+      <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-05" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-05 &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-05 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-05 EX-01 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-05 EX-02 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-05 EX-03 なし</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-05" class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-05</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">ボードは全体が見えるまで縮小でき、選んだフレームに寄れる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意済み</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R43" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-05/example/EX-01" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-05 EX-01</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">一覧から開いたボードは、全体が見える大きさで始まる</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R46" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-05-example-EX-01" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-05/example/EX-01</a>
+  </div>
+  
+</div>
+
+
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-05/example/EX-02" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-05 EX-02</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">全体が見えるまで縮小しても、フレームの名前は読める大きさで出る</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R48" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-05-example-EX-02" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-05/example/EX-02</a>
+  </div>
+  
+</div>
+
+
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-05/example/EX-03" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-05 EX-03</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">縮小した状態でフレームを選ぶと、そのフレームが元の大きさで映る</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R50" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-05-example-EX-03" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-05/example/EX-03</a>
+  </div>
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/see-canvas-to-mappings-on-one-board/rule/R-06" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+        <span class="font-semibold text-gray-900">R-06</span>
+      </div>
+      
+      
+      <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-06" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-06 &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-06 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-06 EX-01 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-06 EX-02 なし</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-06" class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-06</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">ユーザーストーリーマップのストーリーと、その実例マッピングは、ボードの中で行き来できる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意済み</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R52" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-06/example/EX-01" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-06 EX-01</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">ユーザーストーリーマップの「用語を文脈で切り分ける」から、その実例マッピングのフレームに移る</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R55" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-06-example-EX-01" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-06/example/EX-01</a>
+  </div>
+  
+</div>
+
+
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-06/example/EX-02" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-06 EX-02</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">実例マッピングのフレームから、ユーザーストーリーマップのそのストーリーの位置に戻れる</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R57" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-06-example-EX-02" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-06/example/EX-02</a>
+  </div>
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/see-canvas-to-mappings-on-one-board/rule/R-07" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+        <span class="font-semibold text-gray-900">R-07</span>
+      </div>
+      
+      
+      <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-07" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-07 &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-07 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-07 EX-01 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-07 EX-02 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-07 EX-03 なし</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-07" class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-07</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">1件だけのページは、いまのURLのまま読める</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意済み</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R59" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-07/example/EX-01" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-07 EX-01</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">テストやIssueに書かれた実例マッピングのURLを開くと、これまでどおりその1件だけのページが開く</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R62" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-07-example-EX-01" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-07/example/EX-01</a>
+  </div>
+  
+</div>
+
+
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-07/example/EX-02" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-07 EX-02</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">実例マッピングのリスト表示は、1件だけのページで使える</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R64" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-07-example-EX-02" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-07/example/EX-02</a>
+  </div>
+  
+</div>
+
+
+
+<div id="mapping/see-canvas-to-mappings-on-one-board/rule/R-07/example/EX-03" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-07 EX-03</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">1件だけのページのヘッダーから、そのフレームのあるボードへ戻れる（オポチュニティキャンバスなら属するオポチュニティへ）</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-e936ac9520d36587d377bd5ce3e8804c9b0d9ffdbc91cf20c277cc8d1d486142R66" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/see-canvas-to-mappings-on-one-board.html#rule-R-07-example-EX-03" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-07/example/EX-03</a>
+  </div>
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/show-opportunity-progress/rule/R-03" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        
+        <span class="font-semibold text-gray-900">R-03</span>
+      </div>
+      
+      
+      <a href="mapping/show-opportunity-progress.html#rule-R-03" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/show-opportunity-progress/rule/R-03 &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-03</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">現況から既存のページへ辿れる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意済み</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">テストで自動化済み: boykush/livt</span></div>
+  
+  
+  
+  
+</div>
+
+
+
+<div class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-03 EX-06</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">ダッシュボードから、そのオポチュニティで絞り込んだ実例マッピング一覧へ辿れる</span></div>
+  
+  
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-red-100 text-red-800">廃止</span>
+    <a href="mapping/show-opportunity-progress.html#rule-R-03-example-EX-06" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/show-opportunity-progress/rule/R-03/example/EX-06</a>
+  </div>
+  
+</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-03 EX-07 なし</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/show-opportunity-progress/rule/R-03" class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-03</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">現況から既存のページへ辿れる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意済み</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">テストで自動化済み: boykush/livt</span></div>
+  
+  
+  
+  
+</div>
+
+
+
+<div id="mapping/show-opportunity-progress/rule/R-03/example/EX-06" class="diff-card nested ml-5 bg-green-100 border-green-400 ghost border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-03 EX-06</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words diff-del">ダッシュボードから、そのオポチュニティで絞り込んだ実例マッピング一覧へ辿れる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">後継: livt://mapping/show-opportunity-progress/rule/R-03/example/EX-07</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-974dbd8f0dde6189892f15c5d1ae6decc32396d3d31f4864c19b002f288cfa72R53" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-red-100 text-red-800">廃止</span>
+    <a href="mapping/show-opportunity-progress.html#rule-R-03-example-EX-06" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/show-opportunity-progress/rule/R-03/example/EX-06</a>
+  </div>
+  
+</div>
+
+
+
+<div id="mapping/show-opportunity-progress/rule/R-03/example/EX-07" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-03 EX-07</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">ダッシュボードから、そのオポチュニティのボードへ辿れる</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-974dbd8f0dde6189892f15c5d1ae6decc32396d3d31f4864c19b002f288cfa72R58" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/show-opportunity-progress.html#rule-R-03-example-EX-07" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/show-opportunity-progress/rule/R-03/example/EX-07</a>
+  </div>
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="story/see-canvas-to-mappings-on-one-board" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+        <span class="font-semibold text-gray-900">キャンバスから実例マッピングまでを1枚のボードで見渡す</span>
+      </div>
+      
+      
+      <a href="story/see-canvas-to-mappings-on-one-board.html" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://story/see-canvas-to-mappings-on-one-board &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">キャンバスから実例マッピングまでを1枚のボードで見渡す なし</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="story/see-canvas-to-mappings-on-one-board" class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">キャンバスから実例マッピングまでを1枚のボードで見渡す</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">キャンバスから実例マッピングまでを1枚のボードで見渡す</span></div>
+  
+  
+  
+  <div class="prose prose-sm max-w-none text-gray-800 font-normal"><p>リビングドキュメントの閲覧者として<br>
+オポチュニティキャンバス・ユーザーストーリーマップ・実例マッピングを1枚のボードで見渡したい<br>
+そうすれば、ページを行き来せずに、1つの取り組みの全体から細部までを読める</p>
+</div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">repos: boykush/livt</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/679/files#diff-71b18b98d503ca7ddeb762d97355b715fc95f1f235de634ee3706476483508a1R2" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+    </main>
+  </div>
+  
+</div>
+<script>
+  (function () {
+    var items = Array.prototype.slice.call(document.querySelectorAll("[data-item]"));
+    if (!items.length) return;
+    var links = document.querySelectorAll("[data-nav]");
+    var pager = document.querySelector("[data-pager]");
+    var position = document.querySelector("[data-position]");
+    var current = 0;
+    function show(id, scroll) {
+      var target = id && document.getElementById(id);
+      var item = target ? target.closest("[data-item]") : null;
+      current = Math.max(0, items.indexOf(item));
+      items.forEach(function (el, i) { el.hidden = i !== current; });
+      links.forEach(function (a) { a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + items[current].dataset.item)); });
+      pager.hidden = false;
+      position.textContent = (current + 1) + " / " + items.length;
+      if (target && target.id !== items[current].dataset.item) target.scrollIntoView({ block: "center" });
+      else if (scroll) window.scrollTo(0, 0);
+    }
+    pager.addEventListener("click", function (e) {
+      var step = e.target.closest("[data-step]");
+      if (!step) return;
+      var next = (current + Number(step.dataset.step) + items.length) % items.length;
+      location.hash = items[next].dataset.item;
+    });
+    window.addEventListener("hashchange", function () { show(decodeURIComponent(location.hash.slice(1)), true); });
+    show(decodeURIComponent(location.hash.slice(1)), false);
+  })();
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
