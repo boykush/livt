@@ -1,19 +1,39 @@
 rules:
   - id: R-01
     name: 提案から合意までは、合意されたルールを変えるスキルとは別のスキル（propose-rule）が運ぶ
+    status: retired
+    superseded_by:
+      - livt://mapping/carry-proposals-to-agreement-with-skill/rule/R-06
     examples:
       - id: EX-01
         name: 仮ルールを載せる、合意された状態にする、却下するのは、propose-ruleの仕事になる
+        retired: true
+        superseded_by:
+          - livt://mapping/carry-proposals-to-agreement-with-skill/rule/R-06/example/EX-01
       - id: EX-02
         name: change-ruleは合意されたルールの追加・変更・退役だけを扱い、書くルールにstatusを付けない
+        retired: true
+        superseded_by:
+          - livt://mapping/carry-proposals-to-agreement-with-skill/rule/R-05/example/EX-02
+          - livt://mapping/carry-proposals-to-agreement-with-skill/rule/R-06/example/EX-02
       - id: EX-03
         name: change-ruleがproposedのルールの変更を頼まれたら、propose-ruleに回す
+        retired: true
+        superseded_by:
+          - livt://mapping/carry-proposals-to-agreement-with-skill/rule/R-06/example/EX-03
       - id: EX-04
         name: 同期で実例マッピングをするチームは、propose-ruleを使わずに済む
+        retired: true
       - id: EX-05
         name: 合意されたルールは、そこからchange-ruleが扱う
+        retired: true
+        superseded_by:
+          - livt://mapping/carry-proposals-to-agreement-with-skill/rule/R-06/example/EX-02
       - id: EX-06
         name: ルールを決めるのが頼んだ本人1人で、ほかに合意が要る人がいなければ、仮ルールにせずchange-ruleに回す
+        retired: true
+        superseded_by:
+          - livt://mapping/carry-proposals-to-agreement-with-skill/rule/R-05/example/EX-04
   - id: R-02
     name: 仮ルールの一生の1歩が、1つのコミットになる
     examples:
@@ -22,11 +42,19 @@ rules:
       - id: EX-02
         name: 合意された状態にするコミットは、statusの1行だけを変える
       - id: EX-03
-        name: 却下するコミットは、statusをrejectedにし、具体例を退役させる
+        name: mainに入った仮ルールを却下するコミットは、statusをrejectedにし、具体例を退役させる
       - id: EX-04
         name: 2つのルールを提案するなら、コミットは2つになる
       - id: EX-05
-        name: 合意の中で意味が変わったルールは、却下して、新しいIDで提案し直す
+        name: mainに入ったあと、合意の中で意味が変わった仮ルールは、却下して、新しいIDで提案し直す
+      - id: EX-06
+        name: まだmainに入っていない仮ルールを、そのPRの中で合意したら、statusを消さずにacceptedに変える
+      - id: EX-07
+        name: まだmainに入っていない仮ルールの意味が変わったら、proposedのまま、同じIDで書き直す
+      - id: EX-08
+        name: まだmainに入っていない仮ルールが合意に至らなければ、rejectedにせずに消す
+      - id: EX-09
+        name: まだmainに入っていなくても、agreements/ に承認が残っている仮ルールの意味が変わったら、却下して新しいIDで提案し直す
   - id: R-03
     name: 誰の合意が要るかは、スキルが推測せずに尋ねて、decision_makersに書く
     examples:
@@ -51,7 +79,33 @@ rules:
         name: チェックのないリポジトリでは、合意が要る人が合意したとユーザーが言ってから、acceptedにする
       - id: EX-04
         name: チェックがacceptedに書き換えるリポジトリでは、proposedのまま承認を待つ
-
+  - id: R-05
+    name: 仮ルールにするかどうかは、もう合意しているかで決まる
+    examples:
+      - id: EX-01
+        name: 載せるときにまだ合意していないルールは、同じPRの中で合意するつもりでも、仮ルールとして載せる
+      - id: EX-02
+        name: すでに合意しているルールは、statusを付けずに載せる
+      - id: EX-03
+        name: 合意されたルールを変えるときは、statusを付けず、PRのマージで変更に合意する
+      - id: EX-04
+        name: 頼んだ本人1人で決まり、ほかに合意が要る人がいないルールは、仮ルールにせず、statusを付けずに載せる
+  - id: R-06
+    name: ルールの追加、変更、退役と、仮ルールを載せてから合意されるまでを、1つのスキル（change-rule）が運ぶ
+    examples:
+      - id: EX-01
+        name: 仮ルールを載せる、合意された状態にする、却下するのは、change-ruleの仕事になる
+      - id: EX-02
+        name: 合意されたルールの追加、変更、退役も、同じchange-ruleの仕事になる
+      - id: EX-03
+        name: change-ruleが仮ルールの変更を頼まれたら、別のスキルに回さず、仮ルールのまま扱う
+  - id: R-07
+    name: 載せるルールは、人が言ったものか、出どころを示せるものに限る
+    examples:
+      - id: EX-01
+        name: スキルが抜けに気づいたら、ルールを足さずに尋ねる
+      - id: EX-02
+        name: 資料から取ったルールは、コミットの本文にその資料を書く
 ubiquitous:
   - example-mapping
   - bdd/discovery

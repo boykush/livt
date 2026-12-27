@@ -28,7 +28,7 @@ mise use "github:boykush/livt@<version>"
 
 A binary from [GitHub Releases](https://github.com/boykush/livt/releases), or `go install github.com/boykush/livt@<version>`, works as well; [SECURITY.md](SECURITY.md#release-integrity) says how each release is built and how to verify it.
 
-Then give your coding agent the skills that write a livt repository. Each plugin under [plugins/](plugins) says in its README what it is for and how to install it; [livt-product-discovery](plugins/livt-product-discovery/README.md) is where a team starts that is deciding what to build, [livt-discovery](plugins/livt-discovery/README.md) where one starts that has a story to talk through, and [livt-docs](plugins/livt-docs/README.md) lets the agent look up what livt's own words mean.
+Then give your coding agent the skills that write a livt repository. There is one plugin for each kind of repository, and each says in its README what it is for and how to install it: [livt-repository](plugins/livt-repository/README.md) goes in the livt repository, and [livt-implementation](plugins/livt-implementation/README.md) in the repository your code lives in. [livt-docs](plugins/livt-docs/README.md) is recommended beside livt-repository: it lets the agent look up what livt's own words mean. It is apart because it connects to an MCP server outside your machine, and the others work without it.
 
 After a session, give your agent the board — a photo, an export, or the stickies pasted as text — and ask it to record it. In the repository it wrote to, `livt serve` shows the result at http://localhost:3000.
 

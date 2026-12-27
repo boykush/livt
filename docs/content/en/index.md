@@ -55,7 +55,7 @@ The ideas behind livt come from BDD, as Gáspár Nagy and Seb Rose set it out in
 - Record each practice's board in the repository in its own format, and layer changes on it as diffs
 - Link opportunities to their story maps and Example Mappings with URIs
 - Leave automation to coding agents, gather the rules their tests cite, and show where each opportunity stands
-- Keep a term's definition to [explaining the concept](https://github.com/boykush/livt/blob/main/plugins/livt-discovery/skills/define-term/SKILL.md). Write its behaviour in the domain code as [domain rules](https://github.com/boykush/livt/blob/main/plugins/livt-codification/skills/mark-domain-rules/SKILL.md) kept by a type, a test or a proof, which livt reads from the code and lists on the term's page
+- Keep a term's definition to [explaining the concept](https://github.com/boykush/livt/blob/main/plugins/livt-repository/skills/common/define-term/SKILL.md). Write its behaviour in the domain code as [domain rules](https://github.com/boykush/livt/blob/main/plugins/livt-implementation/skills/codification/mark-domain-rules/SKILL.md) kept by a type, a test or a proof, which livt reads from the code and lists on the term's page
 
 ### What Will Users Do To Get Value?
 
