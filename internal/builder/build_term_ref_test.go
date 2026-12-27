@@ -124,9 +124,9 @@ func TestStoryMapViewResolvesReferencedTerms(t *testing.T) {
 	}
 }
 
-// Every board shows its terms the same way: one sticky, above what the board
-// itself lays out, with a term the glossary does not hold left without a link.
-func TestEveryBoardShowsItsTermsOnOneSticky(t *testing.T) {
+// Every board lies in a frame that a reader moves by dragging, and shows its terms
+// the same way: one sticky, above what the board itself lays out, with a term the glossary does not hold left without a link.
+func TestEveryBoardSharesItsFrameAndItsTermsSticky(t *testing.T) {
 	b := outDirsBuilder(t)
 	const terms = "ubiquitous:\n  - order\n  - missing\n"
 	writeFile(t, filepath.Join(b.UbiquitousDir, "order.md"), "---\nname: 注文\n---\n\n買う約束。\n")
@@ -146,6 +146,12 @@ func TestEveryBoardShowsItsTermsOnOneSticky(t *testing.T) {
 		"mapping/checkout.html":        `<div class="board-wall"`,
 	} {
 		html := readFile(t, filepath.Join(b.OutDir, page))
+		if frame := strings.Index(html, `<div class="board-frame">`); frame < 0 || frame > strings.Index(html, body) {
+			t.Errorf("%s: the board is not in a frame", page)
+		}
+		if !strings.Contains(html, `root.classList.add("dragging")`) {
+			t.Errorf("%s: the board cannot be moved by dragging", page)
+		}
 		if got := strings.Count(html, `<div class="board-terms `); got != 1 {
 			t.Errorf("%s: got %d stickies of terms, want one", page, got)
 			continue

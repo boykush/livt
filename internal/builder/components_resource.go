@@ -100,8 +100,11 @@ func pageHeadingStates() []ComponentState {
 // boardFrameState is a board of so many steps in its frame, on the surface it lies on.
 func boardFrameState(state string, steps int) ComponentState {
 	return ComponentState{Component: "board-frame", State: state, render: func(set *template.Template, _ i18n.Catalog) (template.HTML, error) {
-		var style bytes.Buffer
+		var style, drag bytes.Buffer
 		if err := set.ExecuteTemplate(&style, "board-frame-style", nil); err != nil {
+			return "", err
+		}
+		if err := set.ExecuteTemplate(&drag, "board-drag", nil); err != nil {
 			return "", err
 		}
 		title, err := withCopyScript(set, "board-title", newBoardTitle(sampleStoryMap, "#after-the-order", "after-the-order"))
@@ -110,7 +113,7 @@ func boardFrameState(state string, steps int) ComponentState {
 		}
 		step := `<div class="shrink-0 w-[180px] bg-blue-100 border-l-4 border-blue-400 p-3 rounded shadow text-sm font-semibold text-gray-800">` + sampleStory + `</div>`
 		return template.HTML(style.String() + `<div class="board-surface"><div class="px-6 py-4"><div class="mb-2">` + string(title) +
-			`</div><div class="board-frame"><div class="flex gap-2 w-max">` + strings.Repeat(step, steps) + `</div></div></div></div>`), nil
+			`</div><div class="board-frame"><div class="flex gap-2 w-max">` + strings.Repeat(step, steps) + `</div></div></div></div>` + drag.String()), nil
 	}}
 }
 
