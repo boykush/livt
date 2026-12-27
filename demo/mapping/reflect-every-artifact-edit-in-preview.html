@@ -80,26 +80,53 @@
   [data-view="list"] .question-stack { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.75rem; }
 </style>
 
+
+
+<style>
+  .board-surface { width: min-content; min-width: 100%; }
+  .board-frame { background-color: #fff; border: 1px solid #d1d5db; border-radius: 2px; padding: 1.25rem; }
+  [data-view="list"] .board-surface { width: auto; }
+  [data-view="list"] .board-frame { background-color: transparent; border: 0; padding: 0.5rem 0 0; }
+</style>
+
 </head>
-<body class="bg-gray-50 min-h-screen">
+<body class="board-surface bg-gray-50 min-h-screen">
+
+
 <header class="bg-white border-b border-gray-200">
-  <div class="max-w-full mx-auto px-6 py-4 flex items-center gap-3">
-    <a href="../index.html" class="text-sm text-gray-400 hover:text-gray-600">&larr; 実例マッピング</a>
-    <span class="text-gray-300">|</span>
-    <span class="text-xl font-bold text-gray-900 tracking-tight">livt</span>
+  <div class="sticky left-0 w-max max-w-[100vw] px-6 py-4 flex items-center gap-3">
     
 
-<span class="text-gray-300 max-sm:hidden">|</span>
+<a href="../index.html" class="min-w-0 max-sm:max-w-[13.5rem] truncate text-sm text-gray-500 hover:text-gray-700">&larr; 実例マッピング一覧</a>
 
-
-<a href="../mapping/reflect-every-artifact-edit-in-preview.html" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: reflect-every-artifact-edit-in-preview"
-   class="relative z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none text-xs text-gray-500 max-sm:p-2 ml-auto sm:-ml-1.5"><span data-copy-idle class="max-sm:hidden truncate">reflect-every-artifact-edit-in-preview</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
-
-
+    <span class="text-gray-300">|</span>
+    <span class="text-xl font-bold text-gray-900 tracking-tight">livt</span>
   </div>
 </header>
 
-<main class="max-w-full mx-auto px-6 py-8">
+
+<main class="px-6 py-8">
+<div class="mb-2 flex max-sm:flex-col sm:items-center gap-x-4 gap-y-2">
+
+
+<div class="board-title sticky left-6 w-max max-w-[calc(100vw-3rem)] sm:max-w-[calc(100vw-16rem)] flex flex-wrap items-center gap-x-3 gap-y-1">
+  <h1 class="min-w-0 text-sm font-semibold text-gray-700">どの成果物の編集も即座にプレビューへ反映する</h1>
+  
+
+<a href="../mapping/reflect-every-artifact-edit-in-preview.html" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: reflect-every-artifact-edit-in-preview"
+   class="relative z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none text-xs text-gray-500 max-sm:p-2 -ml-1.5"><span data-copy-idle class="max-sm:hidden truncate">reflect-every-artifact-edit-in-preview</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
+
+  
+</div>
+
+
+<div role="group" aria-labelledby="view-label" class="sticky left-6 sm:left-auto sm:right-6 sm:ml-auto w-max shrink-0 flex items-center gap-1">
+  <span id="view-label" class="text-xs font-semibold uppercase tracking-wide text-gray-400 mr-1">表示</span>
+  <button type="button" data-view-toggle="board" aria-pressed="true" class="text-xs text-gray-700 bg-gray-50 border border-gray-200 hover:bg-gray-100 rounded-full px-3 py-1 transition">ボード</button>
+  <button type="button" data-view-toggle="list" aria-pressed="false" class="text-xs text-gray-700 bg-gray-50 border border-gray-200 hover:bg-gray-100 rounded-full px-3 py-1 transition">リスト</button>
+</div>
+</div>
+<div class="board-frame">
 <div class="flex flex-wrap items-center gap-4 text-xs text-gray-500 mb-4">
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-yellow-100 border-l-2 border-yellow-400 rounded-sm"></span>ストーリー</span>
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-blue-100 border-l-2 border-blue-400 rounded-sm"></span>ルール</span>
@@ -110,23 +137,18 @@
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm"></span>具体例</span>
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-red-100 border-l-2 border-red-400 rounded-sm"></span>疑問点</span>
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-pink-100 border-l-2 border-pink-400 rounded-sm"></span>ユビキタス言語</span>
-  
-  <div role="group" aria-labelledby="view-label" class="ml-auto flex items-center gap-1">
-    <span id="view-label" class="text-xs font-semibold uppercase tracking-wide text-gray-400 mr-1">表示</span>
-    <button type="button" data-view-toggle="board" aria-pressed="true" class="text-xs text-gray-700 bg-gray-50 border border-gray-200 hover:bg-gray-100 rounded-full px-3 py-1 transition">ボード</button>
-    <button type="button" data-view-toggle="list" aria-pressed="false" class="text-xs text-gray-700 bg-gray-50 border border-gray-200 hover:bg-gray-100 rounded-full px-3 py-1 transition">リスト</button>
-  </div>
 </div>
 
 <div class="story-row flex flex-wrap items-start gap-4 mb-6">
 <div class="w-[180px]">
 
-<a href="../story/reflect-every-artifact-edit-in-preview.html" class="flex items-center justify-between bg-yellow-100 border-l-4 border-yellow-400 p-3 rounded shadow font-bold text-gray-800 hover:bg-yellow-200 transition">
-  <span>どの成果物の編集も即座にプレビューへ反映する</span><span>&rarr;</span>
-</a>
+
+<a href="../story/reflect-every-artifact-edit-in-preview.html" class="resource-sticky block border-l-4 rounded shadow p-3 font-bold text-gray-800 bg-yellow-100 border-yellow-400 hover:bg-yellow-200 transition"><span class="flex items-center justify-between gap-2 mb-1 text-[11px] font-semibold text-yellow-800"><span class="flex items-center gap-1">ストーリー</span></span>どの成果物の編集も即座にプレビューへ反映する&nbsp;&rarr;</a>
 
 
 </div>
+
+
 
 <div class="board-terms w-[180px] bg-pink-100 border-l-4 border-pink-400 p-3 rounded shadow flex flex-col gap-0.5">
   <div class="text-[11px] font-semibold text-pink-700">ユビキタス言語</div>
@@ -149,9 +171,10 @@
   </ul>
 </div>
 
+
 </div>
 
-<div class="board-wall overflow-x-auto pt-3 px-3 pb-4">
+<div class="board-wall">
 
 
 
@@ -619,7 +642,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="rule-R-05" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+  <div id="rule-R-06" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
     
     <button type="button" data-fold aria-expanded="false" aria-controls="examples-4" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
@@ -627,14 +650,14 @@
 
 
 
-<a href="#rule-R-05" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: R-05"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-400/70 hover:text-blue-600"><span data-copy-idle class="truncate">R-05</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
+<a href="#rule-R-06" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: R-06"
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-400/70 hover:text-blue-600"><span data-copy-idle class="truncate">R-06</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
     
     
     <div class="rule-body min-w-0">
-    <span class="rule-name sticky-text">どの成果物の一覧も、現在の内容を映したプレビュー付きのタイルで並ぶ</span>
+    <span class="rule-name sticky-text">実例マッピングとユーザーストーリーマップの一覧は、現在の内容を映したプレビュー付きのタイルで並ぶ</span>
     
     
     
@@ -644,7 +667,7 @@
     
     </div>
     
-    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>2</span>
+    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>3</span>
     
   </div>
   
@@ -655,17 +678,17 @@
 
 
 
-<div id="rule-R-05-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div id="rule-R-06-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
   
 
 
 
-<a href="#rule-R-05-example-EX-01" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-01"
+<a href="#rule-R-06-example-EX-01" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-01"
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">実例マッピング・ユーザーストーリーマップ・オポチュニティのどの一覧も、プレビュー付きのタイルで並び各ボードへ辿れる</span>
+  <span class="sticky-text">どちらの一覧も、プレビュー付きのタイルで並び各ボードへ辿れる</span>
   
   
   
@@ -679,13 +702,37 @@
 
 
 
-<div id="rule-R-05-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div id="rule-R-06-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
   
 
 
 
-<a href="#rule-R-05-example-EX-02" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-02"
+<a href="#rule-R-06-example-EX-02" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-02"
    class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
+
+
+  <div class="example-body min-w-0">
+  <span class="sticky-text">オポチュニティの一覧にはプレビューがなく、オポチュニティキャンバスへはリンクで辿れる</span>
+  
+  
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="rule-R-06-example-EX-03" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
+
+
+
+<a href="#rule-R-06-example-EX-03" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-03"
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-03</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
 
 
   <div class="example-body min-w-0">
@@ -706,7 +753,7 @@
 
 </div>
 </div>
-
+</div>
 </main>
 
 <script>

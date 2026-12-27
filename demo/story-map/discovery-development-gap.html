@@ -16,47 +16,94 @@
     100%     { box-shadow: 0 0 0 2px #fff, 0 0 0 5px #7c3aed; }
   }
 </style>
+
+
+<style>
+  .board-surface { width: min-content; min-width: 100%; }
+  .board-frame { background-color: #fff; border: 1px solid #d1d5db; border-radius: 2px; padding: 1.25rem; }
+  [data-view="list"] .board-surface { width: auto; }
+  [data-view="list"] .board-frame { background-color: transparent; border: 0; padding: 0.5rem 0 0; }
+</style>
+
 </head>
-<body class="bg-gray-50 min-h-screen">
+<body class="board-surface bg-gray-50 min-h-screen">
+
+
 <header class="bg-white border-b border-gray-200">
-  <div class="max-w-full mx-auto px-6 py-4 flex items-center gap-3">
-    <a href="../story-maps.html" class="text-sm text-gray-400 hover:text-gray-600">&larr; ユーザーストーリーマップ</a>
+  <div class="sticky left-0 w-max max-w-[100vw] px-6 py-4 flex items-center gap-3">
+    
+
+<a href="../story-maps.html" class="min-w-0 max-sm:max-w-[13.5rem] truncate text-sm text-gray-500 hover:text-gray-700">&larr; ユーザーストーリーマップ一覧</a>
+
     <span class="text-gray-300">|</span>
     <span class="text-xl font-bold text-gray-900 tracking-tight">livt</span>
-    
-
-<span class="text-gray-300 max-sm:hidden">|</span>
-
-
-<a href="../story-map/discovery-development-gap.html" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: discovery-development-gap"
-   class="relative z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none text-xs text-gray-500 max-sm:p-2 ml-auto sm:-ml-1.5"><span data-copy-idle class="max-sm:hidden truncate">discovery-development-gap</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
-
-
-    
   </div>
 </header>
 
-<main class="max-w-full mx-auto px-6 py-8">
+
+<main class="px-6 py-8">
+<div class="mb-2">
+
+<div class="board-title sticky left-6 w-max max-w-[calc(100vw-3rem)] sm:max-w-[calc(100vw-16rem)] flex flex-wrap items-center gap-x-3 gap-y-1">
+  <h1 class="min-w-0 text-sm font-semibold text-gray-700">ディスカバリーと開発のギャップ</h1>
+  
+
+<a href="../story-map/discovery-development-gap.html" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: discovery-development-gap"
+   class="relative z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none text-xs text-gray-500 max-sm:p-2 -ml-1.5"><span data-copy-idle class="max-sm:hidden truncate">discovery-development-gap</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
+
+  
+</div>
+</div>
+<div class="board-frame">
 <div class="flex items-center gap-4 text-xs text-gray-500 mb-4">
-  <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-purple-100 border-l-2 border-purple-400 rounded-sm"></span>ユーザーストーリーマップ</span>
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-indigo-100 border-l-2 border-indigo-400 rounded-sm"></span>アクティビティ</span>
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-blue-100 border-l-2 border-blue-400 rounded-sm"></span>ユーザータスク</span>
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-yellow-100 border-l-2 border-yellow-400 rounded-sm"></span>ストーリー</span>
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-pink-100 border-l-2 border-pink-400 rounded-sm"></span>ユビキタス言語</span>
 </div>
-<div class="flex items-center gap-3 mb-6 flex-wrap">
-  <div class="bg-purple-100 border-l-4 border-purple-400 p-3 rounded shadow font-bold text-gray-800 w-[180px]">
-    ディスカバリーと開発のギャップ
-  </div>
+<div class="flex items-start gap-4 mb-6 flex-wrap">
   
+  <div class="w-[180px]">
+
+<a href="../opportunity/discovery-development-gap.html" class="resource-sticky block border-l-4 rounded shadow p-3 font-bold text-gray-800 bg-orange-100 border-orange-400 hover:bg-orange-200 transition"><span class="flex items-center justify-between gap-2 mb-1 text-[11px] font-semibold text-orange-700"><span class="flex items-center gap-1">オポチュニティ</span></span>ディスカバリーと開発のギャップ&nbsp;&rarr;</a>
+</div>
   
-  <a href="../opportunity/discovery-development-gap.html" class="inline-flex items-center gap-1.5 bg-orange-50 text-orange-700 text-sm font-medium px-4 py-2 rounded-lg border border-orange-200 hover:bg-orange-100 transition">
-    オポチュニティ &rarr;
-  </a>
+
+
+<div class="board-terms w-[180px] bg-pink-100 border-l-4 border-pink-400 p-3 rounded shadow flex flex-col gap-0.5">
+  <div class="text-[11px] font-semibold text-pink-700">ユビキタス言語</div>
+  <ul class="flex flex-col">
   
+    <li>
+      <a href="../term/usm/discovery.html" class="flex flex-wrap items-baseline gap-x-2 py-0.5 text-sm text-gray-700 hover:underline"><span class="font-mono text-[11px] text-pink-700">usm</span><span>ディスカバリー</span><span>&rarr;</span></a>
+      
+    </li>
+  
+    <li>
+      <span class="flex flex-wrap items-baseline gap-x-2 py-0.5 text-sm text-gray-700"><span>example-mapping</span></span>
+    </li>
+  
+    <li>
+      <a href="../term/livt-uri.html" class="flex flex-wrap items-baseline gap-x-2 py-0.5 text-sm text-gray-700 hover:underline"><span>livt URI</span><span>&rarr;</span></a>
+      
+    </li>
+  
+    <li>
+      <a href="../term/livt-repository.html" class="flex flex-wrap items-baseline gap-x-2 py-0.5 text-sm text-gray-700 hover:underline"><span>livtリポジトリ</span><span>&rarr;</span></a>
+      
+    </li>
+  
+    <li>
+      <a href="../term/bdd/automation.html" class="flex flex-wrap items-baseline gap-x-2 py-0.5 text-sm text-gray-700 hover:underline"><span class="font-mono text-[11px] text-pink-700">bdd</span><span>自動化</span><span>&rarr;</span></a>
+      
+    </li>
+  
+  </ul>
 </div>
 
-<div class="overflow-x-auto pb-4">
+
+</div>
+
 <div class="min-w-max">
 <div class="flex gap-8 items-start">
 
@@ -145,9 +192,10 @@
       
 
 
-<div class="block bg-yellow-100 border-l-4 border-yellow-400 p-3 rounded shadow text-sm text-gray-700">
-  実装リポジトリがlivtリポジトリの所在を宣言する
-</div>
+
+
+<div class="resource-sticky border-l-4 rounded shadow p-3 text-sm text-gray-700 bg-yellow-100 border-yellow-400">実装リポジトリがlivtリポジトリの所在を宣言する</div>
+
 
 
       
@@ -160,10 +208,9 @@
 
 <div id="story-automate-from-master-in-impl-repos" class="story-card relative scroll-mt-24">
   
-  <a href="../story/automate-from-master-in-impl-repos.html" class="flex items-center justify-between bg-yellow-100 border-l-4 border-yellow-400 p-3 pb-6 rounded shadow text-sm text-gray-700 hover:bg-yellow-200 transition">
-    <span>実装リポジトリがlivtリポジトリを見てテスト駆動で自動化する</span><span>&rarr;</span>
-  </a>
-  
+
+<a href="../story/automate-from-master-in-impl-repos.html" class="resource-sticky block border-l-4 rounded shadow p-3 pb-6 text-sm text-gray-700 bg-yellow-100 border-yellow-400 hover:bg-yellow-200 transition">実装リポジトリがlivtリポジトリを見てテスト駆動で自動化する&nbsp;&rarr;</a>
+
   
 
 
@@ -210,7 +257,7 @@
 
 </div>
 <div class="border-t-2 border-gray-400 mt-3 relative">
-  <span class="absolute -top-3 left-0 bg-gray-50 pr-2 text-xs font-semibold text-gray-500">実装リポジトリが決定を読める</span>
+  <span class="absolute -top-3 left-0 bg-white pr-2 text-xs font-semibold text-gray-500">実装リポジトリが決定を読める</span>
 </div>
 
 <div class="flex gap-8 items-start mt-2">
@@ -228,10 +275,9 @@
 
 <div id="story-file-story-issues-to-impl-repos" class="story-card relative scroll-mt-24">
   
-  <a href="../story/file-story-issues-to-impl-repos.html" class="flex items-center justify-between bg-yellow-100 border-l-4 border-yellow-400 p-3 pb-6 rounded shadow text-sm text-gray-700 hover:bg-yellow-200 transition">
-    <span>livt経由でストーリー単位のIssueを起票する</span><span>&rarr;</span>
-  </a>
-  
+
+<a href="../story/file-story-issues-to-impl-repos.html" class="resource-sticky block border-l-4 rounded shadow p-3 pb-6 text-sm text-gray-700 bg-yellow-100 border-yellow-400 hover:bg-yellow-200 transition">livt経由でストーリー単位のIssueを起票する&nbsp;&rarr;</a>
+
   
 
 
@@ -253,10 +299,9 @@
 
 <div id="story-file-automation-issues-to-impl-repos" class="story-card relative scroll-mt-24">
   
-  <a href="../story/file-automation-issues-to-impl-repos.html" class="flex items-center justify-between bg-yellow-100 border-l-4 border-yellow-400 p-3 pb-6 rounded shadow text-sm text-gray-700 hover:bg-yellow-200 transition">
-    <span>livt経由で各実装リポジトリに自動化Issueを起票する</span><span>&rarr;</span>
-  </a>
-  
+
+<a href="../story/file-automation-issues-to-impl-repos.html" class="resource-sticky block border-l-4 rounded shadow p-3 pb-6 text-sm text-gray-700 bg-yellow-100 border-yellow-400 hover:bg-yellow-200 transition">livt経由で各実装リポジトリに自動化Issueを起票する&nbsp;&rarr;</a>
+
   
 
 
@@ -311,7 +356,7 @@
 
 </div>
 <div class="border-t-2 border-gray-400 mt-3 relative">
-  <span class="absolute -top-3 left-0 bg-gray-50 pr-2 text-xs font-semibold text-gray-500">Issueで協調できる</span>
+  <span class="absolute -top-3 left-0 bg-white pr-2 text-xs font-semibold text-gray-500">Issueで協調できる</span>
 </div>
 
 <div class="flex gap-8 items-start mt-2">
@@ -357,10 +402,9 @@
 
 <div id="story-show-automation-status-per-rule" class="story-card relative scroll-mt-24">
   
-  <a href="../story/show-automation-status-per-rule.html" class="flex items-center justify-between bg-yellow-100 border-l-4 border-yellow-400 p-3 pb-6 rounded shadow text-sm text-gray-700 hover:bg-yellow-200 transition">
-    <span>ルールが自動化されているかを一目で映す</span><span>&rarr;</span>
-  </a>
-  
+
+<a href="../story/show-automation-status-per-rule.html" class="resource-sticky block border-l-4 rounded shadow p-3 pb-6 text-sm text-gray-700 bg-yellow-100 border-yellow-400 hover:bg-yellow-200 transition">ルールが自動化されているかを一目で映す&nbsp;&rarr;</a>
+
   
 
 
@@ -382,10 +426,9 @@
 
 <div id="story-trace-rule-to-tests" class="story-card relative scroll-mt-24">
   
-  <a href="../story/trace-rule-to-tests.html" class="flex items-center justify-between bg-yellow-100 border-l-4 border-yellow-400 p-3 pb-6 rounded shadow text-sm text-gray-700 hover:bg-yellow-200 transition">
-    <span>ルール付箋から対応Issue・テストへ辿る</span><span>&rarr;</span>
-  </a>
-  
+
+<a href="../story/trace-rule-to-tests.html" class="resource-sticky block border-l-4 rounded shadow p-3 pb-6 text-sm text-gray-700 bg-yellow-100 border-yellow-400 hover:bg-yellow-200 transition">ルール付箋から対応Issue・テストへ辿る&nbsp;&rarr;</a>
+
   
 
 
@@ -407,10 +450,9 @@
 
 <div id="story-trace-test-to-rule" class="story-card relative scroll-mt-24">
   
-  <a href="../story/trace-test-to-rule.html" class="flex items-center justify-between bg-yellow-100 border-l-4 border-yellow-400 p-3 pb-6 rounded shadow text-sm text-gray-700 hover:bg-yellow-200 transition">
-    <span>テストからルール・具体例へ辿る</span><span>&rarr;</span>
-  </a>
-  
+
+<a href="../story/trace-test-to-rule.html" class="resource-sticky block border-l-4 rounded shadow p-3 pb-6 text-sm text-gray-700 bg-yellow-100 border-yellow-400 hover:bg-yellow-200 transition">テストからルール・具体例へ辿る&nbsp;&rarr;</a>
+
   
 
 
@@ -433,7 +475,7 @@
 
 </div>
 <div class="border-t-2 border-gray-400 mt-3 relative">
-  <span class="absolute -top-3 left-0 bg-gray-50 pr-2 text-xs font-semibold text-gray-500">自動化の状態が映る</span>
+  <span class="absolute -top-3 left-0 bg-white pr-2 text-xs font-semibold text-gray-500">自動化の状態が映る</span>
 </div>
 
 <div class="flex gap-8 items-start mt-2">
@@ -471,10 +513,9 @@
 
 <div id="story-collect-automations" class="story-card relative scroll-mt-24">
   
-  <a href="../story/collect-automations.html" class="flex items-center justify-between bg-yellow-100 border-l-4 border-yellow-400 p-3 pb-6 rounded shadow text-sm text-gray-700 hover:bg-yellow-200 transition">
-    <span>実装リポジトリのテストから自動化を集めてレポートにする</span><span>&rarr;</span>
-  </a>
-  
+
+<a href="../story/collect-automations.html" class="resource-sticky block border-l-4 rounded shadow p-3 pb-6 text-sm text-gray-700 bg-yellow-100 border-yellow-400 hover:bg-yellow-200 transition">実装リポジトリのテストから自動化を集めてレポートにする&nbsp;&rarr;</a>
+
   
 
 
@@ -496,10 +537,9 @@
 
 <div id="story-derive-automation-status" class="story-card relative scroll-mt-24">
   
-  <a href="../story/derive-automation-status.html" class="flex items-center justify-between bg-yellow-100 border-l-4 border-yellow-400 p-3 pb-6 rounded shadow text-sm text-gray-700 hover:bg-yellow-200 transition">
-    <span>自動化レポートからルールごとの状況を導く</span><span>&rarr;</span>
-  </a>
-  
+
+<a href="../story/derive-automation-status.html" class="resource-sticky block border-l-4 rounded shadow p-3 pb-6 text-sm text-gray-700 bg-yellow-100 border-yellow-400 hover:bg-yellow-200 transition">自動化レポートからルールごとの状況を導く&nbsp;&rarr;</a>
+
   
 
 
@@ -534,7 +574,7 @@
 
 </div>
 <div class="border-t-2 border-gray-400 mt-3 relative">
-  <span class="absolute -top-3 left-0 bg-gray-50 pr-2 text-xs font-semibold text-gray-500">テストから自動化の状態が導かれる</span>
+  <span class="absolute -top-3 left-0 bg-white pr-2 text-xs font-semibold text-gray-500">テストから自動化の状態が導かれる</span>
 </div>
 
 
@@ -549,10 +589,9 @@
 
 <div id="story-overview-unautomated-rules" class="story-card relative scroll-mt-24">
   
-  <a href="../story/overview-unautomated-rules.html" class="flex items-center justify-between bg-yellow-100 border-l-4 border-yellow-400 p-3 pb-6 rounded shadow text-sm text-gray-700 hover:bg-yellow-200 transition">
-    <span>未自動化のルールを横断で見渡す</span><span>&rarr;</span>
-  </a>
-  
+
+<a href="../story/overview-unautomated-rules.html" class="resource-sticky block border-l-4 rounded shadow p-3 pb-6 text-sm text-gray-700 bg-yellow-100 border-yellow-400 hover:bg-yellow-200 transition">未自動化のルールを横断で見渡す&nbsp;&rarr;</a>
+
   
 
 
@@ -614,10 +653,9 @@
 
 <div id="story-show-opportunity-progress" class="story-card relative scroll-mt-24">
   
-  <a href="../story/show-opportunity-progress.html" class="flex items-center justify-between bg-yellow-100 border-l-4 border-yellow-400 p-3 pb-6 rounded shadow text-sm text-gray-700 hover:bg-yellow-200 transition">
-    <span>オポチュニティごとに現況を映す</span><span>&rarr;</span>
-  </a>
-  
+
+<a href="../story/show-opportunity-progress.html" class="resource-sticky block border-l-4 rounded shadow p-3 pb-6 text-sm text-gray-700 bg-yellow-100 border-yellow-400 hover:bg-yellow-200 transition">オポチュニティごとに現況を映す&nbsp;&rarr;</a>
+
   
 
 
@@ -638,50 +676,6 @@
 
 </div>
 </div>
-
-
-<div class="mt-8">
-  <div class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">ユビキタス言語</div>
-  <div class="flex flex-wrap gap-2">
-  
-
-
-<a href="../term/usm/discovery.html" class="inline-flex items-center gap-2 bg-pink-100 border-l-4 border-pink-400 px-3 py-2 rounded shadow text-sm text-gray-700 hover:bg-pink-200 transition">
-  <span class="flex flex-col items-start"><span class="text-[10px] font-mono text-pink-700/70">usm</span><span>ディスカバリー</span></span><span>&rarr;</span>
-</a>
-
-
-
-
-<div class="bg-pink-100 border-l-4 border-pink-400 px-3 py-2 rounded shadow text-sm text-gray-700">
-  <span>example-mapping</span>
-</div>
-
-
-
-
-<a href="../term/livt-uri.html" class="inline-flex items-center gap-2 bg-pink-100 border-l-4 border-pink-400 px-3 py-2 rounded shadow text-sm text-gray-700 hover:bg-pink-200 transition">
-  <span class="flex flex-col items-start"><span>livt URI</span></span><span>&rarr;</span>
-</a>
-
-
-
-
-<a href="../term/livt-repository.html" class="inline-flex items-center gap-2 bg-pink-100 border-l-4 border-pink-400 px-3 py-2 rounded shadow text-sm text-gray-700 hover:bg-pink-200 transition">
-  <span class="flex flex-col items-start"><span>livtリポジトリ</span></span><span>&rarr;</span>
-</a>
-
-
-
-
-<a href="../term/bdd/automation.html" class="inline-flex items-center gap-2 bg-pink-100 border-l-4 border-pink-400 px-3 py-2 rounded shadow text-sm text-gray-700 hover:bg-pink-200 transition">
-  <span class="flex flex-col items-start"><span class="text-[10px] font-mono text-pink-700/70">bdd</span><span>自動化</span></span><span>&rarr;</span>
-</a>
-
-
-  </div>
-</div>
-
 </main>
 
 <script>

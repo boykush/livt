@@ -19,41 +19,82 @@
     .panel + .panel { border-left: 0; border-top: 1px solid #e5e7eb; }
   }
 </style>
+
+
+<style>
+  .board-surface { width: min-content; min-width: 100%; }
+  .board-frame { background-color: #fff; border: 1px solid #d1d5db; border-radius: 2px; padding: 1.25rem; }
+  [data-view="list"] .board-surface { width: auto; }
+  [data-view="list"] .board-frame { background-color: transparent; border: 0; padding: 0.5rem 0 0; }
+</style>
+
 </head>
-<body class="bg-gray-50 min-h-screen">
+<body class="board-surface bg-gray-50 min-h-screen">
+
+
 <header class="bg-white border-b border-gray-200">
-  <div class="max-w-full mx-auto px-6 py-4 flex items-center gap-3">
+  <div class="sticky left-0 w-max max-w-[100vw] px-6 py-4 flex items-center gap-3">
     
-    <a href="../opportunity/decision-bottleneck.html" class="text-sm text-gray-400 hover:text-gray-600">&larr; 律速する意思決定</a>
-    
+
+<a href="../opportunity/decision-bottleneck.html" class="min-w-0 max-sm:max-w-[13.5rem] truncate text-sm text-gray-500 hover:text-gray-700">&larr; オポチュニティ：律速する意思決定</a>
+
     <span class="text-gray-300">|</span>
     <span class="text-xl font-bold text-gray-900 tracking-tight">livt</span>
-    
-
-<span class="text-gray-300 max-sm:hidden">|</span>
-
-
-<a href="../opportunity-canvas/decision-bottleneck.html" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: decision-bottleneck"
-   class="relative z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none text-xs text-gray-500 max-sm:p-2 ml-auto sm:-ml-1.5"><span data-copy-idle class="max-sm:hidden truncate">decision-bottleneck</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
-
-
   </div>
 </header>
 
-<main class="max-w-[1500px] mx-auto px-6 py-6">
-<div class="flex items-baseline gap-4 flex-wrap mb-3">
-  <h1 class="text-lg font-bold text-gray-900">律速する意思決定</h1>
+
+<main class="px-6 py-8">
+
+
+<div class="mb-2">
+
+
+<div class="board-title sticky left-6 w-max max-w-[calc(100vw-3rem)] sm:max-w-[calc(100vw-16rem)] flex flex-wrap items-center gap-x-3 gap-y-1">
+  <h1 class="min-w-0 text-sm font-semibold text-gray-700">オポチュニティキャンバス</h1>
   
-  <span class="text-xs font-semibold uppercase tracking-wide text-orange-600">オポチュニティキャンバス</span>
-  <div class="ml-auto flex items-center gap-4 text-[11px] text-gray-500">
-    <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-rose-100 border border-rose-300 rounded-sm"></span>確かめられる事実</span>
-    <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-sky-100 border border-sky-300 rounded-sm"></span>解決策</span>
-    <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-emerald-100 border border-emerald-300 rounded-sm"></span>価値についての仮説</span>
-  </div>
+
+<a href="../opportunity-canvas/decision-bottleneck.html" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: decision-bottleneck"
+   class="relative z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none text-xs text-gray-500 max-sm:p-2 -ml-1.5"><span data-copy-idle class="max-sm:hidden truncate">decision-bottleneck</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"></rect><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"></path></svg></span></a>
+
+  
+</div>
+
+</div>
+<div class="board-frame">
+<div class="flex flex-wrap items-center gap-4 text-xs text-gray-500 mb-4">
+  <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-rose-100 border border-rose-300 rounded-sm"></span>確かめられる事実</span>
+  <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-sky-100 border border-sky-300 rounded-sm"></span>解決策</span>
+  <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-emerald-100 border border-emerald-300 rounded-sm"></span>価値についての仮説</span>
+</div>
+
+<div class="mb-4">
+
+
+<div class="board-terms w-[180px] bg-pink-100 border-l-4 border-pink-400 p-3 rounded shadow flex flex-col gap-0.5">
+  <div class="text-[11px] font-semibold text-pink-700">ユビキタス言語</div>
+  <ul class="flex flex-col">
+  
+    <li>
+      <a href="../term/usm/discovery.html" class="flex flex-wrap items-baseline gap-x-2 py-0.5 text-sm text-gray-700 hover:underline"><span class="font-mono text-[11px] text-pink-700">usm</span><span>ディスカバリー</span><span>&rarr;</span></a>
+      
+    </li>
+  
+    <li>
+      <span class="flex flex-wrap items-baseline gap-x-2 py-0.5 text-sm text-gray-700"><span>example-mapping</span></span>
+    </li>
+  
+    <li>
+      <span class="flex flex-wrap items-baseline gap-x-2 py-0.5 text-sm text-gray-700"><span>record</span></span>
+    </li>
+  
+  </ul>
+</div>
+
 </div>
 
 
-<div class="canvas bg-white border-2 border-orange-300 rounded-lg overflow-hidden shadow-sm">
+<div class="canvas max-w-[1500px] border border-gray-200">
   <div class="panel bg-rose-50">
     
 
@@ -216,36 +257,7 @@
 
   </div>
 </div>
-
-
-<div class="mt-8">
-  <div class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">ユビキタス言語</div>
-  <div class="flex flex-wrap gap-2">
-  
-
-
-<a href="../term/usm/discovery.html" class="inline-flex items-center gap-2 bg-pink-100 border-l-4 border-pink-400 px-3 py-2 rounded shadow text-sm text-gray-700 hover:bg-pink-200 transition">
-  <span class="flex flex-col items-start"><span class="text-[10px] font-mono text-pink-700/70">usm</span><span>ディスカバリー</span></span><span>&rarr;</span>
-</a>
-
-
-
-
-<div class="bg-pink-100 border-l-4 border-pink-400 px-3 py-2 rounded shadow text-sm text-gray-700">
-  <span>example-mapping</span>
 </div>
-
-
-
-
-<div class="bg-pink-100 border-l-4 border-pink-400 px-3 py-2 rounded shadow text-sm text-gray-700">
-  <span>record</span>
-</div>
-
-
-  </div>
-</div>
-
 </main>
 
 <script>
