@@ -94,7 +94,7 @@ A card without a `key:` can still carry a `release:`.
 
 ## Ubiquitous Language
 
-Pink stickies are the words the room agreed on, and the record is their only path off the board. `record-example-mapping` carries this section verbatim. Change one, change both.
+Pink stickies are the words the room agreed on, and the record is their only path off the board. `record-example-mapping` says it in short. Change one, change both.
 
 - Capture every pink sticky as an `ubiquitous:` entry, a **term reference** and not a display name: kebab-case English, `{ctx}/{term-key}` when the board scopes the word to a context. Ask the user when the wording gives no obvious key.
 - When the board carries the term's agreed **definition**, write `ubiquitous/{term-key}.md` with the board's word as `name:` and the definition as the body.

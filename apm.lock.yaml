@@ -26,11 +26,11 @@ dependencies:
   - .claude/skills/change-rule
   - .claude/skills/change-rule/SKILL.md
   deployed_file_hashes:
-    .agents/skills/change-rule/SKILL.md: sha256:d5e878ec0f9bd25f4697cd25cb2e37d74798be9758daa9ddc5149d94e0682c6e
-    .claude/skills/change-rule/SKILL.md: sha256:d5e878ec0f9bd25f4697cd25cb2e37d74798be9758daa9ddc5149d94e0682c6e
+    .agents/skills/change-rule/SKILL.md: sha256:f1b22ee6c8ae5c40ff24ab70aa4f3b3fd52425045dbfc59001d2bc516e90c525
+    .claude/skills/change-rule/SKILL.md: sha256:f1b22ee6c8ae5c40ff24ab70aa4f3b3fd52425045dbfc59001d2bc516e90c525
   source: local
   local_path: ./plugins/livt-repository/skills/common/change-rule
-  content_hash: sha256:225a7e2b7bfc8ad36971de1bcfe1162f7939388851bdb245310e310de5198bdc
+  content_hash: sha256:8e3f6f8db55d65a79df580dd6f3a58906d30cbee654f4ce19f7a4131c47b880d
 - repo_url: _local/define-term
   name: define-term
   version: unknown
@@ -41,11 +41,11 @@ dependencies:
   - .claude/skills/define-term
   - .claude/skills/define-term/SKILL.md
   deployed_file_hashes:
-    .agents/skills/define-term/SKILL.md: sha256:658191b4d98446147b1c9085b1c5a1cc90085bb0aae6deefe559750dc61437ac
-    .claude/skills/define-term/SKILL.md: sha256:658191b4d98446147b1c9085b1c5a1cc90085bb0aae6deefe559750dc61437ac
+    .agents/skills/define-term/SKILL.md: sha256:40113069a66a6ea09ec045f6a45ba5a7f44df945ab65b7aae183b0699ca24e17
+    .claude/skills/define-term/SKILL.md: sha256:40113069a66a6ea09ec045f6a45ba5a7f44df945ab65b7aae183b0699ca24e17
   source: local
   local_path: ./plugins/livt-repository/skills/common/define-term
-  content_hash: sha256:9de8b5bbcb8a4c4f845af60a55a570db57d5d95548cbc8a0d11e44a2290726bb
+  content_hash: sha256:e317667cd400a1443dd5df02737f27c291d178b7600fe719e8113d5146ce3b4a
 - repo_url: _local/formulate-example-mapping
   name: formulate-example-mapping
   version: unknown
@@ -101,11 +101,11 @@ dependencies:
   - .claude/skills/record-example-mapping
   - .claude/skills/record-example-mapping/SKILL.md
   deployed_file_hashes:
-    .agents/skills/record-example-mapping/SKILL.md: sha256:e4a4d02b989abcbcf75d9583767798e7174a5f1640940e0755afe67e06ff80ae
-    .claude/skills/record-example-mapping/SKILL.md: sha256:e4a4d02b989abcbcf75d9583767798e7174a5f1640940e0755afe67e06ff80ae
+    .agents/skills/record-example-mapping/SKILL.md: sha256:65defb56cafd18d785b66ad8f504d728982f9c487af46cde5a8487a8260618f3
+    .claude/skills/record-example-mapping/SKILL.md: sha256:65defb56cafd18d785b66ad8f504d728982f9c487af46cde5a8487a8260618f3
   source: local
   local_path: ./plugins/livt-repository/skills/discovery/record-example-mapping
-  content_hash: sha256:bc6c773fffaea13016254800d0bbbb11a9dd9bbdfee2de05695a6aad7e54bba2
+  content_hash: sha256:72f7baa5e78d004b21e11a5b4aa76e978505d1f939c3dc306698cca1e92c1f1f
 - repo_url: _local/record-story-map
   name: record-story-map
   version: unknown
@@ -116,11 +116,11 @@ dependencies:
   - .claude/skills/record-story-map
   - .claude/skills/record-story-map/SKILL.md
   deployed_file_hashes:
-    .agents/skills/record-story-map/SKILL.md: sha256:a7dc9b9d01e89bd08ec5178ffd34cc4576ebf8f04323bcedd588817468935c69
-    .claude/skills/record-story-map/SKILL.md: sha256:a7dc9b9d01e89bd08ec5178ffd34cc4576ebf8f04323bcedd588817468935c69
+    .agents/skills/record-story-map/SKILL.md: sha256:817a3ee835b3a9bb6c6c4b1f7a2b1a43a8d75bd0ab03f4af0b92710ff3460f19
+    .claude/skills/record-story-map/SKILL.md: sha256:817a3ee835b3a9bb6c6c4b1f7a2b1a43a8d75bd0ab03f4af0b92710ff3460f19
   source: local
   local_path: ./plugins/livt-repository/skills/product-discovery/record-story-map
-  content_hash: sha256:4467caf2da900619ada6f25146da27e123e22cd8548c735a32b0d068c6ef95f9
+  content_hash: sha256:bac98fce908e9bd3dcda4510fed5cb98f900fe66dde8f106b9d73727148e40bd
 - repo_url: _local/usm-expert
   name: usm-expert
   version: unknown
@@ -161,11 +161,11 @@ dependencies:
   - .claude/skills/write-story-card
   - .claude/skills/write-story-card/SKILL.md
   deployed_file_hashes:
-    .agents/skills/write-story-card/SKILL.md: sha256:1049730f1ba0958fc757179c24ca5db85b5c96daedfbe778f961d2139de24833
-    .claude/skills/write-story-card/SKILL.md: sha256:1049730f1ba0958fc757179c24ca5db85b5c96daedfbe778f961d2139de24833
+    .agents/skills/write-story-card/SKILL.md: sha256:520712f5047036e21deb0dada242d5caf30432f463da7cc6c2b02d9e73d1ffd4
+    .claude/skills/write-story-card/SKILL.md: sha256:520712f5047036e21deb0dada242d5caf30432f463da7cc6c2b02d9e73d1ffd4
   source: local
   local_path: ./plugins/livt-repository/skills/discovery/write-story-card
-  content_hash: sha256:693b0fc595ecc14d087b4ada57efb2f483599e3a5157d7739f94c566298bbb15
+  content_hash: sha256:2cfa1d008817202d6801d2a6c5c2c85c31597aed5f3a067b93bde1a49b1250bd
 - repo_url: boykush/adr
   name: adr-remote-mcp
   host: github.com
@@ -348,7 +348,7 @@ deployments:
   owners:
   - ./plugins/livt-repository/skills/common/change-rule
   active_owner: ./plugins/livt-repository/skills/common/change-rule
-  content_hash: sha256:d5e878ec0f9bd25f4697cd25cb2e37d74798be9758daa9ddc5149d94e0682c6e
+  content_hash: sha256:f1b22ee6c8ae5c40ff24ab70aa4f3b3fd52425045dbfc59001d2bc516e90c525
 - kind: project-relative
   target: claude
   value: .claude/skills/define-term
@@ -366,7 +366,7 @@ deployments:
   owners:
   - ./plugins/livt-repository/skills/common/define-term
   active_owner: ./plugins/livt-repository/skills/common/define-term
-  content_hash: sha256:658191b4d98446147b1c9085b1c5a1cc90085bb0aae6deefe559750dc61437ac
+  content_hash: sha256:40113069a66a6ea09ec045f6a45ba5a7f44df945ab65b7aae183b0699ca24e17
 - kind: project-relative
   target: claude
   value: .claude/skills/enrich-release-notes
@@ -456,7 +456,7 @@ deployments:
   owners:
   - ./plugins/livt-repository/skills/discovery/record-example-mapping
   active_owner: ./plugins/livt-repository/skills/discovery/record-example-mapping
-  content_hash: sha256:e4a4d02b989abcbcf75d9583767798e7174a5f1640940e0755afe67e06ff80ae
+  content_hash: sha256:65defb56cafd18d785b66ad8f504d728982f9c487af46cde5a8487a8260618f3
 - kind: project-relative
   target: claude
   value: .claude/skills/record-story-map
@@ -474,7 +474,7 @@ deployments:
   owners:
   - ./plugins/livt-repository/skills/product-discovery/record-story-map
   active_owner: ./plugins/livt-repository/skills/product-discovery/record-story-map
-  content_hash: sha256:a7dc9b9d01e89bd08ec5178ffd34cc4576ebf8f04323bcedd588817468935c69
+  content_hash: sha256:817a3ee835b3a9bb6c6c4b1f7a2b1a43a8d75bd0ab03f4af0b92710ff3460f19
 - kind: project-relative
   target: claude
   value: .claude/skills/render-site
@@ -546,7 +546,7 @@ deployments:
   owners:
   - ./plugins/livt-repository/skills/discovery/write-story-card
   active_owner: ./plugins/livt-repository/skills/discovery/write-story-card
-  content_hash: sha256:1049730f1ba0958fc757179c24ca5db85b5c96daedfbe778f961d2139de24833
+  content_hash: sha256:520712f5047036e21deb0dada242d5caf30432f463da7cc6c2b02d9e73d1ffd4
 - kind: project-relative
   target: codex
   value: .agents/skills/ade-rule-dsl
@@ -672,7 +672,7 @@ deployments:
   owners:
   - ./plugins/livt-repository/skills/common/change-rule
   active_owner: ./plugins/livt-repository/skills/common/change-rule
-  content_hash: sha256:d5e878ec0f9bd25f4697cd25cb2e37d74798be9758daa9ddc5149d94e0682c6e
+  content_hash: sha256:f1b22ee6c8ae5c40ff24ab70aa4f3b3fd52425045dbfc59001d2bc516e90c525
 - kind: project-relative
   target: codex
   value: .agents/skills/define-term
@@ -690,7 +690,7 @@ deployments:
   owners:
   - ./plugins/livt-repository/skills/common/define-term
   active_owner: ./plugins/livt-repository/skills/common/define-term
-  content_hash: sha256:658191b4d98446147b1c9085b1c5a1cc90085bb0aae6deefe559750dc61437ac
+  content_hash: sha256:40113069a66a6ea09ec045f6a45ba5a7f44df945ab65b7aae183b0699ca24e17
 - kind: project-relative
   target: codex
   value: .agents/skills/enrich-release-notes
@@ -780,7 +780,7 @@ deployments:
   owners:
   - ./plugins/livt-repository/skills/discovery/record-example-mapping
   active_owner: ./plugins/livt-repository/skills/discovery/record-example-mapping
-  content_hash: sha256:e4a4d02b989abcbcf75d9583767798e7174a5f1640940e0755afe67e06ff80ae
+  content_hash: sha256:65defb56cafd18d785b66ad8f504d728982f9c487af46cde5a8487a8260618f3
 - kind: project-relative
   target: codex
   value: .agents/skills/record-story-map
@@ -798,7 +798,7 @@ deployments:
   owners:
   - ./plugins/livt-repository/skills/product-discovery/record-story-map
   active_owner: ./plugins/livt-repository/skills/product-discovery/record-story-map
-  content_hash: sha256:a7dc9b9d01e89bd08ec5178ffd34cc4576ebf8f04323bcedd588817468935c69
+  content_hash: sha256:817a3ee835b3a9bb6c6c4b1f7a2b1a43a8d75bd0ab03f4af0b92710ff3460f19
 - kind: project-relative
   target: codex
   value: .agents/skills/render-site
@@ -870,7 +870,7 @@ deployments:
   owners:
   - ./plugins/livt-repository/skills/discovery/write-story-card
   active_owner: ./plugins/livt-repository/skills/discovery/write-story-card
-  content_hash: sha256:1049730f1ba0958fc757179c24ca5db85b5c96daedfbe778f961d2139de24833
+  content_hash: sha256:520712f5047036e21deb0dada242d5caf30432f463da7cc6c2b02d9e73d1ffd4
 - kind: uri
   target: mcp
   value: adr
