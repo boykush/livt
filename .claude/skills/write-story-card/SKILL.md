@@ -43,7 +43,7 @@ Ask which opportunity it serves, and write that opportunity's key as `opportunit
 
 ## Name Contract
 
-This is the canonical statement. `record-example-mapping` repeats these bullets verbatim, since a skill loads on its own. Change one, change both.
+This is the canonical statement. `record-example-mapping` says it in short, since a skill loads on its own. Change one, change both.
 
 - **A story is named where it is written down**: by its card, `stories/{key}.md`, or, when it never got one, by `name:` at the top of its example mapping.
 - **Two names, one string.** When a key has a card *and* its mapping carries `name:`, the two are the same string. livt never compares them, so a skill that writes either one reads the other first.

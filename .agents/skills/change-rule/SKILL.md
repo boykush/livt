@@ -45,7 +45,7 @@ For a provisional rule only. The agreement is never yours to declare.
 
 ## ID Contract
 
-This is the canonical statement. `record-example-mapping` and `formulate-example-mapping` repeat these bullets verbatim, since a skill loads on its own. Change one, change all.
+This is the canonical statement. `formulate-example-mapping` repeats these bullets verbatim, since a skill loads on its own, and `record-example-mapping` says them in short. Change one, change all.
 
 - **Numbering** — a new ID is one past the highest ever used in its scope, **retired IDs included**. Rules and questions are numbered within the story (`R-NN`, `Q-NN`), examples within their rule (each rule starts from `EX-01`).
 - **Immutability** — an ID, once used, keeps pointing at the same thing. Never renumber, never reuse, and never move an item to where its ID would change. Its livt URI is quoted in tests, commits and tools the livt repository does not see, so there is no list of references to check first.
@@ -55,7 +55,7 @@ This is the canonical statement. `record-example-mapping` and `formulate-example
 
 ## Commit Contract
 
-This is the canonical statement. `record-story-map`, `record-example-mapping`, `formulate-example-mapping`, and `write-story-card` repeat these bullets verbatim. Change one, change all.
+This is the canonical statement. `record-story-map`, `formulate-example-mapping`, and `write-story-card` repeat these bullets verbatim. Change one, change all.
 
 - **The commit is livt's unit.** One decision per commit — a rule-level change, a record's baseline, the structural edit on top of it, a story's card. Never fold two into one: a reviewer could not tell which change carried which reason, and no later grouping undoes it.
 - **The message carries the why.** The subject names what changed; the body states the reason a reviewer weighs.
