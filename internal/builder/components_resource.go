@@ -162,6 +162,66 @@ func withCopyScript(set *template.Template, name string, dot any) (template.HTML
 	return template.HTML(buf.String()), nil
 }
 
+// stickyLinkStates lists the link that moves within a board, one state for each way
+// it can look.
+func stickyLinkStates() []ComponentState {
+	type link struct {
+		kind        uri.Kind
+		label, name string
+	}
+	links := func(state string, all []link, held ...string) ComponentState {
+		return ComponentState{Component: "sticky-link", State: state, render: func(set *template.Template, cat i18n.Catalog) (template.HTML, error) {
+			var buf bytes.Buffer
+			buf.WriteString(`<div class="flex flex-wrap items-start gap-4">`)
+			for i, l := range all {
+				label, err := cat.T(l.label)
+				if err != nil {
+					return "", err
+				}
+				dot, err := newStickyLink(l.kind, label, l.name, "#frame")
+				if err != nil {
+					return "", err
+				}
+				if i < len(held) {
+					dot = dot.as(held[i])
+				}
+				if err := set.ExecuteTemplate(&buf, "sticky-link", dot); err != nil {
+					return "", err
+				}
+			}
+			buf.WriteString(`</div>`)
+			return template.HTML(buf.String()), nil
+		}}
+	}
+	mapping := link{uri.KindMapping, "label.example-mapping", ""}
+	canvas := link{uri.KindOpportunityCanvas, "label.opportunity-canvas", ""}
+	storyMap := link{uri.KindStoryMap, "label.story-map", sampleStoryMap}
+	return []ComponentState{
+		links("to-each-kind", []link{storyMap, mapping, canvas}),
+		links("pointed-at-and-focused", []link{storyMap, storyMap, storyMap}, "none", "hover:", "focus-visible:"),
+		links("long-name", []link{{uri.KindStoryMap, "label.story-map", "注文を受けてから、商品がお客さまの手元に届き、返品の期限が過ぎるまで"}}),
+		{Component: "sticky-link", State: "nowhere-to-lead", render: func(set *template.Template, _ i18n.Catalog) (template.HTML, error) {
+			var buf bytes.Buffer
+			buf.WriteString(`<div class="flex items-start gap-2">`)
+			for _, card := range []storyMapViewStory{
+				{Name: sampleStory, Key: sampleStoryKey, Path: "#story", Frame: "#frame"},
+				{Name: sampleStory, Key: sampleStoryKey, Path: "#story"},
+			} {
+				buf.WriteString(`<div class="flex flex-col gap-2 w-[180px]">`)
+				if err := set.ExecuteTemplate(&buf, "story-card", card); err != nil {
+					return "", err
+				}
+				buf.WriteString(`</div>`)
+			}
+			buf.WriteString(`</div>`)
+			if err := set.ExecuteTemplate(&buf, "copy-url-script", nil); err != nil {
+				return "", err
+			}
+			return template.HTML(buf.String()), nil
+		}},
+	}
+}
+
 // resourceLinkStates lists the links to a resource that are not text, one state for
 // each shape.
 func resourceLinkStates() []ComponentState {

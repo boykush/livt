@@ -1,0 +1,39 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import { name, purpose } from "design-rule:related-things-are-a-move-within-the-board";
+import * as StickyLink from "./sticky-link.stories.js";
+
+<Meta of={StickyLink} />
+
+# Sticky link
+
+{/*
+livt:design-rule livt://design-rule/related-things-are-a-move-within-the-board
+*/}
+
+目的：{purpose}
+
+- [{name}](https://boykush.github.io/livt/demo/design-rules.html#related-things-are-a-move-within-the-board)
+
+付箋リンク。行き先ひとつにつき、付箋を1枚置く。付箋の全体がリンクで、行き先の種類と名前のあとに矢印が付く。隣の付箋と同じ名前になる行き先は、種類だけを書く。
+
+ボードの外のページへは、このリンクを使わない。それは[Resource link](?path=/docs/components-resource-link--docs)にある。
+
+## 状態
+
+### {StickyLink.ToEachKind.name}
+
+<Canvas of={StickyLink.ToEachKind} />
+
+### {StickyLink.PointedAtAndFocused.name}
+
+<Canvas of={StickyLink.PointedAtAndFocused} />
+
+### {StickyLink.LongName.name}
+
+<Canvas of={StickyLink.LongName} />
+
+### {StickyLink.NowhereToLead.name}
+
+置かない。右のストーリーには、実例マッピングがまだない。
+
+<Canvas of={StickyLink.NowhereToLead} />

@@ -28,7 +28,6 @@ leads to it.
     <h2 class="truncate text-sm font-semibold text-gray-700">{{.Name}}</h2>
     {{template "copy-url" (copyURL .Page .Key "text-xs text-gray-500")}}
     {{if .OwnPage}}<a href="{{.Page}}" class="text-xs text-gray-500 hover:text-gray-700 hover:underline">{{t "board.own-page"}}</a>{{end}}
-    {{with .OnMap}}<a href="{{.}}" class="text-xs text-gray-500 hover:text-gray-700 hover:underline">{{t "board.on-map"}}</a>{{end}}
   </div>
   <div class="board-frame">
     {{with .Canvas}}{{template "canvas-wall" .}}{{end}}
@@ -221,6 +220,26 @@ trackpad sends, zooms at the pointer.
     if (frames.indexOf(el) >= 0) setTimeout(function () { el.classList.remove("reached"); }, 1600);
   }
 
+  // Moving inside the board is seen as a move, so that the reader knows which way
+  // the two places lie. A long way pulls back in the middle of it.
+  var flight = 0;
+  function fly(from) {
+    var to = view(), far = Math.hypot(to.x - from.x, to.y - from.y) * to.zoom;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || far < 1) return;
+    var pull = Math.min(1, Math.max(0.45, viewWidth() / far)), took = Math.min(900, 350 + far / 8), start = null, id = ++flight;
+    look(from);
+    requestAnimationFrame(function step(now) {
+      if (id !== flight) return;
+      if (!aim) return;
+      start = start || now;
+      var t = Math.min(1, (now - start) / took), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2;
+      if (t === 1) return aim();
+      look({ zoom: from.zoom * Math.pow(to.zoom / from.zoom, e) * (1 - (1 - pull) * Math.sin(Math.PI * e)),
+        x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e });
+      requestAnimationFrame(step);
+    });
+  }
+
   // Going back returns to the view that was left, not only to the frame.
   function keep() { history.replaceState({ view: view() }, ""); }
   function open(state) {
@@ -234,7 +253,11 @@ trackpad sends, zooms at the pointer.
   } else {
     history.scrollRestoration = "manual";
     open(history.state);
-    addEventListener("popstate", function (e) { open(e.state); });
+    addEventListener("popstate", function (e) {
+      var from = view();
+      open(e.state);
+      fly(from);
+    });
     addEventListener("pagehide", keep);
     content.addEventListener("click", function (e) {
       var link = e.target.closest("a[href]");
@@ -242,7 +265,9 @@ trackpad sends, zooms at the pointer.
       e.preventDefault();
       keep();
       history.pushState(null, "", link.hash);
-      goTo(location.hash);
+      var from = view();
+      goTo(link.hash);
+      fly(from);
     });
     ["wheel", "pointerdown", "keydown"].forEach(function (kind) {
       addEventListener(kind, function () { aim = null; }, { passive: true });

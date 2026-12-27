@@ -23,7 +23,6 @@ var ja = Catalog{
 	"label.board":    "ボード",
 	"board.other":    "その他のボード",
 	"board.own-page": "このフレームだけのページ",
-	"board.on-map":   "マップでの位置",
 	"board.legend":   "凡例",
 	"board.tools":    "ボードの表示",
 	"board.whole":    "全体",

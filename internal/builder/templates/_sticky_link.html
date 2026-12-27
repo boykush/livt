@@ -1,0 +1,11 @@
+{{define "sticky-link"}}
+{{/*
+A link that moves within the board, as a sticky of its own. The whole of it is the
+link. With nowhere to lead it is not placed at all, so a sticky with an arrow
+always moves the board. Its dot (.) is a stickyLink.
+*/}}
+{{if .Href}}<a href="{{.Href}}" class="sticky-link block w-[180px] border-l-4 rounded shadow px-3 {{if .Name}}py-3{{else}}py-1.5{{end}} {{.Face}}">
+  <span class="block text-[11px] font-semibold {{.LabelFace}}">{{.Label}}{{if not .Name}}&nbsp;&rarr;{{end}}</span>
+  {{with .Name}}<span class="block mt-1 font-bold text-gray-800">{{.}}&nbsp;&rarr;</span>{{end}}
+</a>{{end}}
+{{end}}

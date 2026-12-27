@@ -157,11 +157,68 @@ func TestStoryAndItsMappingLeadToEachOtherOnTheBoard(t *testing.T) {
 	}
 	_, frame, _ := strings.Cut(html, `<section id="frame-mapping-z-first"`)
 	frame, _, _ = strings.Cut(frame, "</section>")
-	if !strings.Contains(frame, `href="#story-z-first"`) {
+	title, wall, _ := strings.Cut(frame, `<div class="board-frame">`)
+	if !strings.Contains(wall, `href="#story-z-first"`) {
 		t.Error("the example mapping does not lead back to its story on the map")
+	}
+	if strings.Contains(title, `href="#story-z-first"`) {
+		t.Error("the way back is in the frame's title, which cuts it off when the frame is narrow")
 	}
 	if strings.Contains(html, `href="#frame-mapping-unmapped"`) {
 		t.Error("a story with no example mapping leads to a frame")
+	}
+}
+
+// livt:automates livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-10
+// The canvas and the story map each have a sticky that leads to the other, and a map with no canvas beside it leads to none.
+func TestOpportunityLeadsBetweenItsCanvasAndItsMap(t *testing.T) {
+	b := boardsBuilder(t)
+	writeFile(t, filepath.Join(b.StoriesDir, "z-first.md"), "---\nname: 最初\n---\n\n本文\n")
+	writeFile(t, filepath.Join(b.OpportunitiesDir, "bare.md"), "---\nname: 裸の機会\n---\n\n本文\n")
+	writeFile(t, filepath.Join(b.USMDir, "bare.yaml"), storyMapYAML("裸のマップ", "bare-story"))
+	if err := b.Build(); err != nil {
+		t.Fatal(err)
+	}
+	html := readPage(t, b, "board/demo.html")
+	canvas, storyMap, ok := strings.Cut(html, `<section id="frame-map-demo"`)
+	if !ok {
+		t.Fatal("the board has no frame for the map")
+	}
+	if !strings.Contains(canvas, `<a href="#frame-map-demo" class="sticky-link `) {
+		t.Error("the canvas does not lead to the map")
+	}
+	if !strings.Contains(storyMap, `<a href="#frame-canvas-demo" class="sticky-link `) {
+		t.Error("the map does not lead to the canvas")
+	}
+	bare := readPage(t, b, "board/bare.html")
+	if !strings.Contains(bare, `href="../opportunity/bare.html"`) {
+		t.Error("the opportunity's own sticky does not lead to its page")
+	}
+	if strings.Contains(bare, `href="#frame-canvas-`) {
+		t.Error("a map with no canvas beside it leads to one")
+	}
+}
+
+// livt:automates livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-06/example/EX-04
+// A map with no opportunity lies on the shared board, and its mappings lead back to
+// it there. A mapping whose story is on no map has nowhere to lead.
+func TestMappingOnTheSharedBoardLeadsToItsMap(t *testing.T) {
+	b := boardsBuilder(t)
+	writeFile(t, filepath.Join(b.USMDir, "stray.yaml"), storyMapYAML("迷子", "strayed"))
+	writeFile(t, filepath.Join(b.MappingsDir, "strayed.yaml"), "rules:\n  - id: R-01\n    name: ルール\n")
+	if err := b.Build(); err != nil {
+		t.Fatal(err)
+	}
+	html := readPage(t, b, sharedBoard)
+	for key, want := range map[string]bool{"strayed": true, "loose": false} {
+		_, frame, ok := strings.Cut(html, `<section id="frame-mapping-`+key+`"`)
+		if !ok {
+			t.Fatalf("the shared board has no frame for %s", key)
+		}
+		frame, _, _ = strings.Cut(frame, "</section>")
+		if got := strings.Contains(frame, `href="#story-`+key+`"`); got != want {
+			t.Errorf("%s leads to a card on a map = %v, want %v", key, got, want)
+		}
 	}
 }
 

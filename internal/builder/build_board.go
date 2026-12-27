@@ -209,10 +209,7 @@ type boardFrame struct {
 	// Page is the page the frame's URL is copied as.
 	Page string
 	// OwnPage says the page draws the frame by itself, as a diff build's does.
-	OwnPage bool
-	// OnMap leads to the story's card on the board's story map, empty when the
-	// story has none there.
-	OnMap    string
+	OwnPage  bool
 	Canvas   *opportunityCanvasView
 	StoryMap *storyMapView
 	Mapping  *mappingView
@@ -255,7 +252,7 @@ func (b *Builder) toBoardView(bd domain.Board, name string, from framed) boardVi
 		view.Rows = append(view.Rows, row)
 	}
 
-	mappings := func(keys []domain.StoryKey, onMap bool) {
+	mappings := func(keys []domain.StoryKey, storyMap string) {
 		row := boardRow{Wraps: true}
 		for _, k := range keys {
 			mv, ok := from.mappings[k.Value]
@@ -263,12 +260,12 @@ func (b *Builder) toBoardView(bd domain.Board, name string, from framed) boardVi
 				continue
 			}
 			mv.Page = "../" + uri.MappingPage(k.Value)
+			if storyMap != "" {
+				mv.OnMap = storyMapRef{Name: storyMap, Path: "#" + uri.StoryCardAnchor(k.Value)}
+			}
 			frame := boardFrame{
 				Anchor: uri.FrameAnchor(uri.KindMapping, k.Value), Kind: msg("label.example-mapping"),
 				Name: mv.Name, Key: k.Value, Page: mv.Page, Mapping: &mv,
-			}
-			if onMap {
-				frame.OnMap = "#" + uri.StoryCardAnchor(k.Value)
 			}
 			row.Frames = append(row.Frames, frame)
 		}
@@ -278,7 +275,14 @@ func (b *Builder) toBoardView(bd domain.Board, name string, from framed) boardVi
 	for _, g := range bd.Groups {
 		var row boardRow
 		key := g.Key.Value
-		if cv, ok := from.canvases[key]; ok && g.Canvas {
+		cv, hasCanvas := from.canvases[key]
+		hasCanvas = hasCanvas && g.Canvas
+		mv, hasMap := from.maps[key]
+		hasMap = hasMap && g.Map != nil
+		if hasCanvas {
+			if hasMap {
+				cv.StoryMap = storyMapRef{Name: mv.StoryMap.Name, Path: "#" + uri.FrameAnchor(uri.KindStoryMap, key)}
+			}
 			frame := boardFrame{Anchor: uri.FrameAnchor(uri.KindOpportunityCanvas, key), Name: msg("label.opportunity-canvas"),
 				Key: key, Page: "../" + uri.OpportunityCanvasPage(key), Canvas: &cv}
 			if bd.Opportunity == nil {
@@ -287,7 +291,10 @@ func (b *Builder) toBoardView(bd domain.Board, name string, from framed) boardVi
 			row.Frames = append(row.Frames, frame)
 		}
 		onMap := make(map[string]bool)
-		if mv, ok := from.maps[key]; ok && g.Map != nil {
+		if hasMap {
+			if hasCanvas {
+				mv.StoryMap.Canvas = "#" + uri.FrameAnchor(uri.KindOpportunityCanvas, key)
+			}
 			page := "../" + uri.StoryMapPage(key)
 			mv.StoryMap = mv.StoryMap.onBoard(page, here)
 			for _, k := range mv.StoryMap.keys() {
@@ -308,15 +315,16 @@ func (b *Builder) toBoardView(bd domain.Board, name string, from framed) boardVi
 				named = append(named, k)
 			}
 		}
-		mappings(drawn, true)
-		mappings(named, false)
+		mappings(drawn, mv.StoryMap.Name)
+		mappings(named, "")
 	}
-	mappings(bd.Loose, false)
+	mappings(bd.Loose, "")
 	return view
 }
 
 // onBoard is the map as a frame: a card copies the URL it has on the map's own
-// page, and leads to its example mapping when that is a frame beside it.
+// page, and has a sticky under it that leads to its example mapping when that is a
+// frame beside it.
 func (d storyMapViewData) onBoard(page string, mappings map[string]bool) storyMapViewData {
 	row := func(r storyMapViewReleaseRow) storyMapViewReleaseRow {
 		r.Activities = slices.Clone(r.Activities)
