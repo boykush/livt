@@ -14,6 +14,14 @@ Product managers and designers can go on answering its questions and changing it
 
 <!-- figure: The practice above, livt below. Practice: Example Mapping → (written up by developers and testers) → feature file (Gherkin) (the source; developers, testers); the feature file stays with development and testing. livt: Example Mapping → (recorded, then rewritten) → YAML in Example Mapping's format (the source; the three amigos), with a dashed line on to a feature file (generated if wanted); product managers and designers join in answering its questions and changing its rules. -->
 
+### Agreement: reached in a pull request
+
+In the practice, a rule is agreed in the conversation. In livt, a pull request proposes a new or changed rule, and merging it is the agreement. People who were not in the conversation can join in the review, and the pull request keeps who agreed and when.
+
+A rule the team wants to go ahead with before agreeing is merged as a [provisional rule](https://boykush.github.io/livt/demo/ubiquitous.html#bdd/provisional-rule), and agreed in a later pull request.
+
+<!-- figure: Agreeing first above, going ahead first below. Above: pull request (a proposal) → (merged) → rule (agreed). Below: pull request for a provisional rule → (merged) → provisional rule (not agreed yet) → (agreed in a later pull request) → rule (agreed). The provisional rule is dashed. -->
+
 ### Automation: coding agents take it on
 
 Coding agents can now take on automating what a team agreed. Following the test pyramid, one Example Mapping's rules and examples end up automated at different layers and in different languages. livt gives the agent a shape to follow and the tools to follow it, as a CLI and plugins. Tests cite rules and examples by their livt URI, and livt collects those citations into an automation report.
