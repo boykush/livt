@@ -66,7 +66,7 @@ Around that block the shape is the team's — their issue template when they hav
 
 ## Parent Linking
 
-Parenthood comes from the livt repository's structure — story ⊃ rule — so the children are the rule issues recorded in the mapping, whichever destination each was filed to.
+Parenthood comes from the livt repository — the story a rule was born in — so the children are the rule issues recorded in the mapping, whichever destination each was filed to.
 
 Whether a tracker takes a child from another repository is its answer, not yours to assume ahead of it — attempt the link and report what came back. GitHub takes one, through the `addSubIssue` GraphQL mutation. The link is write-only sugar for the tracker's UI: never read a parent/child graph back to decide anything.
 

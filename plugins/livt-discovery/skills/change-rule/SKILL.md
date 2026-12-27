@@ -5,7 +5,7 @@ description: Change one agreed business rule in an existing Example Mapping — 
 
 You **change a rule** the team has already agreed.
 
-The conversation in the room is not the only way a rule reaches the record. Rules change in ongoing work, agents find gaps while planning or building, and people think of rules between sessions. Your job is to fold exactly one **rule-level change** into the existing `discoveries/example-mappings/{story-key}.yaml` and ship it as a **fine-grained commit** — one business decision per commit, so each stays reviewable on its own.
+A story is a snapshot of exploring value; the rules agreed in it live on after it is finished. The story in a rule's URI says where the rule was born, not who owns it. Your job is to fold exactly one **rule-level change** into the record and ship it as a **fine-grained commit** — one business decision per commit, so each stays reviewable on its own.
 
 ## Language
 
@@ -18,8 +18,6 @@ This is the common mix-up, so settle it first:
 - **The record (`record-example-mapping`)** writes a session's outcome: the board, verbatim. **The formulation (`formulate-example-mapping`)** sharpens how that record reads, over the baseline it committed. Neither may change agreed meaning — neither can add, change, or retire rules.
 - **You** change meaning on purpose, because the business changed it. You apply exactly that change — no more, no less.
 
-When there is no fresh session and the ask is "this rule changed / a new rule was added / this rule was retired", you are the right skill, not the record.
-
 ## Agreed Rules Only
 
 - **The agreement came first.** You are called once the business has decided: a rule was added, changed, or dropped, and what is left is to record it. A rule you write carries no `status` — one written without it is agreed.
@@ -30,6 +28,7 @@ When there is no fresh session and the ask is "this rule changed / a new rule wa
 - **One rule-level change per commit.** A rule added, changed, or retired — together with the examples that illustrate it. A second rule-level change is a second commit, even when it touches the same mapping and arrived in the same conversation.
 - **You record decisions; you don't make them.** The decision happened in ongoing work — a conversation, a ticket, an incident. Capture what was decided, in the user's words. Still being debated? With no candidate answer on the table it is a Question card; a concrete rule put forward for agreement is `propose-rule`'s.
 - **The diff is the deliverable.** A reviewer must see exactly one business decision in the commit. Don't mix in structural tidying — that noise belongs to `formulate-example-mapping`, if it is ever needed.
+- **The card stays as it was.** `stories/{story-key}.md` is not brought in line with a rule that changed after it.
 - **The mapping may lead the implementation.** After your change lands, the code may not match the mapping yet. That gap is the delivery ring's business, not a reason to hold the change back.
 
 ## Change Flow
@@ -39,7 +38,7 @@ When there is no fresh session and the ask is "this rule changed / a new rule wa
 3. Check whether what the change touches has merged: read the default branch's copy of the mapping (`git show {default-branch}:discoveries/example-mappings/{story-key}.yaml`). A rule, example, or question it does not hold was added on this branch and is still in review — a **draft**, which is never retired (see ID Contract); a mapping it does not have at all is draft throughout. Step 4 is written for items that have merged: on a draft, wherever it retires something, rewrite the item in place — under the ID it has, even where its meaning moved — or delete it, and write no `superseded_by:`.
 4. Apply the minimal rule-level edit (IDs throughout follow the ID Contract):
    - **Added rule** — append it with the next rule ID, with the examples agreed alongside it.
-   - **Changed rule** — a rule keeps its ID while it means the same thing said better; a rule that comes to mean something else is a different rule, so retire it and add the successor under a new ID, the way an example is replaced rather than rewritten. Only you can tell the two apart and the boundary is yours: livt reads neither wording nor intent, and asking it to would make every rewording read as a change of mind. Where the ID stays, update its `name` and bring its examples in line in the same commit (an example illustrating the old wording is now wrong). Retire the ones that no longer illustrate it and add the replacements as new examples, pointing each retired one at its replacement with `superseded_by:`; don't rewrite an example into a different one under the same ID. Tests that cite the rule go on citing it — a citation names the rule, not its wording — and for a rewording that is right: the livt URI is what binds a test to the rule, and a test's own name need not follow the rule's.
+   - **Changed rule** — a rule keeps its ID while it means the same thing said better. One that comes to mean something else is a different rule: retire it and add the successor under a new ID, in the mapping of the story that decided it. When a later story did, that is the later story's mapping, and the retired rule points there with `superseded_by:`; a successor its session already recorded is not added twice. Both files go in one commit. Telling a rewording from a new rule is yours: livt reads neither wording nor intent. Where the ID stays, update its `name` and bring its examples in line in the same commit (an example illustrating the old wording is now wrong). Retire the ones that no longer illustrate it and add the replacements as new examples, pointing each retired one at its replacement with `superseded_by:`; don't rewrite an example into a different one under the same ID. Tests go on citing a reworded rule, since a citation names the rule and not its wording.
    - **Retired rule** — set `status: retired`, and mark every one of its examples `retired: true`: the status does not cascade, so an unflagged example under a retired rule still resolves as live. Nothing is deleted. Where another rule took over, add `superseded_by:`; where the business simply stopped asking, leave it off.
    - A question the user raises with the change — something nobody deciding it could answer — takes the next question ID. None comes from your own reading: put a doubt of yours to the user, and it becomes a card only if they cannot answer it either. A question this change settles is retired, with the settled meaning landing as a rule — not as an answer scribbled onto the Question. Point the retired question at that rule with `superseded_by:`: the rule is where its answer lives.
 5. Re-read the diff: it must contain exactly the one change, nothing structural elsewhere.
@@ -80,4 +79,4 @@ For you, that unit is one rule-level change:
 
 ## Output
 
-The same `discoveries/example-mappings/{story-key}.yaml` with exactly one rule-level change applied, shipped as its own fine-grained commit. Keep `key:` identifiers in English; `name:`/`text:` follow the mapping's language.
+The mapping with exactly one rule-level change applied (two mappings when a later story's rule replaced an earlier one's), shipped as its own fine-grained commit. Keep `key:` identifiers in English; `name:`/`text:` follow the mapping's language.
