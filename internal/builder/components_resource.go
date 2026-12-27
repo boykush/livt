@@ -37,8 +37,6 @@ func stickyStates() []ComponentState {
 			{Name: sampleOtherTerm, Href: "../ubiquitous/customer.html"},
 		}),
 		sticky("undefined-term", "terms-sticky", []termCard{{Name: "shipping-fee"}}),
-		sticky("design-rule", "premise-sticky", boardPremise{Key: sampleDesignRuleKey, Name: sampleDesignRule, Href: "../" + uri.DesignRulePage(sampleDesignRuleKey)}),
-		sticky("domain-rule", "premise-sticky", boardPremise{Domain: true, Key: sampleDomainRuleKey, Name: sampleDomainRule, Term: sampleTerm, Href: "../ubiquitous/sales/order.html"}),
 	}
 }
 
@@ -76,6 +74,56 @@ func listItemStates() []ComponentState {
 			Places: []domainRulePlaceView{{Label: "shop/order.go", Line: 48, Named: true}},
 		}),
 	}
+}
+
+// pageHeadingStates lists what says which resource a page is: the bar of a board,
+// and the subject at the head of any other page.
+func pageHeadingStates() []ComponentState {
+	subject := func(state string, kind uri.Kind, name, key, ctx string) ComponentState {
+		return ComponentState{Component: "page-subject", State: state, render: func(set *template.Template, _ i18n.Catalog) (template.HTML, error) {
+			dot, err := newPageSubject(kind, name, "#"+key, key, ctx, nil)
+			if err != nil {
+				return "", err
+			}
+			return withCopyScript(set, "page-subject", dot)
+		}}
+	}
+	return []ComponentState{
+		{Component: "board-bar", State: "story-map", render: func(set *template.Template, cat i18n.Catalog) (template.HTML, error) {
+			back, err := cat.T("back.story-maps")
+			if err != nil {
+				return "", err
+			}
+			return withCopyScript(set, "board-bar", newBoardBar(newBackLink("#story-maps", back), sampleStoryMap, "#after-the-order", "after-the-order"))
+		}},
+		{Component: "board-bar", State: "opportunity-canvas", render: func(set *template.Template, cat i18n.Catalog) (template.HTML, error) {
+			kind, err := cat.T("label.opportunity-canvas")
+			if err != nil {
+				return "", err
+			}
+			back, err := cat.T("back.opportunity")
+			if err != nil {
+				return "", err
+			}
+			return withCopyScript(set, "board-bar", newBoardBar(newBackLink("#opportunity", back+sampleOpportunity), kind, "#after-the-order", "after-the-order"))
+		}},
+		subject("story", uri.KindStory, sampleStory, sampleStoryKey, ""),
+		subject("opportunity", uri.KindOpportunity, sampleOpportunity, "after-the-order", ""),
+		subject("term", uri.KindTerm, sampleTerm, "order", "sales"),
+	}
+}
+
+func withCopyScript(set *template.Template, name string, dot any) (template.HTML, error) {
+	var buf bytes.Buffer
+	for _, part := range []struct {
+		name string
+		dot  any
+	}{{name, dot}, {"copy-url-script", nil}} {
+		if err := set.ExecuteTemplate(&buf, part.name, part.dot); err != nil {
+			return "", err
+		}
+	}
+	return template.HTML(buf.String()), nil
 }
 
 // resourceLinkStates lists the links to a resource that are not text, one state for
@@ -125,19 +173,24 @@ func resourceLinkStates() []ComponentState {
 				return "", err
 			}
 			var buf bytes.Buffer
+			buf.WriteString(`<div class="flex flex-wrap items-start gap-4">`)
 			for _, part := range []struct {
 				name string
 				dot  any
 			}{
 				{"resource-sticky", head},
 				{"story-card", storyMapViewStory{Name: sampleStory, Key: sampleStoryKey, Path: "#story"}},
+				{"premise-sticky", boardPremise{Key: sampleDesignRuleKey, Name: sampleDesignRule, Href: "#../" + uri.DesignRulePage(sampleDesignRuleKey)}},
+				{"premise-sticky", boardPremise{Domain: true, Key: sampleDomainRuleKey, Name: sampleDomainRule, Term: sampleTerm, Href: "#../ubiquitous/sales/order.html"}},
+				{"premise-sticky", boardPremise{Key: "not-written-yet"}},
 			} {
-				buf.WriteString(`<div class="w-[180px] mb-3">`)
+				buf.WriteString(`<div class="w-[180px]">`)
 				if err := set.ExecuteTemplate(&buf, part.name, part.dot); err != nil {
 					return "", err
 				}
 				buf.WriteString(`</div>`)
 			}
+			buf.WriteString(`</div>`)
 			if err := set.ExecuteTemplate(&buf, "copy-url-script", nil); err != nil {
 				return "", err
 			}

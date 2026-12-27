@@ -73,7 +73,7 @@ func TestCanvasWithNoOpportunityFileStillRenders(t *testing.T) {
 	}
 
 	html := readFile(t, filepath.Join(b.OutDir, "opportunity-canvas", "unframed.html"))
-	if !strings.Contains(html, ">unframed</h1>") {
+	if !strings.Contains(html, " unframed</h1>") {
 		t.Error("the sheet is not called by its key")
 	}
 	if strings.Contains(html, "opportunity/unframed.html") {
@@ -95,11 +95,11 @@ func TestCanvasLeadsBackToItsOpportunity(t *testing.T) {
 	}
 
 	html := readFile(t, filepath.Join(b.OutDir, "opportunity-canvas", "demo.html"))
-	if !strings.Contains(html, ">デモ</h1>") {
-		t.Error("the sheet is not called by its opportunity's name")
+	if text, _ := linkText(html, "../opportunity/demo.html"); !strings.Contains(text, "デモ") {
+		t.Errorf("the sheet leads back to its opportunity as %q, want its name", text)
 	}
-	if !strings.Contains(html, `href="../opportunity/demo.html"`) {
-		t.Error("the sheet does not lead back to its opportunity")
+	if want := i18n.Of(i18n.En).Msg("label.opportunity-canvas") + "</h1>"; !strings.Contains(html, want) {
+		t.Error("the bar does not say the sheet is a canvas")
 	}
 }
 

@@ -1,0 +1,34 @@
+{{define "back-link"}}
+{{/* The way back, first in a page's bar. Its dot (.) is a backLink. */}}
+<a href="{{.Href}}" class="min-w-0 max-sm:max-w-[13.5rem] truncate text-sm text-gray-500 hover:text-gray-700">&larr; {{.Text}}</a>
+{{end}}
+
+{{define "board-bar"}}
+{{/*
+Its dot (.) is a boardBar. A phone's bar has no room for the name beside the way
+back, so the name takes a line of its own there.
+*/}}
+<header class="bg-white border-b border-gray-200">
+  <div class="max-w-full mx-auto px-6 py-4 flex flex-wrap items-center gap-x-3 gap-y-1">
+    {{template "back-link" .Back}}
+    <span class="text-gray-300">|</span>
+    <span class="text-xl font-bold text-gray-900 tracking-tight">livt</span>
+    <span class="text-gray-300 max-sm:hidden">|</span>
+    <h1 class="min-w-0 text-base font-bold text-gray-900 max-sm:order-last max-sm:w-full">{{.Name}}</h1>
+    {{template "copy-url" .CopyURL}}
+    {{with .Diff}}{{template "diff-mark" .}}{{end}}
+  </div>
+</header>
+{{end}}
+
+{{define "page-subject"}}
+{{/* Its dot (.) is a pageSubject. */}}
+<div class="page-subject border-l-4 rounded shadow px-5 py-4 {{.Face}}">
+  <h1 class="text-2xl font-bold leading-snug {{.Text}}">{{.Name}}</h1>
+  {{with .Diff}}<div class="mt-2">{{template "diff-mark" .}}</div>{{end}}
+  <div class="mt-2 flex flex-wrap items-center gap-2">
+    {{template "copy-url" .CopyURL}}
+    {{if .Ctx}}<span class="term-context text-[11px] text-purple-700 bg-purple-50 border border-purple-200 rounded-full px-2 py-0.5">{{.Ctx}}</span>{{end}}
+  </div>
+</div>
+{{end}}

@@ -29,6 +29,9 @@ func TestComponentStatesAreWrittenFromTheSitesOwnTemplates(t *testing.T) {
 			if state.Component == "resource-link" && !strings.Contains(string(html), `href="#opportunity"`) {
 				t.Errorf("%s/%s (%s): the link is not on the page", state.Component, state.State, lang)
 			}
+			if (state.Component == "board-bar" || state.Component == "page-subject") && !strings.Contains(string(html), "</h1>") {
+				t.Errorf("%s/%s (%s): the name is not on the page", state.Component, state.State, lang)
+			}
 			if state.Component == "copy-url" && !strings.Contains(string(html), "data-copy-link title=") {
 				t.Errorf("%s/%s (%s): the control is not on the page", state.Component, state.State, lang)
 			}

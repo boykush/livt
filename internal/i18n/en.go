@@ -6,6 +6,15 @@ var en = Catalog{
 	// The <html lang> attribute of every page.
 	"lang.code": "en",
 
+	// The way back from a page: to a list, which says it is one, or to the
+	// opportunity a board belongs to, whose name follows.
+	"back.example-mappings": "All example mappings",
+	"back.story-maps":       "All story maps",
+	"back.stories":          "All stories",
+	"back.opportunities":    "All opportunities",
+	"back.ubiquitous":       "All ubiquitous language",
+	"back.opportunity":      "Opportunity: ",
+
 	"nav.example-mappings":    "Example Mappings",
 	"nav.story-maps":          "Story Maps",
 	"nav.stories":             "Stories",

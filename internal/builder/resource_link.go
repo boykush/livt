@@ -25,6 +25,10 @@ type resourceLink struct {
 	// Class is the text of a sticky and the room around it, which follow the
 	// sticky's part on its board.
 	Class string
+	// Icon marks a kind that is not told apart by colour alone, and Term is the
+	// name of the term a domain rule is about.
+	Icon string
+	Term string
 }
 
 // resourceFace is one kind's colour: at rest, under the pointer, and on the kind's
@@ -44,7 +48,13 @@ var resourceFaces = map[uri.Kind]resourceFace{
 var stickyFaces = map[uri.Kind]resourceFace{
 	uri.KindOpportunity: {"bg-orange-100 border-orange-400", "hover:bg-orange-200", "text-orange-700"},
 	uri.KindStory:       {"bg-yellow-100 border-yellow-400", "hover:bg-yellow-200", "text-yellow-800"},
+	uri.KindDesignRule:  {"bg-teal-50 border-teal-400", "hover:bg-teal-100", "text-teal-700"},
+	kindDomainRule:      {"bg-slate-100 border-slate-400", "hover:bg-slate-200", "text-slate-600"},
 }
+
+// kindDomainRule is no kind of livt URI: a domain rule is read from the
+// implementation, and is shown on the page of its term.
+const kindDomainRule uri.Kind = "domain rule"
 
 func newResourceLink(kind uri.Kind, label, name, href string) (resourceLink, error) {
 	return faced(resourceFaces, kind, resourceLink{Label: label, Name: name, Href: href})
@@ -63,6 +73,19 @@ func newStoryCardSticky(card storyMapViewStory) (resourceLink, error) {
 		class = "p-3 pb-6 text-sm text-gray-700"
 	}
 	return faced(stickyFaces, uri.KindStory, resourceLink{Name: card.Name, Href: card.Path, Class: class})
+}
+
+// newPremiseSticky is a rule that the rules below it on an example mapping rest on.
+func newPremiseSticky(premise boardPremise, label string) (resourceLink, error) {
+	kind, icon := uri.KindDesignRule, "design-rule"
+	if premise.Domain {
+		kind, icon = kindDomainRule, "domain-rule"
+	}
+	return faced(stickyFaces, kind, resourceLink{
+		Label: label, Name: premise.Name, Href: premise.Href, Icon: icon, Term: premise.Term,
+		// As tall as its row, so that every arrow starts at a sticky's foot.
+		Class: "h-full p-3 text-sm text-gray-800",
+	})
 }
 
 func faced(faces map[uri.Kind]resourceFace, kind uri.Kind, link resourceLink) (resourceLink, error) {

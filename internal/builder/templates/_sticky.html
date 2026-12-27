@@ -225,20 +225,15 @@ An open question, as a red sticky. Its dot (.) is a questionSticky.
 {{define "premise-sticky"}}
 {{/*
 A design rule or domain rule the rules of an example mapping rest on. Its dot
-(.) is a boardPremise.
+(.) is a boardPremise. It is a sticky that leads to where the rule is written,
+or, for a key nothing holds, a dashed one showing the key as written.
 */}}
-<div class="premise {{if .Domain}}premise-domain{{else}}premise-design{{end}} {{if not .Name}}premise-unknown bg-gray-50 border border-dashed border-gray-300{{else if .Domain}}bg-slate-100 border-l-4 border-slate-400 shadow{{else}}bg-teal-50 border-l-4 border-teal-400 shadow{{end}} p-3 rounded flex flex-col gap-1.5 transition-opacity" data-link-node="{{.Node}}">
-  <span class="flex items-center justify-between gap-2">
-    {{if .Domain}}
-    <span class="flex items-center gap-1 text-[11px] font-semibold text-slate-600"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0"><path d="M5.5 2.5C3.5 2.5 4.5 7 2.5 8c2 1 1 5.5 3 5.5M10.5 2.5c2 0 1 4.5 3 5.5c-2 1-1 5.5-3 5.5"></path></svg>{{t "term.rules"}}</span>
-    {{if .Term}}<span class="text-[11px] text-pink-700">{{.Term}}</span>{{end}}
-    {{else}}
-    <span class="flex items-center gap-1 text-[11px] font-semibold text-teal-700"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0"><rect x="2" y="2.5" width="12" height="11" rx="1.5"></rect><path d="M2 6h12M6.5 6v7.5"></path></svg>{{t "mapping.design-rule"}}</span>
-    {{end}}
-  </span>
-  {{if not .Name}}<span class="font-mono text-xs text-gray-500 break-all" title="{{if .Domain}}{{t "mapping.domain-rule.unknown"}}{{else}}{{t "mapping.design-rule.unknown"}}{{end}}">{{.Key}}</span>
-  {{else if .Href}}<a href="{{.Href}}" class="text-sm text-gray-800 hover:underline">{{.Name}} &rarr;</a>
-  {{else}}<span class="text-sm text-gray-800" tabindex="0">{{.Name}}</span>{{end}}
+<div class="premise {{if .Domain}}premise-domain{{else}}premise-design{{end}}" data-link-node="{{.Node}}">
+  {{if .Name}}{{template "resource-sticky" (premiseSticky . (t (or (and .Domain "term.rules") "mapping.design-rule")))}}
+  {{else}}<div class="premise-unknown h-full bg-gray-50 border border-dashed border-gray-300 p-3 rounded text-sm">
+    {{template "resource-sticky-head" (premiseSticky . (t (or (and .Domain "term.rules") "mapping.design-rule")))}}
+    <span class="font-mono text-xs text-gray-500 break-all" title="{{if .Domain}}{{t "mapping.domain-rule.unknown"}}{{else}}{{t "mapping.design-rule.unknown"}}{{end}}">{{.Key}}</span>
+  </div>{{end}}
 </div>
 {{end}}
 

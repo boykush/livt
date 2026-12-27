@@ -20,14 +20,7 @@ board whatever the reader chose.
 {{template "mapping-style"}}
 </head>
 <body class="bg-gray-50 min-h-screen">
-<header class="bg-white border-b border-gray-200">
-  <div class="max-w-full mx-auto px-6 py-4 flex items-center gap-3">
-    <a href="../index.html" class="text-sm text-gray-400 hover:text-gray-600">&larr; {{t "nav.example-mappings"}}</a>
-    <span class="text-gray-300">|</span>
-    <span class="text-xl font-bold text-gray-900 tracking-tight">livt</span>
-    {{template "copy-page-url" (copyPageURL (print "../" (mappingPage .Mapping.StoryKey.Value)) .Mapping.StoryKey.Value)}}
-  </div>
-</header>
+{{template "board-bar" (boardBar (backLink "../index.html" (t "back.example-mappings")) .Name (print "../" (mappingPage .Mapping.StoryKey.Value)) .Mapping.StoryKey.Value)}}
 
 <main class="max-w-full mx-auto px-6 py-8">
 <div class="flex flex-wrap items-center gap-4 text-xs text-gray-500 mb-4">
@@ -57,7 +50,7 @@ stays one row however many there are.
 */}}
 <div class="story-row flex flex-wrap items-start gap-4 mb-6">
 <div class="{{if and .Fade (not .Diff)}}unchanged {{end}}w-[180px]">
-{{template "resource-sticky" (headSticky "story" "" .Name .StoryPath)}}
+{{template "resource-sticky" (headSticky "story" (and .StoryPath (t "label.story")) .Name .StoryPath)}}
 {{with .Diff}}<div class="mt-2">{{template "diff-mark" .}}</div>{{end}}
 </div>
 {{template "terms-sticky" .Ubiquitous}}

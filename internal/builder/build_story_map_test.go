@@ -325,6 +325,12 @@ func TestStoryMapHeaderLinksBackToStoryMapsIndex(t *testing.T) {
 	if !strings.Contains(buf.String(), `href="../story-maps.html"`) {
 		t.Fatal("expected board header to link back to the story maps index")
 	}
+	if text, _ := linkText(buf.String(), "../story-maps.html"); !strings.Contains(text, i18n.Of(i18n.En).Msg("back.story-maps")) {
+		t.Errorf("the way back reads %q, want it to say it is a list", text)
+	}
+	if name := ">discovery</h1>"; !strings.Contains(buf.String(), name) || strings.Count(buf.String(), "discovery") != 2 {
+		t.Error("the bar, and nothing on the board, should say the map's name")
+	}
 }
 
 // The legend keys what the board is made of, and an opportunity is no part of a

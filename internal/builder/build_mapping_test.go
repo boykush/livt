@@ -886,8 +886,8 @@ func storySticky(t *testing.T, html string) string {
 		t.Fatal("board has no yellow sticky")
 	}
 	start := strings.LastIndex(html[:i], "<")
-	end := i + strings.Index(html[i:], "</")
-	return html[start:end]
+	tag, _, _ := strings.Cut(html[start+1:], " ")
+	return html[start : i+strings.Index(html[i:], "</"+tag+">")]
 }
 
 // livt:automates livt://mapping/name-example-mapping-itself/rule/R-01/example/EX-02
@@ -1082,11 +1082,17 @@ func TestBoardJoinsWhatItsRulesPointAtByArrows(t *testing.T) {
 		t.Errorf("premises drawn %d times, want each of the three once", got)
 	}
 	premises := html[row:strings.Index(html, `<svg class="block"`)]
+	for href, name := range map[string]string{
+		"../design-rules.html#lists-narrow-by-opportunity": "Lists narrow by opportunity",
+		"../term/rule.html#domain-rule-closed-is-done":     "A closed rule is done",
+	} {
+		if text, _ := linkText(premises, href); !strings.Contains(text, name) {
+			t.Errorf("the sticky leading to %s reads %q, want %q", href, text, name)
+		}
+	}
 	for _, want := range []string{
-		`href="../design-rules.html#lists-narrow-by-opportunity" class="text-sm text-gray-800 hover:underline">Lists narrow by opportunity`,
-		`href="../term/rule.html#domain-rule-closed-is-done" class="text-sm text-gray-800 hover:underline">A closed rule is done`,
 		// The term a domain rule is about, and a key nothing holds as written.
-		`<span class="text-[11px] text-pink-700">Rule</span>`,
+		`text-pink-700">Rule</span>`,
 		`premise-unknown`,
 		`>not-written</span>`,
 	} {

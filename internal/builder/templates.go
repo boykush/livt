@@ -47,8 +47,11 @@ func funcs(lang i18n.Lang) template.FuncMap {
 		"copyURL":           newCopyURL,
 		"resourceLink":      newResourceLink,
 		"headSticky":        newHeadSticky,
+		"premiseSticky":     newPremiseSticky,
 		"storyCardSticky":   newStoryCardSticky,
-		"copyPageURL":       newCopyPageURL,
+		"backLink":          newBackLink,
+		"boardBar":          newBoardBar,
+		"pageSubject":       newPageSubject,
 
 		"opportunityCanvasPage": uri.OpportunityCanvasPage,
 		"ruleURI":               uri.Rule,
