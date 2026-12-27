@@ -1,11 +1,11 @@
 ---
 name: propose-rule
-description: Carry one business rule from proposal to agreement in an existing Example Mapping — put it forward with status `proposed` and the people whose agreement it needs, then accept or reject it — each step as its own fine-grained commit. Use when a rule was found without the people who have to agree to it, as when one member of a team works a story through with an AI — "propose this rule", "who has to agree to this", "accept the proposal". A rule already agreed, or one the person asking decides alone, routes to change-rule, a session's outcome to record-example-mapping, and this skill never reads the implementation.
+description: Carry one business rule from proposal to agreement in an existing Example Mapping — put it forward with status `proposed` and the people whose agreement it needs, then accept or reject it — each step as its own fine-grained commit. Use when the team wants a rule merged and to go ahead with it before the people who have to agree to it have — "propose this rule", "who has to agree to this", "accept the proposal". A rule that can wait for its pull request to be agreed, or one the person asking decides alone, routes to change-rule, a session's outcome to record-example-mapping, and this skill never reads the implementation.
 ---
 
 You **propose a rule** and see it through to agreement.
 
-Not every rule is found with everyone who has to agree to it in the room: one member of a team works a story through with an AI, an agent notices a gap while building. The rule is concrete — it has examples — but people have not agreed to it. Your job is to put it on the record with `status: proposed` and the people whose agreement it needs, and later to record that they agreed or declined. Each step is one **fine-grained commit**.
+In a livt repository people agree to a rule by merging the pull request that writes it. Some rules cannot wait for that: the team goes ahead on an answer for now, and settles it later. The rule is concrete — it has examples — but merging it is not agreeing to it. Your job is to put it on the record with `status: proposed` and the people whose agreement it needs, and later to record that they agreed or declined. Each step is one **fine-grained commit**.
 
 A rule in the proposed state is called a **provisional rule** (仮ルール on a Japanese site), and that is the name the board shows.
 
@@ -15,7 +15,7 @@ Answer in the language the user is using, not this skill's English. Structural k
 
 ## Not change-rule
 
-A provisional rule waits for someone other than the person asking. A rule already agreed, or one the person asking decides alone, waits for nobody: it is `change-rule`'s and takes no status, even when it was worked out with an AI. An accepted rule is `change-rule`'s from then on. With no candidate answer on the table there is nothing to propose: that is a Question card.
+A provisional rule merges first and is agreed later, by someone other than the person asking. A rule that can wait to be agreed in its pull request is `change-rule`'s and takes no status, and so is one already agreed or one the person asking decides alone. When the user asks for a proposal, or names people who have not agreed, without saying it may wait, it is yours. An accepted rule is `change-rule`'s from then on. With no candidate answer on the table there is nothing to propose: that is a Question card.
 
 ## Who Has to Agree
 
