@@ -15,6 +15,7 @@ func renderSidebar(t *testing.T, sb Sidebar) string {
 	if err := templates(i18n.Default).ExecuteTemplate(&out, "sidebar", sb); err != nil {
 		t.Fatal(err)
 	}
+	// The wordmark leads to index.html whatever the nav lists.
 	_, nav, found := strings.Cut(out.String(), "<nav ")
 	if !found {
 		t.Fatal("the sidebar has no nav")
@@ -24,7 +25,7 @@ func renderSidebar(t *testing.T, sb Sidebar) string {
 
 func TestSidebarListsAPageOnlyWhenItHoldsSomething(t *testing.T) {
 	kinds := map[string]Sidebar{
-		"boards.html":        {Boards: 1},
+		"index.html":         {Boards: 1},
 		"opportunities.html": {Opportunities: 1},
 		"stories.html":       {Stories: 1},
 		"ubiquitous.html":    {Terms: 1},
@@ -68,7 +69,7 @@ func TestListsLeftOutOfTheSidebarAreStillWritten(t *testing.T) {
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
-	for _, page := range []string{"index.html", "boards.html", "opportunities.html", "story-maps.html", "stories.html", "ubiquitous.html", "design-rules.html"} {
+	for _, page := range []string{"index.html", "opportunities.html", "story-maps.html", "stories.html", "ubiquitous.html", "design-rules.html"} {
 		if _, err := os.Stat(filepath.Join(b.OutDir, page)); err != nil {
 			t.Error(err)
 		}

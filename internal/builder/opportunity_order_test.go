@@ -29,7 +29,7 @@ func TestEveryListOfOpportunitiesIsNewestFirst(t *testing.T) {
 	want := []string{"b-new", "a-old", "c-undated"}
 	for _, list := range []struct{ page, pattern string }{
 		{"opportunities.html", `href="opportunity/([^"]+)\.html"`},
-		{"boards.html", `href="board/([^"]+)\.html"`},
+		{"index.html", `href="board/([^"]+)\.html"`},
 		{"stories.html", filter},
 		{"tasks.html", filter},
 		{"story/shared.html", `href="\.\./opportunity/([^"]+)\.html"`},

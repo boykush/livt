@@ -99,7 +99,7 @@ func TestListOfBoardsShowsEachAsAPictureAndItsName(t *testing.T) {
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
-	html := readPage(t, b, "boards.html")
+	html := readPage(t, b, "index.html")
 	for page, name := range map[string]string{"board/demo.html": "協働する", sharedBoard: i18n.Of(i18n.En).Msg("board.other")} {
 		if !strings.Contains(html, `<iframe src="`+page+`"`) {
 			t.Errorf("no picture of %s", page)
@@ -120,7 +120,7 @@ func TestListOfBoardsSaysWhenThereIsNone(t *testing.T) {
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
-	if html := readPage(t, b, "boards.html"); !strings.Contains(html, i18n.Of(i18n.En).Msg("empty.boards")) {
+	if html := readPage(t, b, "index.html"); !strings.Contains(html, i18n.Of(i18n.En).Msg("empty.boards")) {
 		t.Error("an empty list of boards does not say so")
 	}
 	// livt:automates livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-03/example/EX-05
@@ -135,7 +135,7 @@ func TestStoryMapsListLeadsToTheBoards(t *testing.T) {
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
-	if html := readPage(t, b, "story-maps.html"); !strings.Contains(html, `content="0; url=boards.html"`) || !strings.Contains(html, `<a href="boards.html">`) {
+	if html := readPage(t, b, "story-maps.html"); !strings.Contains(html, `content="0; url=index.html"`) || !strings.Contains(html, `<a href="index.html">`) {
 		t.Error("story-maps.html does not lead to the list of boards")
 	}
 }

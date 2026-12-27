@@ -79,9 +79,9 @@ questions:
 	if !slices.Equal(got, want) {
 		t.Errorf("search.json holds\n%+v\nwant\n%+v", got, want)
 	}
-	home := readPage(t, b, "index.html")
+	page := readPage(t, b, "index.html")
 	for _, item := range got {
-		if !strings.Contains(home, `data-search-kind-of="`+item.Kind+`"`) {
+		if !strings.Contains(page, `data-search-kind-of="`+item.Kind+`"`) {
 			t.Errorf("the page has no look for a %s", item.Kind)
 		}
 	}
@@ -97,7 +97,6 @@ func TestSearchOfAnEmptyRepositoryIsAnEmptyList(t *testing.T) {
 	}
 }
 
-// The home page is a search, and every other page has one to open over it.
 func TestEveryPageCanSearch(t *testing.T) {
 	b := filledBuilder(t)
 	b.singlePages = true
@@ -108,17 +107,16 @@ func TestEveryPageCanSearch(t *testing.T) {
 		if page == "story-maps.html" {
 			continue // Only leads elsewhere.
 		}
-		html, home := readPage(t, b, page), page == "index.html"
+		html := readPage(t, b, page)
 		prefix := strings.Repeat("../", strings.Count(filepath.ToSlash(page), "/"))
-		for hook, want := range map[string]bool{
-			`data-search="home"`:                       home,
-			`<dialog id="search-window"`:               !home,
-			`command="show-modal"`:                     !home,
-			`<script src="` + prefix + searchScript:    true,
-			`data-index="` + prefix + searchPage + `"`: true,
+		for _, want := range []string{
+			`<dialog id="search-window"`,
+			`command="show-modal"`,
+			`<script src="` + prefix + searchScript,
+			`data-index="` + prefix + searchPage + `"`,
 		} {
-			if got := strings.Contains(html, hook); got != want {
-				t.Errorf("%s has %s: %v, want %v", page, hook, got, want)
+			if !strings.Contains(html, want) {
+				t.Errorf("%s has no %s", page, want)
 			}
 		}
 	}
