@@ -1,0 +1,47 @@
+name: Storybook
+
+# Not a required check, so it can be left out of a pull request it has nothing to
+# say about. On main the build that deploy-pages.yml publishes is the check.
+on:
+  pull_request:
+    paths:
+      - "storybook/**"
+      # The components' pages name the design rules they keep.
+      - "design-rules/**"
+      # The templates the states are rendered from, beside the Go code.
+      - "internal/**"
+      - "**.go"
+      - "go.mod"
+      - "go.sum"
+      - ".mise.toml"
+      - ".github/workflows/storybook.yml"
+
+# Least privilege by default; the job grants only what it needs.
+permissions: {}
+
+# Cancel superseded runs on the same ref (e.g. successive pushes to a PR).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  storybook:
+    name: storybook
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read # checkout
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup mise
+        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+        with:
+          install_args: go node
+
+      # Renders every state of every component, so a template that no longer fits
+      # its states fails here.
+      - name: Build Storybook
+        run: mise run storybook-build

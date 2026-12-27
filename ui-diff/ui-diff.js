@@ -1,6 +1,6 @@
-// Shows what a change does to the site's look: renders the same pages with the
-// livt of two revisions, and puts a picture of each page that looks different
-// beside the one it had before.
+// Shows how a change alters the look of livt's components: draws Storybook's
+// stories with the livt of two revisions, and puts a picture of each that looks
+// different beside the one it had before.
 //
 //   node ui-diff.js [base]    from where HEAD left base (origin/main) to the working tree
 //

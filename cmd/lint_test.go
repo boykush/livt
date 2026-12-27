@@ -95,6 +95,14 @@ func TestLintAsksWhyADefinitionIsLong(t *testing.T) {
 			}
 		}
 	})
+	// livt:automates livt://mapping/warn-about-long-term-definitions/rule/R-04/example/EX-03
+	t.Run("a concept with a role of its own becomes a new term", func(t *testing.T) {
+		for _, want := range []string{"not a term yet?", "a role of its own in the product", "define it as a new term, and link to it"} {
+			if !strings.Contains(out, want) {
+				t.Errorf("output = %q, want %q in it", out, want)
+			}
+		}
+	})
 }
 
 // livt:automates livt://mapping/warn-about-long-term-definitions/rule/R-05

@@ -14,6 +14,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # A required check, so a pull request that touches nothing Go reads still runs
+  # it, with every step after the first two skipped: a `paths` filter on the
+  # workflow would leave the check pending and the merge blocked.
   go:
     name: go
     runs-on: ubuntu-latest
@@ -23,66 +26,84 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 2 # the merge commit and its first parent, main
           persist-credentials: false
+
+      # What the steps below read: the Go code with what it embeds and tests
+      # against, and their configuration. A push to main runs them all.
+      - name: Look for a change to what Go reads
+        id: changes
+        if: github.event_name == 'pull_request'
+        run: |
+          changed=$(git diff --name-only HEAD^1 HEAD -- \
+            '*.go' go.mod go.sum actions cmd docs internal \
+            .golangci.yml .mise.toml .github/workflows/ci.yml)
+          if [ -n "$changed" ]; then
+            echo "$changed"
+          else
+            echo "Nothing Go reads has changed." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
 
       # Installs Go and golangci-lint at the versions pinned in .mise.toml — the
       # same source of truth the local pre-commit hooks (hk) use. install_args
       # limits the install to these two tools (not node/pkl/hk), keeping
       # the job lean. mise-action caches the installed tools across runs.
       - name: Setup mise
+        if: steps.changes.outputs.skip != 'true'
         uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
           install_args: go golangci-lint
 
-      - name: Cache Go build & module cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      # The newest one main saved, so only the packages changed since are compiled
+      # and a test nothing has changed for is not run again.
+      - name: Restore Go build & module cache
+        if: steps.changes.outputs.skip != 'true'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.cache/go-build
             ~/go/pkg/mod
-          key: ${{ runner.os }}-go-${{ hashFiles('go.sum') }}
+          key: ${{ runner.os }}-go-${{ hashFiles('go.sum') }}-${{ github.sha }}
           restore-keys: |
+            ${{ runner.os }}-go-${{ hashFiles('go.sum') }}-
             ${{ runner.os }}-go-
 
       # Every check runs through a mise task from .mise.toml, so CI and the local
       # hk pre-commit hooks share one definition and can't drift. Steps stay
       # separate (rather than one `mise run check`) for per-check CI status.
       - name: Format (gofmt)
+        if: steps.changes.outputs.skip != 'true'
         run: mise run fmt
 
       - name: Vet
+        if: steps.changes.outputs.skip != 'true'
         run: mise run vet
 
       - name: Lint (golangci-lint)
+        if: steps.changes.outputs.skip != 'true'
         run: mise run lint
 
       - name: Tidy (go.mod / go.sum)
+        if: steps.changes.outputs.skip != 'true'
         run: mise run tidy
 
       - name: Build
+        if: steps.changes.outputs.skip != 'true'
         run: mise run build
 
       # go test -race — the gap the pre-commit hooks don't cover.
       - name: Test
+        if: steps.changes.outputs.skip != 'true'
         run: mise run test
 
-  storybook:
-    name: storybook
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read # checkout
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Only main's: a pull request restores main's caches and its own, and one
+      # saved for each push to each of them would crowd main's out.
+      - name: Save Go build & module cache
+        if: github.event_name == 'push'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          persist-credentials: false
-
-      - name: Setup mise
-        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
-        with:
-          install_args: go node
-
-      # Renders every state of every component, so a template that no longer fits
-      # its states fails here.
-      - name: Build Storybook
-        run: mise run storybook-build
+          path: |
+            ~/.cache/go-build
+            ~/go/pkg/mod
+          key: ${{ runner.os }}-go-${{ hashFiles('go.sum') }}-${{ github.sha }}

@@ -1,108 +1,69 @@
-// Compares two sets of pages by how they look.
+// Pictures the stories that look different between two sets of them.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, sep } from "node:path";
 import { chromium } from "playwright";
 import { PNG } from "pngjs";
 
-const screens = [
-  { name: "wide", width: 1280, height: 800 },
-  { name: "narrow", width: 390, height: 844 },
-];
-// A picture is of the rows that changed, with this much around them, and stays
-// within these heights: too short and it does not say where on the page it is,
-// and every push of a pull request adds its pictures to gh-pages.
-const margin = 60;
-const shortest = 480;
-const tallest = 1600;
+const screen = { width: 1280, height: 800 };
+// How much of the empty page is left around a component.
+const margin = 12;
 
 export async function compare(beforeDir, afterDir, images) {
-  const before = readPages(beforeDir);
-  const after = readPages(afterDir);
-  const gone = [...before.keys()].filter((path) => !after.has(path));
-  const arrived = [...after.keys()].filter((path) => !before.has(path));
-  // A page that only moved looks as it did: a state of a renamed component, say.
+  const before = readStories(beforeDir);
+  const after = readStories(afterDir);
+  const gone = [...before.keys()].filter((story) => !after.has(story));
+  const arrived = [...after.keys()].filter((story) => !before.has(story));
+  // A story that was only renamed looks as it did.
   const untitled = (html) => html.replace(/<title>.*?<\/title>/s, "");
-  const moved = new Map();
-  for (const path of arrived) {
-    const from = gone.find((other) => !moved.has(other) && untitled(before.get(other)) === untitled(after.get(path)));
-    if (from) moved.set(from, path);
+  const renamed = new Map();
+  for (const story of arrived) {
+    const from = gone.find((other) => !renamed.has(other) && untitled(before.get(other)) === untitled(after.get(story)));
+    if (from) renamed.set(from, story);
   }
-  const removed = gone.filter((path) => !moved.has(path));
-  const added = arrived.filter((path) => ![...moved.values()].includes(path)).map((path) => ({ path, shots: [] }));
-  // A page is whole in its HTML, but for the Tailwind script both sides share,
+  const removed = gone.filter((story) => !renamed.has(story));
+  const added = arrived.filter((story) => ![...renamed.values()].includes(story));
+  // A story is whole in its HTML, but for the Tailwind script both sides share,
   // so equal HTML looks the same and needs no picture.
-  const candidates = [...after.keys()].filter((path) => before.has(path) && before.get(path) !== after.get(path));
+  const edited = [...after.keys()].filter((story) => before.has(story) && before.get(story) !== after.get(story));
 
-  const changed = [];
-  if (candidates.length + added.length > 0) {
-    const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
-    try {
-      const context = await browser.newContext({ reducedMotion: "reduce" });
-      await context.route(/^https?:/, serveOnce());
-
-      await eachOf(candidates, async (path) => {
-        const shots = [];
-        for (const screen of screens) {
-          const shot = difference(await picture(context, before.get(path), screen), await picture(context, after.get(path), screen));
-          if (shot) shots.push({ screen: screen.name, ...shot });
-        }
-        if (shots.length > 0) changed.push({ path, shots, lines: changedLines(before.get(path), after.get(path)) });
+  const result = { changed: [], added: [], removed };
+  if (edited.length + added.length === 0) return result;
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+  try {
+    const context = await browser.newContext({ reducedMotion: "reduce" });
+    await context.route(/^https?:/, serveOnce());
+    const pictureAll = async (stories, into) => {
+      await eachOf(stories, async (story) => {
+        const shot = {
+          before: before.has(story) ? await picture(context, before.get(story)) : undefined,
+          after: await picture(context, after.get(story)),
+        };
+        if (shot.before && alike(shot.before, shot.after)) return;
+        trim(shot);
+        into.push({ story, ...save(story, shot, images) });
       });
-      await eachOf(added, async (page) => {
-        for (const screen of screens) {
-          page.shots.push({ screen: screen.name, ...whole(await picture(context, after.get(page.path), screen)) });
-        }
-      });
-    } finally {
-      await browser.close();
-    }
+      into.sort((a, b) => a.story.localeCompare(b.story));
+    };
+    await pictureAll(edited, result.changed);
+    await pictureAll(added, result.added);
+  } finally {
+    await browser.close();
   }
-
-  // Pages of one kind come from one template and change alike, so one is shown
-  // for them all: the one with the most lines changed, which shows the most of
-  // the change.
-  changed.sort((a, b) => b.lines - a.lines || a.path.localeCompare(b.path));
-  return { changed: byKind(changed, images), added: byKind(added, images), removed };
+  return result;
 }
 
-// Lists each kind of page as the one shown and the paths of the rest, the
-// states of components first: a change to one is often why the site's pages
-// changed too.
-function byKind(pages, images) {
-  const kinds = new Map();
-  for (const page of pages) {
-    const kind = kindOf(page.path);
-    if (kinds.has(kind)) kinds.get(kind).alike.push(page.path);
-    else kinds.set(kind, { path: page.path, shots: save(page, images), alike: [] });
-  }
-  const order = (path) => (path.startsWith("storybook/") ? 0 : 1);
-  return [...kinds.values()].sort((a, b) => order(a.path) - order(b.path) || a.path.localeCompare(b.path));
-}
-
-// Every state of a component is a kind of its own, and site/story/{key} are one.
-function kindOf(path) {
-  const parts = path.split("/");
-  return parts[0] === "site" && parts.length > 2 ? parts.slice(0, -1).join("/") : path;
-}
-
-function readPages(dir) {
-  const pages = new Map();
-  for (const entry of readdirSync(join(dir, "pages"), { recursive: true })) {
+function readStories(dir) {
+  const stories = new Map();
+  for (const entry of readdirSync(dir, { recursive: true })) {
     if (!entry.endsWith(".html")) continue;
-    // The time of the build is on every page, and is not part of its look.
-    const html = readFileSync(join(dir, "pages", entry), "utf8").replace(/\d{4}-\d\d-\d\d \d\d:\d\d/g, "2026-01-01 00:00");
-    pages.set(entry.split(sep).join("/").replace(/\.html$/, ""), html);
+    // The side menu says when the site was built, which is not part of its look.
+    const html = readFileSync(join(dir, entry), "utf8").replace(/\d{4}-\d\d-\d\d \d\d:\d\d/g, "2026-01-01 00:00");
+    stories.set(entry.split(sep).join("/").replace(/\.html$/, ""), html);
   }
-  return pages;
+  return stories;
 }
 
-function changedLines(before, after) {
-  const a = new Set(before.split("\n"));
-  const b = new Set(after.split("\n"));
-  return a.symmetricDifference(b).size;
-}
-
-// Fetches each script once for every page of both sides, so they are styled by
+// Fetches each script once for every story of both sides, so they are styled by
 // the same one, and a failed fetch stops the run instead of passing for a change.
 function serveOnce() {
   const fetched = new Map();
@@ -125,10 +86,10 @@ function serveOnce() {
   };
 }
 
-async function picture(context, html, { width, height }) {
+async function picture(context, html) {
   const page = await context.newPage();
   try {
-    await page.setViewportSize({ width, height });
+    await page.setViewportSize(screen);
     await page.setContent(html, { waitUntil: "load" });
     // Tailwind's script writes the styles after the page has loaded.
     if (html.includes("cdn.tailwindcss.com")) {
@@ -141,49 +102,56 @@ async function picture(context, html, { width, height }) {
   }
 }
 
-const whole = (after) => ({ after, top: 0, bottom: after.height });
+// Both sides were drawn by one browser on one machine, so no pixel is let off.
+const alike = (a, b) => a.width === b.width && a.height === b.height && a.data.equals(b.data);
 
-// Undefined when the two look the same. Both were drawn by one browser on one
-// machine, so no pixel is let off.
-function difference(before, after) {
-  const width = Math.max(before.width, after.width);
-  const height = Math.max(before.height, after.height);
-  const a = resized(before, width, height).data;
-  const b = resized(after, width, height).data;
-  if (a.equals(b)) return undefined;
-  const row = width * 4;
-  const same = (y) => a.compare(b, y * row, (y + 1) * row, y * row, (y + 1) * row) === 0;
-  let top = 0;
-  while (same(top)) top++;
-  let bottom = height;
-  while (same(bottom - 1)) bottom--;
-  return { before, after, top, bottom };
+// Cuts the empty page from around the component, alike on both sides so that
+// they line up.
+function trim(shot) {
+  const boxes = [shot.before, shot.after].filter(Boolean).map(contents);
+  const left = Math.min(...boxes.map((box) => box.left));
+  const top = Math.min(...boxes.map((box) => box.top));
+  const right = Math.max(...boxes.map((box) => box.right));
+  const bottom = Math.max(...boxes.map((box) => box.bottom));
+  for (const side of ["before", "after"]) {
+    const png = shot[side];
+    if (!png) continue;
+    const x = Math.max(0, left - margin);
+    const y = Math.max(0, top - margin);
+    const part = new PNG({
+      width: Math.max(1, Math.min(png.width, right + margin) - x),
+      height: Math.max(1, Math.min(png.height, bottom + margin) - y),
+    });
+    PNG.bitblt(png, part, x, y, part.width, part.height, 0, 0);
+    shot[side] = part;
+  }
 }
 
-function resized(png, width, height) {
-  if (png.width === width && png.height === height) return png;
-  const canvas = new PNG({ width, height, fill: true });
-  canvas.data.fill(0xff);
-  PNG.bitblt(png, canvas, 0, 0, png.width, png.height, 0, 0);
-  return canvas;
+// The box around every pixel unlike the last one, which is the empty page's.
+function contents({ width, height, data }) {
+  const empty = data.readUInt32LE(data.length - 4);
+  const box = { left: width, top: height, right: 0, bottom: 0 };
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (data.readUInt32LE((y * width + x) * 4) === empty) continue;
+      box.left = Math.min(box.left, x);
+      box.right = Math.max(box.right, x + 1);
+      box.top = Math.min(box.top, y);
+      box.bottom = y + 1;
+    }
+  }
+  return box.right > 0 ? box : { left: 0, top: 0, right: width, bottom: height };
 }
 
-// Writes the changed part of each picture, and returns the files' names.
-function save({ path, shots }, images) {
-  return shots.map(({ screen, before, after, top, bottom }) => {
-    const height = Math.min(Math.max(bottom - top + 2 * margin, shortest), tallest);
-    const from = Math.max(0, Math.min(top - margin, Math.max(before?.height ?? 0, after.height) - height));
-    const to = from + height;
-    const write = (side, png) => {
-      if (!png) return undefined;
-      const part = new PNG({ width: png.width, height: Math.max(1, Math.min(png.height, to) - from) });
-      if (from < png.height) PNG.bitblt(png, part, 0, from, part.width, part.height, 0, 0);
-      const file = `${path.replaceAll("/", "--")}.${screen}.${side}.png`;
-      writeFileSync(join(images, file), PNG.sync.write(part));
-      return `img/${file}`;
-    };
-    return { screen, before: write("before", before), after: write("after", after), cut: bottom > to };
-  });
+// Writes the pictures, and returns the files' names and widths.
+function save(story, { before, after }, images) {
+  const write = (side, png) => {
+    if (!png) return undefined;
+    const file = `${story.replaceAll("/", "--")}.${side}.png`;
+    writeFileSync(join(images, file), PNG.sync.write(png));
+    return { file: `img/${file}`, width: png.width };
+  };
+  return { before: write("before", before), after: write("after", after) };
 }
 
 async function eachOf(items, work) {
