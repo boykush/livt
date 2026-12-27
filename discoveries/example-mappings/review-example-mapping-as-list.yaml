@@ -1,11 +1,20 @@
 rules:
   - id: R-01
     name: 実例マッピングはボードとリストを切り替えて読める
+    status: retired
+    superseded_by:
+      - livt://mapping/review-example-mapping-as-list/rule/R-05
     examples:
       - id: EX-01
         name: 実例マッピングはボードで開き、切り替えるとリストになる
+        retired: true
+        superseded_by:
+          - livt://mapping/review-example-mapping-as-list/rule/R-05/example/EX-01
       - id: EX-02
         name: 選んだ表示は、次に開く実例マッピングにも引き継がれる
+        retired: true
+        superseded_by:
+          - livt://mapping/review-example-mapping-as-list/rule/R-05/example/EX-02
       - id: EX-03
         name: 一覧ページのプレビューは、閲覧者がどちらを選んでいてもボードで映る
         retired: true
@@ -13,6 +22,9 @@ rules:
           - livt://mapping/review-example-mapping-as-list/rule/R-01/example/EX-04
       - id: EX-04
         name: 閲覧者がどちらを選んでいても、オポチュニティのボードの中では付箋で映る
+        retired: true
+        superseded_by:
+          - livt://mapping/review-example-mapping-as-list/rule/R-05/example/EX-02
   - id: R-02
     name: リストではルールが1つにつき1行で並ぶ
     examples:
@@ -29,6 +41,9 @@ rules:
     examples:
       - id: EX-01
         name: リストに切り替えた直後は、どのルールも折りたたまれている
+        retired: true
+        superseded_by:
+          - livt://mapping/review-example-mapping-as-list/rule/R-03/example/EX-05
       - id: EX-02
         name: ルールの行ごとに開閉でき、すべて開く・すべて閉じるもできる
         retired: true
@@ -38,6 +53,8 @@ rules:
         name: 具体例のないルールの行には開閉がない
       - id: EX-04
         name: ルールの行ごとに開閉できる
+      - id: EX-05
+        name: ストーリーのページを開いた直後は、どのルールも折りたたまれている
   - id: R-04
     name: 付箋へのリンクは、どちらの表示でもその付箋に着地する
     design_rules:
@@ -47,6 +64,15 @@ rules:
         name: 折りたたまれた具体例へのリンクは、そのルールを開いてから着地する
       - id: EX-02
         name: リストの行もIDからリンクをコピーでき、コピーされるURLはボードと同じ
+  - id: R-05
+    name: ストーリーのページに、その実例マッピングがリストで並ぶ
+    examples:
+      - id: EX-01
+        name: ストーリーのページを開くと、説明の下に実例マッピングのルールと疑問点が並ぶ
+      - id: EX-02
+        name: ボードの実例マッピングは付箋だけで映り、リストへの切り替えはない
+      - id: EX-03
+        name: ストーリーのない実例マッピングは、ボードで読む
 
 questions: []
 
