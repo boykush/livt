@@ -13,8 +13,8 @@ import (
 // one reading a review is for — and a count of what went says nothing about
 // what it said.
 //
-// Such a sticky goes back pale, dashed and struck through, so that it stands
-// apart from everything the board still asks about.
+// Such a sticky goes back gray, dashed and struck through, so that it stands
+// apart from everything still on the board, a provisional rule's pale blue included.
 
 // board is what a mapping page renders, and which of its stickies are only
 // there because they were withdrawn in this diff. What became of one is on its

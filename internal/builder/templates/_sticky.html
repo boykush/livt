@@ -65,7 +65,7 @@ the list on a story's page, inside an element that says data-view="list".
   [data-view="list"] .ghost { border-style: solid solid solid dashed; }
   {{/*
   A sticky the board is only showing because it left: struck through, so that it
-  reads as no longer agreed without resting on its pale fill alone.
+  reads as no longer agreed without resting on its gray alone. Gray, because pale blue is a provisional rule.
   */}}
   .ghost .sticky-text { text-decoration: line-through; text-decoration-color: #9ca3af; }
   {{/*
@@ -176,11 +176,11 @@ board, and in the list a row that folds. Its dot (.) is a ruleGroup.
 */}}
 {{$i := .Index}}{{$rule := .Rule}}
 <div class="rule-group" data-rule-group{{if $rule.Examples}} data-foldable{{end}}>
-  {{/* A provisional rule wears the red of a question, since both are still to be
-  settled. The stamp, and its place among the rules, say which it is, so telling
-  it from a question or an agreed rule never rests on colour alone. */}}
+  {{/* A provisional rule wears a paler blue than an agreed one: it is a rule, and
+  the shade says it is not agreed yet. The stamp says so in words, so telling the
+  two apart never rests on colour alone. */}}
   {{$ruleGhost := index $.Ghosts (ruleURI $.Mapping.StoryKey.Value $rule.ID)}}
-  <div{{if $rule.ID}}{{with $.StickyID (ruleAnchor $rule.ID)}} id="{{.}}"{{end}}{{end}} class="rule-card relative {{if and $.Fade (not (index $.DiffMarks (ruleURI $.Mapping.StoryKey.Value $rule.ID)))}}unchanged {{end}}{{if $ruleGhost}}ghost bg-blue-50 border-blue-300 border-dashed text-gray-500{{else if $rule.Proposed}}bg-red-100 border-red-400 shadow text-gray-800{{else}}bg-blue-100 border-blue-400 shadow text-gray-800{{end}} border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+  <div{{if $rule.ID}}{{with $.StickyID (ruleAnchor $rule.ID)}} id="{{.}}"{{end}}{{end}} class="rule-card relative {{if and $.Fade (not (index $.DiffMarks (ruleURI $.Mapping.StoryKey.Value $rule.ID)))}}unchanged {{end}}{{if $ruleGhost}}ghost bg-gray-50 border-gray-400 border-dashed text-gray-500{{else if $rule.Proposed}}bg-sky-50 border-sky-300 shadow text-gray-800{{else}}bg-blue-100 border-blue-400 shadow text-gray-800{{end}} border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
     {{if not $.List}}
     {{else if $rule.Examples}}
     <button type="button" data-fold aria-expanded="false" aria-controls="examples-{{$i}}" aria-label="{{t "label.examples"}}" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
@@ -189,7 +189,7 @@ board, and in the list a row that folds. Its dot (.) is a ruleGroup.
     {{end}}
     {{if $rule.ID}}{{template "id-badge" ruleBadge $.Page $rule.ID $rule.Proposed}}{{end}}
     {{if $rule.Proposed}}
-    <span title="{{t "mapping.proposed-title"}}" class="proposed-badge absolute -top-3 left-2 rounded-full border border-red-400 bg-white text-red-700 text-xs font-bold px-2 py-0.5 select-none">{{t "mapping.proposed-badge"}}</span>
+    <span title="{{t "mapping.proposed-title"}}" class="proposed-badge absolute -top-3 left-2 rounded-full border border-sky-400 bg-white text-sky-700 text-xs font-bold px-2 py-0.5 select-none">{{t "mapping.proposed-badge"}}</span>
     {{end}}
     {{/*
     The name and the chips under it are one column, so the list's row, which
@@ -273,7 +273,7 @@ to stay unique on the board while the badge keeps showing the local id. The
 two reading differently costs nothing: what a click copies is the URL.
 */}}
 {{$exGhost := index $.Ghosts (exampleURI $.Mapping.StoryKey.Value $rule.ID .ID)}}
-<div{{if and $rule.ID .ID}}{{with $.StickyID (exampleAnchor $rule.ID .ID)}} id="{{.}}"{{end}}{{end}} class="example-card relative {{if and $.Fade (not (index $.DiffMarks (exampleURI $.Mapping.StoryKey.Value $rule.ID .ID)))}}unchanged {{end}}{{if $exGhost}}ghost bg-green-50 border-green-300 border-dashed text-gray-500{{else}}bg-green-100 border-green-400 shadow text-gray-700{{end}} border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div{{if and $rule.ID .ID}}{{with $.StickyID (exampleAnchor $rule.ID .ID)}} id="{{.}}"{{end}}{{end}} class="example-card relative {{if and $.Fade (not (index $.DiffMarks (exampleURI $.Mapping.StoryKey.Value $rule.ID .ID)))}}unchanged {{end}}{{if $exGhost}}ghost bg-gray-50 border-gray-400 border-dashed text-gray-500{{else}}bg-green-100 border-green-400 shadow text-gray-700{{end}} border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
   {{if and $rule.ID .ID}}{{template "id-badge" exampleBadge $.Page $rule.ID .ID}}{{end}}
   <div class="example-body min-w-0">
   <span class="sticky-text">{{.Name}}</span>
@@ -299,7 +299,7 @@ An open question, as a red sticky. Its dot (.) is a questionSticky.
 {{with .Question}}
 {{/* Keyed questions get an anchor so the Tasks page can link to the sticky. */}}
 {{$qGhost := index $.Ghosts (questionURI $.Mapping.StoryKey.Value .ID)}}
-<div{{if .ID}}{{with $.StickyID (questionAnchor .ID)}} id="{{.}}"{{end}}{{end}} class="question-card relative {{if and $.Fade (not (index $.DiffMarks (questionURI $.Mapping.StoryKey.Value .ID)))}}unchanged {{end}}{{if $qGhost}}ghost bg-red-50 border-red-300 border-dashed text-gray-500{{else}}bg-red-100 border-red-400 shadow text-gray-700{{end}} border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div{{if .ID}}{{with $.StickyID (questionAnchor .ID)}} id="{{.}}"{{end}}{{end}} class="question-card relative {{if and $.Fade (not (index $.DiffMarks (questionURI $.Mapping.StoryKey.Value .ID)))}}unchanged {{end}}{{if $qGhost}}ghost bg-gray-50 border-gray-400 border-dashed text-gray-500{{else}}bg-red-100 border-red-400 shadow text-gray-700{{end}} border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
   {{if .ID}}{{template "id-badge" questionBadge $.Page .ID}}{{end}}
   <span class="sticky-text">{{.Text}}</span>
   {{with index $.DiffMarks (questionURI $.Mapping.StoryKey.Value .ID)}}{{template "diff-mark" .}}{{end}}
@@ -348,6 +348,7 @@ or, for a key nothing holds, a dashed one showing the key as written.
 <div class="flex flex-wrap items-center gap-4 text-xs text-gray-500 mb-4">
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-yellow-100 border-l-2 border-yellow-400 rounded-sm"></span>{{t "label.story"}}</span>
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-blue-100 border-l-2 border-blue-400 rounded-sm"></span>{{t "label.rule"}}</span>
+  <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-sky-50 border-l-2 border-sky-300 rounded-sm"></span>{{t "label.provisional-rule"}}</span>
   {{if .AutomationKnown}}<span class="flex items-center gap-1"><span class="inline-flex items-center rounded-sm px-0.5 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200">{{template "icon-test"}}</span>{{t "mapping.automated-legend"}}</span>{{end}}
   {{if .Issued}}<span class="flex items-center gap-1"><span class="inline-flex items-center rounded-sm px-0.5 border border-dashed border-current text-gray-500">{{template "icon-issue"}}</span>{{t "diff.field.issue"}}</span>{{end}}
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm"></span>{{t "label.example"}}</span>
