@@ -41,7 +41,6 @@ func ComponentStates() []ComponentState {
 		sideMenuState("some-kinds", Sidebar{Mappings: 2, Stories: 5}),
 		sideMenuState("nothing-yet", Sidebar{}),
 	}
-	states = append(states, boardPreviewStates()...)
 	states = append(states, pageHeadingStates()...)
 	states = append(states, resourceLinkStates()...)
 	states = append(states, listItemStates()...)

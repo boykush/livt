@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>livt - {{t "nav.example-mappings"}}</title>
 <script src="https://cdn.tailwindcss.com"></script>
-{{template "board-preview-style"}}
+<style>
+  /* iframe preview: crop the page header so only the board shows */
+  .thumb { position: relative; overflow: hidden; background: #fff; }
+  .thumb iframe { position: absolute; left: 0; border: 0; pointer-events: none; transform-origin: top left;
+    width: 250%; height: 900px; transform: scale(0.40); top: -24px; }
+</style>
 </head>
 <body class="bg-gray-50 min-h-screen">
 <div class="md:flex min-h-screen">
@@ -35,7 +40,9 @@
         {{range .Opportunities}}{{template "resource-chip" (resourceLink "opportunity" "" .Name .Path)}}{{end}}
         <span class="ml-auto text-green-400 text-sm">&rarr;</span>
       </div>
-      {{template "board-preview" (boardPreview "example mapping" (mappingPage .Key))}}
+      <div class="thumb" style="height: 220px;">
+        <iframe src="mapping/{{.Key}}.html" scrolling="no" loading="lazy"></iframe>
+      </div>
     </div>
   {{else}}
     <p class="text-gray-400 text-sm">{{t "empty.example-mappings"}}</p>

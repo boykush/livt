@@ -109,35 +109,9 @@ func boardFrameState(state string, steps int) ComponentState {
 			return "", err
 		}
 		step := `<div class="shrink-0 w-[180px] bg-blue-100 border-l-4 border-blue-400 p-3 rounded shadow text-sm font-semibold text-gray-800">` + sampleStory + `</div>`
-		// The room above the title is what a board preview crops, a bar on a real board.
-		return template.HTML(style.String() + `<div class="board-surface"><div class="px-6 pt-8 pb-4"><div class="mb-2">` + string(title) +
+		return template.HTML(style.String() + `<div class="board-surface"><div class="px-6 py-4"><div class="mb-2">` + string(title) +
 			`</div><div class="board-frame"><div class="flex gap-2 w-max">` + strings.Repeat(step, steps) + `</div></div></div></div>`), nil
 	}}
-}
-
-// boardPreviewStates lists the boards previewed in a list. The board inside is
-// the page of a board frame's state, which is written beside these.
-func boardPreviewStates() []ComponentState {
-	preview := func(state string, kind uri.Kind, board string) ComponentState {
-		return ComponentState{Component: "board-preview", State: state, render: func(set *template.Template, _ i18n.Catalog) (template.HTML, error) {
-			dot, err := newBoardPreview(kind, "../board-frame/"+board+".html")
-			if err != nil {
-				return "", err
-			}
-			var buf bytes.Buffer
-			if err := set.ExecuteTemplate(&buf, "board-preview-style", nil); err != nil {
-				return "", err
-			}
-			if err := set.ExecuteTemplate(&buf, "board-preview", dot); err != nil {
-				return "", err
-			}
-			return template.HTML(buf.String()), nil
-		}}
-	}
-	return []ComponentState{
-		preview("example-mapping", uri.KindMapping, "fits-the-window"),
-		preview("story-map", uri.KindStoryMap, "wider-than-the-window"),
-	}
 }
 
 func withCopyScript(set *template.Template, name string, dot any) (template.HTML, error) {
