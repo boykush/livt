@@ -23,7 +23,7 @@ Mainstream BDD formulates by writing Gherkin. In livt the example mapping is its
 ## What it teaches, and what it leaves to you
 
 - **The practice's** — Gáspár Nagy and Seb Rose, [The BDD Books](https://bddbooks.com/) (*Discovery*, *Formulation*), whose page numbers in the skill are the ones printed in the Japanese editions, and Seb Rose, [Keep your scenarios BRIEF](https://cucumber.io/blog/bdd/keep-your-scenarios-brief/). When you want more than the summary, go there.
-- **livt's** — that only agreed rules are formulated, never a provisional one, and the ID and commit contracts, whose canonical statement is `change-rule`'s in livt-discovery.
+- **livt's** — that rules are formulated as they are agreed, a provisional one only after that, and the ID and commit contracts, whose canonical statement is `change-rule`'s in livt-discovery.
 - **Yours** — who pairs on it, how the product owner's review is run, and how commits are grouped into pull requests.
 
 ## Skills
