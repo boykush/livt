@@ -68,7 +68,7 @@ func searchKinds() []searchKind {
 		{searchDesignRule, "mapping.design-rule", "bg-teal-400"},
 		{searchDomainRule, "label.domain-rule", "bg-slate-400"},
 		{searchRule, "label.rule", "bg-blue-400"},
-		{searchProvisional, "label.provisional-rule", "bg-red-400"},
+		{searchProvisional, "label.provisional-rule", "bg-sky-300"},
 		{searchQuestion, "label.question", "bg-red-400"},
 		{searchExample, "label.example", "bg-green-400"},
 	}

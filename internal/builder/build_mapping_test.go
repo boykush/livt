@@ -618,10 +618,9 @@ func stickyClass(t *testing.T, html, id string) string {
 }
 
 // livt:automates livt://mapping/propose-rule-before-agreement/rule/R-02
-// A provisional rule is drawn in the red of a question, and its examples like
-// those of an agreed rule. The rule is stamped so telling it apart never rests
-// on colour alone. Red means a question in the legend, which has no entry of its
-// own for the rule.
+// A provisional rule is drawn in a paler blue than an agreed one, and its examples
+// like those of an agreed rule. The rule is stamped so telling it apart never
+// rests on colour alone. The legend has an entry of its own for it.
 func TestRenderMappingSetsProposedRulesApart(t *testing.T) {
 	em := &domain.ExampleMapping{
 		Rules: []domain.Rule{
@@ -636,9 +635,9 @@ func TestRenderMappingSetsProposedRulesApart(t *testing.T) {
 	}
 	html := buf.String()
 
-	// livt:automates livt://mapping/propose-rule-before-agreement/rule/R-02/example/EX-05
-	if class := stickyClass(t, html, "rule-R-02"); !strings.Contains(class, "bg-red-100") || strings.Contains(class, "blue") {
-		t.Errorf("rule-R-02 class = %q, want the red of a question", class)
+	// livt:automates livt://mapping/propose-rule-before-agreement/rule/R-02/example/EX-08
+	if class := stickyClass(t, html, "rule-R-02"); !strings.Contains(class, "bg-sky-50") {
+		t.Errorf("rule-R-02 class = %q, want the pale blue of a provisional rule", class)
 	}
 	if class := stickyClass(t, html, "rule-R-01"); !strings.Contains(class, "bg-blue-100") {
 		t.Errorf("rule-R-01 class = %q, want the blue of an agreed rule", class)
@@ -650,9 +649,11 @@ func TestRenderMappingSetsProposedRulesApart(t *testing.T) {
 	if got := strings.Count(html, ">provisional</span>"); got != 1 {
 		t.Errorf("proposed stamp rendered %d times, want once (only on the provisional rule)", got)
 	}
-	// livt:automates livt://mapping/propose-rule-before-agreement/rule/R-02/example/EX-07
-	if got := strings.Count(html, `h-3 bg-red-100`); got != 1 {
-		t.Errorf("the legend has %d red entries, want the one of a question", got)
+	// livt:automates livt://mapping/propose-rule-before-agreement/rule/R-02/example/EX-09
+	for _, face := range []string{"bg-blue-100", "bg-sky-50", "bg-red-100"} {
+		if got := strings.Count(html, "h-3 "+face); got != 1 {
+			t.Errorf("the legend has %d %s entries, want one", got, face)
+		}
 	}
 }
 
