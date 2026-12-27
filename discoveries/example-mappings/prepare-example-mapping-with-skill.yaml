@@ -1,0 +1,18 @@
+rules:
+  - id: R-01
+    name: 準備では、決まっているルール、仮ルール、疑問点の順に集める
+    examples:
+      - id: EX-01
+        name: ほかの実例マッピングのルールで決まっていることは、写さずに、そのルールのlivt URIを伝える
+      - id: EX-02
+        name: 決まっているのにどこにも書かれていないルールは、statusを付けずに載せる
+      - id: EX-03
+        name: 答えはあるが、まだ合意していないところには、仮ルールを載せる
+      - id: EX-04
+        name: 尋ねても誰も答えられないところは、疑問点に残す
+      - id: EX-05
+        name: 実例マッピングのファイルがまだないストーリーでは、最初に載せるものと一緒にファイルを作る
+ubiquitous:
+  - example-mapping
+  - bdd/discovery
+  - bdd/provisional-rule
