@@ -116,16 +116,17 @@
     found.forEach(function (hit) { counts[hit.item.kind] = (counts[hit.item.kind] || 0) + 1; });
     if (!counts[kind]) kind = "";
     bar.querySelectorAll("button").forEach(function (chip) { chip.remove(); });
-    function add(id, label, count) {
+    function add(id, label, count, look) {
       var chip = document.getElementById("search-kind").content.firstElementChild.cloneNode(true);
       chip.value = id;
+      chip.className += " " + look;
       chip.textContent = label + " " + count;
       bar.appendChild(chip);
     }
-    add("", bar.dataset.searchKinds, found.length);
+    add("", bar.dataset.searchKinds, found.length, bar.dataset.chip);
     document.querySelectorAll("[data-search-kind-of]").forEach(function (t) {
       var id = t.dataset.searchKindOf;
-      if (counts[id]) add(id, t.content.textContent.trim(), counts[id]);
+      if (counts[id]) add(id, t.content.textContent.trim(), counts[id], t.dataset.chip);
     });
   }
 
