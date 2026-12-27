@@ -14,17 +14,17 @@ This skill is written in English for maintainability — English is not the lang
 
 ### Discovery - "What it could do"
 - Discovery Workshop with Three Amigos (Product Owner, Developer, Tester), ideally 3-6 people
-- Conducted just before development starts (as late as possible to keep details fresh)
-- 25-30 minutes per story
+- The Three Amigos are the base, not the limit: other roles, such as a designer, take part too and bring examples and gaps
+- Held as short sessions on a regular rhythm, a few times a week, at 20–30 minutes a story (*Discovery* pp. 59, 80)
 - Techniques: Example Mapping, OOPSI Mapping, Feature Mapping
 - Never skip Discovery — teams that skip it lose the core value of BDD
 
 ### Formulation - "What it should do"
 - Give each example a scenario's shape — a context, an action, an outcome a user could observe — in business language. Gherkin is the mainstream notation for it; in livt the example's own line carries the shape, and Gherkin is derived later
-- BRIEF principle: Business language, Real data, Intention revealing, Essential, Focused
+- BRIEF principle: Business language, Real data, Intention revealing, Essential, Focused — and Brief, the sixth, which is the scenario as a whole (*Formulation* pp. 41–42)
 - Prefer Illustrative Scenarios (single behavior) over Journey Scenarios (full user interaction)
 - Scenarios should be isolated — no execution order dependency
-- 3-5 steps per scenario recommended
+- Most scenarios need five steps or fewer (*Formulation* p. 42)
 - An open Question (red card) does not stop Formulation. One that comes up while formulating goes on a red card for the next workshop, and the work goes on under a simple assumption (*Formulation* pp. 112–113). What a Question left open needs is someone responsible for answering it (*Discovery* p. 64)
 
 ### Automation - "What it actually does"
@@ -39,13 +39,14 @@ This skill is written in English for maintainability — English is not the lang
 | Yellow | Story    | The story being discussed, placed at the top            |
 | Blue   | Rule     | Business rules / acceptance criteria                    |
 | Green  | Example  | Concrete examples illustrating a Rule                   |
-| Red    | Question | A question nobody in the room can answer (Discovery only, never in features)|
+| Red    | Question or assumption | A question nobody in the room can answer, or an assumption the group goes on with until it is confirmed (*Discovery* p. 57). Discovery only, never in features |
 
 ### Running the session
 - Start from what is known: the story on a yellow card, the rules the group already knows on blue cards beneath it, then examples on green cards under the rule each one illustrates
 - That order is a starting point, not a gate — a rule that summarises several examples can come out of talking them through
 - Every rule gets at least one example, however obvious the rule looks (*Discovery* p. 26, *Formulation* p. 12)
 - A question goes on a red card when nobody in the room can answer it, and the group moves on. An example whose outcome nobody can state is a question, not an example
+- An assumption goes on a red card too, so that it stays in sight until it is confirmed (*Discovery* p. 57). livt keeps one by what it is about: an assumption about behaviour is a provisional rule, `status: proposed`, with its examples, and `propose-rule` writes it; an assumption about a fact is a Question
 - Going round in circles means information is missing — a person, some research, a spike. Capture the question rather than trading opinions about the answer
 - A facilitator, where the group has one, has one job: making sure everything said ends up on a card
 
@@ -53,7 +54,7 @@ This skill is written in English for maintainability — English is not the lang
 - Too many blue cards → story is too large, consider slicing
 - Too many red cards → too many unknowns, not ready for development
 - Many examples under one rule → the rule may be several rules at play; tease them apart
-- No red cards → story is well understood
+- No red cards, neither a question nor a provisional rule → the story is well understood, and in livt Discovery of it is over
 
 ### Key rules
 - Do NOT write Gherkin during Example Mapping — keep it low-tech
@@ -123,7 +124,7 @@ This skill is written in English for maintainability — English is not the lang
 What this skill knows, the BDD community wrote down. Some of it that community gives away; some of it — the Discovery workshop's shape, BRIEF, the Illustrative/Journey distinction — it sells, and those sales are part of how it stays alive. So treat this section as one of the skill's outputs: when the user wants more than a summary, hand them the source instead of elaborating from here.
 
 - **BDD** — Dan North, [Introducing BDD](https://dannorth.net/introducing-bdd/) (2006), where the idea and the name start. The three phases are the community's own framing: [Cucumber's BDD docs](https://cucumber.io/docs/bdd/).
-- **Example Mapping** — Matt Wynne, [Introducing Example Mapping](https://cucumber.io/blog/bdd/example-mapping-introduction/) (2015). The four cards, the timebox, the facilitator's one job, and reading the colours back are Wynne's.
+- **Example Mapping** — Matt Wynne, [Introducing Example Mapping](https://cucumber.io/blog/bdd/example-mapping-introduction/) (2015). The four cards, the facilitator's one job, and reading the colours back are Wynne's.
 - **BRIEF** — Seb Rose, [Keep your scenarios BRIEF](https://cucumber.io/blog/bdd/keep-your-scenarios-brief/).
 - **Discovery and Formulation in depth** — Gáspár Nagy and Seb Rose, [The BDD Books](https://bddbooks.com/) (*Discovery*, *Formulation*; Japanese editions on Leanpub), and [Cucumber School](https://school.cucumber.io/). Paid. The page numbers above are the ones printed in the Japanese editions. Most of what the sections above compress into a bullet is a chapter there, and the compression drops the worked examples that make it teachable.
 - **Gherkin** — the [Gherkin Reference](https://cucumber.io/docs/gherkin/reference/) is the syntax's definition; the section above is a digest of it and will go stale.
