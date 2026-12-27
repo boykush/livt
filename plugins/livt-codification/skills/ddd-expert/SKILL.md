@@ -47,7 +47,7 @@ Put a rule where its contract does: on the part of the code that can promise it.
 | Is about how something is shown or stored | Not a business rule | The UI, in the shared component that can promise it, or infrastructure |
 
 - **Prefer an invariant** where the rule can be said as one. It is stated once, on the type; a precondition has to be met again at every call
-- **It is a domain rule** when it would still hold if the screen were replaced by a command line or the database by another, or when a domain expert would argue about it, even if it lives in a form's validation today
+- **It belongs in the domain layer** when it would still hold if the screen were replaced by a command line or the database by another, or when a domain expert would argue about it, even if it lives in a form's validation today
 - **A condition has one owner.** Meyer puts it either in the precondition or in the routine's body, "but never in both". Input from outside has promised nothing, so it is checked where it enters and turned into a domain type there. A screen may check early for the user's sake; the domain layer still decides
 - **An aggregate's boundary** is drawn by which invariants must hold immediately; across aggregates, they catch up later. When a rule seems to need two at once, ask the domain expert whether a delay is acceptable before enlarging either one
 
@@ -78,7 +78,7 @@ The team's terms and the rules of its stories live in the livt repository, and a
 
 A story's rules are decided in its example mapping; the layers above are about where the code carries them out. Tests cite them by livt URI, as `cite-automations` from the livt-automation plugin has it.
 
-A **domain rule** is one the domain code promises. It is written in the implementation repository, where its contract sits, and livt reads it from there and keeps it beside the term it is about. A rule that each outer place has to keep anew is not one, since no code can promise it. `mark-domain-rules` has how it is marked.
+A **domain rule** is one whose subject is a term. It crosses every story that uses the term, so the domain code promises it, and livt reads it from there and keeps it beside the term. A rule that crosses stories with no term for a subject is a design rule, or stays the rule of its story. `mark-domain-rules` has how it is marked.
 
 ## Sources
 
