@@ -43,7 +43,7 @@ All five have to be true:
 2. **Its subject is a term.** It says how a concept of the ubiquitous language behaves. A rule that crosses stories with no term for a subject is a design rule, or stays the rule of its story.
 3. **The domain code keeps it.** Whoever goes through that code gets the rule, without writing it again. A rule each screen, endpoint, or other outer place has to keep anew is a design rule; leave it to the design system, a convention, or an example mapping.
 4. **It says something a reader would not already assume.** Not what the term's definition says, nor what nobody would think of breaking.
-5. **A type, a test or a proof keeps it**, so that breaking the rule fails. A domain rule is therefore automated by being one, and takes no `livt:automates`. When only this is missing, say so and offer to write the test; do not mark it yet.
+5. **A type, a test or a proof keeps it**, so that breaking the rule fails. That is what automation gives a story's rule, here by any means, so a domain rule takes no `livt:automates`. When only this is missing, say so and offer to write the test; do not mark it yet.
 
 A rule agreed in an example mapping is decided in the livt repository, and its tests claim it with `livt:automates`. That stays so when domain code carries it out; whether to name a domain rule beside it, or retire it from the mapping, is the team's call.
 

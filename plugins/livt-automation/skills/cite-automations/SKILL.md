@@ -5,7 +5,7 @@ description: Place the livt:automates citations in an implementation repository'
 
 You **cite automations** — the claim a test makes about the rule or example it automates.
 
-What automates a rule or an example, usually a test, says so on a comment line: the marker `livt:automates` and one livt URI. livt collects those lines and nothing else, and the livt repository's board reads a rule or an example as automated when some citation names it. Your job is to put the citations where they belong, so what the board says is what the code holds to.
+A test that automates a rule or an example says so on a comment line: the marker `livt:automates` and one livt URI. livt collects those lines and nothing else, and the livt repository's board reads a rule or an example as automated when some test cites it. Your job is to put the citations where they belong, so what the board says is what the tests do.
 
 ## Language
 
@@ -60,15 +60,13 @@ func TestAnOrderAfterTheDeadlineIsRefused(t *testing.T) { … }
 func TestAnOrderAtTheDeadlineIsAccepted(t *testing.T) { … }
 ```
 
+Counting the rule as automated is your judgment, written down as a citation a reviewer sees in the diff.
+
 When a rule you once cited gains an example no test here cites, leave the rule's citation where it is: the new example's sticky shows the gap on the board. Cite the example when a test covers it, and mention the gap in your report.
 
 ### A rule with no examples
 
 A test that checks it cites it directly, nested or flat.
-
-### A rule a type or a proof guarantees
-
-Where breaking the rule would not compile, or not prove, the citation goes on that type or proof, and no test is needed. The same holds for an example it settles by itself. A type that only carries the data guarantees nothing: that rule needs a test.
 
 ## A Rule That Names Domain Rules
 
@@ -89,4 +87,4 @@ You judge this and livt does not check it.
 
 ## Output
 
-Marker lines that follow the convention above, in the working tree for the repository's normal review. Don't edit the livt repository or its `automations/` reports, which are collected from your tests. Report the rules you newly cited, any cited rule with an example no test here covers yet, and any rule you left uncited because its behaviour does not go through a domain rule it names.
+Test files whose marker lines follow the convention above, in the working tree for the repository's normal review. Don't edit the livt repository or its `automations/` reports, which are collected from your tests. Report the rules you newly cited, any cited rule with an example no test here covers yet, and any rule you left uncited because its behaviour does not go through a domain rule it names.
