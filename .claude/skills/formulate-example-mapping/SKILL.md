@@ -43,7 +43,7 @@ On the branch it is a proposal, and merging the pull request is the agreement. L
 
 ## What Goes Back to Discovery
 
-- **A rule to add, reword or retire, or an example whose outcome should be another** — `change-rule`, in `livt-discovery`. Report what you noticed and leave the line as it is.
+- **A rule to add, reword or retire, or an example whose outcome should be another** — `change-rule`. Report what you noticed and leave the line as it is.
 - **A value the record never gave** — a threshold, a date, a count. It is a decision, so name the gap in your report and the commit body, and never fill it in.
 - **A doubt about what a rule means** — put it to the user first. When they cannot answer it either, it takes the next question ID, in a commit of its own, for the next discovery session. Never add a question on your own reading, and never answer one, reword one or close one.
 - **An example an open question bears on** — leave its wording and say which question holds it: a sharpened line reads as the answer. The other examples go on. The books go on under an assumption here (*Formulation* pp. 112–113). In livt an assumption about behaviour is a provisional rule, formulated once agreed.

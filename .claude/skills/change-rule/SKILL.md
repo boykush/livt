@@ -13,7 +13,7 @@ Answer in the language the user is using, not this skill's English. Structural k
 
 ## What Is Yours
 
-- **You change the rule.** A session's outcome is `record-example-mapping`'s, and how an agreed rule's examples read is `formulate-example-mapping`'s, in `livt-formulation`; you do no tidying of theirs in your diff.
+- **You change the rule.** A session's outcome is `record-example-mapping`'s, and how an agreed rule's examples read is `formulate-example-mapping`'s; you do no tidying of theirs in your diff.
 - **The merge is the agreement to a change.** Changing or retiring an agreed rule is a proposal while it is on its branch, however it was reached, and the people it concerns agree to it, or don't, in the pull request. So a rule you write carries no `status`.
 - **A new rule that is not agreed yet is `propose-rule`'s.** You add one that is agreed, or that the person asking decides alone; ask when you cannot tell. Changing a rule that has `status: proposed` is `propose-rule`'s too: hand it there. With no candidate answer on the table, it is a Question card.
 - **The card stays as it was.** `stories/{story-key}.md` is not brought in line with a rule that changed after it.

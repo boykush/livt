@@ -1,0 +1,17 @@
+{
+  "name": "livt-repository",
+  "version": "8.1.0",
+  "description": "Write a livt repository, where a product's text is kept: skills for product discovery (story maps, with experts on the Opportunity Canvas and User Story Mapping), BDD's discovery (story cards, example mappings, provisional rules) and formulation (the examples of agreed rules), for design rules, and for what every phase shares: changing an agreed rule, defining a term of the ubiquitous language, and previewing the change",
+  "author": {
+    "name": "boykush",
+    "email": "boykush315@gmail.com"
+  },
+  "repository": "https://github.com/boykush/livt",
+  "skills": [
+    "./skills/product-discovery/",
+    "./skills/discovery/",
+    "./skills/formulation/",
+    "./skills/design-rule/",
+    "./skills/common/"
+  ]
+}

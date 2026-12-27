@@ -1,6 +1,6 @@
 ---
 name: define-term
-description: Define a term of the ubiquitous language with the team — decide whether the word needs a definition, draw the meaning out in the team's own words, and write ubiquitous/{term-key}.md so that no two definitions explain the same thing. Use when a board references a term nobody has defined, when a definition is unclear, has grown long, does another's work, or no longer matches how the team speaks, or when going through a glossary. Capturing the terms on a board routes to the skill that records it, record-example-mapping or livt-product-discovery's record-story-map, and a rule to change-rule.
+description: Define a term of the ubiquitous language with the team — decide whether the word needs a definition, draw the meaning out in the team's own words, and write ubiquitous/{term-key}.md so that no two definitions explain the same thing. Use when a board references a term nobody has defined, when a definition is unclear, has grown long, does another's work, or no longer matches how the team speaks, or when going through a glossary. Capturing the terms on a board routes to the skill that records it, record-example-mapping or record-story-map, and a rule to change-rule.
 ---
 
 You **define a term** — with the team, one word at a time.
@@ -47,7 +47,7 @@ A definition explains the concept and stops there. **The moment it starts to exp
 Look sentence by sentence. "A coupon is a promise of a discount, given to one customer" is the concept. "A coupon cannot be combined with another" is behaviour: it says what happens, when, or what is not allowed. Take that sentence out, and put it where behaviour is kept:
 
 - **A rule one story decided** stays in that story's example mapping. When it is not on file yet, `change-rule` records it
-- **A rule whose subject is the term**, whatever the story, is promised by the domain code and written there. Marked there with the term's livt URI, it is listed by livt under the term. The livt-codification plugin has how a rule is marked
+- **A rule whose subject is the term**, whatever the story, is promised by the domain code and written there. Marked there with the term's livt URI, it is listed by livt under the term. The livt-implementation plugin has how a rule is marked
 - **A rule no code keeps yet** is not made true by the glossary saying so. Tell the user, and let the team decide whether it is a rule
 
 ## Writing It

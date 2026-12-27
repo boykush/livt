@@ -5,33 +5,17 @@
     "email": "boykush315@gmail.com"
   },
   "metadata": {
-    "description": "Claude Code plugins for livt: livt-product-discovery records what a team decided to build, livt-discovery records the conversation about each story and keeps its rules, livt-formulation rewrites the examples of agreed rules during development, livt-automation lets an implementation repo's agent read the product's text over MCP and cite it, livt-codification helps an implementation repo's agent speak the ubiquitous language in code and mark the domain rules, each tied to one of its terms, livt-design adds design rules little by little and points at them from the code that keeps them, and livt-docs looks up what livt's own words mean",
+    "description": "Claude Code plugins for livt: livt-repository writes a livt repository, from deciding what to build to the examples of agreed rules, livt-implementation lets an implementation repository's agent read the product's text over MCP and point at it from tests and code, and livt-docs looks up what livt's own words mean",
     "version": "8.1.0"
   },
   "plugins": [
     {
-      "name": "livt-product-discovery",
-      "source": "./plugins/livt-product-discovery"
+      "name": "livt-repository",
+      "source": "./plugins/livt-repository"
     },
     {
-      "name": "livt-discovery",
-      "source": "./plugins/livt-discovery"
-    },
-    {
-      "name": "livt-formulation",
-      "source": "./plugins/livt-formulation"
-    },
-    {
-      "name": "livt-automation",
-      "source": "./plugins/livt-automation"
-    },
-    {
-      "name": "livt-codification",
-      "source": "./plugins/livt-codification"
-    },
-    {
-      "name": "livt-design",
-      "source": "./plugins/livt-design"
+      "name": "livt-implementation",
+      "source": "./plugins/livt-implementation"
     },
     {
       "name": "livt-docs",
@@ -39,7 +23,13 @@
     }
   ],
   "renames": {
-    "livt-ubiquitous": "livt-codification",
+    "livt-product-discovery": "livt-repository",
+    "livt-discovery": "livt-repository",
+    "livt-formulation": "livt-repository",
+    "livt-automation": "livt-implementation",
+    "livt-codification": "livt-implementation",
+    "livt-ubiquitous": "livt-implementation",
+    "livt-design": null,
     "livt-delivery": null
   }
 }

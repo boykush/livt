@@ -1,6 +1,6 @@
 ---
 name: record-story-map
-description: Record a User Story Mapping session into discoveries/usm/{opportunity-key}.yaml as two commits — the board as it stands, committed verbatim as the baseline, then a structural edit consulting the usm-expert skill, whose diff is what the review reads. Use after a story-mapping session, or when a mapped board was reworked; it never changes what the room agreed. A story's card routes to write-story-card and a rule-level change to change-rule, both in livt-discovery.
+description: Record a User Story Mapping session into discoveries/usm/{opportunity-key}.yaml as two commits — the board as it stands, committed verbatim as the baseline, then a structural edit consulting the usm-expert skill, whose diff is what the review reads. Use after a story-mapping session, or when a mapped board was reworked; it never changes what the room agreed. A story's card routes to write-story-card and a rule-level change to change-rule.
 ---
 
 You **record** a story map — what product discovery decided, as text.
@@ -18,7 +18,7 @@ Answer in the language the user is using, not this skill's English. Structural k
 
 Never fold the edit into the baseline: that hides it from the review. When the board needs nothing, the record is the baseline alone — an empty edit is a fine outcome, a disguised one is not.
 
-You end at the map. A candidate gets its card, and its `key:` on the map, when the team picks it to develop: that is `write-story-card`, in `livt-discovery`. You never touch the example mappings.
+You end at the map. A candidate gets its card, and its `key:` on the map, when the team picks it to develop: that is `write-story-card`. You never touch the example mappings.
 
 ## Recording the Baseline
 
@@ -94,11 +94,11 @@ A card without a `key:` can still carry a `release:`.
 
 ## Ubiquitous Language
 
-Pink stickies are the words the room agreed on, and the record is their only path off the board. `record-example-mapping`, in `livt-discovery`, carries this section verbatim. Change one, change both.
+Pink stickies are the words the room agreed on, and the record is their only path off the board. `record-example-mapping` carries this section verbatim. Change one, change both.
 
 - Capture every pink sticky as an `ubiquitous:` entry, a **term reference** and not a display name: kebab-case English, `{ctx}/{term-key}` when the board scopes the word to a context. Ask the user when the wording gives no obvious key.
 - When the board carries the term's agreed **definition**, write `ubiquitous/{term-key}.md` with the board's word as `name:` and the definition as the body.
-- When it carries only the word, never invent a definition. A reference without a file is a safe and visible state; tell the user which terms are still undefined, and that `define-term`, in `livt-discovery`, is where one gets its definition.
+- When it carries only the word, never invent a definition. A reference without a file is a safe and visible state; tell the user which terms are still undefined, and that `define-term` is where one gets its definition.
 - A term already in `ubiquitous/` keeps its definition.
 
 ## Commit Contract

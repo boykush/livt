@@ -10,17 +10,17 @@ dependencies:
     - boykush/adr/plugins/adr-remote-mcp#0ace14215204963afc46838a03502819e705c4c4 # adr-remote-mcp--v0.1.0
     - boykush/backstage-app/agent-plugins/catalog-remote-mcp#1adbb05ff4a4eb493c89ba473bf2399f16bd3673 # catalog-remote-mcp--v0.3.0
     # livt's own skills for writing the livt repository. After editing one, run `apm install --force` to renew its copies.
-    - ./plugins/livt-discovery/skills/bdd-expert
-    - ./plugins/livt-discovery/skills/change-rule
-    - ./plugins/livt-discovery/skills/define-term
-    - ./plugins/livt-formulation/skills/formulate-example-mapping
-    - ./plugins/livt-product-discovery/skills/opportunity-expert
-    - ./plugins/livt-discovery/skills/preview-changes
-    - ./plugins/livt-discovery/skills/record-example-mapping
-    - ./plugins/livt-product-discovery/skills/record-story-map
-    - ./plugins/livt-product-discovery/skills/usm-expert
-    - ./plugins/livt-discovery/skills/write-story-card
-    - ./plugins/livt-design/skills/write-design-rule
+    - ./plugins/livt-repository/skills/discovery/bdd-expert
+    - ./plugins/livt-repository/skills/common/change-rule
+    - ./plugins/livt-repository/skills/common/define-term
+    - ./plugins/livt-repository/skills/formulation/formulate-example-mapping
+    - ./plugins/livt-repository/skills/product-discovery/opportunity-expert
+    - ./plugins/livt-repository/skills/common/preview-changes
+    - ./plugins/livt-repository/skills/discovery/record-example-mapping
+    - ./plugins/livt-repository/skills/product-discovery/record-story-map
+    - ./plugins/livt-repository/skills/product-discovery/usm-expert
+    - ./plugins/livt-repository/skills/discovery/write-story-card
+    - ./plugins/livt-repository/skills/design-rule/write-design-rule
   mcp:
     - name: playwright
       registry: false

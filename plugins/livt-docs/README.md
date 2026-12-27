@@ -37,6 +37,6 @@ It is run by livt's author, boykush. It needs no sign-in and comes with no uptim
 - **When it is off.** Every night, from about 01:30 to 07:00 Japan time (16:30 to 22:00 UTC), at times until 10:00.
 - **Which version it answers for.** The latest livt release.
 
-This is not your own livt repository. To read that one, use [livt-automation](../livt-automation/README.md), whose server runs on your machine; the two can be installed together.
+This is not your own livt repository. To read that one, use [livt-implementation](../livt-implementation/README.md), whose server runs on your machine; the two can be installed together.
 
 To run it yourself instead: clone boykush/livt at the release you use, and add `livt mcp --root <the clone>` to your agent under the name `livt-docs`.

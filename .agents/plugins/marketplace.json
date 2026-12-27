@@ -5,10 +5,10 @@
   },
   "plugins": [
     {
-      "name": "livt-product-discovery",
+      "name": "livt-repository",
       "source": {
         "source": "local",
-        "path": "./plugins/livt-product-discovery"
+        "path": "./plugins/livt-repository"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -17,58 +17,10 @@
       "category": "Engineering"
     },
     {
-      "name": "livt-discovery",
+      "name": "livt-implementation",
       "source": {
         "source": "local",
-        "path": "./plugins/livt-discovery"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Engineering"
-    },
-    {
-      "name": "livt-formulation",
-      "source": {
-        "source": "local",
-        "path": "./plugins/livt-formulation"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Engineering"
-    },
-    {
-      "name": "livt-automation",
-      "source": {
-        "source": "local",
-        "path": "./plugins/livt-automation"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Engineering"
-    },
-    {
-      "name": "livt-codification",
-      "source": {
-        "source": "local",
-        "path": "./plugins/livt-codification"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Engineering"
-    },
-    {
-      "name": "livt-design",
-      "source": {
-        "source": "local",
-        "path": "./plugins/livt-design"
+        "path": "./plugins/livt-implementation"
       },
       "policy": {
         "installation": "AVAILABLE",

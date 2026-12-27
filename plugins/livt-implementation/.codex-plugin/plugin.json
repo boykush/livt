@@ -1,0 +1,45 @@
+{
+  "name": "livt-implementation",
+  "version": "8.1.0",
+  "description": "Build from a livt repository, in an implementation repository: connect a coding agent to a locally running livt MCP server (livt mcp --http) so it reads the product's text — stories, example mappings, rules, ubiquitous language — and cites it by livt URI, with skills for citing the rules that tests automate, for marking the domain rules the code promises, and for pointing at the design rules a component keeps",
+  "author": {
+    "name": "boykush",
+    "email": "boykush315@gmail.com"
+  },
+  "homepage": "https://boykush.github.io/livt",
+  "repository": "https://github.com/boykush/livt",
+  "license": "MIT",
+  "keywords": [
+    "livt",
+    "bdd",
+    "ddd",
+    "ubiquitous-language",
+    "design-by-contract",
+    "design-rules"
+  ],
+  "skills": "./skills/",
+  "mcpServers": {
+    "livt": {
+      "type": "http",
+      "url": "http://localhost:5488/mcp"
+    }
+  },
+  "interface": {
+    "displayName": "livt Implementation",
+    "shortDescription": "Read the product's text over MCP, and cite it from code",
+    "longDescription": "Build from a livt repository, in an implementation repository: connect a coding agent to a locally running livt MCP server (livt mcp --http) so it reads the product's text — stories, example mappings, rules, ubiquitous language — and cites it by livt URI, with skills for citing the rules that tests automate, for marking the domain rules the code promises, and for pointing at the design rules a component keeps",
+    "developerName": "boykush",
+    "category": "Engineering",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://boykush.github.io/livt/",
+    "defaultPrompt": [
+      "Which livt rules does this change automate?",
+      "Mark the domain rule this code holds",
+      "Point at the design rule this component keeps"
+    ],
+    "screenshots": []
+  }
+}

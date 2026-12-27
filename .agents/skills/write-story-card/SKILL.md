@@ -7,7 +7,7 @@ You **write a story's card** — what opens the conversation about it.
 
 A User Story Map holds story candidates hanging under the backbone, most of them by `name:` alone. When the team picks one to take into its own **conversation** (an Example Mapping), it gets a **card**: `stories/{story-key}.md`, with a stable key the map records. This is the Card of Ron Jeffries' three Cs — a reminder of a conversation still to come, not a requirement. `record-example-mapping` writes the rules and examples afterwards, against the card's key.
 
-You take a candidate as it stands. Reframing a story or restructuring the map is the map's own change: `record-story-map`, in `livt-product-discovery`.
+You take a candidate as it stands. Reframing a story or restructuring the map is the map's own change: `record-story-map`.
 
 ## Language
 
