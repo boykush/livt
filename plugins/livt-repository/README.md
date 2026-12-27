@@ -2,7 +2,7 @@
 
 Skills for **writing a livt repository**, where a product's text is kept: from deciding what to build, through the conversation about each story, to the examples development builds against.
 
-Install it in the livt repository. The repository your code lives in has [livt-implementation](../livt-implementation/README.md) instead. To let your agent look up what livt's own words mean, add [livt-docs](../livt-docs/README.md) beside it.
+Install it in the livt repository. The repository your code lives in has [livt-implementation](../livt-implementation/README.md) instead.
 
 ## Where it sits
 
@@ -110,6 +110,7 @@ What stays yours is the trigger, the ruleset, and the token. An action can ship 
 ```
 /plugin marketplace add boykush/livt
 /plugin install livt-repository@livt-claude-code-plugins
+/plugin install livt-docs@livt-claude-code-plugins
 ```
 
 For Codex:
@@ -117,7 +118,10 @@ For Codex:
 ```bash
 codex plugin marketplace add boykush/livt
 codex plugin add livt-repository@livt-codex-plugins
+codex plugin add livt-docs@livt-codex-plugins
 ```
+
+[livt-docs](../livt-docs/README.md) is recommended beside this plugin: it lets your agent look up what livt's own words mean, such as a provisional rule. It is a plugin apart because it connects to an MCP server outside your machine, and everything here works without it.
 
 ### With apm
 
