@@ -18,11 +18,25 @@ board whatever the reader chose.
   } catch (e) {}
 </script>
 {{template "mapping-style"}}
+{{template "board-frame-style"}}
 </head>
-<body class="bg-gray-50 min-h-screen">
-{{template "board-bar" (boardBar (backLink "../index.html" (t "back.example-mappings")) .Name (print "../" (mappingPage .Mapping.StoryKey.Value)) .Mapping.StoryKey.Value)}}
+<body class="board-surface bg-gray-50 min-h-screen">
+{{template "board-bar" (backLink "../index.html" (t "back.example-mappings"))}}
 
-<main class="max-w-full mx-auto px-6 py-8">
+<main class="px-6 py-8">
+<div class="mb-2 flex max-sm:flex-col sm:items-center gap-x-4 gap-y-2">
+{{template "board-title" (boardTitle .Name (print "../" (mappingPage .Mapping.StoryKey.Value)) .Mapping.StoryKey.Value)}}
+{{/*
+The switch is the filter bar's chip row, the control this site already uses
+to pick one of a few — same shape, same pressed fill.
+*/}}
+<div role="group" aria-labelledby="view-label" class="sticky left-6 sm:left-auto sm:right-6 sm:ml-auto w-max shrink-0 flex items-center gap-1">
+  <span id="view-label" class="text-xs font-semibold uppercase tracking-wide text-gray-400 mr-1">{{t "mapping.view"}}</span>
+  <button type="button" data-view-toggle="board" aria-pressed="true" class="text-xs text-gray-700 bg-gray-50 border border-gray-200 hover:bg-gray-100 rounded-full px-3 py-1 transition">{{t "mapping.view-board"}}</button>
+  <button type="button" data-view-toggle="list" aria-pressed="false" class="text-xs text-gray-700 bg-gray-50 border border-gray-200 hover:bg-gray-100 rounded-full px-3 py-1 transition">{{t "mapping.view-list"}}</button>
+</div>
+</div>
+<div class="board-frame">
 <div class="flex flex-wrap items-center gap-4 text-xs text-gray-500 mb-4">
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-yellow-100 border-l-2 border-yellow-400 rounded-sm"></span>{{t "label.story"}}</span>
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-blue-100 border-l-2 border-blue-400 rounded-sm"></span>{{t "label.rule"}}</span>
@@ -33,15 +47,6 @@ board whatever the reader chose.
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm"></span>{{t "label.example"}}</span>
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-red-100 border-l-2 border-red-400 rounded-sm"></span>{{t "label.question"}}</span>
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-pink-100 border-l-2 border-pink-400 rounded-sm"></span>{{t "nav.ubiquitous"}}</span>
-  {{/*
-  The switch is the filter bar's chip row, the control this site already uses
-  to pick one of a few — same shape, same pressed fill.
-  */}}
-  <div role="group" aria-labelledby="view-label" class="ml-auto flex items-center gap-1">
-    <span id="view-label" class="text-xs font-semibold uppercase tracking-wide text-gray-400 mr-1">{{t "mapping.view"}}</span>
-    <button type="button" data-view-toggle="board" aria-pressed="true" class="text-xs text-gray-700 bg-gray-50 border border-gray-200 hover:bg-gray-100 rounded-full px-3 py-1 transition">{{t "mapping.view-board"}}</button>
-    <button type="button" data-view-toggle="list" aria-pressed="false" class="text-xs text-gray-700 bg-gray-50 border border-gray-200 hover:bg-gray-100 rounded-full px-3 py-1 transition">{{t "mapping.view-list"}}</button>
-  </div>
 </div>
 {{/*
 The story and the terms it speaks in stand together in the first row: both are
@@ -56,7 +61,7 @@ stays one row however many there are.
 {{template "terms-sticky" .Ubiquitous}}
 </div>
 
-<div class="board-wall overflow-x-auto pt-3 px-3 pb-4">
+<div class="board-wall">
 {{/*
 The design rules and domain rules this board's rules point at. A sticky here
 has no id and no examples: those are the story's rules' own. It only names what
@@ -114,7 +119,7 @@ back up into one row.
 {{end}}
 </div>
 </div>
-
+</div>
 </main>
 {{template "copy-url-script"}}
 {{template "mapping-script"}}

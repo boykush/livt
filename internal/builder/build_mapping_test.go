@@ -1183,7 +1183,7 @@ func TestBoardPutsTheTermsBesideTheStory(t *testing.T) {
 	html := renderBoardWithPremises(t)
 	story := strings.Index(html, `<div class="story-row `)
 	terms := strings.Index(html, `<div class="board-terms `)
-	wall := strings.Index(html, `<div class="board-wall `)
+	wall := strings.Index(html, `<div class="board-wall"`)
 	if story < 0 || terms < story || wall < terms {
 		t.Fatal("the terms do not stand in the story's row, above the rules")
 	}

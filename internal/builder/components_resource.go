@@ -76,8 +76,8 @@ func listItemStates() []ComponentState {
 	}
 }
 
-// pageHeadingStates lists what says which resource a page is: the bar of a board,
-// and the subject at the head of any other page.
+// pageHeadingStates lists what says which resource a page is: the title on the
+// frame of a board, and the subject at the head of any other page.
 func pageHeadingStates() []ComponentState {
 	subject := func(state string, kind uri.Kind, name, key, ctx string) ComponentState {
 		return ComponentState{Component: "page-subject", State: state, render: func(set *template.Template, _ i18n.Catalog) (template.HTML, error) {
@@ -89,28 +89,29 @@ func pageHeadingStates() []ComponentState {
 		}}
 	}
 	return []ComponentState{
-		{Component: "board-bar", State: "story-map", render: func(set *template.Template, cat i18n.Catalog) (template.HTML, error) {
-			back, err := cat.T("back.story-maps")
-			if err != nil {
-				return "", err
-			}
-			return withCopyScript(set, "board-bar", newBoardBar(newBackLink("#story-maps", back), sampleStoryMap, "#after-the-order", "after-the-order"))
-		}},
-		{Component: "board-bar", State: "opportunity-canvas", render: func(set *template.Template, cat i18n.Catalog) (template.HTML, error) {
-			kind, err := cat.T("label.opportunity-canvas")
-			if err != nil {
-				return "", err
-			}
-			back, err := cat.T("back.opportunity")
-			if err != nil {
-				return "", err
-			}
-			return withCopyScript(set, "board-bar", newBoardBar(newBackLink("#opportunity", back+sampleOpportunity), kind, "#after-the-order", "after-the-order"))
-		}},
+		boardFrameState("fits-the-window", 3),
+		boardFrameState("wider-than-the-window", 12),
 		subject("story", uri.KindStory, sampleStory, sampleStoryKey, ""),
 		subject("opportunity", uri.KindOpportunity, sampleOpportunity, "after-the-order", ""),
 		subject("term", uri.KindTerm, sampleTerm, "order", "sales"),
 	}
+}
+
+// boardFrameState is a board of so many steps in its frame, on the surface it lies on.
+func boardFrameState(state string, steps int) ComponentState {
+	return ComponentState{Component: "board-frame", State: state, render: func(set *template.Template, _ i18n.Catalog) (template.HTML, error) {
+		var style bytes.Buffer
+		if err := set.ExecuteTemplate(&style, "board-frame-style", nil); err != nil {
+			return "", err
+		}
+		title, err := withCopyScript(set, "board-title", newBoardTitle(sampleStoryMap, "#after-the-order", "after-the-order"))
+		if err != nil {
+			return "", err
+		}
+		step := `<div class="shrink-0 w-[180px] bg-blue-100 border-l-4 border-blue-400 p-3 rounded shadow text-sm font-semibold text-gray-800">` + sampleStory + `</div>`
+		return template.HTML(style.String() + `<div class="board-surface"><div class="px-6 py-4"><div class="mb-2">` + string(title) +
+			`</div><div class="board-frame"><div class="flex gap-2 w-max">` + strings.Repeat(step, steps) + `</div></div></div></div>`), nil
+	}}
 }
 
 func withCopyScript(set *template.Template, name string, dot any) (template.HTML, error) {

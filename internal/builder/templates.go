@@ -50,7 +50,7 @@ func funcs(lang i18n.Lang) template.FuncMap {
 		"premiseSticky":     newPremiseSticky,
 		"storyCardSticky":   newStoryCardSticky,
 		"backLink":          newBackLink,
-		"boardBar":          newBoardBar,
+		"boardTitle":        newBoardTitle,
 		"pageSubject":       newPageSubject,
 
 		"opportunityCanvasPage": uri.OpportunityCanvasPage,
@@ -137,7 +137,7 @@ func newCopyURL(href, label, class string) copyURL {
 }
 
 func newCopyPageURL(href, label string) copyURL {
-	return copyURL{Href: href, Label: label, Class: "text-xs text-gray-500 max-sm:p-2 ml-auto sm:-ml-1.5", Page: true}
+	return copyURL{Href: href, Label: label, Class: "text-xs text-gray-500 max-sm:p-2 -ml-1.5", Page: true}
 }
 
 // idBadge is a sticky's own ID rendered bottom-right by the id-badge partial.

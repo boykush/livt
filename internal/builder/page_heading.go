@@ -15,23 +15,22 @@ type backLink struct {
 
 func newBackLink(href, text string) backLink { return backLink{Href: href, Text: text} }
 
-// boardBar is the bar at the top of a board, the only place that says which
-// board it is: a title on the board would read as one more of its stickies.
-type boardBar struct {
-	Back    backLink
+// boardTitle names a board just outside the top left corner of its frame, as a
+// whiteboard names a frame: on the board it would read as one more of its stickies.
+type boardTitle struct {
 	Name    string
 	CopyURL copyURL
 	Diff    *diffMarkView
 }
 
-// newBoardBar takes the board's mark last, and none for a board that carries it
+// newBoardTitle takes the board's mark last, and none for a board that carries it
 // on a sticky.
-func newBoardBar(back backLink, name, href, key string, diff ...*diffMarkView) boardBar {
-	bar := boardBar{Back: back, Name: name, CopyURL: newCopyPageURL(href, key)}
+func newBoardTitle(name, href, key string, diff ...*diffMarkView) boardTitle {
+	title := boardTitle{Name: name, CopyURL: newCopyPageURL(href, key)}
 	if len(diff) > 0 {
-		bar.Diff = diff[0]
+		title.Diff = diff[0]
 	}
-	return bar
+	return title
 }
 
 // pageSubject is the one resource a page is about, at the head of the page in

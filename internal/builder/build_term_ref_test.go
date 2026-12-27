@@ -143,7 +143,7 @@ func TestEveryBoardShowsItsTermsOnOneSticky(t *testing.T) {
 	for page, body := range map[string]string{
 		"opportunity-canvas/demo.html": `<div class="canvas `,
 		"story-map/demo.html":          "買う",
-		"mapping/checkout.html":        `<div class="board-wall `,
+		"mapping/checkout.html":        `<div class="board-wall"`,
 	} {
 		html := readFile(t, filepath.Join(b.OutDir, page))
 		if got := strings.Count(html, `<div class="board-terms `); got != 1 {

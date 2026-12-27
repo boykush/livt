@@ -22,23 +22,27 @@
     .panel + .panel { border-left: 0; border-top: 1px solid #e5e7eb; }
   }
 </style>
+{{template "board-frame-style"}}
 </head>
-<body class="bg-gray-50 min-h-screen">
+<body class="board-surface bg-gray-50 min-h-screen">
+{{if .OpportunityPath}}{{template "board-bar" (backLink .OpportunityPath (print (t "back.opportunity") .OpportunityName))}}
+{{- else}}{{template "board-bar" (backLink "../opportunities.html" (t "back.opportunities"))}}{{end}}
+
+<main class="px-6 py-8">
 {{/*
-A canvas has no name of its own, so the bar says its kind beside the way back to
-the opportunity it is about, or that opportunity's key when no page holds it.
+A canvas has no name of its own, so its title is its kind: the way back names the
+opportunity it is about, or the title does when no page holds that opportunity.
 */}}
 {{$url := print "../" (opportunityCanvasPage .OpportunityKey)}}
-{{if .OpportunityPath}}{{template "board-bar" (boardBar (backLink .OpportunityPath (print (t "back.opportunity") .OpportunityName)) (t "label.opportunity-canvas") $url .OpportunityKey .Diff)}}
-{{- else}}{{template "board-bar" (boardBar (backLink "../opportunities.html" (t "back.opportunities")) (print (t "label.opportunity-canvas") " " .OpportunityName) $url .OpportunityKey .Diff)}}{{end}}
-
-<main class="max-w-[1500px] mx-auto px-6 py-6">
-<div class="flex justify-end mb-3">
-  <div class="flex items-center gap-4 text-[11px] text-gray-500">
-    <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-rose-100 border border-rose-300 rounded-sm"></span>{{t "canvas.zone.facts"}}</span>
-    <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-sky-100 border border-sky-300 rounded-sm"></span>{{t "canvas.zone.solution"}}</span>
-    <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-emerald-100 border border-emerald-300 rounded-sm"></span>{{t "canvas.zone.value"}}</span>
-  </div>
+<div class="mb-2">
+{{if .OpportunityPath}}{{template "board-title" (boardTitle (t "label.opportunity-canvas") $url .OpportunityKey .Diff)}}
+{{- else}}{{template "board-title" (boardTitle (print (t "label.opportunity-canvas") " " .OpportunityName) $url .OpportunityKey .Diff)}}{{end}}
+</div>
+<div class="board-frame">
+<div class="flex flex-wrap items-center gap-4 text-xs text-gray-500 mb-4">
+  <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-rose-100 border border-rose-300 rounded-sm"></span>{{t "canvas.zone.facts"}}</span>
+  <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-sky-100 border border-sky-300 rounded-sm"></span>{{t "canvas.zone.solution"}}</span>
+  <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-emerald-100 border border-emerald-300 rounded-sm"></span>{{t "canvas.zone.value"}}</span>
 </div>
 
 {{with .Ubiquitous}}<div class="mb-4">{{template "terms-sticky" .}}</div>{{end}}
@@ -48,7 +52,7 @@ Left to right the sheet walks back from the idea to the problem it solves, then
 forward to the value it would create — which is why the boxes are not in the
 order they are filled in.
 */}}
-<div class="canvas bg-white border-2 border-orange-300 rounded-lg overflow-hidden shadow-sm">
+<div class="canvas max-w-[1500px] border border-gray-200">
   <div class="panel bg-rose-50">
     {{range .Panels.Facts}}{{template "canvas-box" .}}{{end}}
   </div>
@@ -58,6 +62,7 @@ order they are filled in.
   <div class="panel bg-emerald-50">
     {{range .Panels.Value}}{{template "canvas-box" .}}{{end}}
   </div>
+</div>
 </div>
 </main>
 {{template "copy-url-script"}}
