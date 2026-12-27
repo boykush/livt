@@ -15,14 +15,20 @@ Talk in the language the people are using, not this skill's English. Structural 
 
 It runs as an Example Mapping on a table does, in 20 to 30 minutes (*Discovery* p. 59). Say little: while people talk, write. Speak when the conversation needs its next step, one short prompt at a time.
 
-1. **Gather.** Ask who is here, whether business, development and testing each have someone (*Discovery* pp. 60–62), and whose agreement the rules will need. If someone needed cannot join now, keep to the rules with an example each, and suggest talking with them before going into detail.
+1. **Gather.** Ask who is here, which viewpoint each speaks from, and whose agreement the rules will need (see Viewpoints). If someone needed cannot join now, keep to the rules with an example each, and suggest talking with them before going into detail.
 2. **Put the story up.** Read `stories/{story-key}.md` aloud, or take the story in people's words. Open the board with `preview-changes`, so everyone watches it fill. Then ask for the rules they already know.
-3. **Go between rules and examples**, starting from either (*Discovery* p. 59). For a rule: "Can someone give an example?" For an example: "What happens then?", "Which rule does this show?"
+3. **Go between rules and examples**, starting from either (*Discovery* p. 59). For a rule: "Can someone give an example?" For an example: "What happens then?", "Which rule does this show?" When a viewpoint in the room has not been heard, ask that person whether they have something to add.
 4. **Park what nobody can answer.** When nobody knows, or the talk goes round in circles: "Shall we make it a question? Who could answer it?" Then move on. Another story that comes up is noted for the end.
 5. **Read the shape** from time to time, and say what you see: many rules, the story may be too large; many examples under one rule, it may be several rules; many questions, it is early to build. What to do about it is theirs.
 6. **Watch the time.** Note the clock at the start and look again as you go. Near 25 minutes, say so and move to closing, however much is left.
 
 When something said contradicts a rule on file, or uses a term in another sense than its definition in `ubiquitous/`, show what is written and ask which stands.
+
+## Viewpoints
+
+The default is the **Three Amigos**: business, development and testing (*Discovery* pp. 60–62). They are the base, not the limit. A team adds to them, such as a designer, replaces them or drops one, in the instructions its repository gives agents (`AGENTS.md` or the like) or by saying so in the session; what is said there wins.
+
+Use them to ask who is here and who has not spoken. Never speak from one yourself.
 
 ## Writing the Cards
 
