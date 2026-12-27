@@ -54,6 +54,8 @@ func funcs(lang i18n.Lang) template.FuncMap {
 		"backLink":          newBackLink,
 		"boardTitle":        newBoardTitle,
 		"pageSubject":       newPageSubject,
+		"searchKinds":       searchKinds,
+		"searchWindow":      newSearchWindow,
 
 		"opportunityCanvasPage": uri.OpportunityCanvasPage,
 		"ruleURI":               uri.Rule,
@@ -822,6 +824,10 @@ func renderBuildInfo(w io.Writer, lang i18n.Lang, view buildInfoView) error {
 }
 
 func renderBoardsIndex(w io.Writer, lang i18n.Lang, view boardsIndexView) error {
+	return templates(lang).ExecuteTemplate(w, "boards.html", view)
+}
+
+func renderHome(w io.Writer, lang i18n.Lang, view homeView) error {
 	return templates(lang).ExecuteTemplate(w, "index.html", view)
 }
 

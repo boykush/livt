@@ -97,7 +97,7 @@ func (b *Builder) backToFrame(kind uri.Kind, key string) backLink {
 			return back
 		}
 	}
-	return backLink{Href: "../index.html", Text: i18n.Of(b.Lang).Msg("back.boards")}
+	return backLink{Href: "../boards.html", Text: i18n.Of(b.Lang).Msg("back.boards")}
 }
 
 // onBoard is where the site leads for a point of the livt repository, from the
@@ -390,9 +390,9 @@ type boardsIndexView struct {
 	Boards   []boardTile
 }
 
-// buildBoardsIndex renders index.html: the list of boards and the site's landing
-// page. The list of story maps it took the place of had a page of its own, which
-// now leads here, so that a link to it keeps working.
+// buildBoardsIndex renders boards.html, the list of boards. The list of story maps
+// it took the place of had a page of its own, which now leads here, so that a link
+// to it keeps working.
 func (b *Builder) buildBoardsIndex() error {
 	sb, err := b.sidebar("board", "")
 	if err != nil {
@@ -407,8 +407,8 @@ func (b *Builder) buildBoardsIndex() error {
 	for i, bd := range b.boards.boards {
 		view.Boards = append(view.Boards, boardTile{Name: b.boards.names[i], Page: boardPage(bd)})
 	}
-	if err := b.writePage("index.html", func(f *os.File) error { return renderBoardsIndex(f, b.Lang, view) }); err != nil {
+	if err := b.writePage("boards.html", func(f *os.File) error { return renderBoardsIndex(f, b.Lang, view) }); err != nil {
 		return err
 	}
-	return b.writePage("story-maps.html", func(f *os.File) error { return renderMoved(f, b.Lang, movedView{To: "index.html"}) })
+	return b.writePage("story-maps.html", func(f *os.File) error { return renderMoved(f, b.Lang, movedView{To: "boards.html"}) })
 }

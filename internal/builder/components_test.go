@@ -44,6 +44,9 @@ func TestComponentStatesAreWrittenFromTheSitesOwnTemplates(t *testing.T) {
 			if state.Component == "copy-url" && !strings.Contains(string(html), "data-copy-link title=") {
 				t.Errorf("%s/%s (%s): the control is not on the page", state.Component, state.State, lang)
 			}
+			if state.Component == "search" && !strings.Contains(string(html), "data:application/json;base64,") {
+				t.Errorf("%s/%s (%s): the page does not carry what is searched", state.Component, state.State, lang)
+			}
 			if state.Component == "side-menu" && !strings.Contains(string(html), "tasks.html") {
 				t.Errorf("%s/%s (%s): the side menu is not on the page", state.Component, state.State, lang)
 			}

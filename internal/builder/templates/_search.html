@@ -1,0 +1,99 @@
+{{define "search-button"}}
+{{/*
+Opens the search window over the page. Its dot (.) is where it stands: in the side
+menu, as wide as it, or in the bar at the top of a page.
+*/}}
+<button type="button" command="show-modal" commandfor="search-window" class="flex items-center gap-2.5 h-9 pl-3 pr-2.5 border border-gray-300 rounded-lg bg-white text-sm text-gray-600 hover:bg-gray-50 {{if eq . "menu"}}w-full{{end}}">
+  {{template "search-lens"}}{{t "nav.search"}}<kbd data-search-key class="ml-auto border border-gray-300 rounded px-1.5 text-[11px] leading-4 font-sans">⌘K</kbd>
+</button>
+{{end}}
+
+{{define "search-lens"}}<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" class="shrink-0"><circle cx="7" cy="7" r="4.75"/><path d="M10.6 10.6 14 14"/></svg>{{end}}
+
+{{define "search-box"}}
+{{/* The box and its results are one control. Its dot (.) is a searchView. */}}
+<label class="flex-1 min-w-0 flex items-center gap-3 h-full pl-4 text-gray-500">
+  {{template "search-lens"}}
+  <input type="text" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" aria-label="{{t "nav.search"}}" placeholder="{{t "nav.search"}}" value="{{.Query}}" autofocus autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" class="flex-1 min-w-0 h-full bg-transparent outline-none text-base text-gray-900 placeholder:text-gray-500">
+</label>
+<button type="button" data-search-clear hidden aria-label="{{t "search.clear"}}" class="p-3 text-gray-600 hover:text-gray-900"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
+{{end}}
+
+{{define "search-none"}}
+<div data-search-none hidden role="status">
+  <p data-search-none-title="{{t "search.none"}}" class="font-semibold text-gray-900"></p>
+  <p class="mt-1 text-sm text-gray-600">{{t "search.none-hint"}}</p>
+</div>
+<p data-search-failed hidden role="alert" class="text-sm text-gray-700">{{t "search.failed"}}</p>
+{{end}}
+
+{{define "search-home"}}
+{{/*
+The home page's search. With nothing typed there is only the box, in the middle of the
+page; the results come under it once it has moved to the top. Its dot (.) is a searchView.
+*/}}
+<style>
+  .search-head { padding: min(236px, 25vh) 1rem 12px; border-bottom: 1px solid transparent; }
+  .search-head > div { max-width: 580px; margin: 0 auto; }
+  [data-searched] .search-head { padding-top: 12px; background: #fff; border-color: #e5e7eb; }
+  [data-searched] .search-head > div { max-width: 720px; margin: 0; }
+  [data-searched] .search-title { display: none; }
+  @media (min-width: 768px) { .search-head { padding-left: 2rem; padding-right: 2rem; } }
+</style>
+<div data-search="home" data-index="{{.Index}}" data-prefix="{{.Prefix}}" data-step="{{.Step}}">
+  <div class="search-head"><div>
+    <h1 class="search-title mb-5 text-center text-2xl font-bold text-gray-900">{{t "search.title"}}</h1>
+    <div class="flex items-center h-12 pr-1 border border-gray-400 rounded-full bg-white focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-violet-600">{{template "search-box" .}}</div>
+  </div></div>
+  <div class="max-w-[784px] px-4 md:px-8">
+    <div data-search-found hidden class="pt-4 pb-8">
+      <div class="mb-2 flex items-center justify-between text-[13px] text-gray-600">
+        <span data-search-total="{{t "search.total"}}" role="status"></span>
+        <label class="flex items-center gap-2">{{t "search.kind"}}<select data-search-kind data-all="{{t "filter.all"}}" class="border border-gray-300 rounded bg-white px-2 py-1 text-gray-900"></select></label>
+      </div>
+      <div id="search-results" role="listbox" aria-label="{{t "search.results"}}" class="-mx-3.5 space-y-1"></div>
+      <button type="button" data-search-more hidden class="mt-3 border border-gray-300 rounded-full bg-white px-5 py-2 text-[13px] text-gray-700 hover:bg-gray-50">{{t "search.more"}}</button>
+    </div>
+    <div class="pt-7">{{template "search-none"}}</div>
+  </div>
+</div>
+{{end}}
+
+{{define "search-window"}}
+{{/*
+The search over the page being read, opened from the menu, a page's bar or the
+keyboard. It shows the closest few, and the home page has the rest. Its dot (.) is a
+searchView.
+*/}}
+<dialog id="search-window" closedby="any" aria-label="{{t "nav.search"}}" {{if .Open}}open {{end}}data-search="window" data-index="{{.Index}}" data-prefix="{{.Prefix}}" data-step="{{.Step}}" class="mx-auto mt-[88px] w-[640px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl bg-white text-gray-900 shadow-2xl backdrop:bg-gray-900/35">
+  <div class="flex items-center h-[60px] pr-1">{{template "search-box" .}}</div>
+  <div data-search-found hidden class="border-t border-gray-200 p-2">
+    <div id="search-results" role="listbox" aria-label="{{t "search.results"}}" class="max-h-[calc(100vh-14rem)] overflow-y-auto"></div>
+  </div>
+  <div data-search-rest hidden class="border-t border-gray-200 p-5">{{template "search-none"}}</div>
+  <div class="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-gray-200 bg-gray-50 px-4 py-2 text-xs text-gray-600">
+    <span>{{template "search-key" "↑↓"}} {{t "search.choose"}}</span>
+    <span>{{template "search-key" "Enter"}} {{t "search.open"}}</span>
+    <button type="button" command="close" commandfor="search-window" class="hover:text-gray-900">{{template "search-key" "Esc"}} {{t "search.close"}}</button>
+    <a data-search-all="{{t "search.all"}}" hidden href="{{.Prefix}}index.html" class="ml-auto text-gray-800 underline underline-offset-2 hover:text-gray-900"></a>
+  </div>
+</dialog>
+{{template "search-script" .}}
+{{end}}
+
+{{define "search-key"}}<kbd class="border border-gray-300 rounded bg-white px-1.5 text-[11px] font-sans">{{.}}</kbd>{{end}}
+
+{{define "search-script"}}
+{{/* What the script draws the results from. Its dot (.) is a searchView. */}}
+{{range searchKinds}}
+<template data-search-kind-of="{{.ID}}"><span class="shrink-0 w-2.5 h-2.5 rounded-sm {{.Face}}"></span><span class="shrink-0">{{t .Label}}</span></template>
+{{end}}
+<template id="search-result">
+  <a role="option" class="block rounded-lg px-3 py-2 hover:bg-gray-50 aria-selected:bg-gray-100">
+    <span data-kind class="flex items-center gap-1.5 text-xs text-gray-600"></span>
+    <span data-name class="block text-[15px] leading-6 font-medium text-gray-900"></span>
+    <span data-line class="block truncate text-[13px] leading-5 text-gray-600"></span>
+  </a>
+</template>
+<script src="{{.Script}}" defer></script>
+{{end}}

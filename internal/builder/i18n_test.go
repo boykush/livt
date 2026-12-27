@@ -72,6 +72,7 @@ func filledBuilder(t *testing.T) Builder {
 // pages is every page a filled build produces.
 var pages = []string{
 	"index.html",
+	"boards.html",
 	"opportunities.html",
 	"story-maps.html",
 	filepath.Join("board", "shopping.html"),
@@ -159,7 +160,8 @@ func TestBuildTranslatesTheChromeAndLeavesTheProseAlone(t *testing.T) {
 	}
 
 	for page, wants := range map[string][]string{
-		"index.html":                                           {"ボード"},
+		"index.html":                                           {"ホーム", "livt を検索", "種類"},
+		"boards.html":                                          {"ボード", "検索", "閉じる"},
 		filepath.Join("board", "shopping.html"):                {"ボード一覧", "凡例", "全体", "オポチュニティキャンバス", "ユーザーストーリーマップ", "実例マッピング", "このフレームだけのページ"},
 		"stories.html":                                         {"オポチュニティ", "すべて"},
 		"ubiquitous.html":                                      {"用語", "キー", "定義", "文脈"},
@@ -200,7 +202,7 @@ func TestBuildFallsBackToTheDefaultLanguage(t *testing.T) {
 	if want := `<html lang="` + i18n.Of(i18n.Default)["lang.code"] + `">`; !strings.Contains(html, want) {
 		t.Fatalf("index.html does not declare %s", want)
 	}
-	if !strings.Contains(html, "Boards") {
+	if !strings.Contains(html, "Search livt") {
 		t.Fatal("index.html is not in the default language")
 	}
 }

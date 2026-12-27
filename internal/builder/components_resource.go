@@ -385,3 +385,16 @@ func sampleRule() domain.Rule {
 		},
 	}
 }
+
+// sampleSearchItems is what the search finds in Storybook.
+var sampleSearchItems = []searchItem{
+	{Kind: searchBoard, Name: "注文を取り消す", URL: "#"},
+	{Kind: searchStory, Name: "発送前の注文をキャンセルする", Line: "そうすれば買い直しをすぐに始められる", URL: "#"},
+	{Kind: searchTerm, Name: "キャンセル", In: "order", Line: "発送前の注文を、買い物客が取り消すこと。", URL: "#"},
+	{Kind: searchDesignRule, Name: "取り消せない操作は、実行の前に確かめる", Line: "キャンセルのような操作を、誤って進めないようにする。", Body: "キャンセルのような操作を、誤って進めないようにする。", URL: "#"},
+	{Kind: searchDomainRule, Name: "発送した注文はキャンセルできない", In: "用語：キャンセル", URL: "#"},
+	{Kind: searchRule, Name: "発送前なら、注文をキャンセルできる", In: "発送前の注文をキャンセルする", URL: "#"},
+	{Kind: searchProvisional, Name: "一部の商品だけのキャンセルは、受け付けない", In: "発送前の注文をキャンセルする", URL: "#"},
+	{Kind: searchQuestion, Name: "予約商品のキャンセルは、いつまで受け付けるか", In: "発送前の注文をキャンセルする", URL: "#"},
+	{Kind: searchExample, Name: "発送準備中の注文をキャンセルすると、代金が戻る", In: "発送前の注文をキャンセルする", Line: "ルール：発送前なら、注文をキャンセルできる", URL: "#"},
+}

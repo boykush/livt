@@ -347,8 +347,13 @@ func (b *Builder) Build() error {
 		return err
 	}
 
-	// Hub pages share the sidebar; index.html is the list of boards and the
-	// site's landing page.
+	// Hub pages share the sidebar; index.html is the site's landing page.
+	if err := b.buildHome(); err != nil {
+		return err
+	}
+	if err := b.buildSearch(); err != nil {
+		return err
+	}
 	if err := b.buildBoardsIndex(); err != nil {
 		return err
 	}

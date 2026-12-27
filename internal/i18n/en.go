@@ -29,6 +29,28 @@ var en = Catalog{
 	"board.actual":    "Actual size",
 	"page.moved":      "This page has moved.",
 
+	// The home page and the search on it, which is also a window over any other
+	// page.
+	"nav.home":               "Home",
+	"nav.search":             "Search",
+	"search.title":           "Search livt",
+	"search.clear":           "Clear",
+	"search.results":         "Results",
+	"search.total":           "%d results",
+	"search.kind":            "Kind",
+	"search.more":            "Show more",
+	"search.none":            "Nothing found for “%s”",
+	"search.none-hint":       "Try another word, or a shorter one.",
+	"search.failed":          "The search could not be read. Reload the page to try again.",
+	"search.choose":          "choose",
+	"search.open":            "open",
+	"search.close":           "close",
+	"search.all":             "See all %d on the home page",
+	"search.of-term":         "Term: ",
+	"search.of-rule":         "Rule: ",
+	"label.domain-rule":      "Domain rule",
+	"label.provisional-rule": "Provisional rule",
+
 	"nav.example-mappings":    "Example Mappings",
 	"nav.story-maps":          "Story Maps",
 	"nav.stories":             "Stories",
