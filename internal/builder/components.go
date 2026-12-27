@@ -42,7 +42,6 @@ func ComponentStates() []ComponentState {
 		sideMenuState("every-kind", Sidebar{Boards: 4, Opportunities: 3, Stories: 31, Terms: 14, DesignRules: 2, Tasks: 8}),
 		sideMenuState("some-kinds", Sidebar{Boards: 1, Stories: 5}),
 		sideMenuState("nothing-yet", Sidebar{}),
-		sideMenuState("on-the-home-page", Sidebar{Active: "home", Boards: 4, Opportunities: 3, Stories: 31, Terms: 14, DesignRules: 2, Tasks: 8}),
 	}
 	states = append(states, searchStates()...)
 	states = append(states, pageHeadingStates()...)
@@ -103,36 +102,32 @@ func copyURLState(state string, control copyURL) ComponentState {
 	}}
 }
 
-// searchStates shows the search in its two places, the home page and the window
-// over any other, on a few made-up resources.
+// searchStates shows the search window on a few made-up resources.
 func searchStates() []ComponentState {
 	return []ComponentState{
-		searchState("home", "search-home", newSearchHome(), ""),
-		searchState("home-with-results", "search-home", newSearchHome(), "キャンセル"),
-		searchState("home-with-nothing-found", "search-home", newSearchHome(), "返品"),
-		searchState("window", "search-window", newSearchWindow("#"), "キャンセル"),
+		searchState("opened", ""),
+		searchState("with-results", "キャンセル"),
+		searchState("with-nothing-found", "返品"),
 	}
 }
 
-func searchState(state, part string, view searchView, query string) ComponentState {
+func searchState(state, query string) ComponentState {
 	return ComponentState{Component: "search", State: state, render: func(set *template.Template, _ i18n.Catalog) (template.HTML, error) {
 		index, err := json.Marshal(sampleSearchItems)
 		if err != nil {
 			return "", err
 		}
 		// Neither file is written beside the page, so it carries both.
-		view.Index = "data:application/json;base64," + base64.StdEncoding.EncodeToString(index)
-		view.Script = template.URL("data:text/javascript;base64," + base64.StdEncoding.EncodeToString(searchJS)) //nolint:gosec // livt's own script
-		view.Query, view.Open = query, true
-		var buf bytes.Buffer
-		if err := set.ExecuteTemplate(&buf, part, view); err != nil {
-			return "", err
+		view := searchView{
+			Prefix: "#",
+			Index:  "data:application/json;base64," + base64.StdEncoding.EncodeToString(index),
+			Script: template.URL("data:text/javascript;base64," + base64.StdEncoding.EncodeToString(searchJS)), //nolint:gosec // livt's own script
+			Query:  query,
+			Open:   true,
 		}
-		// The window brings its script, and the home page places its own.
-		if part == "search-home" {
-			if err := set.ExecuteTemplate(&buf, "search-script", view); err != nil {
-				return "", err
-			}
+		var buf bytes.Buffer
+		if err := set.ExecuteTemplate(&buf, "search-window", view); err != nil {
+			return "", err
 		}
 		return template.HTML(buf.String()), nil
 	}}

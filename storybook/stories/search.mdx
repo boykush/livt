@@ -5,22 +5,18 @@ import * as Search from "./search.stories.js";
 
 # Search
 
-どの種類のものも、同じ見た目で1つの一覧に並ぶ。ホームには検索そのものがあり、ほかのページではメニューか⌘Kで窓として開く。窓には近いものだけが出て、残りはホームで見る。
+サイドメニューの「検索」か⌘Kで、読んでいるページの上に開く。サイドメニューのないページでは、上のバーから開く。どの種類のものも、同じ見た目で1つの一覧に近い順で並び、種類で絞れる。
 
 ## 状態
 
-### {Search.Home.name}
+### {Search.Opened.name}
 
-<Canvas of={Search.Home} />
+<Canvas of={Search.Opened} />
 
-### {Search.HomeWithResults.name}
+### {Search.WithResults.name}
 
-<Canvas of={Search.HomeWithResults} />
+<Canvas of={Search.WithResults} />
 
-### {Search.HomeWithNothingFound.name}
+### {Search.WithNothingFound.name}
 
-<Canvas of={Search.HomeWithNothingFound} />
-
-### {Search.Window.name}
-
-<Canvas of={Search.Window} />
+<Canvas of={Search.WithNothingFound} />

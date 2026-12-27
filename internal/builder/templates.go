@@ -169,7 +169,7 @@ func (b idBadge) CopyURL() copyURL {
 func ruleBadge(page, ruleID string, provisional bool) idBadge {
 	tint := "text-blue-400/70 hover:text-blue-600"
 	if provisional {
-		tint = "text-red-400/70 hover:text-red-600"
+		tint = "text-sky-500/70 hover:text-sky-700"
 	}
 	return idBadge{Page: page, Anchor: uri.RuleAnchor(ruleID), Label: ruleID, Tint: tint}
 }
@@ -824,10 +824,6 @@ func renderBuildInfo(w io.Writer, lang i18n.Lang, view buildInfoView) error {
 }
 
 func renderBoardsIndex(w io.Writer, lang i18n.Lang, view boardsIndexView) error {
-	return templates(lang).ExecuteTemplate(w, "boards.html", view)
-}
-
-func renderHome(w io.Writer, lang i18n.Lang, view homeView) error {
 	return templates(lang).ExecuteTemplate(w, "index.html", view)
 }
 

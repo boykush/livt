@@ -11,17 +11,6 @@ import (
 	"github.com/boykush/livt/internal/uri"
 )
 
-// buildHome renders index.html, the site's landing page: a search over the whole
-// livt repository.
-func (b *Builder) buildHome() error {
-	sb, err := b.sidebar("home", "")
-	if err != nil {
-		return err
-	}
-	view := homeView{Sidebar: sb, Search: newSearchHome()}
-	return b.writePage("index.html", func(f *os.File) error { return renderHome(f, b.Lang, view) })
-}
-
 // buildSearch writes the site's search script and what it looks through. The latter
 // is a file of its own, read once a reader goes to search, so that no page grows
 // with it.

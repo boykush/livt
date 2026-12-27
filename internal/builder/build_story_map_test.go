@@ -322,10 +322,10 @@ func TestStoryMapHeaderLinksBackToTheBoards(t *testing.T) {
 	if err := renderStoryMap(&buf, i18n.En, view); err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(buf.String(), `href="../boards.html"`) {
+	if !strings.Contains(buf.String(), `href="../index.html"`) {
 		t.Fatal("expected board header to link back to the boards")
 	}
-	if text, _ := linkText(buf.String(), "../boards.html"); !strings.Contains(text, i18n.Of(i18n.En).Msg("back.boards")) {
+	if text, _ := linkText(buf.String(), "../index.html"); !strings.Contains(text, i18n.Of(i18n.En).Msg("back.boards")) {
 		t.Errorf("the way back reads %q, want it to say it is a list", text)
 	}
 	if name := ">discovery</h1>"; !strings.Contains(buf.String(), name) || strings.Count(buf.String(), "discovery") != 2 {

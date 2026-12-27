@@ -11,7 +11,8 @@
   <div class="max-w-3xl mx-auto px-6 py-4 flex items-center gap-3">
     {{template "back-link" (backLink (print "../" (opportunityPage .OpportunityKey)) (print (t "back.opportunity") .OpportunityName))}}
     <span class="text-gray-300">|</span>
-    {{template "bar-home" "../"}}
+    <span class="text-xl font-bold text-gray-900 tracking-tight">livt</span>
+    {{template "bar-search"}}
   </div>
 </header>
 
@@ -77,7 +78,7 @@ the split as well as within it.
   </div>
   <div class="grid gap-3 sm:grid-cols-3">
     {{if and .Progress.AutomationKnown (or .Progress.ToAutomate (not .Progress.Proposed))}}{{template "opportunity-meter" meter (t "opportunity.unautomated-rules") .Progress.Unautomated .Progress.ToAutomate "bg-gray-500" true (t "nav.tasks") .Progress.UnautomatedPath}}{{end}}
-    {{template "opportunity-meter" meter (t "opportunity.proposed-rules") .Progress.Proposed .Progress.Rules "bg-red-400" true (t "nav.tasks") .Progress.ProposedPath}}
+    {{template "opportunity-meter" meter (t "opportunity.proposed-rules") .Progress.Proposed .Progress.Rules "bg-sky-300" true (t "nav.tasks") .Progress.ProposedPath}}
     {{template "opportunity-meter" meter (t "opportunity.open-questions") .Progress.Questions .Progress.QuestionsAsked "bg-red-400" true (t "nav.tasks") .Progress.QuestionsPath}}
   </div>
 </section>
