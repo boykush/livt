@@ -11,8 +11,12 @@ activities:
     steps:
       - key: pick-what-to-decide
         name: 何を決めるかを絞る
+      - key: choose-sync-or-async
+        name: 同期で集まるか、非同期で進めるかを決める
       - key: hand-the-context-over
         name: AIに文脈を渡す
+      - key: prepare-provisional-rules
+        name: 仮ルールで準備する
   - key: decide-with-ai-in-the-room
     name: AIを招いて発見する
     steps:
@@ -45,7 +49,9 @@ activities:
     name: 仮ルールを合意で閉じる
     steps:
       - key: check-with-a-prototype
-        name: プロトタイプで確かめてもらう
+        name: 仮ルールのまま動かして、フィードバックを得る
+      - key: talk-on-the-pull-request
+        name: PR上で合意に向けて話す
       - key: record-approval-as-agreement
         name: 承認を合意として記録する
         stories:
