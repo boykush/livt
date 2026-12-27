@@ -160,7 +160,7 @@ func TestBuildTranslatesTheChromeAndLeavesTheProseAlone(t *testing.T) {
 
 	for page, wants := range map[string][]string{
 		"index.html":                                           {"ボード"},
-		filepath.Join("board", "shopping.html"):                {"ボード一覧", "凡例", "全体", "オポチュニティキャンバス", "ユーザーストーリーマップ", "実例マッピング", "このフレームだけのページ", "マップでの位置"},
+		filepath.Join("board", "shopping.html"):                {"ボード一覧", "凡例", "全体", "オポチュニティキャンバス", "ユーザーストーリーマップ", "実例マッピング", "このフレームだけのページ"},
 		"stories.html":                                         {"オポチュニティ", "すべて"},
 		"ubiquitous.html":                                      {"用語", "キー", "定義", "文脈"},
 		"tasks.html":                                           {"未解決の疑問", "会話で閉じる", "仮ルール", "合意で閉じる", "未自動化のルール", "テストで閉じる"},

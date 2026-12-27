@@ -235,9 +235,11 @@ type storyMapViewReleaseRow struct {
 }
 
 type storyMapViewData struct {
-	Key             string
-	Name            string
-	Opportunity     *opportunityRef
+	Key         string
+	Name        string
+	Opportunity *opportunityRef
+	// Canvas leads to the opportunity canvas beside the map on a board.
+	Canvas          string
 	Activities      []storyMapViewActivity
 	ReleaseRows     []storyMapViewReleaseRow
 	UnscopedStories *storyMapViewReleaseRow

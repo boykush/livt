@@ -48,6 +48,7 @@ func funcs(lang i18n.Lang) template.FuncMap {
 		"resourceLink":      newResourceLink,
 		"headSticky":        newHeadSticky,
 		"premiseSticky":     newPremiseSticky,
+		"boardLink":         newBoardLink,
 		"storyCardSticky":   newStoryCardSticky,
 		"backLink":          newBackLink,
 		"boardTitle":        newBoardTitle,
@@ -471,8 +472,11 @@ type opportunityCanvasView struct {
 	// OpportunityPath is empty when no opportunity file shares the key, the same
 	// way a mapping's StoryPath is empty when its story has no card.
 	OpportunityPath string
-	Panels          domain.CanvasPanels
-	Ubiquitous      []termCard
+	// StoryMap is the opportunity's story map beside this frame, with no Path
+	// when there is none.
+	StoryMap   storyMapRef
+	Panels     domain.CanvasPanels
+	Ubiquitous []termCard
 }
 
 type storyItem struct {
@@ -775,6 +779,9 @@ type mappingView struct {
 	// List says the mapping is drawn as the list on its story's page. A link to a
 	// sticky lands on the board, so nothing in the list has an id to land on.
 	List bool
+	// OnMap leads to the story's card on the story map beside this frame, with no
+	// Path when it has none.
+	OnMap storyMapRef
 	// Name is the board's, which its yellow sticky reads; StoryPath still leads
 	// to the story when there is one, however differently the two are named.
 	Name       string

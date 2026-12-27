@@ -20,7 +20,6 @@ var en = Catalog{
 	"label.board":    "Board",
 	"board.other":    "Other board",
 	"board.own-page": "On its own page",
-	"board.on-map":   "On the story map",
 	"board.legend":   "Legend",
 	"board.tools":    "Board tools",
 	"board.whole":    "Whole board",

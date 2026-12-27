@@ -4,14 +4,14 @@ A story card on the story map, shared by the release rows and the unscoped
 row. Keyed cards carry a deep-link anchor and a copy-link badge; the badge
 sits on a relative wrapper because a card with a Path is itself an <a> and
 anchors cannot nest. On a board of several frames, a story whose example
-mapping is one of them leads to it.
+mapping is one of them has a sticky under its card that leads to it.
 */}}
 {{if .Key}}
 <div id="{{storyCardAnchor .Key}}" class="story-card relative scroll-mt-24">
   {{template "resource-sticky" (storyCardSticky .)}}
   {{template "id-badge" storyBadge .Page .Key}}
 </div>
-{{with .Frame}}<div class="leading-none">{{template "resource-chip" (resourceLink "example mapping" (t "label.example-mapping") "" .)}}</div>{{end}}
+{{with .Frame}}{{template "board-link" (boardLink "example mapping" (t "label.example-mapping") "" .)}}{{end}}
 {{else}}
 {{template "resource-sticky" (storyCardSticky .)}}
 {{end}}
@@ -22,12 +22,13 @@ mapping is one of them leads to it.
 A story map as it lies in its frame, on its own page and on a board of several.
 Its dot (.) is a storyMapView.
 */}}
-{{if or .StoryMap.Opportunity .StoryMap.Ubiquitous}}<div class="flex items-start gap-4 mb-6 flex-wrap">
+{{if or .StoryMap.Canvas .StoryMap.Opportunity .StoryMap.Ubiquitous}}<div class="flex items-start gap-4 mb-6 flex-wrap">
   {{/*
   What the map is for is read before the map, and says its kind because the map
   above the frame often has the same name.
   */}}
   {{with .StoryMap.Opportunity}}<div class="w-[180px]">{{template "resource-sticky" (headSticky "opportunity" (t "label.opportunity") .Name .Path)}}</div>{{end}}
+  {{with .StoryMap.Canvas}}{{template "board-link" (boardLink "opportunity canvas" (t "label.opportunity-canvas") "" .)}}{{end}}
   {{template "terms-sticky" .StoryMap.Ubiquitous}}
 </div>{{end}}
 

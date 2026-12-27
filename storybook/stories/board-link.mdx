@@ -1,0 +1,32 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as BoardLink from "./board-link.stories.js";
+
+<Meta of={BoardLink} />
+
+# Board link
+
+付箋リンク。同じボードを見ながら話を続けたまま、関係する場所へ移るために使う。
+
+行き先ひとつにつき、付箋を1枚置く。付箋の全体がリンクで、行き先の種類と名前のあとに矢印が付く。隣の付箋と同じ名前になる行き先は、種類だけを書く。
+
+ボードの外のページへは、このリンクを使わない。それは[Resource link](?path=/docs/components-resource-link--docs)にある。
+
+## 状態
+
+### {BoardLink.ToEachKind.name}
+
+<Canvas of={BoardLink.ToEachKind} />
+
+### {BoardLink.PointedAtAndFocused.name}
+
+<Canvas of={BoardLink.PointedAtAndFocused} />
+
+### {BoardLink.LongName.name}
+
+<Canvas of={BoardLink.LongName} />
+
+### {BoardLink.NowhereToLead.name}
+
+置かない。右のストーリーには、実例マッピングがまだない。
+
+<Canvas of={BoardLink.NowhereToLead} />
