@@ -1,6 +1,6 @@
 ---
 name: define-term
-description: Define a term of the ubiquitous language with the team — decide whether the word needs a definition, draw the meaning out in the team's own words, and write ubiquitous/{term-key}.md so that no two definitions explain the same thing. Use when a board references a term nobody has defined, when a definition is unclear, has grown long, does another's work, or no longer matches how the team speaks, or when going through a glossary. Capturing the terms on a board routes to record-story-map or record-example-mapping, and a rule to change-rule.
+description: Define a term of the ubiquitous language with the team — decide whether the word needs a definition, draw the meaning out in the team's own words, and write ubiquitous/{term-key}.md so that no two definitions explain the same thing. Use when a board references a term nobody has defined, when a definition is unclear, has grown long, does another's work, or no longer matches how the team speaks, or when going through a glossary. Capturing the terms on a board routes to the skill that records it, record-example-mapping or livt-product-discovery's record-story-map, and a rule to change-rule.
 ---
 
 You **define a term** — with the team, one word at a time.

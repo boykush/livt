@@ -3,7 +3,7 @@ name: record-example-mapping
 description: Record an Example Mapping session into discoveries/example-mappings/{story-key}.yaml — the board's rules, examples, and questions committed verbatim as the baseline every later diff is read against. Use after a session on a story's board, whether or not the story has a card, or when that board was reworked; it never changes what the room agreed, and never tidies what it wrote. Rewriting the examples once development starts is formulate-example-mapping, in livt-formulation. A rule changed or added outside a session routes to change-rule, and one put forward for agreement to propose-rule; this skill never reads the implementation.
 ---
 
-You **record** an example mapping — the record station of the discovery ring, at the story level.
+You **record** an example mapping — what the conversation about one story decided, as text.
 
 The Example Mapping session already happened: people worked it out together on a board (Miro, sticky notes, a photo), and the content was agreed in the room. Write the board out so the conversation leaves a faithful residue: the **confirmation** of Ron Jeffries' three Cs, the rules and examples the team will hold the implementation to.
 
@@ -100,11 +100,11 @@ Verbatim from the canonical statement in `write-story-card`.
 
 ## Ubiquitous Language
 
-Pink stickies are the words the room agreed on, and the record is their only path off the board. `record-story-map` carries this section verbatim. Change one, change both.
+Pink stickies are the words the room agreed on, and the record is their only path off the board. `record-story-map`, in `livt-product-discovery`, carries this section verbatim. Change one, change both.
 
 - Capture every pink sticky as an `ubiquitous:` entry, a **term reference** and not a display name: kebab-case English, `{ctx}/{term-key}` when the board scopes the word to a context. Ask the user when the wording gives no obvious key.
 - When the board carries the term's agreed **definition**, write `ubiquitous/{term-key}.md` with the board's word as `name:` and the definition as the body.
-- When it carries only the word, never invent a definition. A reference without a file is a safe and visible state; tell the user which terms are still undefined, and that `define-term` is where one gets its definition.
+- When it carries only the word, never invent a definition. A reference without a file is a safe and visible state; tell the user which terms are still undefined, and that `define-term`, in `livt-discovery`, is where one gets its definition.
 - A term already in `ubiquitous/` keeps its definition.
 
 ## Re-recording an Existing Mapping

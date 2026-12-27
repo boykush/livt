@@ -14,11 +14,11 @@ dependencies:
     - ./plugins/livt-discovery/skills/change-rule
     - ./plugins/livt-discovery/skills/define-term
     - ./plugins/livt-formulation/skills/formulate-example-mapping
-    - ./plugins/livt-discovery/skills/opportunity-expert
+    - ./plugins/livt-product-discovery/skills/opportunity-expert
     - ./plugins/livt-discovery/skills/preview-changes
     - ./plugins/livt-discovery/skills/record-example-mapping
-    - ./plugins/livt-discovery/skills/record-story-map
-    - ./plugins/livt-discovery/skills/usm-expert
+    - ./plugins/livt-product-discovery/skills/record-story-map
+    - ./plugins/livt-product-discovery/skills/usm-expert
     - ./plugins/livt-discovery/skills/write-story-card
     - ./plugins/livt-design/skills/write-design-rule
   mcp:
