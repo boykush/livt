@@ -3,7 +3,6 @@ ubiquitous:
   - usm/discovery
   - bdd/discovery
   - example-mapping
-  - bdd/formulation
   - livt-repository
 activities:
   - key: prepare-the-session
@@ -38,8 +37,8 @@ activities:
   - key: close-within-the-session
     name: セッション中に閉じる
     steps:
-      - key: formulate-in-session
-        name: その場で定式化する
+      - key: complete-examples-in-session
+        name: 具体例の文脈・操作・結果をそろえる
       - key: check-it-in-the-room
         name: その場で開いて確かめる
         stories:
