@@ -21,6 +21,8 @@ rules:
         name: MCPとCLIのJSONもルールにretiredを持たず、閉じ方はstatusだけが言う
   - id: R-02
     name: 仮ルールは、ボード上で合意されたルールと一目で見分けられる
+    design_rules:
+      - sticky-labels-say-what-the-sticky-is
     examples:
       - id: EX-01
         name: 仮ルールの付箋は、合意されたものより淡く描かれる
