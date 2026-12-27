@@ -10,8 +10,9 @@ opportunity ─▶ story map ─▶ card ─▶ conversation ─▶ record ─�
                                         └── what remains open ◀─────────────────────┘
 ```
 
-Live facilitation happens with people on a board (Miro, sticky notes). These skills start where the board ends, and each is named for the **station** it serves rather than for how it edits a file:
+A session is held by people on a board (Miro, sticky notes), or by one person in conversation with an AI. Apart from the station that holds that conversation, these skills start where the board ends, and each is named for the **station** it serves rather than for how it edits a file:
 
+- **Facilitate** — one person works a story out with an AI: it brings examples, presses for gaps, and writes the mapping while they talk. What the person decides goes on the board; agreement between people comes in the pull request. The file it leaves is the baseline a record would have left.
 - **Record** — *talk, then record* (Patton). A session's outcome is written out as text and committed, and the record never changes what the room agreed. On a story map that is two commits, the board verbatim and a structural edit consulting `usm-expert`; on an example mapping the edit has a station of its own.
 - **Formulate** — BDD's Formulation, at the story level. The recorded mapping is made into something every reader reads the same behaviour out of — rules that assert, examples named for what they show — as a structural edit over the committed baseline, whose diff is what the review reads. Mainstream BDD formulates by writing Gherkin; livt derives Gherkin from the mapping instead, so the act is the rewrite of the mapping itself. It runs again whenever the wording needs it, with no new board.
 - **Card** — the Card of Ron Jeffries' three Cs. A story candidate picked from the map gets `stories/{story-key}.md` and a stable key, so its own conversation — an Example Mapping — can be held and recorded against it. A story taken straight to its examples, such as a bug fix, can go without one: its mapping carries the name instead.
@@ -28,7 +29,7 @@ Two authorities make a discovery skill true, and neither of them is your team:
 - **livt's** — the YAML the record writes, the ID contract (numbering past retired IDs, immutability, retire-don't-delete, `superseded_by`, and the merge to the default branch as the point all four start to bind), the key contract, the name contract (a story and its mapping, when both are named, carry one name — livt never compares them, so the skills keep them together), and the line between what a record may change and what only an agreed decision may. `change-rule` holds the canonical statement of the ID contract; `record-example-mapping` and `formulate-example-mapping` repeat it verbatim, as does `record-story-map` for the ubiquitous-language section it shares with the record. `write-story-card` holds the name contract, and `record-example-mapping` repeats it. This half moves when livt moves.
 - **The practice's** — Patton on opportunities and story maps, Jeffries' three Cs, North on BDD and Wynne on Example Mapping. The expert skills below are that knowledge and nothing else, which is why they are the part of this plugin that is worth reading even without livt: they do not move when livt moves. Each names its sources, so the summary can be checked against — and traded for — the original.
 
-**Yours** is the board and the session: which tool the room uses, how facilitation is run, what else a card carries once it exists, and your own branch and review conventions — livt's unit of change is the commit, and how commits are grouped into pull requests is a decision no skill here makes for you. The record skills take a board as a photo, an export, or pasted text, and no skill here assumes a board tool — a session held on paper records the same way.
+**Yours** is the board and the session: which tool the room uses, how a session between people is run, what else a card carries once it exists, and your own branch and review conventions — livt's unit of change is the commit, and how commits are grouped into pull requests is a decision no skill here makes for you. The record skills take a board as a photo, an export, or pasted text, and no skill here assumes a board tool — a session held on paper records the same way.
 
 Every skill here is a plain [Agent Skill](https://agentskills.io) — no subagents, no hooks, no slash-command-only behaviour — so the whole discovery ring works in any conformant runtime, and the runtime-specific glue stays on your side of the line. The record skills consult the expert skills as peer skills for exactly that reason.
 
@@ -77,6 +78,10 @@ The events above are one choice, not a requirement. The action takes the pull re
 What stays yours is the trigger, the ruleset, and the token. An action can ship steps, never the events that wake it.
 
 ## Skills
+
+### Facilitate
+
+- **`/facilitate-example-mapping`** — hold an Example Mapping with one person, in conversation: bring concrete examples, press for gaps, and write each rule, example and question they settle into `discoveries/example-mappings/{story-key}.yaml`, committed as the baseline `record-example-mapping` defines.
 
 ### Record
 

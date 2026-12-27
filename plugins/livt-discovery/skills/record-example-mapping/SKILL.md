@@ -15,7 +15,7 @@ Answer in the language the user is using, not this skill's English. Structural k
 
 ## Where You Sit
 
-- Before you: `write-story-card` wrote `stories/{story-key}.md`, and the team held the session. A story taken straight to its rules and examples, such as a bug fix, may have no card.
+- Before you: `write-story-card` wrote `stories/{story-key}.md`, and the team held the session. A story taken straight to its rules and examples, such as a bug fix, may have no card. A session held in conversation with `facilitate-example-mapping` leaves no board: that skill writes the mapping itself, by the contracts below.
 - After you: `formulate-example-mapping`. A rule that changes later is `change-rule`'s, and so is retiring another story's rule that this board decided differently; one put forward without a session is `propose-rule`'s.
 
 ## Recording the Baseline
