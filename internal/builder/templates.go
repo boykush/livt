@@ -214,6 +214,8 @@ type filterView struct {
 	Param  string
 	Label  string
 	Values []string
+	// Folded are the values past filterLimit, behind the button that opens them.
+	Folded []string
 	// Chip is the class set the bar's chips wear and Pressed the colour a
 	// selected one fills with. Both follow the resource the axis narrows on, so a
 	// chip in the bar reads as the same thing as the chip on a card below it.
@@ -257,12 +259,19 @@ func tasksAnchors() map[string]string {
 	}
 }
 
+// filterLimit is how many values a filter shows before the rest are folded, so
+// that the bar does not push the list it narrows down the page. It is the number
+// livt://design-rule/lists-narrow-by-opportunity names. The other axes share the
+// bar and so the limit, each in its own order.
+const filterLimit = 10
+
 func newFilterView(param, label string, values []string) filterView {
 	tint, ok := filterTints[param]
 	if !ok {
 		tint = neutralTint
 	}
-	return filterView{Param: param, Label: label, Values: values, Chip: tint[0], Pressed: tint[1]}
+	shown := min(len(values), filterLimit)
+	return filterView{Param: param, Label: label, Values: values[:shown], Folded: values[shown:], Chip: tint[0], Pressed: tint[1]}
 }
 
 // filterValuesJSON encodes a card's values on the filter axis as a JSON array

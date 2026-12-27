@@ -32,6 +32,7 @@ func ComponentStates() []ComponentState {
 		filterState("many-values", "opportunity", "label.opportunity", []string{
 			"discovery-development-gap", "onboarding", "billing", "search", "notifications",
 			"team-management", "import-and-export", "audit-log", "single-sign-on", "mobile",
+			"reporting", "webhooks", "localization", "accessibility",
 		}),
 		// A list item, and a sticky whose key is too long for it.
 		copyURLState("in-a-list", newCopyURL("#cancel-an-order", "cancel-an-order", "text-xs text-gray-500")),
