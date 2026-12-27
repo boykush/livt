@@ -1,6 +1,6 @@
 # livt-design
 
-Skills for **design rules**: the rules a product keeps at an interface it is used through, such as a GUI, an MCP server or a CLI, whatever concept is on it. A design rule belongs to no story. It is written in the livt repository, and the design component that keeps it points at it.
+Skills for **design rules**: the rules a product keeps at an interface it is used through, such as a GUI, an MCP server or a CLI. A design rule belongs to no story. It is written in the livt repository, and the design component that keeps it points at it.
 
 Noticing a decision that recurs, settling its wording, writing it, and pointing at it from a component is one activity, so both ends of it are in this plugin.
 

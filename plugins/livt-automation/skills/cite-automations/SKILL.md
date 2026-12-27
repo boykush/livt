@@ -70,7 +70,7 @@ A test that checks it cites it directly, nested or flat.
 
 ## A Rule That Names Domain Rules
 
-A rule's resource may carry `domain_rules`: the domain rules the story stands on, each by `key` with the `names` the implementation gives it. The domain code promises them and its unit tests hold them.
+A rule's resource may carry `domain_rules`: the domain rules the story stands on, each by `key` with the `names` the implementation gives it. The domain code promises them, and a type, a test or a proof there keeps them.
 
 On such a rule a citation claims that **the behaviour goes through those domain rules**, not only that the outcome is right: a screen that copies the judgement shows the wrong number the day the domain rule changes, and a passing test cannot tell the two apart. So before citing, read the code under test, not only the test:
 
@@ -81,7 +81,7 @@ On such a rule a citation claims that **the behaviour goes through those domain 
 
 Going through means reaching the code that carries the domain rule's `livt:domain-rule` line (`list_domain_rules` gives its places), directly or through the result of an API that code backs. A frontend in a repository of its own goes through the domain when it shows what that API returned and decides nothing itself.
 
-One case that meets the domain rule is enough. The cases it tells apart belong to the domain's unit tests; do not repeat them in the story's tests, and do not ask the livt repository for an example per case.
+One case that meets the domain rule is enough. The cases it tells apart are the domain code's to keep; do not repeat them in the story's tests, and do not ask the livt repository for an example per case.
 
 You judge this and livt does not check it.
 

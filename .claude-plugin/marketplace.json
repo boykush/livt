@@ -5,7 +5,7 @@
     "email": "boykush315@gmail.com"
   },
   "metadata": {
-    "description": "Claude Code plugins for livt: livt-product-discovery records what a team decided to build, livt-discovery records the conversation about each story and keeps its rules, livt-formulation rewrites the examples of agreed rules during development, livt-automation lets an implementation repo's agent read the product's text over MCP and cite it, livt-codification helps an implementation repo's agent speak the ubiquitous language in code and mark the rules that appear everywhere, livt-design adds design rules little by little and points at them from the code that has to do with them, and livt-docs looks up what livt's own words mean",
+    "description": "Claude Code plugins for livt: livt-product-discovery records what a team decided to build, livt-discovery records the conversation about each story and keeps its rules, livt-formulation rewrites the examples of agreed rules during development, livt-automation lets an implementation repo's agent read the product's text over MCP and cite it, livt-codification helps an implementation repo's agent speak the ubiquitous language in code and mark the domain rules, each tied to one of its terms, livt-design adds design rules little by little and points at them from the code that keeps them, and livt-docs looks up what livt's own words mean",
     "version": "8.1.0"
   },
   "plugins": [

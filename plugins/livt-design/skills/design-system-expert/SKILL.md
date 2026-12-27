@@ -155,7 +155,7 @@ Whichever it is, ask first whether an existing pattern, or a variant of one, alr
 
 ## In livt
 
-livt keeps **design rules**: rules a product keeps at an interface it is used through, such as a GUI, an MCP server or a CLI, one file for each in the livt repository's `design-rules/`. The book has no such thing under that name. The nearest are the small promises consistency is made of (p. 153) and the plainer guiding principles of a style (p. 202).
+livt keeps **design rules**: rules a product keeps at an interface it is used through, such as a GUI, an MCP server or a CLI, one file for each in the livt repository's `design-rules/`. The book has no such thing under that name. The form, a name and a purpose with one rule for each purpose, is modelled on how it describes a functional pattern (p. 223). In meaning the nearest are the small promises consistency is made of (p. 153) and the plainer guiding principles of a style (p. 202).
 
 | In the book | In livt |
 |---|---|
