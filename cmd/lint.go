@@ -44,13 +44,15 @@ The limit is %[1]d unless livt.yaml sets another:
 }
 
 // longDefinitionAdvice is printed once under the terms it is about. A length
-// cannot tell which of the two reasons made a definition long, so it asks.
+// cannot tell which of the reasons made a definition long, so it asks.
 const longDefinitionAdvice = `
 For each, ask why it is long:
   - Does it explain behaviour? Move that to the domain code as a domain rule,
     or to the example mapping of the story that decided it.
   - Does it explain what another term already explains? Leave it to that term's
-    definition, and link to it.`
+    definition, and link to it.
+  - Does it explain another concept that is not a term yet? If that concept has
+    a role of its own in the product, define it as a new term, and link to it.`
 
 func lintRepository(out io.Writer, root string) error {
 	cfg, err := config.Load(filepath.Join(root, config.Path))
