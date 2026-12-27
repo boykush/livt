@@ -5,7 +5,9 @@ description: Carry one business rule from proposal to agreement in an existing E
 
 You **propose a rule** and see it through to agreement.
 
-Not every rule is found with everyone who has to agree to it in the room. One member of a team works a story through with an AI, an agent notices a gap while building, someone thinks of a rule between sessions. The rule is concrete — it has examples — but agreement between people has not happened. Your job is to put that rule on the record as what it is, a **proposal**: `status: proposed`, and the people whose agreement it needs, so that the proposal says who it is waiting for. Later, when they have agreed or declined, you record that too. Each step is one **fine-grained commit**.
+Not every rule is found with everyone who has to agree to it in the room. One member of a team works a story through with an AI, an agent notices a gap while building, someone thinks of a rule between sessions. The rule is concrete — it has examples — but agreement between people has not happened. Your job is to put that rule on the record as what it is, with `status: proposed` and the people whose agreement it needs, so that the proposal says who it is waiting for. Later, when they have agreed or declined, you record that too. Each step is one **fine-grained commit**.
+
+A `status` names the state a rule is in — proposed, accepted, rejected, retired. A rule in the proposed state is called a **provisional rule** (仮ルール on a Japanese site), and that is the name the board shows.
 
 A team that maps its examples together, in one room, agrees before it records and has no use for you. `record-example-mapping` writes what they agreed, and `change-rule` changes it afterwards.
 
@@ -36,7 +38,7 @@ A proposal that is accepted becomes an agreed rule, and from then on it is `chan
 2. Capture what the user wants: a rule put forward, a proposal accepted, or a proposal turned down — and why. Don't invent or extrapolate.
 3. Check whether what you touch has merged: read the default branch's copy of the mapping (`git show {default-branch}:discoveries/example-mappings/{story-key}.yaml`). A rule it does not hold was added on this branch and is still in review — a **draft** (see ID Contract), which is rewritten in place or deleted rather than closed.
 4. Apply the one step (IDs throughout follow the ID Contract):
-   - **Propose** — append the rule with the next rule ID, its examples, `status: proposed`, and `decision_makers` when the user names them. It goes on the board pale and waits.
+   - **Propose** — append the rule with the next rule ID, its examples, `status: proposed`, and `decision_makers` when the user names them. It goes on the board as a provisional rule, in the red of a question and labelled, stays among the rules, and waits.
    - **Name who has to agree** — add or change `decision_makers` on a proposal already on file. Nothing else about the rule moves.
    - **Accept** — change `status: proposed` to `status: accepted`, and nothing else. The diff is that one line, which is what the people named are asked to approve. If the agreement reworded the rule, the new wording lands in the same commit; a rule that came to mean something else is a different rule — reject this one, propose its successor under a new ID, and point the rejected one at it with `superseded_by:`.
    - **Reject** — change `status: proposed` to `status: rejected`, and mark its examples `retired: true` as for any closed rule. `rejected` rather than `retired` is what makes the record read as a proposal that was never agreed, not as a rule dropped later.
