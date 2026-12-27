@@ -1,4 +1,4 @@
-**[UI diff]({{report}}/index.html)**: 97 pages look different, 10 new, 5 gone, from 2e68a82381eb00bfef705d14848348b6e663b306.
+**[UI diff]({{report}}/index.html)**: 97 pages look different, 10 new, 5 gone, from fb297dd05e0a026447d29ef91894a3fc21e78211.
 
 <details open><summary><code>site/index</code></summary>
 
