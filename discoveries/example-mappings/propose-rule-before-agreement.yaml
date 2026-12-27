@@ -43,10 +43,20 @@ rules:
           - livt://mapping/propose-rule-before-agreement/rule/R-02/example/EX-07
       - id: EX-05
         name: 仮ルールの付箋は、疑問点と同じ赤で描かれる
+        retired: true
+        superseded_by:
+          - livt://mapping/propose-rule-before-agreement/rule/R-02/example/EX-08
       - id: EX-06
         name: 仮ルールの具体例は、合意されたルールの具体例と同じ緑で描かれる
       - id: EX-07
         name: 凡例の赤は「疑問点」の1つだけで、仮ルールは付箋のスタンプで分かる
+        retired: true
+        superseded_by:
+          - livt://mapping/propose-rule-before-agreement/rule/R-02/example/EX-09
+      - id: EX-08
+        name: 仮ルールの付箋は、合意されたルールの青より淡い水色で描かれる
+      - id: EX-09
+        name: 凡例では、仮ルールの水色が、ルールの青とも疑問点の赤とも別に並ぶ
   - id: R-03
     name: 仮ルールは、テストではなく合意で閉じる仕事としてTasksページに並ぶ
     examples:
