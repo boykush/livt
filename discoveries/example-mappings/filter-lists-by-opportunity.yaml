@@ -11,6 +11,7 @@ rules:
           - livt://mapping/filter-lists-by-opportunity/rule/R-01/example/EX-04
       - id: EX-02
         name: Example Mappings一覧でも同じ軸で絞り込める
+        retired: true
       - id: EX-03
         name: 絞り込みを解除すると全件表示に戻る
       - id: EX-04
