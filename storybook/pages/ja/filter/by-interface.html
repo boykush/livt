@@ -29,6 +29,8 @@
   <button type="button" data-filter-value="cli" aria-pressed="false"
     class="filter-chip text-xs text-teal-700 bg-teal-50 border border-teal-200 hover:bg-teal-100 rounded-full px-3 py-1 transition">cli</button>
   
+  
+  
 </div>
 
 <div data-filter-values="[&#34;gui&#34;]" class="bg-white rounded-lg border border-gray-200 px-5 py-4 mb-3 text-sm text-gray-700">gui</div><div data-filter-values="[&#34;mcp&#34;]" class="bg-white rounded-lg border border-gray-200 px-5 py-4 mb-3 text-sm text-gray-700">mcp</div><div data-filter-values="[&#34;cli&#34;]" class="bg-white rounded-lg border border-gray-200 px-5 py-4 mb-3 text-sm text-gray-700">cli</div><div data-filter-values="[]" class="bg-white rounded-lg border border-gray-200 px-5 py-4 mb-3 text-sm text-gray-700">—</div>
@@ -39,6 +41,7 @@
   if (!bar) return;
   var cards = document.querySelectorAll('[data-filter-values]');
   var chips = bar.querySelectorAll('[data-filter-value]');
+  var more = bar.querySelector('[data-filter-more]');
   var PARAM = bar.getAttribute('data-filter-param') || 'filter';
 
   function valuesOf(card) {
@@ -54,7 +57,10 @@
     chips.forEach(function (chip) {
       var on = (chip.getAttribute('data-filter-value') || '') === selected;
       chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+      
+      if (on) chip.hidden = false;
     });
+    countFolded();
     
     
     
@@ -69,6 +75,17 @@
       var empty = scope.querySelector('[data-filter-empty]');
       if (empty) empty.style.display = (shown === 0 && scoped.length > 0) ? '' : 'none';
     });
+  }
+
+  function folded() {
+    return Array.prototype.filter.call(chips, function (chip) { return chip.hidden; });
+  }
+
+  function countFolded() {
+    if (!more) return;
+    var count = folded().length;
+    more.textContent = more.getAttribute('data-filter-more').replace('%d', count);
+    more.hidden = count === 0;
   }
 
   function fromURL() {
@@ -89,6 +106,14 @@
       apply(value);
       toURL(value);
     });
+  });
+
+  if (more) more.addEventListener('click', function () {
+    var opened = folded();
+    opened.forEach(function (chip) { chip.hidden = false; });
+    countFolded();
+    
+    if (opened.length) opened[0].focus();
   });
 
   apply(fromURL());

@@ -60,9 +60,9 @@
       <div class="flex items-baseline gap-2 min-w-0">
         <span class="text-xs font-medium text-gray-600">livt</span>
         
-        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.0.0-20261227002444-e1223d0d681f">v0.0.0-20261227002444-e1223d0d681f</span>
+        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.0.0-20261227040703-2e68a82381eb">v0.0.0-20261227040703-2e68a82381eb</span>
       </div>
-      <div class="text-[11px] text-gray-400 font-mono md:mt-0.5 ml-auto shrink-0 whitespace-nowrap">e1223d0 · 2026-12-27 00:25</div>
+      <div class="text-[11px] text-gray-400 font-mono md:mt-0.5 ml-auto shrink-0 whitespace-nowrap">2e68a82 · 2026-12-27 04:07</div>
     </a>
   </div>
 </aside>
@@ -94,6 +94,8 @@
   
   <button type="button" data-filter-value="ディスカバリーと開発のギャップ" aria-pressed="false"
     class="filter-chip text-xs text-orange-700 bg-orange-50 border border-orange-200 hover:bg-orange-100 rounded-full px-3 py-1 transition">ディスカバリーと開発のギャップ</button>
+  
+  
   
 </div>
 
@@ -2687,6 +2689,7 @@
   if (!bar) return;
   var cards = document.querySelectorAll('[data-filter-values]');
   var chips = bar.querySelectorAll('[data-filter-value]');
+  var more = bar.querySelector('[data-filter-more]');
   var PARAM = bar.getAttribute('data-filter-param') || 'filter';
 
   function valuesOf(card) {
@@ -2702,7 +2705,10 @@
     chips.forEach(function (chip) {
       var on = (chip.getAttribute('data-filter-value') || '') === selected;
       chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+      
+      if (on) chip.hidden = false;
     });
+    countFolded();
     
     
     
@@ -2717,6 +2723,17 @@
       var empty = scope.querySelector('[data-filter-empty]');
       if (empty) empty.style.display = (shown === 0 && scoped.length > 0) ? '' : 'none';
     });
+  }
+
+  function folded() {
+    return Array.prototype.filter.call(chips, function (chip) { return chip.hidden; });
+  }
+
+  function countFolded() {
+    if (!more) return;
+    var count = folded().length;
+    more.textContent = more.getAttribute('data-filter-more').replace('%d', count);
+    more.hidden = count === 0;
   }
 
   function fromURL() {
@@ -2737,6 +2754,14 @@
       apply(value);
       toURL(value);
     });
+  });
+
+  if (more) more.addEventListener('click', function () {
+    var opened = folded();
+    opened.forEach(function (chip) { chip.hidden = false; });
+    countFolded();
+    
+    if (opened.length) opened[0].focus();
   });
 
   apply(fromURL());
