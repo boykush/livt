@@ -12,7 +12,7 @@ activities:
       - key: pick-what-to-decide
         name: 何を決めるかを絞る
       - key: choose-sync-or-async
-        name: コアのユースケースは同期、それ以外は非同期と決める
+        name: 同期で集まるか、非同期で進めるかを決める
       - key: hand-the-context-over
         name: AIに文脈を渡す
       - key: prepare-provisional-rules
