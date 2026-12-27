@@ -18,23 +18,24 @@ above the page instead: all of them in sight, with nothing to open first.
   </div>
   <nav class="flex flex-wrap gap-1 px-2 py-2 md:block md:flex-1 md:px-3 md:py-4 md:space-y-1 text-sm">
     {{/*
+    The boards come first, apart from the lists under them. A board is a surface
+    and no kind of resource, so it carries no marker: those are the colours of the
+    resources.
+    */}}
+    {{if .Boards}}
+    <a href="{{.Prefix}}index.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg {{if eq .Active "board"}}bg-gray-100 text-gray-900 font-medium{{else}}text-gray-600 hover:bg-gray-50{{end}}">
+      {{t "nav.boards"}}<span class="ml-auto text-xs text-gray-400">{{.Boards}}</span>
+    </a>
+    {{if .HoldsResources}}<div class="w-full md:w-auto border-t border-gray-200 my-1 md:mx-3 md:!my-3"></div>{{end}}
+    {{end}}
+    {{/*
     A kind of resource has its entry only when the livt repository holds one,
     so the menu says what is there to read. Its page is written either way, and
     a link to it keeps working.
     */}}
-    {{if .Mappings}}
-    <a href="{{.Prefix}}index.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg {{if eq .Active "example-mapping"}}bg-green-50 text-green-900 font-medium{{else}}text-gray-600 hover:bg-gray-50{{end}}">
-      <span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span>{{t "nav.example-mappings"}}<span class="ml-auto text-xs text-gray-400">{{.Mappings}}</span>
-    </a>
-    {{end}}
     {{if .Opportunities}}
     <a href="{{.Prefix}}opportunities.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg {{if eq .Active "opportunity"}}bg-orange-50 text-orange-900 font-medium{{else}}text-gray-600 hover:bg-gray-50{{end}}">
       <span class="w-2.5 h-2.5 rounded-sm bg-orange-400"></span>{{t "nav.opportunities"}}<span class="ml-auto text-xs text-gray-400">{{.Opportunities}}</span>
-    </a>
-    {{end}}
-    {{if .StoryMaps}}
-    <a href="{{.Prefix}}story-maps.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg {{if eq .Active "story-map"}}bg-purple-50 text-purple-900 font-medium{{else}}text-gray-600 hover:bg-gray-50{{end}}">
-      <span class="w-2.5 h-2.5 rounded-sm bg-purple-400"></span>{{t "nav.story-maps"}}<span class="ml-auto text-xs text-gray-400">{{.StoryMaps}}</span>
     </a>
     {{end}}
     {{if .Stories}}
@@ -59,7 +60,7 @@ above the page instead: all of them in sight, with nothing to open first.
     is left. The line takes a row of its own on a narrow screen too, and is left
     out when there is nothing above it to divide from.
     */}}
-    {{if .HoldsResources}}<div data-nav-divider class="w-full md:w-auto border-t border-gray-200 my-1 md:mx-3 md:!my-3"></div>{{end}}
+    {{if or .Boards .HoldsResources}}<div data-nav-divider class="w-full md:w-auto border-t border-gray-200 my-1 md:mx-3 md:!my-3"></div>{{end}}
     <a href="{{.Prefix}}tasks.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg {{if eq .Active "task"}}bg-gray-100 text-gray-900 font-medium{{else}}text-gray-600 hover:bg-gray-50{{end}}">
       {{t "nav.tasks"}}<span class="ml-auto text-xs text-gray-400">{{.Tasks}}</span>
     </a>

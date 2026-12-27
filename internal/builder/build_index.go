@@ -1,6 +1,7 @@
 package builder
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 
@@ -32,37 +33,6 @@ func (b *Builder) buildTasks(open taskSet, filterOpportunities []string, automat
 	})
 }
 
-// buildMappingsIndex renders index.html: the Example Mappings overview and the
-// site's landing page, where each mapping appears as an iframe preview card.
-// filterOpportunities are the opportunity axes the list can be filtered by.
-func (b *Builder) buildMappingsIndex(tiles []mappingTile, filterOpportunities []string) error {
-	sb, err := b.sidebar("example-mapping", "")
-	if err != nil {
-		return err
-	}
-	f, err := os.Create(filepath.Join(b.OutDir, "index.html"))
-	if err != nil {
-		return err
-	}
-	defer f.Close()
-	return renderMappingsIndex(f, b.Lang, mappingsIndexView{DiffGone: b.diffGoneFromList(uri.KindMapping), Sidebar: sb, Mappings: tiles, FilterOpportunities: filterOpportunities})
-}
-
-// buildStoryMapsIndex renders story-maps.html: the Story Maps overview, where
-// each map appears as an iframe preview card.
-func (b *Builder) buildStoryMapsIndex(tiles []storyMapTile) error {
-	sb, err := b.sidebar("story-map", "")
-	if err != nil {
-		return err
-	}
-	f, err := os.Create(filepath.Join(b.OutDir, "story-maps.html"))
-	if err != nil {
-		return err
-	}
-	defer f.Close()
-	return renderStoryMapsIndex(f, b.Lang, storyMapsIndexView{DiffGone: b.diffGoneFromList(uri.KindStoryMap), Sidebar: sb, StoryMaps: tiles})
-}
-
 // buildOpportunitiesIndex renders opportunities.html: the Opportunities hub,
 // where each opportunity shows its statement and links to the boards made for
 // it.
@@ -92,4 +62,19 @@ func (b *Builder) buildStoriesIndex(items []storyItem, filterOpportunities []str
 	}
 	defer f.Close()
 	return renderStoriesIndex(f, b.Lang, storiesIndexView{DiffGone: b.diffGoneFromList(uri.KindStory), Sidebar: sb, Stories: items, FilterOpportunities: filterOpportunities})
+}
+
+// writePage writes one page under the output root and names it, as every page
+// written is.
+func (b *Builder) writePage(page string, render func(*os.File) error) error {
+	f, err := os.Create(filepath.Join(b.OutDir, page))
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+	if err := render(f); err != nil {
+		return err
+	}
+	fmt.Printf("  %s\n", page)
+	return nil
 }

@@ -14,14 +14,15 @@ import (
 )
 
 // storyMapBuild is what building the story maps leaves for the rest of the
-// build: the opportunity refs a story's cards earn it, a preview tile per map,
-// and the map drawn for each opportunity, by opportunity key.
+// build: the opportunity refs a story's cards earn it, each map as drawn, and the
+// map drawn for each opportunity, by opportunity key.
 type storyMapBuild struct {
 	StoryOpportunities map[string][]opportunityRef
 	// StoryCards is where each of a story's cards sits: one ref per map, in
 	// map order, leading to the card itself rather than the top of the board.
-	StoryCards       map[string][]storyMapRef
-	Tiles            []storyMapTile
+	StoryCards map[string][]storyMapRef
+	// Views is each map as it was drawn, by opportunity key.
+	Views            map[string]storyMapView
 	MapByOpportunity map[string]storyMapRef
 	// StoriesByOpportunity is the reverse of StoryOpportunities: the keyed
 	// stories an opportunity took on, in its map's own release slices. Only
@@ -47,6 +48,7 @@ func (b *Builder) buildStoryMaps(opportunities map[string]*domain.Opportunity, s
 	out := storyMapBuild{
 		StoryOpportunities:   make(map[string][]opportunityRef),
 		StoryCards:           make(map[string][]storyMapRef),
+		Views:                make(map[string]storyMapView),
 		MapByOpportunity:     make(map[string]storyMapRef),
 		StoriesByOpportunity: make(map[string][]opportunityReleaseStories),
 	}
@@ -64,14 +66,13 @@ func (b *Builder) buildStoryMaps(opportunities map[string]*domain.Opportunity, s
 		}
 
 		view := b.toStoryMapView(sm, own)
+		out.Views[key] = view
 		view.Diff = b.diffMark("../", uri.StoryMap(key))
 		outPath := filepath.Join(b.OutDir, uri.StoryMapPage(key))
 		if err := b.buildStoryMap(outPath, view); err != nil {
 			return storyMapBuild{}, err
 		}
 		fmt.Printf("  %s\n", strings.TrimPrefix(outPath, b.OutDir+"/"))
-
-		out.Tiles = append(out.Tiles, storyMapTile{Key: key, Name: sm.DisplayName(), Opportunity: own})
 
 		// A key can recur across steps/releases within one map; link its card once.
 		seen := make(map[string]bool)
@@ -201,6 +202,10 @@ type storyMapViewStory struct {
 	Name string
 	// Path is where the card leads, empty for a plain card.
 	Path string
+	// Page and Frame are set on a board only: the map's own page, and the
+	// frame of the story's example mapping when the board has it.
+	Page  string
+	Frame string
 }
 
 type storyMapViewStepHeader struct {
@@ -234,6 +239,7 @@ type storyMapViewData struct {
 }
 
 type storyMapView struct {
+	Back     backLink
 	StoryMap storyMapViewData
 	Diff     *diffMarkView
 }
@@ -263,6 +269,7 @@ func (b *Builder) toStoryMapView(sm *domain.StoryMap, opportunity *opportunityRe
 	releaseRows, unscopedStories := b.buildReleaseRows(sm.Activities, sm.Releases, releaseIndexByID)
 
 	return storyMapView{
+		Back: b.backToFrame(uri.KindStoryMap, sm.OpportunityKey.Value),
 		StoryMap: storyMapViewData{
 			Key:             sm.OpportunityKey.Value,
 			Name:            sm.DisplayName(),

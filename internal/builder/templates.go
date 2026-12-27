@@ -145,6 +145,9 @@ func newCopyPageURL(href, label string) copyURL {
 // its rule and so shorter than Anchor. Tint follows the sticky's own
 // border-{colour}-400 so the badge recedes into the card it belongs to.
 type idBadge struct {
+	// Page is the resource's own page, empty when the sticky is on it: a board
+	// shows the sticky again as part of a frame, and there it copies the same URL.
+	Page   string
 	Anchor string
 	Label  string
 	Tint   string
@@ -154,28 +157,28 @@ type idBadge struct {
 // sticky's less a margin, plus the padding the control adds around its text.
 func (b idBadge) CopyURL() copyURL {
 	return copyURL{
-		Href: "#" + b.Anchor, Label: b.Label, Sticky: true,
+		Href: b.Page + "#" + b.Anchor, Label: b.Label, Sticky: true,
 		Class: "absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] " + b.Tint,
 	}
 }
 
-func ruleBadge(ruleID string) idBadge {
-	return idBadge{Anchor: uri.RuleAnchor(ruleID), Label: ruleID, Tint: "text-blue-400/70 hover:text-blue-600"}
+func ruleBadge(page, ruleID string) idBadge {
+	return idBadge{Page: page, Anchor: uri.RuleAnchor(ruleID), Label: ruleID, Tint: "text-blue-400/70 hover:text-blue-600"}
 }
 
-func exampleBadge(ruleID, exampleID string) idBadge {
-	return idBadge{Anchor: uri.ExampleAnchor(ruleID, exampleID), Label: exampleID, Tint: "text-green-400/70 hover:text-green-600"}
+func exampleBadge(page, ruleID, exampleID string) idBadge {
+	return idBadge{Page: page, Anchor: uri.ExampleAnchor(ruleID, exampleID), Label: exampleID, Tint: "text-green-400/70 hover:text-green-600"}
 }
 
-func questionBadge(questionID string) idBadge {
-	return idBadge{Anchor: uri.QuestionAnchor(questionID), Label: questionID, Tint: "text-red-400/70 hover:text-red-600"}
+func questionBadge(page, questionID string) idBadge {
+	return idBadge{Page: page, Anchor: uri.QuestionAnchor(questionID), Label: questionID, Tint: "text-red-400/70 hover:text-red-600"}
 }
 
 // storyBadge labels a story card with its story key. Yellow breaks the
 // border-matching shade the other three share: yellow-400 on the card's
 // yellow-100 is barely there, so the badge drops to yellow-600.
-func storyBadge(storyKey string) idBadge {
-	return idBadge{Anchor: uri.StoryCardAnchor(storyKey), Label: storyKey, Tint: "text-yellow-600/70 hover:text-yellow-700"}
+func storyBadge(page, storyKey string) idBadge {
+	return idBadge{Page: page, Anchor: uri.StoryCardAnchor(storyKey), Label: storyKey, Tint: "text-yellow-600/70 hover:text-yellow-700"}
 }
 
 // issueLabel shortens an automation Issue URL to a sticky-sized link label:
@@ -312,7 +315,7 @@ func contextValuesJSON(ctx string) string {
 
 // rootRelativeOpportunities rebases refs whose Path is relative to the story/
 // directory ("../story-map/x.html") onto the output root ("story-map/x.html"),
-// where the Stories and Example Mappings lists render.
+// where the lists render.
 func rootRelativeOpportunities(refs []opportunityRef) []opportunityRef {
 	out := make([]opportunityRef, len(refs))
 	for i, r := range refs {
@@ -352,8 +355,7 @@ type Sidebar struct {
 	// Tasks is what the Tasks page lists: open questions, proposed rules, and
 	// accepted rules with no automation recorded.
 	Tasks       int
-	Mappings    int
-	StoryMaps   int
+	Boards      int
 	Stories     int
 	Terms       int
 	DesignRules int
@@ -368,7 +370,7 @@ type Sidebar struct {
 
 // HoldsResources reports whether the nav has any kind of resource to list.
 func (s Sidebar) HoldsResources() bool {
-	return s.Mappings+s.Opportunities+s.StoryMaps+s.Stories+s.Terms+s.DesignRules > 0
+	return s.Opportunities+s.Stories+s.Terms+s.DesignRules > 0
 }
 
 // buildInfoView is the build page: what made this site, and the reports it
@@ -391,29 +393,6 @@ type buildReportRow struct {
 	Short     string
 	Collected string
 	Citations int
-}
-
-type mappingTile struct {
-	Key           string
-	Name          string
-	Opportunities []opportunityRef
-}
-
-type mappingsIndexView struct {
-	DiffGone            *diffGoneView
-	Sidebar             Sidebar
-	Mappings            []mappingTile
-	FilterOpportunities []string
-}
-
-// storyMapTile is one card on the Story Maps hub. Key is what its page is filed
-// under; Name is only what the card shows.
-type storyMapTile struct {
-	Key  string
-	Name string
-	// Opportunity is the opportunity this map serves, empty when no opportunity
-	// file claims the map's key.
-	Opportunity *opportunityRef
 }
 
 // storyMapRef links an opportunity to the story map drawn for it, the reverse
@@ -490,12 +469,6 @@ type opportunityCanvasView struct {
 	OpportunityPath string
 	Panels          domain.CanvasPanels
 	Ubiquitous      []termCard
-}
-
-type storyMapsIndexView struct {
-	DiffGone  *diffGoneView
-	Sidebar   Sidebar
-	StoryMaps []storyMapTile
 }
 
 type storyItem struct {
@@ -787,6 +760,10 @@ type termCard struct {
 }
 
 type mappingView struct {
+	// Back leads to the mapping's frame on its board. Page is the mapping's own
+	// page, set only where it is drawn as such a frame.
+	Back backLink
+	Page string
 	// Name is the board's, which its yellow sticky reads; StoryPath still leads
 	// to the story when there is one, however differently the two are named.
 	Name       string
@@ -825,8 +802,17 @@ func renderBuildInfo(w io.Writer, lang i18n.Lang, view buildInfoView) error {
 	return templates(lang).ExecuteTemplate(w, "build.html", view)
 }
 
-func renderMappingsIndex(w io.Writer, lang i18n.Lang, view mappingsIndexView) error {
+func renderBoardsIndex(w io.Writer, lang i18n.Lang, view boardsIndexView) error {
 	return templates(lang).ExecuteTemplate(w, "index.html", view)
+}
+
+func renderBoard(w io.Writer, lang i18n.Lang, view boardView) error {
+	return templates(lang).ExecuteTemplate(w, "board.html", view)
+}
+
+// renderMoved writes a page that only leads to where its content went.
+func renderMoved(w io.Writer, lang i18n.Lang, to string) error {
+	return templates(lang).ExecuteTemplate(w, "moved.html", to)
 }
 
 func renderOpportunitiesIndex(w io.Writer, lang i18n.Lang, view opportunitiesIndexView) error {
@@ -843,10 +829,6 @@ func renderOpportunityProgress(w io.Writer, lang i18n.Lang, view opportunityProg
 
 func renderOpportunityCanvas(w io.Writer, lang i18n.Lang, view opportunityCanvasView) error {
 	return templates(lang).ExecuteTemplate(w, "opportunity_canvas.html", view)
-}
-
-func renderStoryMapsIndex(w io.Writer, lang i18n.Lang, view storyMapsIndexView) error {
-	return templates(lang).ExecuteTemplate(w, "story-maps.html", view)
 }
 
 func renderStoriesIndex(w io.Writer, lang i18n.Lang, view storiesIndexView) error {
@@ -869,12 +851,21 @@ func renderStory(w io.Writer, lang i18n.Lang, story *domain.Story, body template
 // sticky is off the wall, whichever kind it is, so the board shows what the
 // team has agreed today.
 func renderMapping(w io.Writer, lang i18n.Lang, bd board, name, storyPath string, ubiquitous []termCard, diff *diffMarkView, marks map[string]*diffMarkView) error {
-	return templates(lang).ExecuteTemplate(w, "mapping.html", mappingView{
-		Name: name, StoryPath: storyPath, Mapping: bd.Mapping,
+	return templates(lang).ExecuteTemplate(w, "mapping.html", newMappingView(bd, name, storyPath, ubiquitous, diff, marks))
+}
+
+// Issued says whether any rule has an issue, which the legend then explains.
+func (v mappingView) Issued() bool {
+	return v.Mapping != nil && slices.ContainsFunc(v.Mapping.Rules, func(r domain.Rule) bool { return len(r.Issues) > 0 })
+}
+
+func newMappingView(bd board, name, storyPath string, ubiquitous []termCard, diff *diffMarkView, marks map[string]*diffMarkView) mappingView {
+	return mappingView{
+		Back: bd.Back, Name: name, StoryPath: storyPath, Mapping: bd.Mapping,
 		Ubiquitous: ubiquitous, Diff: diff, Ghosts: bd.Ghosts, DiffMarks: marks, Fade: bd.Fade,
 		AutomationKnown: bd.AutomationKnown, DomainRuleHrefs: bd.DomainRuleHrefs,
 		DomainRuleTerms: bd.DomainRuleTerms, Links: linkBoard(bd.Mapping, bd.DomainRuleHrefs, bd.DomainRuleTerms),
-	})
+	}
 }
 
 func renderStoryMap(w io.Writer, lang i18n.Lang, view storyMapView) error {

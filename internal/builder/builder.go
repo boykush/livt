@@ -51,6 +51,10 @@ type Builder struct {
 	// diffByURI is the same result keyed for the lookup every resource page
 	// makes: did this one change, and what became of it.
 	diffByURI map[string]diff.Became
+	// boards is which boards this run makes and where each frame lies on them.
+	// Every page that is also a frame leads back through it, so it is derived
+	// before the pages are written.
+	boards *boardIndex
 	// reports are the run's collected reports. `livt serve` rebuilds on every
 	// edit, so they are reloaded per build rather than held across them.
 	reports *collect.Reports
@@ -116,8 +120,7 @@ func (b *Builder) root() string {
 type sidebarCounts struct {
 	opportunities int
 	tasks         int
-	mappings      int
-	storyMaps     int
+	boards        int
 	stories       int
 	terms         int
 	designRules   int
@@ -126,7 +129,7 @@ type sidebarCounts struct {
 // computeCounts tallies every resource type so the shared sidebar can show
 // per-type counts on each hub page.
 func (b *Builder) computeCounts() (sidebarCounts, error) {
-	maps, err := parser.ParseAllStoryMaps(b.USMDir)
+	boards, err := b.deriveBoards()
 	if err != nil {
 		return sidebarCounts{}, err
 	}
@@ -176,8 +179,7 @@ func (b *Builder) computeCounts() (sidebarCounts, error) {
 	return sidebarCounts{
 		opportunities: len(opportunities),
 		tasks:         tasks,
-		mappings:      len(mappings),
-		storyMaps:     len(maps),
+		boards:        len(boards.boards),
 		stories:       len(stories),
 		terms:         len(terms),
 		designRules:   len(designRules),
@@ -199,8 +201,7 @@ func (b *Builder) sidebar(active, prefix string) (Sidebar, error) {
 		Built:         stamp(now()),
 		Opportunities: c.opportunities,
 		Tasks:         c.tasks,
-		Mappings:      c.mappings,
-		StoryMaps:     c.storyMaps,
+		Boards:        c.boards,
 		Stories:       c.stories,
 		Terms:         c.terms,
 		DesignRules:   c.designRules,
@@ -210,7 +211,7 @@ func (b *Builder) sidebar(active, prefix string) (Sidebar, error) {
 
 // generatedDirs are the output subdirectories holding one page per resource.
 // Build owns their contents end to end, so it empties them on every run.
-var generatedDirs = []string{"story", "mapping", "story-map", "opportunity", "opportunity-canvas", "opportunity-progress", "term"}
+var generatedDirs = []string{"board", "other-board", "story", "mapping", "story-map", "opportunity", "opportunity-canvas", "opportunity-progress", "term"}
 
 // resetGeneratedDirs empties the per-resource output subdirectories, so a page
 // for a renamed or deleted resource cannot outlive its source and keep being
@@ -253,7 +254,12 @@ func (b *Builder) Build() error {
 	}
 	order := domain.NewOpportunityOrder(slices.Collect(maps.Values(opportunities)))
 
-	if err := b.buildOpportunityCanvases(opportunities); err != nil {
+	if b.boards, err = b.deriveBoards(); err != nil {
+		return err
+	}
+
+	canvasViews, err := b.buildOpportunityCanvases(opportunities)
+	if err != nil {
 		return err
 	}
 
@@ -301,7 +307,7 @@ func (b *Builder) Build() error {
 		})
 	}
 
-	mappingTiles, open, tallies, err := b.buildMappings()
+	mappingViews, open, tallies, err := b.buildMappings()
 	if err != nil {
 		return err
 	}
@@ -313,16 +319,12 @@ func (b *Builder) Build() error {
 	if err != nil {
 		return err
 	}
-	// A mapping belongs to the same opportunities as its story (mapping → story
-	// → map), so the Example Mappings list filters on the same axis.
-	var mappingOpportunitySets [][]opportunityRef
-	for i := range mappingTiles {
-		mappingTiles[i].Opportunities = rootRelativeOpportunities(storyToMaps[mappingTiles[i].Key])
-		mappingOpportunitySets = append(mappingOpportunitySets, mappingTiles[i].Opportunities)
+	if err := b.buildBoards(framed{canvases: canvasViews, maps: maps.Views, mappings: mappingViews}); err != nil {
+		return err
 	}
 
-	// Unfinished items inherit their story's opportunities the same way, so the
-	// Tasks page filters on that one axis across all of its lists.
+	// Unfinished items inherit their story's opportunities (mapping → story →
+	// map), so the Tasks page filters on that one axis across all of its lists.
 	var openOpportunitySets [][]opportunityRef
 	for _, items := range [][]taskItem{open.Questions, open.ProposedRules, open.UnautomatedRules} {
 		for i := range items {
@@ -341,12 +343,11 @@ func (b *Builder) Build() error {
 		return err
 	}
 
-	// Hub pages share the sidebar; index.html is the Example Mappings overview
-	// and the site's landing page.
-	if err := b.buildMappingsIndex(mappingTiles, distinctOpportunityNames(mappingOpportunitySets, order)); err != nil {
+	// Hub pages share the sidebar; index.html is the list of boards and the
+	// site's landing page.
+	if err := b.buildBoardsIndex(); err != nil {
 		return err
 	}
-	fmt.Printf("  index.html\n")
 
 	if err := b.buildTasks(open, distinctOpportunityNames(openOpportunitySets, order), b.automationKnown); err != nil {
 		return err
@@ -356,11 +357,6 @@ func (b *Builder) Build() error {
 		return err
 	}
 	fmt.Printf("  tasks.html\n")
-
-	if err := b.buildStoryMapsIndex(maps.Tiles); err != nil {
-		return err
-	}
-	fmt.Printf("  story-maps.html\n")
 
 	if err := b.buildOpportunitiesIndex(opportunityTiles); err != nil {
 		return err

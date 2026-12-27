@@ -1,0 +1,13 @@
+{{define "board-tile"}}
+{{/*
+A board in the list of boards: a picture of the whole of it, told apart by its shape,
+with only its name under it. Its dot (.) is a boardTile. The picture is the board's
+own page, so it is never out of date.
+*/}}
+<a href="{{.Page}}" class="board-tile group block">
+  <div class="board-picture border border-gray-300 rounded-lg bg-gray-100 group-hover:border-gray-500 group-hover:shadow-md transition">
+    <iframe src="{{.Page}}" title="{{.Name}}" loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true"></iframe>
+  </div>
+  <span class="block mt-2.5 text-[15px] font-semibold text-gray-900 group-hover:underline">{{.Name}}</span>
+</a>
+{{end}}

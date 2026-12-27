@@ -37,11 +37,11 @@ type mappingTally struct {
 	QuestionsAsked int
 }
 
-// buildMappings builds example mapping HTML pages and returns a preview tile per
-// mapping for the Example Mappings overview page, everything the mappings leave
+// buildMappings builds example mapping HTML pages and returns each mapping as
+// its board draws it, by story key, everything the mappings leave
 // unfinished — open questions, proposed rules, and un-automated rules — for the
 // Tasks page, and a tally per story for the opportunity pages.
-func (b *Builder) buildMappings() ([]mappingTile, taskSet, map[string]mappingTally, error) {
+func (b *Builder) buildMappings() (map[string]mappingView, taskSet, map[string]mappingTally, error) {
 	files, err := filepath.Glob(filepath.Join(b.MappingsDir, "*.yaml"))
 	if err != nil {
 		return nil, taskSet{}, nil, err
@@ -55,7 +55,7 @@ func (b *Builder) buildMappings() ([]mappingTile, taskSet, map[string]mappingTal
 	automations := reports.Automations()
 	domainRules := reports.Codification()
 
-	var tiles []mappingTile
+	views := make(map[string]mappingView, len(files))
 	var open taskSet
 	tallies := make(map[string]mappingTally, len(files))
 	for _, f := range files {
@@ -82,7 +82,11 @@ func (b *Builder) buildMappings() ([]mappingTile, taskSet, map[string]mappingTal
 		}
 		fmt.Printf("  %s\n", strings.TrimPrefix(outPath, b.OutDir+"/"))
 
-		tiles = append(tiles, mappingTile{Key: em.StoryKey.Value, Name: name})
+		// A board draws what is agreed today. What a diff marks is read on the
+		// mapping's own page.
+		views[em.StoryKey.Value] = newMappingView(board{
+			Mapping: em.Active(), AutomationKnown: b.automationKnown, DomainRuleHrefs: hrefs, DomainRuleTerms: terms,
+		}, name, storyPath, ubiquitous, nil, nil)
 		// The Tasks page renders at the output root, so its links resolve from
 		// there, not from the mapping/ directory.
 		open.add(collectTasks(em, name, strings.TrimPrefix(storyPath, "../"), b.automationKnown))
@@ -91,7 +95,7 @@ func (b *Builder) buildMappings() ([]mappingTile, taskSet, map[string]mappingTal
 		tallies[em.StoryKey.Value] = t
 	}
 
-	return tiles, open, tallies, nil
+	return views, open, tallies, nil
 }
 
 // tally counts one mapping's live rules, questions, and the two standings an
@@ -227,6 +231,7 @@ func (b *Builder) buildMapping(path string, em *domain.ExampleMapping, name, sto
 	defer f.Close()
 	// The board is one level down, so the diff it points back to is too.
 	bd := b.boardFor(em, known)
+	bd.Back = b.backToFrame(uri.KindMapping, em.StoryKey.Value)
 	bd.DomainRuleHrefs = domainRuleHrefs
 	bd.DomainRuleTerms = domainRuleTerms
 	return renderMapping(f, b.Lang, bd, name, storyPath, ubiquitous,

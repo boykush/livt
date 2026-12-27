@@ -23,11 +23,10 @@ func renderSidebar(t *testing.T, sb Sidebar) string {
 	return nav
 }
 
-func TestSidebarListsAKindOfResourceOnlyWhenThereIsOne(t *testing.T) {
+func TestSidebarListsAPageOnlyWhenItHoldsSomething(t *testing.T) {
 	kinds := map[string]Sidebar{
-		"index.html":         {Mappings: 1},
+		"index.html":         {Boards: 1},
 		"opportunities.html": {Opportunities: 1},
-		"story-maps.html":    {StoryMaps: 1},
 		"stories.html":       {Stories: 1},
 		"ubiquitous.html":    {Terms: 1},
 		"design-rules.html":  {DesignRules: 1},
@@ -51,6 +50,7 @@ func TestSidebarKeepsTasksAtZeroUnderALine(t *testing.T) {
 		line bool
 	}{
 		{"with a resource", Sidebar{Stories: 1}, true},
+		{"with a board", Sidebar{Boards: 1}, true},
 		{"with nothing", Sidebar{}, false},
 	} {
 		nav := renderSidebar(t, c.sb)

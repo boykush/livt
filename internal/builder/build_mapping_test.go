@@ -922,9 +922,9 @@ func TestBuildNamesABoardByItsOwnNameThenItsStorysThenItsKey(t *testing.T) {
 	}
 }
 
-// livt:automates livt://mapping/name-example-mapping-itself/rule/R-01/example/EX-01
+// livt:automates livt://mapping/name-example-mapping-itself/rule/R-01/example/EX-03
 // With no story to lean on, the name is what every surface naming the board
-// shows: its sticky, its tile, and the chip its unfinished items wear.
+// shows: its sticky, its frame, and the chip its unfinished items wear.
 func TestBuildCallsAStorylessMappingByItsNameEverywhere(t *testing.T) {
 	const name = "全角スペースでログインできない"
 	b := emptyDirsBuilder(t)
@@ -945,8 +945,8 @@ func TestBuildCallsAStorylessMappingByItsNameEverywhere(t *testing.T) {
 	if sticky := storySticky(t, board); !strings.HasPrefix(sticky, "<div") || !strings.Contains(sticky, name) {
 		t.Errorf("yellow sticky = %q, want an unlinked sticky reading %q", sticky, name)
 	}
-	if index := readRendered(t, filepath.Join(b.OutDir, "index.html")); !strings.Contains(index, `aria-label="`+name+`"`) {
-		t.Errorf("the overview tile is not named %q", name)
+	if shared := readRendered(t, filepath.Join(b.OutDir, "other-board", "index.html")); !strings.Contains(shared, `text-gray-700">`+name+`</h2>`) {
+		t.Errorf("the frame on the board is not named %q", name)
 	}
 	tasks := readRendered(t, filepath.Join(b.OutDir, "tasks.html"))
 	if !strings.Contains(tasks, ">"+name+"</span>") || strings.Contains(tasks, ">fix-login<") {

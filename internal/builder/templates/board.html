@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="{{t "lang.code"}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{.Name}} - livt</title>
+{{/*
+Settled before the body is parsed: framed, the page is the picture of itself in the
+list of boards, so it shows the whole board and nothing else.
+*/}}
+<script>
+  if (window.self !== window.top) document.documentElement.setAttribute("data-picture", "");
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+{{template "mapping-style"}}
+{{template "canvas-style"}}
+{{template "board-frame-style"}}
+{{template "board-zoom-style"}}
+</head>
+<body data-board class="board-surface bg-gray-100">
+<header class="fixed inset-x-0 top-0 z-30 bg-white border-b border-gray-200 px-6 py-4 flex items-center gap-3">
+  {{template "back-link" (backLink "../index.html" (t "back.boards"))}}
+  <span class="text-gray-300">|</span>
+  <h1 class="min-w-0 truncate text-sm font-semibold text-gray-900">{{.Name}}</h1>
+  <details class="ml-auto shrink-0 relative text-sm text-gray-600">
+    <summary class="cursor-pointer">{{t "board.legend"}}</summary>
+    <div class="absolute right-0 top-8 w-max max-w-[90vw] bg-white border border-gray-300 rounded-lg shadow-lg px-4 pt-4">
+      {{if .HasCanvas}}{{template "canvas-legend"}}{{end}}
+      {{if .HasStoryMap}}{{template "story-map-legend"}}{{end}}
+      {{if .HasMapping}}{{template "mapping-legend" .}}{{end}}
+    </div>
+  </details>
+</header>
+
+<main>{{template "board-surface" .}}</main>
+</body>
+</html>

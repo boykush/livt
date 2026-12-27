@@ -21,6 +21,8 @@ import (
 // there because they were withdrawn in this diff. What became of one is on its
 // own mark, so nothing here has to say it a second time.
 type board struct {
+	// Back leads to the mapping's frame on the board that holds it.
+	Back    backLink
 	Mapping *domain.ExampleMapping
 	Ghosts  map[string]bool
 	// Fade says the stickies without a mark step back: only on a board where

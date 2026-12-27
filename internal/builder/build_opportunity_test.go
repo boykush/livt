@@ -30,7 +30,7 @@ func TestRenderOpportunityCanvasLaysOutTheThreeZones(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := b.buildOpportunityCanvas(canvas, &domain.Opportunity{Key: domain.OpportunityKey{Value: "demo"}, Name: "デモ"}); err != nil {
+	if _, err := b.buildOpportunityCanvas(canvas, &domain.Opportunity{Key: domain.OpportunityKey{Value: "demo"}, Name: "デモ"}); err != nil {
 		t.Fatal(err)
 	}
 	html := readFile(t, filepath.Join(b.OutDir, "opportunity-canvas", "demo.html"))
@@ -154,10 +154,7 @@ func TestOpportunityAndStoryMapLinkEachOtherByKindAndName(t *testing.T) {
 	}
 }
 
-// livt:automates livt://mapping/reflect-every-artifact-edit-in-preview/rule/R-06/example/EX-01
-// livt:automates livt://mapping/reflect-every-artifact-edit-in-preview/rule/R-06/example/EX-02
-// The mappings and story maps lists preview each board. The opportunities list
-// previews nothing and links to the canvas.
+// livt:automates livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-04/example/EX-03
 func TestOpportunitiesListLinksToTheCanvasWithoutPreviewingIt(t *testing.T) {
 	b := emptyDirsBuilder(t)
 	writeFile(t, filepath.Join(b.OpportunitiesDir, "demo.md"), "---\nname: デモ\n---\n\n一文\n")
@@ -170,12 +167,6 @@ func TestOpportunitiesListLinksToTheCanvasWithoutPreviewingIt(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	for page, board := range map[string]string{"index.html": "mapping/demo.html", "story-maps.html": "story-map/demo.html"} {
-		html := readFile(t, filepath.Join(b.OutDir, page))
-		if !strings.Contains(html, `<iframe src="`+board+`"`) || !strings.Contains(html, `<a href="`+board+`"`) {
-			t.Errorf("%s does not preview %s and link to it", page, board)
-		}
-	}
 	html := readFile(t, filepath.Join(b.OutDir, "opportunities.html"))
 	if strings.Contains(html, "<iframe") {
 		t.Error("the opportunities list previews a board")
@@ -271,8 +262,8 @@ func TestMapWithNoOpportunityFileStandsInAsItsOwn(t *testing.T) {
 		t.Errorf("MapByOpportunity = %+v, want empty: no opportunity file claims this map", built.MapByOpportunity)
 	}
 	// With nothing to link to, the board does not offer an opportunity link.
-	if len(built.Tiles) != 1 || built.Tiles[0].Opportunity != nil {
-		t.Errorf("tile = %+v, want no opportunity chip", built.Tiles)
+	if view, ok := built.Views["demo"]; !ok || view.StoryMap.Opportunity != nil {
+		t.Errorf("view = %+v, want no opportunity on it", view)
 	}
 }
 
@@ -447,6 +438,9 @@ func TestOpportunityProgressRowsLinkToMappingOrStory(t *testing.T) {
 	}
 	if got, want := rows[1].Path, "../story/unmapped-story.html"; got != want {
 		t.Errorf("un-mapped row links to %q, want %q", got, want)
+	}
+	if got, want := p.BoardPath, "../board/demo.html"; got != want {
+		t.Errorf("the dashboard leads to %q, want its opportunity's board %q", got, want)
 	}
 	// The figures lead into the lists that already render these items, narrowed
 	// through the filter bar's own parameter — a link on any other name lands on

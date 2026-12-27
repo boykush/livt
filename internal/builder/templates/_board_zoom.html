@@ -1,0 +1,279 @@
+{{define "board-surface"}}
+{{/* A board of several frames and what moves it. Its dot (.) is a boardView. */}}
+<div id="board-space" class="bg-gray-100">
+<div id="board-content">
+{{range .Rows}}
+<div class="board-row"{{if .Wraps}} data-wraps{{end}}>
+{{range .Frames}}{{template "board-frame-of-many" .}}{{end}}
+</div>
+{{end}}
+</div>
+</div>
+
+{{template "board-tools"}}
+{{template "copy-url-script"}}
+{{template "board-drag"}}
+{{template "board-zoom-script"}}
+{{end}}
+
+{{define "board-frame-of-many"}}
+{{/*
+One frame of a board that has several. Its dot (.) is a boardFrame. The title keeps
+its size on the screen however far the board is zoomed out. Once the stickies are
+too small to read, the frame says its name in their place, and the whole of it
+leads to it.
+*/}}
+<section id="{{.Anchor}}" class="frame" aria-label="{{with .Kind}}{{.}} {{end}}{{.Name}}">
+  <div class="frame-title">
+    <h2 class="truncate text-sm font-semibold text-gray-700">{{.Name}}</h2>
+    {{template "copy-url" (copyURL .Page .Key "text-xs text-gray-500")}}
+    <a href="{{.Page}}" class="text-xs text-gray-500 hover:text-gray-700 hover:underline">{{t "board.own-page"}}</a>
+    {{with .OnMap}}<a href="{{.}}" class="text-xs text-gray-500 hover:text-gray-700 hover:underline">{{t "board.on-map"}}</a>{{end}}
+  </div>
+  <div class="board-frame">
+    {{with .Canvas}}{{template "canvas-wall" .}}{{end}}
+    {{with .StoryMap}}{{template "story-map-wall" .}}{{end}}
+    {{with .Mapping}}{{template "mapping-wall" .}}{{end}}
+  </div>
+  <a href="#{{.Anchor}}" class="frame-name">{{with .Kind}}<small>{{.}}</small>{{end}}<span>{{.Name}}</span></a>
+</section>
+{{end}}
+
+{{define "board-tools"}}
+<div id="board-tools" role="group" aria-label="{{t "board.tools"}}" class="fixed right-5 bottom-5 z-30 flex divide-x divide-gray-200 bg-white border border-gray-300 rounded-lg shadow text-sm text-gray-700 overflow-hidden">
+  <button type="button" data-zoom="whole" class="px-3 py-2 hover:bg-gray-100">{{t "board.whole"}}</button>
+  <button type="button" data-zoom="out" aria-label="{{t "board.zoom-out"}}" class="px-3 py-2 hover:bg-gray-100">&minus;</button>
+  <button type="button" data-zoom="actual" title="{{t "board.actual"}}" class="px-3 py-2 min-w-[4rem] tabular-nums hover:bg-gray-100">100%</button>
+  <button type="button" data-zoom="in" aria-label="{{t "board.zoom-in"}}" class="px-3 py-2 hover:bg-gray-100">+</button>
+</div>
+{{end}}
+
+{{define "board-zoom-style"}}
+{{/* --zoom is the scale the content is drawn at, set by the script. */}}
+<style>
+  html { overflow-anchor: none; }
+  .board-surface[data-board] { width: auto; }
+  #board-space { position: relative; overflow: hidden; }
+  #board-content { position: absolute; left: 0; top: 0; width: max-content; transform-origin: 0 0; --zoom: 1; }
+  .board-row { display: flex; align-items: flex-start; gap: 140px 100px; width: max-content; }
+  .board-row + .board-row { margin-top: 140px; }
+  .board-row[data-wraps] { flex-wrap: wrap; width: var(--wrap, 4200px); }
+  .frame { position: relative; flex: none; }
+  .frame .canvas { width: 1500px; }
+  .frame-title {
+    position: absolute; left: 0; bottom: 100%; width: calc(100% * var(--zoom)); padding-bottom: 6px;
+    transform: scale(calc(1 / var(--zoom))); transform-origin: 0 100%;
+    display: flex; align-items: baseline; gap: 12px; white-space: nowrap; overflow: hidden;
+  }
+  {{/* In a narrow frame the name keeps its room and the links after it are cut. */}}
+  .frame-title > * { flex: none; }
+  .frame-title > h2 { max-width: 100%; }
+  .frame-name {
+    position: absolute; inset: 0; z-index: 20; display: none; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 4%; overflow: hidden; text-align: center; line-height: 1.35; color: #111827; background: rgba(255, 255, 255, 0.62);
+    font-size: calc(var(--name, 13px) / var(--zoom));
+  }
+  {{/* A name too long for its frame is cut at a whole line. */}}
+  .frame-name span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines, 3); overflow: hidden; }
+  .frame-name small { font-size: 0.85em; color: #4b5563; }
+  .frame-name:hover { background: rgba(237, 233, 254, 0.8); }
+  .frame-name:focus-visible { outline: calc(3px / var(--zoom)) solid #7c3aed; }
+  [data-far] .frame-name { display: flex; }
+  [data-far] .frame-title { visibility: hidden; }
+  .frame.reached .board-frame, .story-card.reached { box-shadow: 0 0 0 2px #fff, 0 0 0 calc(5px / var(--zoom)) #7c3aed; }
+  @media (prefers-reduced-motion: no-preference) { .frame .board-frame { transition: box-shadow 0.4s; } }
+  [data-picture] { overflow: hidden; --name: 20px; }
+  [data-picture] :is(header, #board-tools) { display: none; }
+  [data-picture] .frame-name small { display: none; }
+</style>
+{{end}}
+
+{{define "board-zoom-script"}}
+{{/*
+Zooming a board and moving to its frames. The page's own scroll position stays what
+moves the board, so dragging, the wheel, the keyboard and find in page work as on a
+board of one frame. Ctrl or Cmd with the wheel, which is also what a pinch on a
+trackpad sends, zooms at the pointer.
+*/}}
+<script>
+(function () {
+  var root = document.documentElement;
+  var space = document.getElementById("board-space"), content = document.getElementById("board-content");
+  var frames = Array.prototype.slice.call(content.querySelectorAll(".frame"));
+  var actual = document.querySelector('[data-zoom="actual"]');
+  var picture = root.hasAttribute("data-picture");
+  // Below this scale the stickies cannot be read, so the frames say their names.
+  var far = 0.4, min = 0.05, max = 2;
+  var gapX = 100, gapY = 140;
+  var zoom = 1, width = 0, height = 0, padX = 0, padY = 0;
+  // What the view was last sent to. The styles arrive after the page does and move
+  // everything, so it is sent there again until the reader moves the board.
+  var aim = null;
+
+  function bar() {
+    var header = document.querySelector("header");
+    return header ? header.offsetHeight : 0;
+  }
+  function viewWidth() { return root.clientWidth; }
+  function viewHeight() { return root.clientHeight - bar(); }
+
+  // As many frames go in a line as bring the board closest to 16:10. The window has
+  // no say in it, so a frame stays where people remember it.
+  function arrange() {
+    var rows = Array.prototype.map.call(content.children, function (row) {
+      return { wraps: row.hasAttribute("data-wraps"), sizes: Array.prototype.map.call(row.children, function (f) {
+        return { w: f.offsetWidth, h: f.offsetHeight };
+      }) };
+    });
+    var best = null;
+    for (var wrap = 2400; wrap <= 12000; wrap += 400) {
+      var w = 0, h = (rows.length - 1) * gapY;
+      rows.forEach(function (row) {
+        var x = 0, line = 0, widest = 0;
+        row.sizes.forEach(function (s) {
+          if (row.wraps && x > 0 && x + gapX + s.w > wrap) { h += line + gapY; x = 0; line = 0; }
+          x += (x > 0 ? gapX : 0) + s.w;
+          line = Math.max(line, s.h);
+          widest = Math.max(widest, x);
+        });
+        h += line;
+        w = Math.max(w, widest);
+      });
+      var scale = Math.min(1600 / w, 1000 / h);
+      if (!best || scale > best.scale * 1.001) best = { scale: scale, wrap: wrap, w: w, h: h };
+    }
+    content.style.setProperty("--wrap", best.wrap + "px");
+    width = best.w;
+    height = best.h;
+  }
+
+  function draw() {
+    padX = Math.round(viewWidth() * 0.7);
+    padY = Math.round(viewHeight() * 0.7) + bar();
+    space.style.width = width * zoom + 2 * padX + "px";
+    space.style.height = height * zoom + 2 * padY + "px";
+    content.style.transform = "translate(" + padX + "px," + padY + "px) scale(" + zoom + ")";
+    content.style.setProperty("--zoom", zoom);
+    content.toggleAttribute("data-far", zoom < far);
+    if (zoom < far) frames.forEach(name);
+    actual.textContent = Math.round(zoom * 100) + "%";
+  }
+
+  // A frame says as much of its name as it has room for, and none where a few
+  // letters would be all.
+  function name(frame) {
+    var el = frame.querySelector(".frame-name"), size = parseFloat(getComputedStyle(el).fontSize);
+    var kind = el.querySelector("small");
+    var lines = Math.floor(frame.offsetHeight / (size * 1.35)) - (kind && kind.offsetHeight ? 1 : 0);
+    el.style.setProperty("--lines", Math.max(1, Math.min(3, lines)));
+    el.lastElementChild.style.visibility = lines < 1 || frame.offsetWidth < size * 4 ? "hidden" : "";
+  }
+
+  // The point of the board in the middle of the window, and how close it is.
+  function view() {
+    return { zoom: zoom, x: (scrollX + viewWidth() / 2 - padX) / zoom, y: (scrollY + bar() + viewHeight() / 2 - padY) / zoom };
+  }
+  function look(v) {
+    zoom = v.zoom;
+    draw();
+    scrollTo(v.x * zoom + padX - viewWidth() / 2, v.y * zoom + padY - bar() - viewHeight() / 2);
+  }
+  function zoomAt(to, x, y) {
+    to = Math.min(max, Math.max(min, to));
+    var boardX = (scrollX + x - padX) / zoom, boardY = (scrollY + y - padY) / zoom;
+    zoom = to;
+    draw();
+    scrollTo(boardX * zoom + padX - x, boardY * zoom + padY - y);
+  }
+
+  function whole() {
+    var room = picture ? 24 : 60;
+    var scale = Math.min((viewWidth() - room) / width, (viewHeight() - room) / height, 1);
+    look({ zoom: Math.max(min, scale), x: width / 2, y: height / 2 });
+  }
+  // What fits is put in the middle. A larger frame shows its top left corner, where
+  // reading starts.
+  function reach(el) {
+    zoom = 1;
+    draw();
+    var box = el.getBoundingClientRect(), from = content.getBoundingClientRect();
+    var x = box.left - from.left, y = box.top - from.top;
+    var w = viewWidth(), h = viewHeight();
+    look({ zoom: 1,
+      x: box.width < w - 60 ? x + box.width / 2 : x + w / 2 - 30,
+      y: box.height < h - 90 ? y + box.height / 2 : y + h / 2 - 50 });
+  }
+
+  function go(to) { aim = to; aim(); }
+  var reached;
+  function goTo(hash) {
+    var id = hash.slice(1);
+    try { id = decodeURIComponent(id); } catch (e) {}
+    var el = id && document.getElementById(id);
+    if (!el || !content.contains(el)) return go(whole);
+    go(function () { reach(el); });
+    if (reached) reached.classList.remove("reached");
+    reached = el;
+    el.classList.add("reached");
+    setTimeout(function () { el.classList.remove("reached"); }, 1600);
+  }
+
+  // Going back returns to the view that was left, not only to the frame.
+  function keep() { history.replaceState({ view: view() }, ""); }
+  function open(state) {
+    if (state && state.view) go(function () { look(state.view); });
+    else goTo(location.hash);
+  }
+
+  arrange();
+  if (picture) {
+    go(whole);
+  } else {
+    history.scrollRestoration = "manual";
+    open(history.state);
+    addEventListener("popstate", function (e) { open(e.state); });
+    addEventListener("pagehide", keep);
+    content.addEventListener("click", function (e) {
+      var link = e.target.closest('a[href^="#"]');
+      if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      keep();
+      history.pushState(null, "", link.getAttribute("href"));
+      goTo(location.hash);
+    });
+    ["wheel", "pointerdown", "keydown"].forEach(function (kind) {
+      addEventListener(kind, function () { aim = null; }, { passive: true });
+    });
+    addEventListener("wheel", function (e) {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      zoomAt(zoom * Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * 0.008), e.clientX, e.clientY);
+    }, { passive: false });
+    // Safari sends a pinch as events of its own.
+    var pinched = 1;
+    addEventListener("gesturestart", function (e) { e.preventDefault(); aim = null; pinched = zoom; }, { passive: false });
+    addEventListener("gesturechange", function (e) { e.preventDefault(); zoomAt(pinched * e.scale, e.clientX, e.clientY); }, { passive: false });
+    document.getElementById("board-tools").addEventListener("click", function (e) {
+      var button = e.target.closest("[data-zoom]");
+      if (!button) return;
+      var how = button.getAttribute("data-zoom");
+      if (how === "whole") return go(whole);
+      var to = how === "in" ? zoom * 1.25 : how === "out" ? zoom / 1.25 : 1;
+      zoomAt(to, viewWidth() / 2, bar() + viewHeight() / 2);
+    });
+  }
+
+  function settle() {
+    var now = view();
+    arrange();
+    if (aim) aim();
+    else look(now);
+  }
+  addEventListener("resize", settle);
+  if (window.ResizeObserver) {
+    var sizes = new ResizeObserver(settle);
+    frames.forEach(function (f) { sizes.observe(f); });
+  }
+})();
+</script>
+{{end}}
