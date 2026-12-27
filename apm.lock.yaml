@@ -11,11 +11,11 @@ dependencies:
   - .claude/skills/bdd-expert
   - .claude/skills/bdd-expert/SKILL.md
   deployed_file_hashes:
-    .agents/skills/bdd-expert/SKILL.md: sha256:c7696ee76625bd3a4faab60dfcadd6757391c1c065eb5cc40d19515065f2aa9d
-    .claude/skills/bdd-expert/SKILL.md: sha256:c7696ee76625bd3a4faab60dfcadd6757391c1c065eb5cc40d19515065f2aa9d
+    .agents/skills/bdd-expert/SKILL.md: sha256:72cc03eedb7ffd44fd72dce51b6c2f90cc0c648c379aa10612b06fa435fc2f67
+    .claude/skills/bdd-expert/SKILL.md: sha256:72cc03eedb7ffd44fd72dce51b6c2f90cc0c648c379aa10612b06fa435fc2f67
   source: local
   local_path: ./plugins/livt-discovery/skills/bdd-expert
-  content_hash: sha256:62e30fff132ef09f3910b2bb506f0287b8b358b8f7309f89a99297c16f64afdc
+  content_hash: sha256:99064394af066c616edbb47c6793280593d2dcc8d742bd9857d2dcf996b9fde5
 - repo_url: _local/change-rule
   name: change-rule
   version: unknown
@@ -312,7 +312,7 @@ deployments:
   owners:
   - ./plugins/livt-discovery/skills/bdd-expert
   active_owner: ./plugins/livt-discovery/skills/bdd-expert
-  content_hash: sha256:c7696ee76625bd3a4faab60dfcadd6757391c1c065eb5cc40d19515065f2aa9d
+  content_hash: sha256:72cc03eedb7ffd44fd72dce51b6c2f90cc0c648c379aa10612b06fa435fc2f67
 - kind: project-relative
   target: claude
   value: .claude/skills/catalog-entity
@@ -636,7 +636,7 @@ deployments:
   owners:
   - ./plugins/livt-discovery/skills/bdd-expert
   active_owner: ./plugins/livt-discovery/skills/bdd-expert
-  content_hash: sha256:c7696ee76625bd3a4faab60dfcadd6757391c1c065eb5cc40d19515065f2aa9d
+  content_hash: sha256:72cc03eedb7ffd44fd72dce51b6c2f90cc0c648c379aa10612b06fa435fc2f67
 - kind: project-relative
   target: codex
   value: .agents/skills/catalog-entity
