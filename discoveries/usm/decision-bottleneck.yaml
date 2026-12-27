@@ -23,7 +23,7 @@ activities:
       - key: settle-rules
         name: 確度が高いルールは決めきる
       - key: propose-rules-for-agreement
-        name: 人間同士の合意が要るルールは提案中として置く
+        name: 人間同士の合意が要るルールは仮ルールとして置く
         stories:
           - name: ルールごとに合意が要る人を書く
             key: name-decision-makers-per-rule
@@ -42,14 +42,14 @@ activities:
           - name: livtリポジトリの作業中は、livt serveをブラウザで開いておく
             key: open-serve-in-browser-for-livt-work
   - key: close-proposals-by-agreement
-    name: 提案を合意で閉じる
+    name: 仮ルールを合意で閉じる
     steps:
       - key: check-with-a-prototype
         name: プロトタイプで確かめてもらう
       - key: record-approval-as-agreement
         name: 承認を合意として記録する
         stories:
-          - name: 合意済みにする変更に、合意が要る人の承認を求める
+          - name: ルールを合意された状態にする変更に、合意が要る人の承認を求める
             key: require-decision-makers-approval-to-accept
       - key: close-proposals-without-agreement
-        name: 合意に至らない提案を閉じる
+        name: 合意に至らない仮ルールを閉じる

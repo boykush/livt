@@ -1,11 +1,11 @@
 rules:
   - id: R-01
-    name: 提案から合意までは、合意済みのルールを変えるスキルとは別のスキル（propose-rule）が運ぶ
+    name: 提案から合意までは、合意されたルールを変えるスキルとは別のスキル（propose-rule）が運ぶ
     examples:
       - id: EX-01
-        name: 提案中のルールを載せる、合意済みにする、却下するのは、propose-ruleの仕事になる
+        name: 仮ルールを載せる、合意された状態にする、却下するのは、propose-ruleの仕事になる
       - id: EX-02
-        name: change-ruleは合意済みのルールの追加・変更・退役だけを扱い、書くルールにstatusを付けない
+        name: change-ruleは合意されたルールの追加・変更・退役だけを扱い、書くルールにstatusを付けない
       - id: EX-03
         name: change-ruleがproposedのルールの変更を頼まれたら、propose-ruleに回す
       - id: EX-04
@@ -13,14 +13,14 @@ rules:
       - id: EX-05
         name: 合意されたルールは、そこからchange-ruleが扱う
       - id: EX-06
-        name: ルールを決めるのが頼んだ本人1人で、ほかに合意が要る人がいなければ、提案にせずchange-ruleに回す
+        name: ルールを決めるのが頼んだ本人1人で、ほかに合意が要る人がいなければ、仮ルールにせずchange-ruleに回す
   - id: R-02
-    name: 提案の一生の1歩が、1つのコミットになる
+    name: 仮ルールの一生の1歩が、1つのコミットになる
     examples:
       - id: EX-01
         name: 提案するコミットは、ルールと具体例を proposed で足す
       - id: EX-02
-        name: 合意済みにするコミットは、statusの1行だけを変える
+        name: 合意された状態にするコミットは、statusの1行だけを変える
       - id: EX-03
         name: 却下するコミットは、statusをrejectedにし、具体例を退役させる
       - id: EX-04
@@ -39,7 +39,7 @@ rules:
       - id: EX-04
         name: 知らせるだけの人は書かない
       - id: EX-05
-        name: 誰も挙がらなければ、decision_makersなしの提案として載せる
+        name: 誰も挙がらなければ、decision_makersなしの仮ルールとして載せる
   - id: R-04
     name: スキルが書くのは合意の頼みまでで、合意そのものは書かない
     examples:
