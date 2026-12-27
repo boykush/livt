@@ -12,17 +12,10 @@
 
 <aside class="bg-white border-b md:border-b-0 md:border-r border-gray-200 md:w-60 md:shrink-0 md:flex md:flex-col md:sticky md:top-0 md:h-screen">
   <div class="px-4 pt-3 md:px-5 md:py-4 md:border-b border-gray-100">
-    
-    <div class="flex items-center justify-between -mr-2">
-      <a href="index.html" class="text-xl font-bold text-gray-900 tracking-tight">livt</a>
-      <a href="index.html" title="ホーム" aria-label="ホーム" class="w-9 h-9 -my-1 flex items-center justify-center rounded-lg text-gray-600 hover:bg-gray-50">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>
-      </a>
-    </div>
+    <a href="index.html" class="text-xl font-bold text-gray-900 tracking-tight">livt</a>
     
     <p class="text-[11px] text-gray-400 mt-0.5 leading-snug">Your product's living text<br class="hidden md:inline"> — context for AI.</p>
   </div>
-  
   <div class="px-2 pt-2 md:px-3 md:pt-3">
 
 <button type="button" command="show-modal" commandfor="search-window" class="flex items-center gap-2.5 h-9 pl-3 pr-2.5 border border-gray-300 rounded-lg bg-white text-sm text-gray-600 hover:bg-gray-50 w-full">
@@ -32,7 +25,7 @@
   <nav class="flex flex-wrap gap-1 px-2 py-2 md:block md:flex-1 md:px-3 md:py-4 md:space-y-1 text-sm">
     
     
-    <a href="boards.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
+    <a href="index.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
       ボード<span class="ml-auto text-xs text-gray-400">4</span>
     </a>
     <div class="w-full md:w-auto border-t border-gray-200 my-1 md:mx-3 md:!my-3"></div>
@@ -70,9 +63,9 @@
       <div class="flex items-baseline gap-2 min-w-0">
         <span class="text-xs font-medium text-gray-600">livt</span>
         
-        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.0.0-20261227135118-e304c30e686a">v0.0.0-20261227135118-e304c30e686a</span>
+        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.0.0-20261227142704-0be6010b5d45">v0.0.0-20261227142704-0be6010b5d45</span>
       </div>
-      <div class="text-[11px] text-gray-400 font-mono md:mt-0.5 ml-auto shrink-0 whitespace-nowrap">e304c30 · 2026-12-27 13:51</div>
+      <div class="text-[11px] text-gray-400 font-mono md:mt-0.5 ml-auto shrink-0 whitespace-nowrap">0be6010 · 2026-12-27 14:27</div>
     </a>
   </div>
 </aside>
@@ -472,7 +465,7 @@
 
 
 
-<dialog id="search-window" closedby="any" aria-label="検索" data-search="window" data-index="search.json" data-prefix="" data-step="6" class="mx-auto mt-[88px] w-[640px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl bg-white text-gray-900 shadow-2xl backdrop:bg-gray-900/35">
+<dialog id="search-window" closedby="any" aria-label="検索" data-search data-index="search.json" data-prefix="" class="mx-auto mt-[88px] w-[640px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl bg-white text-gray-900 shadow-2xl backdrop:bg-gray-900/35">
   <div class="flex items-center h-[60px] pr-1">
 
 <label class="flex-1 min-w-0 flex items-center gap-3 h-full pl-4 text-gray-500">
@@ -495,7 +488,10 @@
     <span><kbd class="border border-gray-300 rounded bg-white px-1.5 text-[11px] font-sans">↑↓</kbd> 選ぶ</span>
     <span><kbd class="border border-gray-300 rounded bg-white px-1.5 text-[11px] font-sans">Enter</kbd> 開く</span>
     <button type="button" command="close" commandfor="search-window" class="hover:text-gray-900"><kbd class="border border-gray-300 rounded bg-white px-1.5 text-[11px] font-sans">Esc</kbd> 閉じる</button>
-    <a data-search-all="%d 件をホームで見る" hidden href="index.html" class="ml-auto text-gray-800 underline underline-offset-2 hover:text-gray-900"></a>
+    <div data-search-some hidden class="ml-auto"><div class="flex items-center gap-3">
+      <span data-search-total="%d 件" role="status"></span>
+      <label class="flex items-center gap-1.5">種類<select data-search-kind data-all="すべて" class="border border-gray-300 rounded bg-white px-1.5 py-0.5 text-gray-900"></select></label>
+    </div></div>
   </div>
 </dialog>
 

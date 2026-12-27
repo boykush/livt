@@ -1,14 +1,13 @@
-// The site's search: the home page's, or the window's over any other page. The markup
-// is templates/_search.html's.
+// The site's search, in a window over the page. The markup is templates/_search.html's.
 //
 // It finds what holds every word typed, as it is written, and puts the closest first.
 // What is searched is read when the box is first gone to. A guess at a misspelling is
 // left out: in Japanese a word of two or three characters is another word with one of
 // them changed.
 (function () {
-  var root = document.querySelector("[data-search]"), home = root.dataset.search === "home";
+  var root = document.querySelector("[data-search]");
   var input = root.querySelector("input"), list = root.querySelector("#search-results");
-  var step = Number(root.dataset.step);
+  var step = 20; // Results written at a time.
   var items = null, loading = null, found = [], shown = [], at = 0, limit = step, kind = "";
   function part(name) { return root.querySelector("[data-search-" + name + "]"); }
   function show(name, on) { var el = part(name); if (el) el.hidden = !on; }
@@ -76,7 +75,16 @@
     return a;
   }
 
+  // The list goes on as the reader nears its end.
+  function grow() {
+    if (shown.length <= limit) return;
+    var words = wordsOf(input.value);
+    shown.slice(limit, limit + step).forEach(function (hit, i) { list.appendChild(row(hit, limit + i, words)); });
+    limit += step;
+  }
+
   function choose(i) {
+    if (i >= list.children.length) grow();
     at = Math.max(0, Math.min(list.children.length - 1, i));
     Array.prototype.forEach.call(list.children, function (a, j) { a.setAttribute("aria-selected", j === at); });
     var chosen = list.children[at];
@@ -89,33 +97,21 @@
     var words = wordsOf(input.value), some = found.length > 0;
     shown = kind ? found.filter(function (hit) { return hit.item.kind === kind; }) : found;
     list.replaceChildren.apply(list, shown.slice(0, limit).map(function (hit, i) { return row(hit, i, words); }));
+    list.scrollTop = 0;
     choose(at);
-    root.toggleAttribute("data-searched", words.length > 0);
     input.setAttribute("aria-expanded", some);
     show("clear", input.value !== "");
     show("found", some);
+    show("some", some);
     show("none", items && words.length > 0 && !some);
     show("rest", items && words.length > 0 && !some);
     part("none-title").textContent = part("none-title").dataset.searchNoneTitle.replace("%s", function () { return input.value.trim(); });
-    if (home) {
-      part("total").textContent = part("total").dataset.searchTotal.replace("%d", shown.length);
-      show("more", shown.length > limit);
-      var query = new URLSearchParams();
-      if (words.length) query.set("q", input.value);
-      if (words.length && kind) query.set("kind", kind);
-      history.replaceState(history.state, "", location.pathname + (words.length ? "?" + query : ""));
-    } else {
-      var all = part("all");
-      all.hidden = !some;
-      all.textContent = all.dataset.searchAll.replace("%d", found.length);
-      all.href = root.dataset.prefix + "index.html?q=" + encodeURIComponent(input.value);
-    }
+    part("total").textContent = part("total").dataset.searchTotal.replace("%d", shown.length);
   }
 
   // The kinds there are among the results, to narrow them to one.
   function kinds() {
     var select = part("kind"), counts = {};
-    if (!select) return;
     found.forEach(function (hit) { counts[hit.item.kind] = (counts[hit.item.kind] || 0) + 1; });
     if (!counts[kind]) kind = "";
     select.replaceChildren(new Option(select.dataset.all + " (" + found.length + ")", ""));
@@ -171,28 +167,24 @@
       list.children[at].click();
     }
   });
-  part("clear").addEventListener("click", function () { input.value = ""; run(); input.focus(); });
+  part("clear").addEventListener("click", function () { input.value = ""; kind = ""; run(); input.focus(); });
+  // Opened again it is another search, which a kind left chosen would hide results from.
+  root.addEventListener("close", function () { if (kind) { kind = ""; run(); } });
 
-  if (home) {
-    part("more").addEventListener("click", function () { limit += step; draw(); });
-    part("kind").addEventListener("change", function (e) { kind = e.target.value; at = 0; limit = step; draw(); });
-    var asked = new URLSearchParams(location.search);
-    if (asked.get("q")) { input.value = asked.get("q"); kind = asked.get("kind") || ""; }
-  } else {
-    // A result on this same page moves it without leaving, so the window makes way.
-    list.addEventListener("click", function (e) {
-      if (e.target.closest("a") && !e.metaKey && !e.ctrlKey && !e.shiftKey) root.close();
-    });
-  }
-  // The home page starts in its box, before there is anyone to hear of it.
-  if (home || input.value) load();
+  part("kind").addEventListener("change", function (e) { kind = e.target.value; at = 0; limit = step; draw(); });
+  list.addEventListener("scroll", function () { if (list.scrollTop + list.clientHeight > list.scrollHeight - 200) grow(); });
+  // A result on this same page moves it without leaving, so the window makes way.
+  list.addEventListener("click", function (e) {
+    if (e.target.closest("a") && !e.metaKey && !e.ctrlKey && !e.shiftKey) root.close();
+  });
+  if (input.value) load();
 
   if (!/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelectorAll("[data-search-key]").forEach(function (key) { key.textContent = "Ctrl K"; });
   // A board in the list of boards is a picture, and takes no keys.
   if (window.self === window.top) addEventListener("keydown", function (e) {
     if (e.key.toLowerCase() !== "k" || !(e.metaKey || e.ctrlKey) || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    if (!home && !root.open) root.showModal();
+    if (!root.open) root.showModal();
     input.focus();
     input.select();
   });
