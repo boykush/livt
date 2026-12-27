@@ -1,5 +1,0 @@
-schema_version: "1.1"
-name: files-to-a-second-repo
-tags: [file-rule-issues]
-context:
-  scaffold_script: scaffold.sh

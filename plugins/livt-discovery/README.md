@@ -19,7 +19,7 @@ Live facilitation happens with people on a board (Miro, sticky notes). These ski
 - **Propose** — a rule the team goes ahead with before the people who have to agree to it have. It goes on the record as a provisional rule, with `status: proposed` and the people whose agreement it needs, and is accepted or turned down later, each step its own commit. A team that maps its examples together in one room agrees before it records, and has no use for this station; neither has someone who decides their rules alone, since a provisional rule waits for somebody.
 - **Define** — a word the team uses, given its meaning. Boards leave behind more words than definitions, so this station has no session of its own: it runs whenever a term turns out to be undefined or unclear.
 
-No skill here reads the implementation. The first read of the code is where the [delivery ring](../livt-delivery/README.md) begins.
+No skill here reads the implementation. The code is first read in automation, in the implementation repository; [livt-automation](../livt-automation/README.md) is the plugin for that side.
 
 ## What these skills teach, and what they leave to you
 
@@ -153,7 +153,7 @@ A story and its mapping are kept to one name. A mapping can name its own board a
 
 New story keys are minted at four words or more. A key already on file keeps its words, since renaming it would break every URI citing it. It is short keys that collide over years: a two-word key fits every story on its topic, the first card takes it, and it goes on claiming the topic after the others arrive.
 
-`automated:` left the record contract with `/inspect-automation`, which is gone from [livt-delivery](../livt-delivery/README.md). No skill writes the flag any more, and from livt 0.17.0 nothing reads it either: a rule is automated where a test cites it, and a line a mapping still carries says nothing, so delete it. A reworded rule keeps its ID and its tests go on citing it, as they should: a citation names the rule, not its wording. A rule that comes to mean something else is retired and `/change-rule` adds its successor under a new ID, so the old citations land on a retired rule and the successor waits on the Tasks page for a test.
+`automated:` left the record contract with `/inspect-automation`, which is gone. No skill writes the flag any more, and from livt 0.17.0 nothing reads it either: a rule is automated where a test cites it, and a line a mapping still carries says nothing, so delete it. A reworded rule keeps its ID and its tests go on citing it, as they should: a citation names the rule, not its wording. A rule that comes to mean something else is retired and `/change-rule` adds its successor under a new ID, so the old citations land on a retired rule and the successor waits on the Tasks page for a test.
 
 ## Coming from 3.x
 
@@ -169,7 +169,7 @@ Nothing about the two commits changed — the same baseline, the same edit over 
 
 ## Coming from 1.x
 
-Nothing here changed shape — the skills, their names, and their inputs are as they were. What is new is that the boundary above is written down, and it is the [delivery plugin](../livt-delivery/README.md) that moved: its three skills gave their tracker recipes back to you. If you had forked a discovery skill, the likely reason was a board or review convention, and that is still yours to hold outside the skill.
+Nothing here changed shape — the skills, their names, and their inputs are as they were. What is new is that the boundary above is written down, and it is the livt-delivery plugin, since removed, that moved: its three skills gave their tracker recipes back to you. If you had forked a discovery skill, the likely reason was a board or review convention, and that is still yours to hold outside the skill.
 
 Coming from `discovery-facilitator` 0.x? The skills were renamed for their stations and split across two plugins:
 
@@ -180,6 +180,6 @@ Coming from `discovery-facilitator` 0.x? The skills were renamed for their stati
 | `/story-commit` | `/write-story-card` |
 | `/example-mapping-update` | `/change-rule` |
 | `/example-mapping-plan` | removed |
-| `/story-issue-file` | `/file-story-issue` — in livt-delivery |
-| `/rule-issue-file` | `/file-rule-issues` — in livt-delivery |
+| `/story-issue-file` | removed |
+| `/rule-issue-file` | removed |
 | `/rule-automation-sync` | removed — automation is collected from the tests |

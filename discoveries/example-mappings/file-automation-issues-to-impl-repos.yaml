@@ -1,55 +1,77 @@
 rules:
   - id: R-01
     name: ルールメンテナーはlivtリポジトリのルールを指定して、対象実装リポジトリへ自動化Issueを起票できる
+    status: retired
     examples:
       - id: EX-01
         name: story-keyとrule-idを指定すると、そのルール1件分のIssueが起票される
+        retired: true
       - id: EX-02
         name: story-keyのみ指定すると、そのストーリーの未起票ルール全件が起票される
+        retired: true
   - id: R-02
     name: 起票したIssueのURLは、スキルがマッピングYAMLのruleに書き戻す
+    status: retired
     examples:
       - id: EX-01
         name: 起票に成功すると、該当ruleのissuesにそのURLが追記される
+        retired: true
       - id: EX-02
         name: 書き戻しがそのままlivtリポジトリへの記録（record-rule-automation）になり、手作業を要しない
+        retired: true
   - id: R-03
     name: dedupeはlivtリポジトリ側の記録で判定し、同じルール×対象リポジトリを二重起票しない
+    status: retired
     examples:
       - id: EX-01
         name: ruleのissuesに対象リポジトリのIssueが既にあればスキップする
+        retired: true
       - id: EX-02
         name: 別の実装リポジトリへの起票は、既存の紐づけがあっても妨げない
+        retired: true
   - id: R-04
     name: Issue本文はルール・具体例の本文とlivtリポジトリへのバックポインタを運ぶ
+    status: retired
     examples:
       - id: EX-01
         name: 本文にルール名と具体例の一覧を含む
+        retired: true
       - id: EX-02
         name: バックポインタとしてstory-key・rule-idと、リビングドキュメントのルールアンカー（#rule-{ID}）へのリンクを含む
+        retired: true
       - id: EX-03
         name: 起票時点のlivtリポジトリのrevをspec_versionとして記す
+        retired: true
       - id: EX-04
         name: バックポインタが指すルールIDは起票後も不変で、記録・ルール変更のAIスキル共通ポリシーとして担保する
+        retired: true
   - id: R-05
     name: ストーリーにUS Issueが紐づいていれば、ルールIssueはそのsub-issueとして起票する
+    status: retired
     examples:
       - id: EX-01
         name: US Issueがあるストーリーのルールは、起票時にsub-issueとして親へ紐づく
+        retired: true
       - id: EX-02
         name: US Issueがなくてもルール単位の起票は成立する
+        retired: true
   - id: R-06
     name: 起票は実装リポジトリのコードを読まず、Issueというポインタだけを送る
+    status: retired
     examples:
       - id: EX-01
         name: 起票は対象リポジトリのチェックアウトを必要としない
+        retired: true
   - id: R-07
     name: 本ストーリーはAIスキルとして提供し、livtのCLIコマンドやMCPツールは追加しない
+    status: retired
     examples:
       - id: EX-01
         name: スキルはlivtリポジトリを読み、gh CLI（既存の認証）で対象リポジトリへ起票する
+        retired: true
       - id: EX-02
         name: 書き戻しはワーキングツリーの編集までとし、コミットやPRは通常のレビューフローに委ねる
+        retired: true
   - id: R-08
     name: 実例マッピングYAMLの各ruleは、対応する自動化IssueのURLをissuesとして持てる
     examples:
@@ -57,33 +79,45 @@ rules:
         name: 1つのルールが複数の実装リポジトリで自動化される場合、issuesに複数のURLを列挙する
       - id: EX-02
         name: issuesに置くのはIssueのURLに統一し、PR・テストへの直リンクは置かない
+        retired: true
       - id: EX-03
         name: issuesのないruleは未紐づけとして扱われる
   - id: R-09
     name: 紐づけの正はlivtリポジトリが持ち、GitHub側の構造には依存しない
+    status: retired
     examples:
       - id: EX-01
         name: 親子関係はstory⊃ruleというlivtリポジトリの構造から把握し、GitHubのsub-issueグラフは読まない
+        retired: true
       - id: EX-02
         name: livt経由でないIssueも、URLをruleに貼れば同じ紐づけになる
+        retired: true
   - id: R-10
     name: 対象実装リポジトリは、ストーリーのfrontmatterのreposで宣言する
+    status: retired
     examples:
       - id: EX-01
         name: reposはowner/repo形式のリポジトリのリストで、複数の実装リポジトリを宣言できる
+        retired: true
       - id: EX-02
         name: ルールIssueの起票先は、所属ストーリーのreposを参照する
+        retired: true
       - id: EX-03
         name: livtリポジトリ自身もreposに宣言でき、自リポジトリへの起票も同じ手順で成立する
+        retired: true
   - id: R-11
     name: Issue本文の一次参照はlivt URIで、デプロイ済みURLは補助にとどめる
+    status: retired
     examples:
       - id: EX-01
         name: ルール・具体例のlivt URIをIssue本文に載せる
+        retired: true
       - id: EX-02
         name: 人が踏めるHTTPリンクは併記してよいが、一次はlivt URI
+        retired: true
       - id: EX-03
         name: 他リポジトリのIssueは後から直せないので、デプロイ先に依存させない
+        retired: true
 
 ubiquitous:
   - livt-uri
