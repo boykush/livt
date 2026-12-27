@@ -33,7 +33,7 @@ func TestEveryListOfOpportunitiesIsNewestFirst(t *testing.T) {
 		{"stories.html", filter},
 		{"tasks.html", filter},
 		{"story/shared.html", `href="\.\./opportunity/([^"]+)\.html"`},
-		{"story/shared.html", `href="\.\./story-map/([^"#]+)\.html`},
+		{"story/shared.html", `href="\.\./board/([^"#]+)\.html#story-shared"`},
 	} {
 		html := readRendered(t, filepath.Join(b.OutDir, list.page))
 		var got []string

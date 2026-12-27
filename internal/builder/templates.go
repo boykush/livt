@@ -528,7 +528,8 @@ type storiesIndexView struct {
 // page. It carries no status derived from an issue: the build may not ask GitHub
 // (livt://mapping/show-automation-status-per-rule/rule/R-02). Kind ("question",
 // "proposed-rule" or "rule") picks the sticky colour it wears on its board;
-// MappingPath deep-links to that sticky, and StoryPath is empty with no page.
+// BoardPath leads to that sticky on the opportunity's board, Page is the sticky's own
+// URL to copy, and StoryPath is empty with no page.
 type taskItem struct {
 	Kind     string
 	ID       string
@@ -538,7 +539,8 @@ type taskItem struct {
 	// sticky it stands for cannot name the same board two ways.
 	MappingName string
 	StoryPath   string
-	MappingPath string
+	BoardPath   string
+	Page        string
 	// DecisionMakers says who a proposed rule is waiting on, where the rule
 	// names them. Empty for every other kind of item.
 	DecisionMakers []string
@@ -745,7 +747,9 @@ type storyView struct {
 	Opportunities []opportunityRef
 	// StoryCards are the story's own cards on the maps it sits on.
 	StoryCards []storyMapRef
-	Diff       *diffMarkView
+	// Mapping is the story's example mapping as a list, nil while it has none.
+	Mapping *mappingView
+	Diff    *diffMarkView
 }
 
 // termCard is a referenced ubiquitous language term, one line of the pink sticky
@@ -764,6 +768,9 @@ type mappingView struct {
 	// page, set only where it is drawn as such a frame.
 	Back backLink
 	Page string
+	// List says the mapping is drawn as the list on its story's page. A link to a
+	// sticky lands on the board, so nothing in the list has an id to land on.
+	List bool
 	// Name is the board's, which its yellow sticky reads; StoryPath still leads
 	// to the story when there is one, however differently the two are named.
 	Name       string
@@ -810,9 +817,15 @@ func renderBoard(w io.Writer, lang i18n.Lang, view boardView) error {
 	return templates(lang).ExecuteTemplate(w, "board.html", view)
 }
 
-// renderMoved writes a page that only leads to where its content went.
-func renderMoved(w io.Writer, lang i18n.Lang, to string) error {
-	return templates(lang).ExecuteTemplate(w, "moved.html", to)
+// movedView is a page that only leads to where its content went. On is what a
+// sticky's id starts with there.
+type movedView struct {
+	To string
+	On string
+}
+
+func renderMoved(w io.Writer, lang i18n.Lang, view movedView) error {
+	return templates(lang).ExecuteTemplate(w, "moved.html", view)
 }
 
 func renderOpportunitiesIndex(w io.Writer, lang i18n.Lang, view opportunitiesIndexView) error {
@@ -835,7 +848,7 @@ func renderStoriesIndex(w io.Writer, lang i18n.Lang, view storiesIndexView) erro
 	return templates(lang).ExecuteTemplate(w, "stories.html", view)
 }
 
-func renderStory(w io.Writer, lang i18n.Lang, story *domain.Story, body template.HTML, mappingPath string, opportunities []opportunityRef, storyCards []storyMapRef, mark *diffMarkView) error {
+func renderStory(w io.Writer, lang i18n.Lang, story *domain.Story, body template.HTML, mappingPath string, opportunities []opportunityRef, storyCards []storyMapRef, mapping *mappingView, mark *diffMarkView) error {
 	return templates(lang).ExecuteTemplate(w, "story.html", storyView{
 		Story:         story,
 		Body:          body,
@@ -843,6 +856,7 @@ func renderStory(w io.Writer, lang i18n.Lang, story *domain.Story, body template
 		MappingPath:   mappingPath,
 		Opportunities: opportunities,
 		StoryCards:    storyCards,
+		Mapping:       mapping,
 		Diff:          mark,
 	})
 }
@@ -857,6 +871,18 @@ func renderMapping(w io.Writer, lang i18n.Lang, bd board, name, storyPath string
 // Issued says whether any rule has an issue, which the legend then explains.
 func (v mappingView) Issued() bool {
 	return v.Mapping != nil && slices.ContainsFunc(v.Mapping.Rules, func(r domain.Rule) bool { return len(r.Issues) > 0 })
+}
+
+// StickyID is a sticky's id where the mapping is drawn: its anchor on the mapping's
+// own page, and within the mapping's frame on a board.
+func (v mappingView) StickyID(anchor string) string {
+	if v.List {
+		return ""
+	}
+	if v.Page == "" {
+		return anchor
+	}
+	return uri.FrameAnchor(uri.KindMapping, v.Mapping.StoryKey.Value) + "-" + anchor
 }
 
 func newMappingView(bd board, name, storyPath string, ubiquitous []termCard, diff *diffMarkView, marks map[string]*diffMarkView) mappingView {

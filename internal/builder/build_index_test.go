@@ -55,12 +55,12 @@ func TestBuildTasksListsOpenQuestionsAndUnautomatedRules(t *testing.T) {
 	questions := []taskItem{{
 		Kind: "question", ID: "Q-01", Text: "解決した疑問はどう扱うか",
 		StoryKey: "overview-open-questions", MappingName: "未解決の疑問を横断で見渡す",
-		StoryPath: "story/overview-open-questions.html", MappingPath: "mapping/overview-open-questions.html#question-Q-01",
+		StoryPath: "story/overview-open-questions.html", BoardPath: "mapping/overview-open-questions.html#question-Q-01", Page: "mapping/overview-open-questions.html#question-Q-01",
 	}}
 	rules := []taskItem{{
 		Kind: "rule", ID: "R-01", Text: "未自動化のルールは全実例マッピングを横断して一覧できる",
 		StoryKey: "overview-unautomated-rules", MappingName: "未自動化のルールを横断で見渡す",
-		StoryPath: "story/overview-unautomated-rules.html", MappingPath: "mapping/overview-unautomated-rules.html#rule-R-01",
+		StoryPath: "story/overview-unautomated-rules.html", BoardPath: "mapping/overview-unautomated-rules.html#rule-R-01", Page: "mapping/overview-unautomated-rules.html#rule-R-01",
 	}}
 	if err := b.buildTasks(taskSet{Questions: questions, UnautomatedRules: rules}, nil, true); err != nil {
 		t.Fatal(err)
@@ -387,7 +387,7 @@ func TestBuildTasksListsProposedRulesApart(t *testing.T) {
 	b := emptyDirsBuilder(t)
 	proposed := []taskItem{{
 		Kind: "proposed-rule", ID: "R-02", Text: "提案中のルール",
-		StoryKey: "checkout", MappingName: "Checkout", MappingPath: "mapping/checkout.html#rule-R-02",
+		StoryKey: "checkout", MappingName: "Checkout", BoardPath: "mapping/checkout.html#rule-R-02", Page: "mapping/checkout.html#rule-R-02",
 	}}
 	if err := b.buildTasks(taskSet{ProposedRules: proposed}, nil, true); err != nil {
 		t.Fatal(err)
@@ -417,7 +417,7 @@ func TestBuildTasksShowsDecisionMakersOnProposedRules(t *testing.T) {
 	proposed := []taskItem{{
 		Kind: "proposed-rule", ID: "R-02", Text: "提案中のルール",
 		StoryKey: "checkout", MappingName: "チェックアウト",
-		MappingPath: "mapping/checkout.html#rule-R-02", DecisionMakers: []string{"@alice", "@bob"},
+		BoardPath: "mapping/checkout.html#rule-R-02", Page: "mapping/checkout.html#rule-R-02", DecisionMakers: []string{"@alice", "@bob"},
 	}}
 	if err := b.buildTasks(taskSet{ProposedRules: proposed}, nil, true); err != nil {
 		t.Fatal(err)

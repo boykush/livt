@@ -135,9 +135,9 @@ func (b *Builder) rulesByDomainRule() (map[string][]standingRule, error) {
 	for _, em := range mappings {
 		key := em.StoryKey.Value
 		for _, r := range em.Active().Rules {
-			page := uri.MappingPage(key)
+			page := b.onBoard(mappingPoint(key))
 			if r.ID != "" {
-				page = uri.RulePage(key, r.ID)
+				page = b.onBoard(uri.Parsed{Kind: uri.KindRule, StoryKey: key, RuleID: r.ID})
 			}
 			row := standingRule{Name: r.Name, Page: page, Proposed: r.Proposed()}
 			row.Mapping, _ = b.linkName(uri.Parsed{Kind: uri.KindMapping, StoryKey: key})
@@ -173,7 +173,7 @@ func (b *Builder) termBoardGroups(boards []uri.Parsed, prefix string) []termBoar
 				continue
 			}
 			name, _ := b.linkName(board)
-			group.Boards = append(group.Boards, termBoardLink{Name: name, Href: prefix + board.Page()})
+			group.Boards = append(group.Boards, termBoardLink{Name: name, Href: prefix + b.onBoard(board)})
 		}
 		if len(group.Boards) > 0 {
 			groups = append(groups, group)

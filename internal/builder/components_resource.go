@@ -53,13 +53,13 @@ func listItemStates() []ComponentState {
 	opportunities := []opportunityRef{{Name: sampleOpportunity, Path: "../opportunity/after-the-order.html"}}
 	task := func(kind, id, text string) taskItem {
 		return taskItem{Kind: kind, ID: id, Text: text, MappingName: sampleStory, StoryPath: "../story/" + sampleStoryKey + ".html",
-			MappingPath: "../mapping/" + sampleStoryKey + ".html", Opportunities: opportunities}
+			BoardPath: "#board", Page: "../mapping/" + sampleStoryKey + ".html", Opportunities: opportunities}
 	}
 	return []ComponentState{
 		item("story", "story-item", storyItem{Key: sampleStoryKey, Name: sampleStory, Opportunities: opportunities, MappingPath: "../mapping/" + sampleStoryKey + ".html"}),
 		// An example mapping read as a list: its script folds the examples.
 		resourceState("list-item", "rule-with-examples",
-			`<script>document.documentElement.setAttribute("data-view", "list");</script><div class="mapping">`, `</div>`,
+			`<div data-view="list"><div class="mapping">`, `</div></div>`,
 			"rule-group", sampleMapping().RuleGroup(0, sampleRule())),
 		item("open-question", "task-card", task("question", "Q-01", sampleQuestion)),
 		item("proposed-rule", "task-card", task("proposed-rule", "R-01", sampleRule().Name)),

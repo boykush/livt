@@ -19,6 +19,8 @@ type boardIndex struct {
 	boards []domain.Board
 	names  []string
 	frames map[string]backLink
+	// pages is the board each frame lies on, by the frame's anchor.
+	pages map[string]string
 }
 
 // deriveBoards reads which boards the livt repository makes.
@@ -56,6 +58,7 @@ func (b *Builder) deriveBoards() (*boardIndex, error) {
 	index := &boardIndex{
 		boards: domain.DeriveBoards(opportunities, canvasKeys, storyMaps, mappingKeys, stories, order),
 		frames: map[string]backLink{},
+		pages:  map[string]string{},
 	}
 	for _, bd := range index.boards {
 		name := bd.Name()
@@ -67,10 +70,14 @@ func (b *Builder) deriveBoards() (*boardIndex, error) {
 		lead := func(kind uri.Kind, key string) {
 			anchor := uri.FrameAnchor(kind, key)
 			if _, seen := index.frames[anchor]; !seen {
+				index.pages[anchor] = boardPage(bd)
 				index.frames[anchor] = backLink{Href: "../" + boardPage(bd) + "#" + anchor, Text: text}
 			}
 		}
 		for _, g := range bd.Groups {
+			if g.Canvas {
+				lead(uri.KindOpportunityCanvas, g.Key.Value)
+			}
 			if g.Map != nil {
 				lead(uri.KindStoryMap, g.Key.Value)
 			}
@@ -91,6 +98,53 @@ func (b *Builder) backToFrame(kind uri.Kind, key string) backLink {
 		}
 	}
 	return backLink{Href: "../index.html", Text: i18n.Of(b.Lang).Msg("back.boards")}
+}
+
+// onBoard is where the site leads for a point of the livt repository, from the
+// output root: its place on the board that frames it, so a reader arrives with what
+// is around it in sight. A point on no board has its own page, which is also what a
+// copied URL and a livt URI resolve to.
+func (b *Builder) onBoard(p uri.Parsed) string {
+	frame := uri.BoardAnchor(p)
+	switch p.Kind {
+	case uri.KindRule, uri.KindExample, uri.KindQuestion:
+		frame = uri.FrameAnchor(uri.KindMapping, p.StoryKey)
+	}
+	if b.boards != nil {
+		if page, ok := b.boards.pages[frame]; ok {
+			return page + "#" + uri.BoardAnchor(p)
+		}
+	}
+	return p.Page()
+}
+
+// moveToBoard writes, at the page of a single canvas, map or mapping, one that leads
+// to its frame, so that every link shared to it keeps working. A diff build draws
+// the page itself, because a board carries no marks: there it reports false.
+func (b *Builder) moveToBoard(p uri.Parsed) (bool, error) {
+	if b.boards == nil || b.singlePages {
+		return false, nil
+	}
+	view := movedView{To: "../" + b.onBoard(p)}
+	if p.Kind == uri.KindMapping {
+		view.On = uri.BoardAnchor(p) + "-"
+	}
+	return true, b.writePage(p.Page(), func(f *os.File) error { return renderMoved(f, b.Lang, view) })
+}
+
+// cardOnBoard is where a story's card lies on the board that frames its map.
+func (b *Builder) cardOnBoard(opportunityKey, storyKey string) string {
+	page := uri.StoryMapPage(opportunityKey)
+	if b.boards != nil {
+		if board, ok := b.boards.pages[uri.FrameAnchor(uri.KindStoryMap, opportunityKey)]; ok {
+			page = board
+		}
+	}
+	return page + "#" + uri.StoryCardAnchor(storyKey)
+}
+
+func mappingPoint(storyKey string) uri.Parsed {
+	return uri.Parsed{Kind: uri.KindMapping, StoryKey: storyKey}
 }
 
 func boardPage(bd domain.Board) string {
@@ -152,8 +206,10 @@ type boardFrame struct {
 	Kind   string
 	Name   string
 	Key    string
-	// Page is the frame's own page.
+	// Page is the page the frame's URL is copied as.
 	Page string
+	// OwnPage says the page draws the frame by itself, as a diff build's does.
+	OwnPage bool
 	// OnMap leads to the story's card on the board's story map, empty when the
 	// story has none there.
 	OnMap    string
@@ -189,6 +245,16 @@ func (b *Builder) toBoardView(bd domain.Board, name string, from framed) boardVi
 		here[k.Value] = true
 	}
 
+	addRow := func(row boardRow) {
+		if len(row.Frames) == 0 {
+			return
+		}
+		for i := range row.Frames {
+			row.Frames[i].OwnPage = b.singlePages
+		}
+		view.Rows = append(view.Rows, row)
+	}
+
 	mappings := func(keys []domain.StoryKey, onMap bool) {
 		row := boardRow{Wraps: true}
 		for _, k := range keys {
@@ -206,9 +272,7 @@ func (b *Builder) toBoardView(bd domain.Board, name string, from framed) boardVi
 			}
 			row.Frames = append(row.Frames, frame)
 		}
-		if len(row.Frames) > 0 {
-			view.Rows = append(view.Rows, row)
-		}
+		addRow(row)
 	}
 
 	for _, g := range bd.Groups {
@@ -235,9 +299,7 @@ func (b *Builder) toBoardView(bd domain.Board, name string, from framed) boardVi
 			}
 			row.Frames = append(row.Frames, frame)
 		}
-		if len(row.Frames) > 0 {
-			view.Rows = append(view.Rows, row)
-		}
+		addRow(row)
 		var drawn, named []domain.StoryKey
 		for _, k := range g.Mappings {
 			if onMap[k.Value] {
@@ -340,5 +402,5 @@ func (b *Builder) buildBoardsIndex() error {
 	if err := b.writePage("index.html", func(f *os.File) error { return renderBoardsIndex(f, b.Lang, view) }); err != nil {
 		return err
 	}
-	return b.writePage("story-maps.html", func(f *os.File) error { return renderMoved(f, b.Lang, "index.html") })
+	return b.writePage("story-maps.html", func(f *os.File) error { return renderMoved(f, b.Lang, movedView{To: "index.html"}) })
 }

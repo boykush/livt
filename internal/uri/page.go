@@ -133,3 +133,23 @@ func FrameAnchor(kind Kind, key string) string {
 		return "frame-mapping-" + key
 	}
 }
+
+// BoardAnchor is the id of a point on the board that frames it: a canvas, story
+// map or mapping is a frame, and what is on a mapping lies inside its frame. The
+// frame comes first because two mappings on one board may each have an R-01. It is
+// empty for a point no board frames.
+func BoardAnchor(p Parsed) string {
+	switch p.Kind {
+	case KindOpportunityCanvas, KindStoryMap:
+		return FrameAnchor(p.Kind, p.OpportunityKey)
+	case KindMapping:
+		return FrameAnchor(p.Kind, p.StoryKey)
+	case KindRule:
+		return FrameAnchor(KindMapping, p.StoryKey) + "-" + RuleAnchor(p.RuleID)
+	case KindExample:
+		return FrameAnchor(KindMapping, p.StoryKey) + "-" + ExampleAnchor(p.RuleID, p.ExampleID)
+	case KindQuestion:
+		return FrameAnchor(KindMapping, p.StoryKey) + "-" + QuestionAnchor(p.QuestionID)
+	}
+	return ""
+}

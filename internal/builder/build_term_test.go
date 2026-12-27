@@ -233,9 +233,9 @@ func TestBuildTermListsTheBoardsThatUseIt(t *testing.T) {
 	cart := termHTML(t, b, "cart")
 	last := -1
 	for _, want := range []string{
-		`href="../mapping/checkout.html"`, "注文する",
-		`href="../story-map/shopping.html"`, "買い物ジャーニー",
-		`href="../opportunity-canvas/shopping.html"`, "買い物体験",
+		`href="../other-board/index.html#frame-mapping-checkout"`, "注文する",
+		`href="../board/shopping.html#frame-map-shopping"`, "買い物ジャーニー",
+		`href="../board/shopping.html#frame-canvas-shopping"`, "買い物体験",
 	} {
 		at := strings.Index(cart, want)
 		if at <= last {
@@ -243,13 +243,13 @@ func TestBuildTermListsTheBoardsThatUseIt(t *testing.T) {
 		}
 		last = at
 	}
-	if strings.Count(cart, "mapping/checkout.html") != 1 {
+	if strings.Count(cart, "frame-mapping-checkout") != 1 {
 		t.Error("a board listing the term twice is shown twice")
 	}
-	if strings.Contains(cart, "confirm.html") {
+	if strings.Contains(cart, "frame-mapping-confirm") {
 		t.Error("a board that uses the word of another context is among this term's boards")
 	}
-	if scoped := termHTML(t, b, "order/cart"); !strings.Contains(scoped, `href="../../mapping/confirm.html"`) {
+	if scoped := termHTML(t, b, "order/cart"); !strings.Contains(scoped, `href="../../other-board/index.html#frame-mapping-confirm"`) {
 		t.Error("the scoped term does not lead to the board that lists it")
 	}
 	if unused := termHTML(t, b, "price"); !strings.Contains(unused, "No board uses this term yet.") {

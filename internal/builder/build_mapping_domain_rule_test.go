@@ -21,6 +21,7 @@ func TestBuildMappingShowsTheDomainRulesARuleNamesUnderIt(t *testing.T) {
   - id: R-02
     name: 何も参照しないルール
 `)
+	b.singlePages = true
 	b = buildWithRulesOn(t, b, []string{"rule"}, codification.Mark{
 		Key: "closed-rule-is-not-unfinished", Name: "却下や退役になったルールは、もう未完了に数えない",
 		Terms: []string{"livt://ubiquitous/rule"}, File: "rule_status.go", Line: 40,

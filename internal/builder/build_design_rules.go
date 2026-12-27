@@ -79,7 +79,7 @@ func (b *Builder) rulesNamedByDesignRule() (map[string][]namedByDesignRule, erro
 		name := em.DisplayName(parser.FindStoryByKey(b.StoriesDir, em.StoryKey))
 		for _, r := range em.Active().Rules {
 			for _, ref := range r.DesignRules {
-				named[ref.Key] = append(named[ref.Key], namedByDesignRule{Mapping: name, RuleID: r.ID, Name: r.Name, Href: uri.RulePage(key, r.ID)})
+				named[ref.Key] = append(named[ref.Key], namedByDesignRule{Mapping: name, RuleID: r.ID, Name: r.Name, Href: b.onBoard(uri.Parsed{Kind: uri.KindRule, StoryKey: key, RuleID: r.ID})})
 			}
 		}
 	}

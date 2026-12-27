@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{.Story.DisplayName}} - livt</title>
 <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+{{if .Mapping}}{{template "mapping-style"}}{{end}}
 </head>
 <body class="bg-gray-50 min-h-screen">
 <header class="bg-white border-b border-gray-200">
@@ -59,7 +60,15 @@
     </div>
   </section>
   {{end}}
+
+  {{with .Mapping}}
+  <section class="mt-7">
+    <h2 class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-3">{{t "label.example-mapping"}}</h2>
+    <div data-view="list">{{template "mapping-rules" .}}</div>
+  </section>
+  {{end}}
 </main>
 {{template "copy-url-script"}}
+{{if .Mapping}}{{template "mapping-script"}}{{end}}
 </body>
 </html>

@@ -56,21 +56,27 @@ func (b *Builder) buildStoryMaps(opportunities map[string]*domain.Opportunity, s
 	for _, sm := range storyMaps {
 		key := sm.OpportunityKey.Value
 		mapByKey[sm.OpportunityKey] = sm
-		ref := mapOpportunity(sm, opportunities)
+		ref := b.mapOpportunity(sm, opportunities)
 		// The map page names its opportunity only when a file backs it; a map
 		// standing in as its own opportunity would just link to itself.
 		var own *opportunityRef
 		if _, ok := opportunities[key]; ok {
 			own = &ref
-			out.MapByOpportunity[key] = storyMapRef{Name: sm.DisplayName(), Path: "../" + uri.StoryMapPage(key)}
+			out.MapByOpportunity[key] = storyMapRef{Name: sm.DisplayName(), Path: "../" + b.onBoard(uri.Parsed{Kind: uri.KindStoryMap, OpportunityKey: key})}
 		}
 
 		view := b.toStoryMapView(sm, own)
 		out.Views[key] = view
 		view.Diff = b.diffMark("../", uri.StoryMap(key))
 		outPath := filepath.Join(b.OutDir, uri.StoryMapPage(key))
-		if err := b.buildStoryMap(outPath, view); err != nil {
+		moved, err := b.moveToBoard(uri.Parsed{Kind: uri.KindStoryMap, OpportunityKey: key})
+		if err != nil {
 			return storyMapBuild{}, err
+		}
+		if !moved {
+			if err := b.buildStoryMap(outPath, view); err != nil {
+				return storyMapBuild{}, err
+			}
 		}
 		fmt.Printf("  %s\n", strings.TrimPrefix(outPath, b.OutDir+"/"))
 
@@ -85,7 +91,7 @@ func (b *Builder) buildStoryMaps(opportunities map[string]*domain.Opportunity, s
 					seen[sc.Key.Value] = true
 					out.StoryCards[sc.Key.Value] = append(out.StoryCards[sc.Key.Value], storyMapRef{
 						Name: sm.DisplayName(),
-						Path: "../" + uri.StoryMapPage(key) + "#" + uri.StoryCardAnchor(sc.Key.Value),
+						Path: "../" + b.cardOnBoard(key, sc.Key.Value),
 					})
 				}
 			}
@@ -95,7 +101,7 @@ func (b *Builder) buildStoryMaps(opportunities map[string]*domain.Opportunity, s
 	joined := domain.DeriveOpportunityStories(storyMaps, stories, order)
 	for story, keys := range joined.ByStory {
 		for _, key := range keys {
-			if ref, ok := opportunityRefOf(key, mapByKey, opportunities); ok {
+			if ref, ok := b.opportunityRefOf(key, mapByKey, opportunities); ok {
 				out.StoryOpportunities[story.Value] = append(out.StoryOpportunities[story.Value], ref)
 			}
 		}
@@ -126,9 +132,9 @@ func (b *Builder) buildStoryMaps(opportunities map[string]*domain.Opportunity, s
 // opportunityRefOf is the chip for an opportunity a story belongs to. A key
 // with neither a map nor a file names nothing a chip could lead to, so a card
 // pointing at one earns none.
-func opportunityRefOf(key domain.OpportunityKey, maps map[domain.OpportunityKey]*domain.StoryMap, opportunities map[string]*domain.Opportunity) (opportunityRef, bool) {
+func (b *Builder) opportunityRefOf(key domain.OpportunityKey, maps map[domain.OpportunityKey]*domain.StoryMap, opportunities map[string]*domain.Opportunity) (opportunityRef, bool) {
 	if sm, ok := maps[key]; ok {
-		return mapOpportunity(sm, opportunities), true
+		return b.mapOpportunity(sm, opportunities), true
 	}
 	if o, ok := opportunities[key.Value]; ok {
 		return opportunityRef{Key: key, Name: o.DisplayName(), Path: "../" + uri.OpportunityPage(o.Key.Value)}, true
@@ -374,7 +380,7 @@ func (b *Builder) storyCardPath(sc domain.StoryCard) string {
 	case b.hasStoryPage(sc.Key):
 		return "../" + uri.StoryPage(sc.Key.Value)
 	case b.hasExampleMapping(sc.Key):
-		return "../" + uri.MappingPage(sc.Key.Value)
+		return "../" + b.onBoard(mappingPoint(sc.Key.Value))
 	}
 	return ""
 }

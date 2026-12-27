@@ -1,10 +1,11 @@
 {{define "mapping-style"}}
 {{/*
 How an example mapping's stickies look on the board, and the rows they become in
-the list, where the root element says data-view="list".
+the list on a story's page, inside an element that says data-view="list".
 */}}
 <style>
-  .rule-card:target, .example-card:target, .question-card:target {
+  {{/* A board of several frames says itself which sticky was reached. */}}
+  body:not([data-board]) :is(.rule-card, .example-card, .question-card):target {
     box-shadow: 0 0 0 2px #fff, 0 0 0 5px #7c3aed;
     animation: ruleFlash 1.1s ease-out 1;
   }
@@ -31,15 +32,14 @@ the list, where the root element says data-view="list".
   .board-arrow { opacity: 0.8; }
   .board-arrow path { stroke-width: 1.75; stroke-linejoin: round; }
   @media (min-width: 768px) {
-    html:not([data-view="list"]) .board-links { display: block; }
-    html:not([data-view="list"]) .rule-premises { display: none; }
+    .board-links { display: block; }
+    .rule-premises { display: none; }
   }
   [data-board] .board-links { display: block; }
   [data-board] .rule-premises { display: none; }
+  [data-view="list"] .rule-premises { display: flex; }
   .rule-fold .chevron { display: inline-block; transition: transform 0.15s; }
   .rule-fold[aria-expanded="true"] .chevron { transform: rotate(90deg); }
-  html:not([data-view="list"]) [data-view-toggle="board"],
-  html[data-view="list"] [data-view-toggle="list"] { background-color: #4b5563; border-color: #4b5563; color: #fff; }
 
   {{/*
   The list wears the Tasks page's card, because both are lists of the same
@@ -128,11 +128,16 @@ written on a dashed sticky.
   </svg>
 </div>
 {{end}}
+{{template "mapping-rules" .}}
+</div>
+{{end}}
+
+{{define "mapping-rules"}}
 {{/*
-The list re-lays the board's own stickies instead of repeating them, so every
-anchor stays unique and a link lands on its sticky in either view. That is why
-a rule nests its examples here, and the board's grid is what lines the rules
-back up into one row.
+The rules of an example mapping with their examples, then its questions: the grid of
+stickies on a board, and in an element that says data-view="list" a row for each,
+as a story's page has them. A rule nests its examples here for the list's sake, and
+the board's grid lines the rules back up into one row. Its dot (.) is a mappingView.
 */}}
 <div class="mapping">
 {{if .Mapping.Rules}}
@@ -163,7 +168,6 @@ back up into one row.
   </div>
 {{end}}
 </div>
-</div>
 {{end}}
 
 {{define "rule-group"}}
@@ -176,8 +180,8 @@ board, and in the list a row that folds. Its dot (.) is a ruleGroup.
   {{/* A proposed rule is drawn pale, dashed and unpinned, and stamped as well,
   so telling it from an agreed one never rests on colour alone. */}}
   {{$ruleGhost := index $.Ghosts (ruleURI $.Mapping.StoryKey.Value $rule.ID)}}
-  <div{{if and $rule.ID (not $.Page)}} id="{{ruleAnchor $rule.ID}}"{{end}} class="rule-card relative {{if and $.Fade (not (index $.DiffMarks (ruleURI $.Mapping.StoryKey.Value $rule.ID)))}}unchanged {{end}}{{if $ruleGhost}}ghost bg-blue-50 border-blue-300 border-dashed text-gray-500{{else if $rule.Proposed}}proposed bg-blue-50 border-blue-300 border-dashed text-gray-500{{else}}bg-blue-100 border-blue-400 shadow text-gray-800{{end}} border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
-    {{if $.Page}}{{/* A frame on a board has no list view, so nothing folds. */}}
+  <div{{if $rule.ID}}{{with $.StickyID (ruleAnchor $rule.ID)}} id="{{.}}"{{end}}{{end}} class="rule-card relative {{if and $.Fade (not (index $.DiffMarks (ruleURI $.Mapping.StoryKey.Value $rule.ID)))}}unchanged {{end}}{{if $ruleGhost}}ghost bg-blue-50 border-blue-300 border-dashed text-gray-500{{else if $rule.Proposed}}proposed bg-blue-50 border-blue-300 border-dashed text-gray-500{{else}}bg-blue-100 border-blue-400 shadow text-gray-800{{end}} border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+    {{if not $.List}}
     {{else if $rule.Examples}}
     <button type="button" data-fold aria-expanded="false" aria-controls="examples-{{$i}}" aria-label="{{t "label.examples"}}" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     {{else}}
@@ -249,7 +253,7 @@ board, and in the list a row that folds. Its dot (.) is a ruleGroup.
     {{end}}
   </div>
   {{if $rule.Examples}}
-  <div{{if not $.Page}} id="examples-{{$i}}"{{end}} class="example-stack">
+  <div{{if $.List}} id="examples-{{$i}}"{{end}} class="example-stack">
   {{range $rule.Examples}}
   {{template "example-sticky" ($.ExampleSticky $rule .)}}
   {{end}}
@@ -269,7 +273,7 @@ to stay unique on the board while the badge keeps showing the local id. The
 two reading differently costs nothing: what a click copies is the URL.
 */}}
 {{$exGhost := index $.Ghosts (exampleURI $.Mapping.StoryKey.Value $rule.ID .ID)}}
-<div{{if and $rule.ID .ID (not $.Page)}} id="{{exampleAnchor $rule.ID .ID}}"{{end}} class="example-card relative {{if and $.Fade (not (index $.DiffMarks (exampleURI $.Mapping.StoryKey.Value $rule.ID .ID)))}}unchanged {{end}}{{if $exGhost}}ghost bg-green-50 border-green-300 border-dashed text-gray-500{{else if $rule.Proposed}}proposed bg-green-50 border-green-300 border-dashed text-gray-500{{else}}bg-green-100 border-green-400 shadow text-gray-700{{end}} border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div{{if and $rule.ID .ID}}{{with $.StickyID (exampleAnchor $rule.ID .ID)}} id="{{.}}"{{end}}{{end}} class="example-card relative {{if and $.Fade (not (index $.DiffMarks (exampleURI $.Mapping.StoryKey.Value $rule.ID .ID)))}}unchanged {{end}}{{if $exGhost}}ghost bg-green-50 border-green-300 border-dashed text-gray-500{{else if $rule.Proposed}}proposed bg-green-50 border-green-300 border-dashed text-gray-500{{else}}bg-green-100 border-green-400 shadow text-gray-700{{end}} border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
   {{if and $rule.ID .ID}}{{template "id-badge" exampleBadge $.Page $rule.ID .ID}}{{end}}
   <div class="example-body min-w-0">
   <span class="sticky-text">{{.Name}}</span>
@@ -295,7 +299,7 @@ An open question, as a red sticky. Its dot (.) is a questionSticky.
 {{with .Question}}
 {{/* Keyed questions get an anchor so the Tasks page can link to the sticky. */}}
 {{$qGhost := index $.Ghosts (questionURI $.Mapping.StoryKey.Value .ID)}}
-<div{{if and .ID (not $.Page)}} id="{{questionAnchor .ID}}"{{end}} class="question-card relative {{if and $.Fade (not (index $.DiffMarks (questionURI $.Mapping.StoryKey.Value .ID)))}}unchanged {{end}}{{if $qGhost}}ghost bg-red-50 border-red-300 border-dashed text-gray-500{{else}}bg-red-100 border-red-400 shadow text-gray-700{{end}} border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div{{if .ID}}{{with $.StickyID (questionAnchor .ID)}} id="{{.}}"{{end}}{{end}} class="question-card relative {{if and $.Fade (not (index $.DiffMarks (questionURI $.Mapping.StoryKey.Value .ID)))}}unchanged {{end}}{{if $qGhost}}ghost bg-red-50 border-red-300 border-dashed text-gray-500{{else}}bg-red-100 border-red-400 shadow text-gray-700{{end}} border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
   {{if .ID}}{{template "id-badge" questionBadge $.Page .ID}}{{end}}
   <span class="sticky-text">{{.Text}}</span>
   {{with index $.DiffMarks (questionURI $.Mapping.StoryKey.Value .ID)}}{{template "diff-mark" .}}{{end}}
@@ -319,65 +323,22 @@ or, for a key nothing holds, a dashed one showing the key as written.
 {{end}}
 
 {{define "mapping-script"}}
-{{/*
-Which view shows is the reader's preference, not the mapping's, so it is kept
-in their browser and follows them to the next mapping. Folding is per visit.
-*/}}
+{{/* Folding the examples under the rows of an example mapping's list. */}}
 <script>
 (function () {
-  var root = document.documentElement;
-  var foldable = document.querySelectorAll("[data-foldable]");
-
-  function listing() {
-    return root.getAttribute("data-view") === "list";
-  }
-
-  function show(view) {
-    if (view === "list") root.setAttribute("data-view", "list");
-    else root.removeAttribute("data-view");
-    document.querySelectorAll("[data-view-toggle]").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-view-toggle") === view));
-    });
-  }
-
   function fold(group, open) {
-    if (open) group.setAttribute("data-open", "");
-    else group.removeAttribute("data-open");
+    group.toggleAttribute("data-open", open);
     group.querySelector("[data-fold]").setAttribute("aria-expanded", String(open));
   }
 
-  // The browser cannot scroll to an example folded out of sight, so a link
-  // aimed at one opens its rule before landing.
-  function reveal() {
-    var id = location.hash.slice(1);
-    try { id = decodeURIComponent(id); } catch (e) {}
-    var target = id && document.getElementById(id);
-    var group = target && target.closest(".example-stack") && target.closest("[data-foldable]");
-    if (!group || group.hasAttribute("data-open")) return;
-    fold(group, true);
-    target.scrollIntoView();
-  }
-
-  document.querySelectorAll("[data-view-toggle]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var view = b.getAttribute("data-view-toggle");
-      show(view);
-      try { localStorage.setItem("livt.mapping-view", view); } catch (e) {}
-    });
-  });
-
   // The whole row folds, as a summary line would, except for a click on one of
   // its links or the mouse-up that ends selecting its text.
-  foldable.forEach(function (group) {
+  document.querySelectorAll('[data-view="list"] [data-foldable]').forEach(function (group) {
     group.querySelector(".rule-card").addEventListener("click", function (e) {
-      if (!listing() || e.target.closest("a") || String(window.getSelection())) return;
+      if (e.target.closest("a") || String(window.getSelection())) return;
       fold(group, !group.hasAttribute("data-open"));
     });
   });
-
-  window.addEventListener("hashchange", reveal);
-  show(listing() ? "list" : "board");
-  reveal();
 })();
 </script>
 {{end}}

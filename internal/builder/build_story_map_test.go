@@ -497,6 +497,7 @@ func TestStoryMapPageIsFiledUnderItsKey(t *testing.T) {
 	b := emptyDirsBuilder(t)
 	writeFile(t, filepath.Join(b.USMDir, "discovery.yaml"), "name: 協働ディスカバリー\nactivities: []\n")
 	writeFile(t, filepath.Join(b.USMDir, "nameless.yaml"), "activities: []\n")
+	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
@@ -523,11 +524,12 @@ func TestKeyWithOnlyAMappingLeadsToIt(t *testing.T) {
 			"          - key: fix-login-with-full-width-space\n            name: 全角スペースでログインできない\n")
 	writeFile(t, filepath.Join(b.MappingsDir, "fix-login-with-full-width-space.yaml"),
 		"name: 全角スペースを含むパスワードでログインできる\nrules:\n  - id: R-01\n    name: パスワードは入力どおりに比較する\n")
+	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
 
-	if html := readFile(t, filepath.Join(b.OutDir, "story-map", "fixes.html")); !strings.Contains(html, `href="../mapping/fix-login-with-full-width-space.html"`) {
+	if html := readFile(t, filepath.Join(b.OutDir, "story-map", "fixes.html")); !strings.Contains(html, `href="../board/fixes.html#frame-mapping-fix-login-with-full-width-space"`) {
 		t.Error("the card does not lead to the mapping filed under its key")
 	}
 	progress := readFile(t, filepath.Join(b.OutDir, "opportunity-progress", "fixes.html"))

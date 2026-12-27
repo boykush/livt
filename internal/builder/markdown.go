@@ -60,7 +60,7 @@ func (b *Builder) resolveLink(l *ast.Link, sourceDir, prefix string) {
 		name, held = b.linkName(p)
 	}
 	if held && p.Page() != "" {
-		l.Destination = []byte(prefix + p.Page())
+		l.Destination = []byte(prefix + b.onBoard(p))
 		if l.ChildCount() == 0 {
 			l.AppendChild(l, ast.NewString([]byte(name)))
 		}

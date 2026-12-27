@@ -57,13 +57,57 @@ rules:
         name: 実例マッピングのフレームから、ユーザーストーリーマップのそのストーリーの位置に戻れる
   - id: R-07
     name: 1件だけのページは、いまのURLのまま読める
+    status: retired
+    superseded_by:
+      - livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-09
     examples:
       - id: EX-01
         name: テストやIssueに書かれた実例マッピングのURLを開くと、これまでどおりその1件だけのページが開く
+        retired: true
+        superseded_by:
+          - livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-09/example/EX-01
+          - livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-09/example/EX-04
       - id: EX-02
         name: 実例マッピングのリスト表示は、1件だけのページで使える
+        retired: true
+        superseded_by:
+          - livt://mapping/review-example-mapping-as-list/rule/R-05/example/EX-01
       - id: EX-03
         name: 1件だけのページのヘッダーから、そのフレームのあるボードへ戻れる（オポチュニティキャンバスなら属するオポチュニティへ）
+        retired: true
+        superseded_by:
+          - livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-09/example/EX-05
+  - id: R-08
+    name: サイトのほかのページからのリンクは、ボードの中のその場所に着く
+    examples:
+      - id: EX-01
+        name: オポチュニティの一覧にあるオポチュニティキャンバスとユーザーストーリーマップへのリンクは、そのボードのそれぞれのフレームに着く
+      - id: EX-02
+        name: ストーリーのページからは、その実例マッピングのフレームと、ユーザーストーリーマップ上のそのカードに着く
+      - id: EX-03
+        name: タスクページで未解決の疑問点を選ぶと、ボードの中のその付箋に着き、付箋が強調される
+      - id: EX-04
+        name: コピーしたURLは、1件だけのページを指す
+        retired: true
+        superseded_by:
+          - livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-08/example/EX-06
+      - id: EX-05
+        name: 差分ページのリンクは、差分の印が付く1件だけのページに着く
+      - id: EX-06
+        name: コピーしたURLは、どのボードに載っていても変わらない、そのリソース自身のURLになる
+  - id: R-09
+    name: 共有済みのリソースのURLは、ボードの中のその場所へつながる
+    examples:
+      - id: EX-01
+        name: テストやIssueに書かれた実例マッピングのURLを開くと、ボードの中のそのフレームへ移る
+      - id: EX-02
+        name: ルール・具体例・疑問点まで指すURLなら、ボードの中のその付箋へ移る
+      - id: EX-03
+        name: ユーザーストーリーマップとオポチュニティキャンバスのURLも、それぞれのフレームへ移る
+      - id: EX-04
+        name: 差分つきのサイトでは、差分の印が付く1件だけのページがそのまま開く
+      - id: EX-05
+        name: その1件だけのページのヘッダーから、フレームのあるボードへ戻れる（オポチュニティキャンバスなら属するオポチュニティへ）
 
 questions: []
 
