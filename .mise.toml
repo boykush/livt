@@ -72,7 +72,7 @@ dir = "storybook"
 run = ["npm ci", "npm run build"]
 
 [tasks.ui-diff]
-description = "Picture the pages this branch makes look different (ui-diff/out/index.html)"
+description = "Picture the stories this branch makes look different (ui-diff/out/index.html)"
 # Not part of check, which needs no browser; CI runs it in a workflow of its own.
 dir = "ui-diff"
 run = ["npm ci", "npx playwright install chromium-headless-shell", "npm start"]
