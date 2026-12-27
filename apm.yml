@@ -9,7 +9,18 @@ dependencies:
   apm:
     - boykush/adr/plugins/adr-remote-mcp#0ace14215204963afc46838a03502819e705c4c4 # adr-remote-mcp--v0.1.0
     - boykush/backstage-app/agent-plugins/catalog-remote-mcp#1adbb05ff4a4eb493c89ba473bf2399f16bd3673 # catalog-remote-mcp--v0.3.0
+    # livt's own skills for writing the livt repository. After editing one, run `apm install --force` to renew its copies.
+    - ./plugins/livt-discovery/skills/bdd-expert
+    - ./plugins/livt-discovery/skills/change-rule
+    - ./plugins/livt-discovery/skills/define-term
+    - ./plugins/livt-discovery/skills/formulate-example-mapping
+    - ./plugins/livt-discovery/skills/opportunity-expert
     - ./plugins/livt-discovery/skills/preview-changes
+    - ./plugins/livt-discovery/skills/record-example-mapping
+    - ./plugins/livt-discovery/skills/record-story-map
+    - ./plugins/livt-discovery/skills/usm-expert
+    - ./plugins/livt-discovery/skills/write-story-card
+    - ./plugins/livt-design/skills/write-design-rule
   mcp:
     - name: playwright
       registry: false
