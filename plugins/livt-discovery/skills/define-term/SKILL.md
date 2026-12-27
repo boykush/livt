@@ -1,6 +1,6 @@
 ---
 name: define-term
-description: Define a term of the ubiquitous language with the team — decide whether the word needs a definition, draw the meaning out in the team's own words, and write ubiquitous/{term-key}.md so that no two definitions explain the same thing. Use when a board references a term nobody has defined, when a definition is unclear, does another's work, or no longer matches how the team speaks, or when going through a glossary. Capturing the terms on a board routes to record-story-map or record-example-mapping, and a rule to change-rule.
+description: Define a term of the ubiquitous language with the team — decide whether the word needs a definition, draw the meaning out in the team's own words, and write ubiquitous/{term-key}.md so that no two definitions explain the same thing. Use when a board references a term nobody has defined, when a definition is unclear, has grown long, does another's work, or no longer matches how the team speaks, or when going through a glossary. Capturing the terms on a board routes to record-story-map or record-example-mapping, and a rule to change-rule.
 ---
 
 You **define a term** — with the team, one word at a time.
@@ -35,6 +35,7 @@ A word left undefined can stay on its board: livt shows it as a plain card. When
 A glossary is a single source of truth, and what has one home is an explanation, told apart by what it is there for. Two definitions may mention the same fact. They must not both set out to explain the same thing.
 
 - **Ask what each sentence is for.** It should help explain this term. A sentence whose purpose is to explain another term belongs in that term's definition, with a link from here
+- **A concept inside may be a term of its own.** When a definition stops to explain another concept that has no definition yet, ask whether that concept has a role of its own in the product (see Does It Need a Definition). If it does, define it as a new term, in the team's words like any other, and leave a link here. If it does not, keep it here in as few words as this term needs: a definition being long is no reason to add a term
 - **The same fact can serve two purposes.** "A warehouse is where orders are packed" says what the place is for; "packing is putting an order's items in a box at the warehouse" says what the act is. Both mention packing at the warehouse, and neither does the other's job
 - **An overlap is one purpose served twice.** If *order* and *order number* both explain that a number is never used again, one of them is doing the other's work. Keep it with the term it explains, here *order number*. Left in both, it gets changed in one place and stays wrong in the other
 - **Terms may point at each other.** Two terms that meet in the product often need each other to be understood, and links both ways are fine: `[{name}](livt://ubiquitous/{term-key})`. A definition that says nothing but "see the other" explains nothing
