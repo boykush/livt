@@ -1,1 +1,0 @@
-import{n}from"./rolldown-runtime-Dxh6kD9_.js";var t,e;function r(){return(r=n((()=>{t=`ボードに書いていない詳しいことは、付箋からそのページを開いて読める`,e=`ボードを見ながら話していて気になったことを、元の情報で確かめられるようにする。`})))()}export{t as n,e as r,r as t};
