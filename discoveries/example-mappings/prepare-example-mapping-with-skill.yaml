@@ -19,6 +19,13 @@ rules:
         name: 気づいた抜けは、1つにまとめて尋ねる
       - id: EX-02
         name: もう足すものはないと言われたら、そこで準備を終える
+  - id: R-03
+    name: 最後に、どの仮ルールに誰の合意が要るかを一覧で伝える
+    examples:
+      - id: EX-01
+        name: 仮ルールが2つあれば、それぞれを、合意が要る人と並べて伝える
+      - id: EX-02
+        name: 誰の合意が要るか決まっていない仮ルールは、決まっていないと伝える
 ubiquitous:
   - example-mapping
   - bdd/discovery
