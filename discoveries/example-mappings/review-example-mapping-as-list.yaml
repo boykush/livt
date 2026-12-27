@@ -8,6 +8,11 @@ rules:
         name: 選んだ表示は、次に開く実例マッピングにも引き継がれる
       - id: EX-03
         name: 一覧ページのプレビューは、閲覧者がどちらを選んでいてもボードで映る
+        retired: true
+        superseded_by:
+          - livt://mapping/review-example-mapping-as-list/rule/R-01/example/EX-04
+      - id: EX-04
+        name: 閲覧者がどちらを選んでいても、オポチュニティのボードの中では付箋で映る
   - id: R-02
     name: リストではルールが1つにつき1行で並ぶ
     examples:
