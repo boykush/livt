@@ -74,30 +74,21 @@ func searchKinds() []searchKind {
 	}
 }
 
-// searchView is a place to search from: the home page, or the window over any
-// other page. Prefix is the way back to the output root.
+// searchView is the search window over a page. Prefix is the way back to the output
+// root.
 type searchView struct {
 	Prefix string
 	// Index is the URL of what is searched, and Script of what searches it.
 	Index  string
 	Script template.URL
-	// Step is how many results are shown at first.
-	Step int
 	// Query is what the box holds before anything is typed, and Open whether the
 	// window is. Both are for showing a state of the component by itself.
 	Query string
 	Open  bool
 }
 
-func newSearchHome() searchView { return searchView{Index: searchPage, Script: searchScript, Step: 10} }
-
 func newSearchWindow(prefix string) searchView {
-	return searchView{Prefix: prefix, Index: prefix + searchPage, Script: template.URL(prefix + searchScript), Step: 6}
-}
-
-type homeView struct {
-	Sidebar Sidebar
-	Search  searchView
+	return searchView{Prefix: prefix, Index: prefix + searchPage, Script: template.URL(prefix + searchScript)}
 }
 
 // plainText is a Markdown body as the words on it, a line for each line written

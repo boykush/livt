@@ -19,7 +19,7 @@ list of boards, so it shows the whole board and nothing else.
 </head>
 <body data-board class="board-surface bg-gray-100">
 <header class="fixed inset-x-0 top-0 z-30 bg-white border-b border-gray-200 px-6 py-4 flex items-center gap-3">
-  {{template "back-link" (backLink "../boards.html" (t "back.boards"))}}
+  {{template "back-link" (backLink "../index.html" (t "back.boards"))}}
   <span class="text-gray-300">|</span>
   <h1 class="min-w-0 truncate text-sm font-semibold text-gray-900">{{.Name}}</h1>
   <div class="ml-auto shrink-0">{{template "search-button" "bar"}}</div>
