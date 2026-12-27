@@ -1,6 +1,6 @@
 # AGENTS.md
 
-livt turns a livt repository — opportunities, story maps, example mappings, ubiquitous language — into a living document (static site, CLI, MCP server). The repo dogfoods itself: `opportunities/`, `discoveries/`, `stories/`, and `ubiquitous/` hold a real livt repository describing livt, rendered by livt.
+livt turns a livt repository — opportunities, story maps, example mappings, ubiquitous language, design rules — into a living document (static site, CLI, MCP server). The repo dogfoods itself: `opportunities/`, `discoveries/`, `stories/`, `ubiquitous/`, and `design-rules/` hold a real livt repository describing livt, rendered by livt.
 
 Setup, checks, and the conventional-commit rule are in [CONTRIBUTING.md](CONTRIBUTING.md); this file adds only what is specific to working here. Run `mise run check` before pushing.
 
@@ -19,7 +19,8 @@ Two languages, split by what the text *is* — not by who wrote it.
 - `opportunities/*.md` — `name:` and the opportunity's statement
 - `stories/*.md` — `name:` and the user-story body
 - `discoveries/**/*.yaml` — `name:` and `text:`
-- `ubiquitous/*.md` — `name:` and the definition
+- `ubiquitous/**/*.md` — `name:` and the definition
+- `design-rules/*.yaml` — `name:`, `purpose:` and `behaviors:`
 - `internal/i18n/ja.go` — the Japanese chrome catalog. Go code holding Japanese by design; its keys, like every identifier, stay English
 - `docs/content/ja/` — the docs site's Japanese text, written in Japanese rather than translated from `docs/content/en/`. Code, identifiers and names stay as they are
 - `storybook/` — writing that lives only in Storybook: the text of a component's page (`*.mdx`), each story's `name:`, the toolbar's labels, and the made-up resources its states show (`internal/builder/components_resource.go`). What depends on the implementation, a component's name and its group included, stays English
@@ -44,7 +45,7 @@ Consequences worth stating:
 
 ## Commits and PRs
 
-- livt repository changes (`opportunities/`, `discoveries/`, `stories/`, `ubiquitous/`) ship as `docs:`. The branch prefix mirrors the type: `docs/…`, `feat/…`, `fix/…`.
+- livt repository changes (`opportunities/`, `discoveries/`, `stories/`, `ubiquitous/`, `design-rules/`) ship as `docs:`. The branch prefix mirrors the type: `docs/…`, `feat/…`, `fix/…`.
 - Before writing or rewriting a file of the livt repository, read the installed skill for that kind of file and follow it — for an opportunity and its canvas that is `opportunity-expert`, whose description speaks only of reviewing one. What the maintainer said is material for the structure the skill gives, not text to copy in.
 - The body explains **why** the change is right — the diff already says what changed. Wrap at ~80 columns.
 - One rule-level change per commit: `docs: add rule R-11 to file-automation-issues-to-impl-repos`. The ID and commit contracts live in [change-rule/SKILL.md](plugins/livt-discovery/skills/change-rule/SKILL.md) — a filed rule ID is immutable.
