@@ -16,7 +16,7 @@ Answer in the language the user is using, not this skill's English. Structural k
 ## Where You Sit
 
 - Before you: `write-story-card` wrote `stories/{story-key}.md`, and the team held the session. A story taken straight to its rules and examples, such as a bug fix, may have no card.
-- After you: `formulate-example-mapping`, then `file-story-issue` and `file-rule-issues`. A rule that changes later is `change-rule`'s, and so is retiring another story's rule that this board decided differently; one put forward without a session is `propose-rule`'s.
+- After you: `formulate-example-mapping`. A rule that changes later is `change-rule`'s, and so is retiring another story's rule that this board decided differently; one put forward without a session is `propose-rule`'s.
 
 ## Recording the Baseline
 
@@ -85,7 +85,7 @@ A rule can point, by **key**, at rules written elsewhere that it stands on. A **
 Verbatim from the canonical statement in `change-rule`. A board recorded for the first time numbers from 01 in each scope.
 
 - **Numbering** — a new ID is one past the highest ever used in its scope, **retired IDs included**. Rules and questions are numbered within the story (`R-NN`, `Q-NN`), examples within their rule (each rule starts from `EX-01`).
-- **Immutability** — an ID, once used, keeps pointing at the same thing. Never renumber, never reuse, and never move an item to where its ID would change, whether or not an automation issue was filed. Its livt URI is quoted in tests, commits and tools the livt repository does not see, so there is no list of references to check first.
+- **Immutability** — an ID, once used, keeps pointing at the same thing. Never renumber, never reuse, and never move an item to where its ID would change. Its livt URI is quoted in tests, commits and tools the livt repository does not see, so there is no list of references to check first.
 - **Retire, don't delete** — a rule that no longer holds gets a closed `status` (`rejected` or `retired`), an example or question gets `retired: true`, and it stays in the file. A closed rule does not close its examples: flag every one. Don't comment an item out either; a structural edit drops comments.
 - **Say what replaced it** — when something took its place, add `superseded_by:`, a list of **livt URIs**: `livt://mapping/{story-key}/rule/{rule-id}`, the same followed by `/example/{example-id}`, or `livt://mapping/{story-key}/question/{question-id}`. A successor can live in another mapping. Leave the field off when nothing replaced it; *why* it was retired belongs to the commit.
 - **A draft is rewritten, not retired** — the bullets above bind an ID once the default branch holds its item. One this branch added is a draft: reword it past its meaning, move it, or delete it, which gives its number back, but never retire it. The test is the default branch's copy of the file, `git show {default-branch}:discoveries/example-mappings/{story-key}.yaml`. Treat an ID you cannot check as bound.

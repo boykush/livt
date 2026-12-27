@@ -1,6 +1,0 @@
----
-expect:
-  issue: string
----
-
-[]

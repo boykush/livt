@@ -4,7 +4,7 @@ Connect an implementation repository's coding agent to a locally running livt MC
 
 ## Where it sits
 
-This is the implementation repository's end of the **delivery ring** — BDD's Automation phase, where an agreed rule becomes a failing test and then passing code. [livt-discovery](../livt-discovery/README.md) and [livt-delivery](../livt-delivery/README.md) author the livt repository; this plugin lets your repository read it. It bundles an MCP server configuration pointing your agent at a livt server you run locally, and one skill, [`cite-automations`](skills/cite-automations/SKILL.md), for where a test's citation goes.
+This is BDD's **Automation**, where an agreed rule becomes a failing test and then passing code, and it happens in the implementation repository. [livt-discovery](../livt-discovery/README.md) authors the livt repository; this plugin lets your repository read it. It bundles an MCP server configuration pointing your agent at a livt server you run locally, and one skill, [`cite-automations`](skills/cite-automations/SKILL.md), for where a test's citation goes.
 
 ```
  livt mcp --http localhost:5488      ← one local server, holds the livt repository
@@ -85,7 +85,7 @@ stdio needs the livt repository's path per repository (`LIVT_ROOT`, or `--root`)
 
 ## Sending automations back
 
-Reading the livt repository is the **build** station of the [delivery ring](../livt-delivery/README.md); this is the next one, **collect**. Telling the livt repository which rules your tests now cover is what keeps its board reporting the present instead of a guess, and no skill sits at the station — a machine can do it because nothing is being judged. The citation is a claim its author made while writing the test. A test makes it with a marker and a livt URI on a comment line above itself:
+Telling the livt repository which rules your tests now cover is what keeps its board reporting the present instead of a guess, and no skill does it — a machine can do it because nothing is being judged. The citation is a claim its author made while writing the test. A test makes it with a marker and a livt URI on a comment line above itself:
 
 ```go
 // livt:automates livt://mapping/{story_key}/rule/{rule_id}/example/{example_id}
@@ -93,6 +93,8 @@ func TestAnExpiredCardIsRejected(t *testing.T) {
 ```
 
 The comment syntax is your language's — livt looks for the marker and the URI and never reads the structure around them. `livt automations <path>` walks a checkout and collects every such line into a report, and the livt repository's build derives each rule's status from the reports committed under `automations/`. A livt URI written without the marker is a reference, not a claim, and is not collected.
+
+A rule may also carry an optional `issues:`, a list of issue URLs, and livt shows them on its sticky as links.
 
 The report goes back as a **pull request**, not a push: a pull request is where a citation can be checked. It lands at `automations/{owner}/{repo}.json` — one file and one branch per implementation repository, force-updated rather than accumulating, because a report is a snapshot and the open pull request should carry the latest one rather than a queue of them. None of that is yours to arrange. **Your side never scans and never writes a report**: it says which revision it merged, and the livt repository reads that revision itself. So the report is produced by one livt — the livt repository's — rather than by whichever version each implementation repository happened to install, and the path, the branch, the commit and the pull request stay where they are decided.
 
@@ -181,13 +183,17 @@ The comparison that follows is on the claims, not on the bytes, and it runs on t
 
 ## What this plugin teaches, and what it leaves to you
 
-**What a claim is, where it goes by default, and nothing about how you make one true.** The line has moved twice: it used to sit at the read surface, with a livt URI in a test comment as the whole contract between the two repositories. The collect station put the claim itself on livt's side — two repositories that spell a claim differently produce a report about something other than what the tests wrote. Then where the claim sits followed it as a default: a flat test has no block for a rule's own citation, and left to every repository the answer would differ, so the board would read a rule as automated in one repository and not in the next for the same tests.
+**What a claim is, where it goes by default, and nothing about how you make one true.** The line has moved twice: it used to sit at the read surface, with a livt URI in a test comment as the whole contract between the two repositories. Collecting put the claim itself on livt's side — two repositories that spell a claim differently produce a report about something other than what the tests wrote. Then where the claim sits followed it as a default: a flat test has no block for a rule's own citation, and left to every repository the answer would differ, so the board would read a rule as automated in one repository and not in the next for the same tests.
 
 - **livt's** — the read surface it always shipped (the tools, the resources, the `spec_version` on every payload, the livt URI addressing each rule, example, and question), and now the claim that travels back the other way. The marker `livt:automates` followed by one livt URI and nothing else; a URI written without the marker as a reference rather than a claim, since production code cites rules for context too; a URI carrying a placeholder as documentation, so the form can be written about without inventing a citation; a marked line that does not read as one URI as a warning rather than a silent drop. Then the report it collects into — each citation a livt URI with its file and line, the whole of it naming the repository, the revision, and when it was read, and carrying no verdict about any of that — and what a diff must hold to be worth a walk at all, which is livt's for the same reason the marker is.
 - **The skill's, as a default** — which test cites what. [`cite-automations`](skills/cite-automations/SKILL.md) puts a citation at every level of a nested test, the rule on the block and each example on its case, and in a flat test cites a rule once all of its examples are, without repeating it close to the example citations that already name it; each example has its own case with its citation directly above it. Counting a rule as automated because its examples are is that skill's judgment, written down as a citation; the scan reads lines and URIs and never the structure around them, and neither it nor the board infers a rule from its examples ([livt://mapping/collect-automations/rule/R-08](https://boykush.github.io/livt/demo/mapping/collect-automations.html#rule-R-08)). Your own `AGENTS.md` or skill overrides it.
 - **Yours** — everything about building against it. The test framework, the comment syntax your language spells the line in, where in the file the line sits, what counts as done. The scan's blindness to structure is what spares livt any knowledge of your framework. So is taking part at all: your repository scans itself, so joining is one step added to your CI and one credential held on your side, with nothing about it declared in the livt repository.
 
 livt still ships no test framework and no definition of done. What it does ship now is the step itself, as two actions — so the marker, the walk, the report, where it lands and what the pull request says are all livt's, and none of them is a recipe you keep a copy of. What stays yours is everything above the citation: the framework, the comment syntax, where in the file the line sits, what counts as covered — and the placement too, whenever the default skill's answer is not yours.
+
+## Coming from livt-delivery
+
+`livt-delivery` is gone, and `/file-story-issue` and `/file-rule-issues` with it: filing issues is not what livt is for. In Claude Code, update the marketplace (`/plugin marketplace update livt-claude-code-plugins`) and the plugin leaves your settings by itself. In Codex, remove `livt-delivery`. Under apm, drop the dependency; its tags stay, so a pin keeps resolving to what it did.
 
 ## Coming from 5.x
 
@@ -209,10 +215,10 @@ The rest is shape, and reaches only a URI or a payload written down somewhere. `
 
 ## Coming from 3.x
 
-Nothing here changed. The three plugins carry one version between them, so this one moves when either of the others breaks — [livt-discovery](../livt-discovery/README.md) 4.0 split the formulation station out of the record, and [livt-delivery](../livt-delivery/README.md) 4.0 dropped the plan station.
+Nothing here changed. The three plugins carry one version between them, so this one moves when either of the others breaks — [livt-discovery](../livt-discovery/README.md) 4.0 split formulation out of the record, and livt-delivery 4.0 dropped its plan skill.
 
 ## Coming from 1.x
 
-The configuration is unchanged. [livt-delivery](../livt-delivery/README.md) 2.0 is where the change landed, and it is worth reading if this repository's agent also files or inspects issues.
+The configuration is unchanged.
 
-Coming from `livt-mcp` 0.x: the configuration is unchanged there too; only the name moved from the mechanism to the station it serves.
+Coming from `livt-mcp` 0.x: the configuration is unchanged there too; only the name moved from the mechanism to what it serves.

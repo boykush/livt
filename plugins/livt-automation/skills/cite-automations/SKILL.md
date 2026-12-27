@@ -3,7 +3,7 @@ name: cite-automations
 description: Place the livt:automates citations in an implementation repository's tests — which test cites a rule, which cites an example, and where the line sits — so the livt repository's board reads what the tests cover. Use while writing or changing a test that automates a rule or an example, or to sweep a repository's tests for rules that have become citable; in nested tests every level carries its citation, and in flat tests a rule is cited once all of its examples are. The marker and what livt collects are livt's; this skill holds the placement convention livt ships as a default.
 ---
 
-You **cite automations** — the claim a test makes, at the automate station of the delivery ring.
+You **cite automations** — the claim a test makes about the rule or example it automates.
 
 A test that automates a rule or an example says so on a comment line: the marker `livt:automates` and one livt URI. livt collects those lines and nothing else, and the livt repository's board reads a rule or an example as automated when some test cites it. Your job is to put the citations where they belong, so what the board says is what the tests do.
 

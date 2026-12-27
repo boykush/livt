@@ -17,7 +17,7 @@ Answer in the language the user is using, not this skill's English. Structural k
 - **The merge is the agreement.** On its branch the change is a proposal, however it was reached: settled in a meeting, or thought of by one person. The people it concerns agree to it, or don't, in the pull request. So a rule you write carries no `status`.
 - **A rule the team goes ahead with before agreeing is `propose-rule`'s.** It merges as a provisional rule, `status: proposed`. Changing a rule that has that status is `propose-rule`'s too: hand it there. With no candidate answer on the table, it is a Question card.
 - **The card stays as it was.** `stories/{story-key}.md` is not brought in line with a rule that changed after it.
-- **The mapping may lead the implementation.** Never check the change against the code; that gap closes on the delivery side.
+- **The mapping may lead the implementation.** Never check the change against the code; that gap closes in automation.
 
 ## Change Flow
 
@@ -35,10 +35,10 @@ Answer in the language the user is using, not this skill's English. Structural k
 
 ## ID Contract
 
-This is the canonical statement. `record-example-mapping`, `formulate-example-mapping`, and `propose-rule` repeat these bullets verbatim, and `file-rule-issues` the immutability one, since a skill loads on its own. Change one, change all.
+This is the canonical statement. `record-example-mapping`, `formulate-example-mapping`, and `propose-rule` repeat these bullets verbatim, since a skill loads on its own. Change one, change all.
 
 - **Numbering** — a new ID is one past the highest ever used in its scope, **retired IDs included**. Rules and questions are numbered within the story (`R-NN`, `Q-NN`), examples within their rule (each rule starts from `EX-01`).
-- **Immutability** — an ID, once used, keeps pointing at the same thing. Never renumber, never reuse, and never move an item to where its ID would change, whether or not an automation issue was filed. Its livt URI is quoted in tests, commits and tools the livt repository does not see, so there is no list of references to check first.
+- **Immutability** — an ID, once used, keeps pointing at the same thing. Never renumber, never reuse, and never move an item to where its ID would change. Its livt URI is quoted in tests, commits and tools the livt repository does not see, so there is no list of references to check first.
 - **Retire, don't delete** — a rule that no longer holds gets a closed `status` (`rejected` or `retired`), an example or question gets `retired: true`, and it stays in the file. A closed rule does not close its examples: flag every one. Don't comment an item out either; a structural edit drops comments.
 - **Say what replaced it** — when something took its place, add `superseded_by:`, a list of **livt URIs**: `livt://mapping/{story-key}/rule/{rule-id}`, the same followed by `/example/{example-id}`, or `livt://mapping/{story-key}/question/{question-id}`. A successor can live in another mapping. Leave the field off when nothing replaced it; *why* it was retired belongs to the commit.
 - **A draft is rewritten, not retired** — the bullets above bind an ID once the default branch holds its item. One this branch added is a draft: reword it past its meaning, move it, or delete it, which gives its number back, but never retire it. The test is the default branch's copy of the file, `git show {default-branch}:discoveries/example-mappings/{story-key}.yaml`. Treat an ID you cannot check as bound.
