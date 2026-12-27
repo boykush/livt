@@ -48,6 +48,17 @@
         </article>
         <article class="phase">
           <div class="phase-text">
+            <h3>合意：プルリクエストで合意する</h3>
+            <p>プラクティスでは、ルールは会話の場で合意します。livt では、ルールの追加や変更をプルリクエストで提案し、マージすると合意になります。会話の場にいなかった人もレビューで加われ、誰がいつ合意したかがプルリクエストに残ります。</p>
+            <p>合意を待たずに進めたいルールは、<a href="https://boykush.github.io/livt/demo/ubiquitous.html#bdd/provisional-rule">仮ルール</a>としてマージします。合意は、後のプルリクエストでします。</p>
+          </div>
+          <figure class="fig flow">
+            <div class="flow-row"><span class="flow-who">合意して進める</span><span class="node gherkin"><span class="nm">プルリクエスト</span><span class="roles">提案</span></span><span class="edge">マージ</span><span class="node map"><span class="nm">ルール</span><span class="roles">合意した</span></span></div>
+            <div class="flow-row"><span class="flow-who">合意の前に進める</span><span class="node gherkin"><span class="nm">仮ルールのプルリクエスト</span></span><span class="edge">マージ</span><span class="node map maybe"><span class="nm">仮ルール</span><span class="roles">合意はまだ</span></span><span class="edge">後のプルリクエストで合意</span><span class="node map"><span class="nm">ルール</span><span class="roles">合意した</span></span></div>
+          </figure>
+        </article>
+        <article class="phase">
+          <div class="phase-text">
             <h3>自動化：AI エージェントに任せる</h3>
             <p>AI エージェントの進化で、合意したルールの自動化はエージェントに任せられるようになりました。テストピラミッドに沿うと、1つの実例マッピングのルールや具体例が、別々のレイヤや言語のテストで自動化されます。livt はそのための型とツールを CLI と AI プラグインとして渡します。テストはルールや具体例を livt URI で引用し、livt がその引用を集めて自動化レポートに出力します。</p>
           </div>

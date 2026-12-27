@@ -48,6 +48,17 @@
         </article>
         <article class="phase">
           <div class="phase-text">
+            <h3>Agreement: reached in a pull request</h3>
+            <p>In the practice, a rule is agreed in the conversation. In livt, a pull request proposes a new or changed rule, and merging it is the agreement. People who were not in the conversation can join in the review, and the pull request keeps who agreed and when.</p>
+            <p>A rule the team wants to go ahead with before agreeing is merged as a <a href="https://boykush.github.io/livt/demo/ubiquitous.html#bdd/provisional-rule">provisional rule</a>, and agreed in a later pull request.</p>
+          </div>
+          <figure class="fig flow">
+            <div class="flow-row"><span class="flow-who">Agree, then go ahead</span><span class="node gherkin"><span class="nm">Pull request</span><span class="roles">A proposal</span></span><span class="edge">merged</span><span class="node map"><span class="nm">Rule</span><span class="roles">Agreed</span></span></div>
+            <div class="flow-row"><span class="flow-who">Go ahead before agreeing</span><span class="node gherkin"><span class="nm">Pull request for a provisional rule</span></span><span class="edge">merged</span><span class="node map maybe"><span class="nm">Provisional rule</span><span class="roles">Not agreed yet</span></span><span class="edge">agreed in a later pull request</span><span class="node map"><span class="nm">Rule</span><span class="roles">Agreed</span></span></div>
+          </figure>
+        </article>
+        <article class="phase">
+          <div class="phase-text">
             <h3>Automation: coding agents take it on</h3>
             <p>Coding agents can now take on automating what a team agreed. Following the test pyramid, one Example Mapping's rules and examples end up automated at different layers and in different languages. livt gives the agent a shape to follow and the tools to follow it, as a CLI and plugins. Tests cite rules and examples by their livt URI, and livt collects those citations into an automation report.</p>
           </div>
