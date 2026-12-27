@@ -20,7 +20,7 @@ Answer in the language the user is using, not this skill's English. Gherkin keyw
 ### Formulation - "What it should do"
 - Turns the examples Discovery found into a specification the business can read (*Formulation* pp. 29–30). Developers and testers write it before they implement, best as the first task of development, and the product owner reviews it (*Discovery* p. 80, *Formulation* p. 92)
 - Kept apart from the Discovery session, which it would slow down (*Formulation* p. 91)
-- In livt it rewrites the examples of agreed rules in the mapping itself, not provisional ones. How is the `formulate-example-mapping` skill's, in `livt-formulation`
+- In a livt repository the examples of agreed rules, not provisional ones, are rewritten in the mapping itself, and the other roles review it, not the product owner alone. How is the `formulate-example-mapping` skill's, in `livt-formulation`
 
 ### Automation - "What it actually does"
 - Each example the team decides to automate becomes a failing automated test first, then drives implementation. Not every example is formulated (*Formulation* p. 103), and a scenario can stay manual, at the risk of going stale unnoticed (*Formulation* pp. 119–120)

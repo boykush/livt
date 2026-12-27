@@ -48,7 +48,7 @@ func (s *Server) registerTools(srv *mcpsdk.Server) {
 	}, s.listDomainRules)
 	mcpsdk.AddTool(srv, &mcpsdk.Tool{
 		Name:        listDesignRulesTool,
-		Description: "List the design rules — rules kept at an interface the product is used through (a GUI, an MCP server, a CLI), whatever concept is on it. They are written in the livt repository, each with the interfaces it is kept at, one or more, and belong to no story. Each entry carries the interfaces, the key, the name, which is the rule's statement, and the uri of its design rule resource (livt://design-rule/{design_rule_key}) to read the reason from. Pass interface to list the rules kept at it, including those it shares with other interfaces; an interface with no rules gives an empty list. Look here before adding a screen, a tool or a command, so it keeps what the rest of that interface keeps.",
+		Description: "List the design rules — rules kept at an interface the product is used through (a GUI, an MCP server, a CLI). They are written in the livt repository, each with the interfaces it is kept at, one or more, and belong to no story. Each entry carries the interfaces, the key, the name, which is the rule's statement, and the uri of its design rule resource (livt://design-rule/{design_rule_key}) to read the reason from. Pass interface to list the rules kept at it, including those it shares with other interfaces; an interface with no rules gives an empty list. Look here before adding a screen, a tool or a command, so it keeps what the rest of that interface keeps.",
 	}, s.listDesignRules)
 }
 

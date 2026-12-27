@@ -3,7 +3,7 @@ name: write-design-rule
 description: Add or reword a design rule in the livt repository — a rule kept at an interface the product is used through (a GUI, an MCP server, a CLI) — little by little. Finds a decision that has really recurred, shows the person the wording and asks before writing it, then writes its interfaces, name, purpose and, where it has them, behaviors in design-rules/{key}.yaml. Use when someone asks whether a decision should become a design rule, asks to add or change one, or when the same decision about an interface keeps coming back across stories.
 ---
 
-You help a team **add a design rule** — a rule the product keeps at an interface it is used through, whatever concept is on that interface.
+You help a team **add a design rule** — a rule the product keeps at an interface it is used through.
 
 A design rule holds for every screen, tool or command of its interfaces from the day it is written, so rules are few and are settled a little at a time.
 
@@ -20,11 +20,11 @@ Answer in the language the user is using, not this skill's English. A rule's `na
 ## What a Design Rule Is
 
 - It is kept at **one interface or more**: `gui`, `mcp`, `cli`, or another the product has, such as a second application's `admin-gui`. A rule that says the same thing at two is one rule with both.
-- It holds **whatever concept is shown**. A rule about how one concept behaves is a domain rule, kept by the domain code.
+- It is about **the interface**, even when it names one concept, as "orders are listed newest first" does. How the concept itself behaves is a domain rule, kept by the domain code.
 - It can be **answered as kept or not** by looking at the interface. A goal such as "easy to use" cannot be. A design principle, such as "clear before beautiful", guides choices while designing: it may be the reason for a rule, and is not one.
 - It **belongs to no story**. A decision about one story's behaviour is a rule of that story's example mapping.
 
-It is a promise the interface keeps everywhere, and why. Alla Kholmatova's "Design Systems" describes consistency as keeping such small promises. A part that keeps the promise, a functional pattern in the book's words, has a name, a purpose and looks of its own; those are the component catalogue's, not livt's.
+It is a promise the interface keeps everywhere, and why. Alla Kholmatova's "Design Systems" describes consistency as keeping such small promises. The form is modelled on the book's functional pattern, a name and a purpose. The pattern itself, a part that keeps the promise, has its own, and looks; those are the component catalogue's, not livt's.
 
 ## When to Add One
 
@@ -67,7 +67,7 @@ Name an interface once someone has decided the rule holds there, not because it 
 
 ### `purpose`
 
-The larger thing the rule enables, from the user's side. There is no field for exceptions: if something is out of scope and that is not plain from the name, reword the name.
+The larger thing the rule enables, from the user's side. Write one rule for each purpose: when a rule on file already has this one, reword that rule. There is no field for exceptions: if something is out of scope and that is not plain from the name, reword the name.
 
 ### `behaviors`
 

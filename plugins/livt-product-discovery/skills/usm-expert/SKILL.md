@@ -20,7 +20,7 @@ Answer in the language the user is using, not this skill's English. Established 
 
 - **Activities** (top row) — the highest-level user goals, "something that has lots of steps", left to right in narrative order
 - **User tasks** (second row, under each activity) — smaller steps. With the activities they form the **backbone**, which is never prioritized against itself
-- **User stories** (below each task) — development-ready units, top to bottom by priority
+- **User stories** (below each task) — candidates, top to bottom by priority. One is ready for development once it is picked, has a card, and has been through its own conversation
 - **Release slices** (horizontal lines across the map) — each delivers a coherent increment of value end to end across the backbone
 - **Walking skeleton** — the topmost slice: the thinnest set of stories that still tells the complete journey
 

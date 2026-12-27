@@ -168,7 +168,7 @@ New story keys are minted at four words or more. A key already on file keeps its
 
 Nothing about the two commits changed — the same baseline, the same edit over it, in the same order. What changed is that the edit can now be asked for on its own, against a mapping recorded long ago, which the record skill could not do without a board in hand.
 
-`/record-story-map` is unchanged and still ships both commits. A story map's structural edit is narrative work, not Formulation: the word is defined over rules and examples, and stretching it to cover a backbone would buy a symmetry livt does not mean.
+`/record-story-map` is unchanged and still ships both commits. A story map's structural edit is narrative work, not Formulation: the word is defined over the examples of agreed rules, and stretching it to cover a backbone would buy a symmetry livt does not mean.
 
 ## Coming from 1.x
 

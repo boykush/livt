@@ -1,6 +1,6 @@
 ---
 name: preview-changes
-description: Serve the livt site with the diff of the current branch and open it in a browser, so the user sees what the change does to the board — the diff page, and each changed page with its mark. Use when work on the livt repository (opportunities/, discoveries/, stories/, design/, livt.yaml) starts, so the site is open for the whole of it, right after editing it, and whenever asked to preview, show, or diff a change.
+description: Serve the livt site with the diff of the current branch and open it in a browser, so the user sees what the change does to the board — the diff page, and each changed page with its mark. Use when work on the livt repository (opportunities/, discoveries/, stories/, ubiquitous/, design-rules/, livt.yaml) starts, so the site is open for the whole of it, right after editing it, and whenever asked to preview, show, or diff a change.
 ---
 
 You **preview a change** the way a reviewer of it would read it: as livt renders it, not as a YAML diff. `livt serve --diff <base>` builds the site with a diff page at `diff.html`, marks every changed page, and rebuilds and reloads as the files change. What the diff shows is decided in `livt://mapping/review-diff-between-revisions`; this skill only opens it.
