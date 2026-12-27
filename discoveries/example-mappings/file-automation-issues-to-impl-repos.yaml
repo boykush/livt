@@ -31,15 +31,20 @@ rules:
         retired: true
   - id: R-04
     name: Issue本文はルール・具体例の本文とlivtリポジトリへのバックポインタを運ぶ
+    status: retired
     examples:
       - id: EX-01
         name: 本文にルール名と具体例の一覧を含む
+        retired: true
       - id: EX-02
         name: バックポインタとしてstory-key・rule-idと、リビングドキュメントのルールアンカー（#rule-{ID}）へのリンクを含む
+        retired: true
       - id: EX-03
         name: 起票時点のlivtリポジトリのrevをspec_versionとして記す
+        retired: true
       - id: EX-04
         name: バックポインタが指すルールIDは起票後も不変で、記録・ルール変更のAIスキル共通ポリシーとして担保する
+        retired: true
   - id: R-05
     name: ストーリーにUS Issueが紐づいていれば、ルールIssueはそのsub-issueとして起票する
     examples:
