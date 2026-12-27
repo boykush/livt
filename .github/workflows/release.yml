@@ -4,6 +4,9 @@ on:
   push:
     tags:
       - "v*"
+  # tag.yml starts it on the tag it made, which starts nothing by itself. Also
+  # the way to run a release again: gh workflow run release.yml --ref v0.x.y
+  workflow_dispatch:
 
 # Least privilege by default; the job grants only what it needs.
 permissions: {}
@@ -11,6 +14,8 @@ permissions: {}
 jobs:
   goreleaser:
     name: goreleaser
+    # A dispatch can name a branch; only a version's tag is released.
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
       contents: write # create the GitHub Release and upload assets

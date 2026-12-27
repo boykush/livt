@@ -1,5 +1,5 @@
 # GoReleaser configuration (v2 schema), run by .github/workflows/release.yml
-# on tag push. Dry-run locally with `mise run snapshot`.
+# on a version tag. Dry-run locally with `mise run snapshot`.
 version: 2
 
 project_name: livt

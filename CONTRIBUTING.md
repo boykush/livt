@@ -98,10 +98,20 @@ python3 -m http.server --directory docs/site
 
 Releases are built by [GoReleaser](https://goreleaser.com/) in the [release workflow](.github/workflows/release.yml), which runs the full checks, publishes platform binaries and `checksums.txt` to GitHub Releases, and signs a build provenance attestation for every artifact (see [SECURITY.md](SECURITY.md)).
 
+Run the [tag workflow](.github/workflows/tag.yml) with the version, from the Actions tab or from anywhere `gh` is signed in. It tags the head of `main`, once CI has passed there, and starts the release:
+
 ```bash
-git tag v0.x.y
+gh workflow run tag.yml -f version=v0.x.y
+```
+
+To release another commit, push the tag yourself:
+
+```bash
+git tag v0.x.y <commit>
 git push origin v0.x.y
 ```
+
+A published version cannot be moved to another commit: the Go module proxy keeps what it first served.
 
 The published notes are GoReleaser's changelog, grouped by commit type. Once the release is up, the [`enrich-release-notes`](.apm/skills/enrich-release-notes/SKILL.md) skill writes the part above it for people who use livt — who is affected, what to do, how to upgrade — and publishes it after you approve the draft.
 
