@@ -16,6 +16,9 @@ activities:
         name: AIに文脈を渡す
       - key: prepare-provisional-rules
         name: 仮ルールで準備する
+        stories:
+          - name: 実例マッピングの準備をスキルに任せる
+            key: prepare-example-mapping-with-skill
   - key: decide-with-ai-in-the-room
     name: AIを招いて発見する
     steps:
