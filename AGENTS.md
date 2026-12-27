@@ -45,7 +45,7 @@ Consequences worth stating:
 ## Commits and PRs
 
 - livt repository changes (`opportunities/`, `discoveries/`, `stories/`, `ubiquitous/`) ship as `docs:`. The branch prefix mirrors the type: `docs/…`, `feat/…`, `fix/…`.
-- Before writing or rewriting a file of the livt repository, read the installed skill for that kind of file and follow it — for an opportunity and its canvas that is `opportunity-expert`, whose description speaks only of reviewing one. What the maintainer said is material for the structure the skill gives, not text to copy in.
+- Before writing a file of the livt repository, read the skill for it under `plugins/livt-discovery/skills/` — the runtime does not list them here — and follow it to the end, its review step included; for an opportunity and its canvas that is `opportunity-expert`.
 - The body explains **why** the change is right — the diff already says what changed. Wrap at ~80 columns.
 - One rule-level change per commit: `docs: add rule R-11 to file-automation-issues-to-impl-repos`. The ID and commit contracts live in [change-rule/SKILL.md](plugins/livt-discovery/skills/change-rule/SKILL.md) — a filed rule ID is immutable.
 - No rule here is recorded as `status: proposed`. Every decision in this repository is the maintainer's alone, so there is nobody for a provisional rule to wait on: a rule goes on file once the maintainer has decided it, and not before. [propose-rule](plugins/livt-discovery/skills/propose-rule/SKILL.md) is for a team, and is not used here.
