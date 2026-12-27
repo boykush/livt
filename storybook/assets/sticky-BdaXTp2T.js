@@ -1,4 +1,4 @@
-import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as m,P as e,b as f,n as l,o,s}from"./blocks-HdBMe-Po.js";import{a,c,i,n as u,o as d,r,s as p,t}from"./sticky.stories-_cZkPrSf.js";function h(n){let m={h1:`h1`,h2:`h2`,h3:`h3`,...e(),...n.components};return _.jsxs(_.Fragment,{children:[_.jsx(o,{of:c}),`
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as m,P as e,b as f,n as l,o,s}from"./blocks-DdhSWQge.js";import{a,c,i,n as u,o as d,r,s as p,t}from"./sticky.stories-_cZkPrSf.js";function h(n){let m={h1:`h1`,h2:`h2`,h3:`h3`,...e(),...n.components};return _.jsxs(_.Fragment,{children:[_.jsx(o,{of:c}),`
 `,_.jsx(m.h1,{id:`sticky`,children:`Sticky`}),`
 `,_.jsx(m.h2,{id:`状態`,children:`状態`}),`
 `,_.jsx(m.h3,{id:``,children:i.name}),`

@@ -1,4 +1,4 @@
-import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as a,P as e,b as r,o,s}from"./blocks-HdBMe-Po.js";import{n as i,t}from"./sample-CIRppQIz.js";function c(n){let a={h1:`h1`,p:`p`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Typography`}),`
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as a,P as e,b as r,o,s}from"./blocks-DdhSWQge.js";import{n as i,t}from"./sample-5nxgdjlF.js";function c(n){let a={h1:`h1`,p:`p`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Typography`}),`
 `,u.jsx(a.h1,{id:`typography`,children:`Typography`}),`
 `,u.jsx(a.p,{children:`文字の大きさと太さで、見出し、本文、補足を分ける。キーは等幅で書く。`}),`
 `,u.jsx(t,{html:`

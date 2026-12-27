@@ -1,4 +1,4 @@
-import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as a,P as e,b as r,o,s}from"./blocks-HdBMe-Po.js";import{n as i,t}from"./sample-CIRppQIz.js";function c(n){let a={h1:`h1`,p:`p`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Layout`}),`
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as a,P as e,b as r,o,s}from"./blocks-DdhSWQge.js";import{n as i,t}from"./sample-5nxgdjlF.js";function c(n){let a={h1:`h1`,p:`p`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Layout`}),`
 `,u.jsx(a.h1,{id:`layout`,children:`Layout`}),`
 `,u.jsx(a.p,{children:`一覧のページは、サイドメニューと中身の2列に分ける。768px より狭い画面では、サイドメニューが上に移る。見本は、広い画面のときの形。`}),`
 `,u.jsx(t,{html:`

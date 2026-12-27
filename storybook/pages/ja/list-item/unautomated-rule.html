@@ -36,6 +36,8 @@
     html:not([data-view="list"]) .board-links { display: block; }
     html:not([data-view="list"]) .rule-premises { display: none; }
   }
+  [data-board] .board-links { display: block; }
+  [data-board] .rule-premises { display: none; }
   .rule-fold .chevron { display: inline-block; transition: transform 0.15s; }
   .rule-fold[aria-expanded="true"] .chevron { transform: rotate(90deg); }
   html:not([data-view="list"]) [data-view-toggle="board"],

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>揮発するディスカバリー - オポチュニティキャンバス - livt</title>
 <script src="https://cdn.tailwindcss.com"></script>
+
 <style>
    
   .canvas { display: grid; grid-template-columns: 1fr 1fr 1fr; }
@@ -15,10 +16,11 @@
    
   .box-lead { flex: 3; }
   @media (max-width: 900px) {
-    .canvas { grid-template-columns: 1fr; }
-    .panel + .panel { border-left: 0; border-top: 1px solid #e5e7eb; }
+    body:not([data-board]) .canvas { grid-template-columns: 1fr; }
+    body:not([data-board]) .panel + .panel { border-left: 0; border-top: 1px solid #e5e7eb; }
   }
 </style>
+
 
 
 <style>
@@ -62,11 +64,16 @@
 
 </div>
 <div class="board-frame">
+
+
 <div class="flex flex-wrap items-center gap-4 text-xs text-gray-500 mb-4">
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-rose-100 border border-rose-300 rounded-sm"></span>確かめられる事実</span>
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-sky-100 border border-sky-300 rounded-sm"></span>解決策</span>
   <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-emerald-100 border border-emerald-300 rounded-sm"></span>価値についての仮説</span>
 </div>
+
+
+
 
 <div class="mb-4">
 
@@ -280,6 +287,7 @@
 
   </div>
 </div>
+
 </div>
 </main>
 
