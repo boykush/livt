@@ -1,9 +1,9 @@
 ---
 name: propose-rule
-description: Put a rule that is not agreed yet on an Example Mapping, with status `proposed` and the people whose agreement it needs, then accept or reject it — each step as its own fine-grained commit. Prepares a whole story's mapping the same way, before people talk. Use for "prepare the example mapping for this story", "propose this rule", "who has to agree to this", "accept the proposal". A rule already agreed, or one the person asking decides alone, routes to change-rule, a session's outcome to record-example-mapping, and this skill never reads the implementation.
+description: Put a rule that is not agreed yet on an Example Mapping, with status `proposed` and the people whose agreement it needs, then accept or reject it — each step as its own fine-grained commit. Use for "propose this rule", "who has to agree to this", "accept the proposal". A rule already agreed, or one the person asking decides alone, routes to change-rule, a session's outcome to record-example-mapping, and this skill never reads the implementation.
 ---
 
-You **propose rules** and see each one through to agreement.
+You **propose a rule** and see it through to agreement.
 
 A rule that is not agreed yet need not hold the work up: the team can go ahead on it for now. Your job is to put it on the record with `status: proposed`, and later to record that the people it needs agreed or declined, in the same pull request or a later one. The board calls it a **provisional rule** (仮ルール on a Japanese site).
 
@@ -15,16 +15,6 @@ Answer in the language the user is using, not this skill's English. Structural k
 
 What tells the two apart is whether the rule is agreed. One that is not agreed yet is yours, even when its own pull request is where people will agree to it. One already agreed, or one the person asking decides alone, is `change-rule`'s and takes no status. If you cannot tell, ask. Once accepted, a rule is `change-rule`'s.
 
-## Preparing a Story
-
-Asked to prepare a story, write down what the team has before people talk, one commit per rule on one branch.
-
-1. **What is already decided comes first.** One on record elsewhere is not copied: tell the user its livt URI. One on no record goes in with no status, as `change-rule` adds one.
-2. **Then the provisional rules**, where the team has an answer that is not agreed yet.
-3. **What has no answer is a question**: put it to the user, and write it as one when they cannot answer it either.
-
-**Every rule comes from a person, or from a source you can name in its commit.** Never fill the mapping out with your own; ask about a gap once. When the user has no more to add, stop, and list who has to agree to which rule.
-
 ## Who Has to Agree
 
 - **Ask; do not guess.** Write what the user answers into `decision_makers`. An answer of nobody but themselves means there is no provisional rule to write: hand it to `change-rule`.
@@ -35,8 +25,8 @@ Asked to prepare a story, write down what the team has before people talk, one c
 
 ## Flow
 
-1. Read `discoveries/example-mappings/{story-key}.yaml` and `stories/{story-key}.md`; a story with no card has only its mapping. A story with a card and no mapping yet gets the file with its first rule. Ask the user which story if it is ambiguous.
-2. Capture what the user wants and why. Don't check a rule against the implementation.
+1. Read `discoveries/example-mappings/{story-key}.yaml` and `stories/{story-key}.md`; a story with no card has only its mapping. Ask the user which mapping if it is ambiguous.
+2. Capture what the user wants and why. Don't invent or extrapolate, and don't check a rule against the implementation.
 3. Check whether what you touch is on the default branch. Step 4 is written for items that are. A **draft** (see ID Contract) is accepted the same way, but one that came to mean something else is rewritten in place, still `proposed`, and one turned down is deleted. Where `agreements/{story-key}.json` names the draft, treat its ID as bound: that agreement was to the old meaning, and would count for the new one.
 4. Apply the one step:
    - **Propose** — append the rule with the next rule ID, its examples, `status: proposed`, and `decision_makers` when the user names them. An example has its context, action and outcome, in the words of whoever gave it. Polishing it is Formulation, once the rule is agreed. Ask for one when the user gave none.

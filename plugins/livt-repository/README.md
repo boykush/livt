@@ -34,7 +34,7 @@ BDD's Discovery: how one story should behave, held as an Example Mapping, and th
 
 - **`/write-story-card`** — create `stories/{story-key}.md` for a story picked to develop, and stamp the key back onto the map, so its own conversation can be held and recorded against it. A story taken straight to its examples, such as a bug fix, can go without one: its mapping carries the name instead.
 - **`/record-example-mapping`** — record a session into `discoveries/example-mappings/{story-key}.yaml`: rules, examples, questions, and terms, the board verbatim. It never changes what the room agreed. Re-recording a reworked board keeps every ID.
-- **`/propose-rule`** — carry a rule that is not agreed yet to agreement, each step its own commit. It goes on file as a provisional rule, with `status: proposed` and the people whose agreement it needs, so the team can go ahead on it meanwhile. A story can be prepared this way before people talk: what is already decided first, then provisional rules. It has no use where a team agrees in one room before it records, or where one person decides alone.
+- **`/propose-rule`** — carry a rule that is not agreed yet to agreement, each step its own commit. It goes on file as a provisional rule, with `status: proposed` and the people whose agreement it needs, so the team can go ahead on it meanwhile. It has no use where a team agrees in one room before it records, or where one person decides alone.
 - **`/bdd-expert`** — Behaviour-Driven Development as its community teaches it: the three phases, Matt Wynne's Example Mapping, and Gherkin syntax.
 
 ### Formulation
