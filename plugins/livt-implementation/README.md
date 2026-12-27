@@ -218,7 +218,7 @@ livt still ships no test framework and no definition of done. What it does ship 
 
 ## Coming from 8.1
 
-livt's plugins are now one for each kind of repository. Skill names are the same; a call that spells out the plugin, such as `/livt-discovery:change-rule`, takes the new plugin's name.
+livt's plugins are now one for each kind of repository. Skill names are the same, except that `/propose-rule` is part of `/change-rule`; a call that spells out the plugin, such as `/livt-discovery:change-rule`, takes the new plugin's name.
 
 | Was | Now |
 |-----|-----|

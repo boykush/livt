@@ -34,7 +34,6 @@ BDD's Discovery: how one story should behave, held as an Example Mapping, and th
 
 - **`/write-story-card`** — create `stories/{story-key}.md` for a story picked to develop, and stamp the key back onto the map, so its own conversation can be held and recorded against it. A story taken straight to its examples, such as a bug fix, can go without one: its mapping carries the name instead.
 - **`/record-example-mapping`** — record a session into `discoveries/example-mappings/{story-key}.yaml`: rules, examples, questions, and terms, the board verbatim. It never changes what the room agreed. Re-recording a reworked board keeps every ID.
-- **`/propose-rule`** — carry a rule that is not agreed yet to agreement, each step its own commit. It goes on file as a provisional rule, with `status: proposed` and the people whose agreement it needs, so the team can go ahead on it meanwhile. It has no use where a team agrees in one room before it records, or where one person decides alone.
 - **`/bdd-expert`** — Behaviour-Driven Development as its community teaches it: the three phases, Matt Wynne's Example Mapping, and Gherkin syntax.
 
 ### Formulation
@@ -50,7 +49,7 @@ The rules a product keeps at an interface it is used through, such as a GUI, an 
 
 ### Common to every phase
 
-- **`/change-rule`** — add, reword or retire an agreed rule, with its examples, as its own fine-grained commit. The team agrees to the change in the pull request, and merging it is the agreement. It rewords an unclear question too.
+- **`/change-rule`** — add, reword, replace or retire a rule, with its examples, each step as its own fine-grained commit. A change to an agreed rule is agreed in the pull request, and merging it is the agreement. A new rule that is not agreed yet goes on file as a provisional rule, with `status: proposed` and the people whose agreement it needs, so the team can go ahead on it meanwhile; the same skill records that they agreed or turned it down. It rewords an unclear question too.
 - **`/define-term`** — define a term of the ubiquitous language in the team's own words, or decide that it needs no definition. No two definitions set out to explain the same thing.
 - **`/preview-changes`** — serve the livt site with the diff of the current branch and open it in a browser, from the start of the work, so every edit is read as livt renders it. It is the one skill here that names platforms, because how a browser gets opened is a fact about each of them.
 
@@ -132,7 +131,7 @@ dependencies:
 
 ## Coming from 8.1
 
-livt's plugins are now one for each kind of repository. Skill names are the same; a call that spells out the plugin, such as `/livt-discovery:change-rule`, takes the new plugin's name.
+livt's plugins are now one for each kind of repository. Skill names are the same, except that `/propose-rule` is part of `/change-rule`; a call that spells out the plugin, such as `/livt-discovery:change-rule`, takes the new plugin's name.
 
 | Was | Now |
 |-----|-----|
@@ -145,7 +144,7 @@ livt's plugins are now one for each kind of repository. Skill names are the same
 - **Codex** — remove the old plugins and add the new one.
 - **apm** — change both the path and the tag. The old tags stay, so a pin keeps resolving to what it did.
 
-One skill changed with the move. `/formulate-example-mapping`:
+`/formulate-example-mapping` changed with the move:
 
 | Was | Now |
 |-----|-----|
