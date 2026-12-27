@@ -3,6 +3,7 @@ package builder
 import (
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -116,6 +117,32 @@ func TestBuildRendersEveryPageInEveryLanguage(t *testing.T) {
 				t.Fatalf("empty repository: %v", err)
 			}
 		})
+	}
+}
+
+// An icon is drawn once on a page and referenced, so a page that shows one
+// without bringing it would leave a blank.
+func TestEveryIconAPageShowsIsDrawnOnItOnce(t *testing.T) {
+	b := filledBuilder(t)
+	writeAutomations(t, b, "livt://mapping/checkout/rule/R-01")
+	b.singlePages = true
+	if err := b.Build(); err != nil {
+		t.Fatal(err)
+	}
+
+	use := regexp.MustCompile(`<use href="#([^"]+)"`)
+	shown := map[string]bool{}
+	for _, page := range pages {
+		html := readPage(t, b, page)
+		for _, m := range use.FindAllStringSubmatch(html, -1) {
+			shown[m[1]] = true
+			if got := strings.Count(html, `<symbol id="`+m[1]+`"`); got != 1 {
+				t.Fatalf("%s shows %s and draws it %d times, want once", page, m[1], got)
+			}
+		}
+	}
+	if !shown["icon-copy"] || !shown["icon-test"] {
+		t.Errorf("icons shown = %v, want the copy and the test icon among them", shown)
 	}
 }
 
