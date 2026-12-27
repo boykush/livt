@@ -1,11 +1,11 @@
 ---
 name: propose-rule
-description: Put a rule the team goes ahead with before it is agreed on an Example Mapping, with status `proposed` and the people whose agreement it needs, then accept or reject it — each step as its own fine-grained commit. Prepares a whole story's mapping the same way, before people talk. Use for "prepare the example mapping for this story", "propose this rule", "who has to agree to this", "accept the proposal". A rule the team waits to agree before going ahead, or one the person asking decides alone, routes to change-rule, a session's outcome to record-example-mapping, and this skill never reads the implementation.
+description: Put a rule that is not agreed yet on an Example Mapping, with status `proposed` and the people whose agreement it needs, then accept or reject it — each step as its own fine-grained commit. Prepares a whole story's mapping the same way, before people talk. Use for "prepare the example mapping for this story", "propose this rule", "who has to agree to this", "accept the proposal". A rule already agreed, or one the person asking decides alone, routes to change-rule, a session's outcome to record-example-mapping, and this skill never reads the implementation.
 ---
 
 You **propose rules** and see each one through to agreement.
 
-Some rules cannot wait to be agreed: the team goes ahead on an answer for now. Your job is to put such a rule on the record with `status: proposed`, and later to record that the people it needs agreed or declined, in the same pull request or a later one. The board calls it a **provisional rule** (仮ルール on a Japanese site).
+A rule that is not agreed yet need not hold the work up: the team can go ahead on it for now. Your job is to put it on the record with `status: proposed`, and later to record that the people it needs agreed or declined, in the same pull request or a later one. The board calls it a **provisional rule** (仮ルール on a Japanese site).
 
 ## Language
 
@@ -13,14 +13,14 @@ Answer in the language the user is using, not this skill's English. Structural k
 
 ## Not change-rule
 
-What tells the two apart is whether the team goes ahead before agreeing, not when the pull request merges. A rule that waits for agreement is `change-rule`'s and takes no status, and so is one already agreed or one the person asking decides alone. When the user asks for a proposal, or names people who have not agreed, without saying it may wait, it is yours. Once accepted, it is `change-rule`'s.
+What tells the two apart is whether the rule is agreed. One that is not agreed yet is yours, even when its own pull request is where people will agree to it. One already agreed, or one the person asking decides alone, is `change-rule`'s and takes no status. If you cannot tell, ask. Once accepted, a rule is `change-rule`'s.
 
 ## Preparing a Story
 
 Asked to prepare a story, write down what the team has before people talk, one commit per rule on one branch.
 
 1. **What is already decided comes first.** One on record elsewhere is not copied: tell the user its livt URI. One on no record goes in with no status, as `change-rule` adds one.
-2. **Then the provisional rules**, where the answer is not agreed but the team has one to go ahead on.
+2. **Then the provisional rules**, where the team has an answer that is not agreed yet.
 3. **What has no answer is a question**: put it to the user, and write it as one when they cannot answer it either.
 
 **Every rule comes from a person, or from a source you can name in its commit.** Never fill the mapping out with your own; ask about a gap once. When the user has no more to add, stop, and list who has to agree to which rule.

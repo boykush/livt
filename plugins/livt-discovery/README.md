@@ -16,8 +16,8 @@ Live facilitation happens with people on a board (Miro, sticky notes). These ski
 
 - **Card** — the Card of Ron Jeffries' three Cs. A story picked to be developed gets `stories/{story-key}.md` and a stable key, so its own conversation — an Example Mapping — can be held and recorded against it. A story taken straight to its examples, such as a bug fix, can go without one: its mapping carries the name instead.
 - **Record** — the session's outcome is written out as text and committed, the board verbatim. The record never changes what the room agreed.
-- **Change** — an added, reworded, or retired rule, as its own fine-grained commit. The team agrees to it in the pull request, and merging it is the agreement.
-- **Propose** — a rule the team goes ahead with before the people who have to agree to it have. It goes on the record as a provisional rule, with `status: proposed` and the people whose agreement it needs, and is accepted or turned down in the same pull request or a later one, each step its own commit. A story can be prepared this way before people talk: what is already decided first, then provisional rules where the team goes ahead on an answer. A team that maps its examples together in one room agrees before it records, and has no use for this; neither has someone who decides their rules alone, since a provisional rule waits for somebody.
+- **Change** — an agreed rule added, reworded, or retired, as its own fine-grained commit. The team agrees to the change in the pull request, and merging it is the agreement.
+- **Propose** — a rule that is not agreed yet, which the team can go ahead on meanwhile. It goes on the record as a provisional rule, with `status: proposed` and the people whose agreement it needs, and is accepted or turned down in the same pull request or a later one, each step its own commit. A story can be prepared this way before people talk: what is already decided first, then provisional rules where the team has an answer that is not agreed yet. A team that maps its examples together in one room agrees before it records, and has no use for this; neither has someone who decides their rules alone, since a provisional rule waits for somebody.
 - **Define** — a word the team uses, given its meaning. Boards leave behind more words than definitions, so this has no session of its own: it runs whenever a term turns out to be undefined or unclear.
 
 Once development starts, the examples of agreed rules are formulated, in the same livt repository: [livt-formulation](../livt-formulation/README.md) is the plugin for that. No skill here reads the implementation. The code is first read in automation, in the implementation repository; [livt-automation](../livt-automation/README.md) is the plugin for that side.
@@ -93,7 +93,7 @@ What stays yours is the trigger, the ruleset, and the token. An action can ship 
 
 ### Propose
 
-- **`/propose-rule`** — carry a rule from proposal to agreement — put it forward with the people whose agreement it needs, then accept or reject it — each step as its own fine-grained commit. Asked to prepare a story, it does so for each rule the team goes ahead on, and adds none of its own. It writes the request and never the agreement: where `livt agreements check` runs, that is what holds the acceptance to the people named.
+- **`/propose-rule`** — carry a rule from proposal to agreement — put it forward with the people whose agreement it needs, then accept or reject it — each step as its own fine-grained commit. Asked to prepare a story, it does so for each rule that is not agreed yet, and adds none of its own. It writes the request and never the agreement: where `livt agreements check` runs, that is what holds the acceptance to the people named.
 
 ### Define
 
