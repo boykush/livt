@@ -11,11 +11,14 @@ rules:
         retired: true
   - id: R-02
     name: 起票したIssueのURLは、スキルがマッピングYAMLのruleに書き戻す
+    status: retired
     examples:
       - id: EX-01
         name: 起票に成功すると、該当ruleのissuesにそのURLが追記される
+        retired: true
       - id: EX-02
         name: 書き戻しがそのままlivtリポジトリへの記録（record-rule-automation）になり、手作業を要しない
+        retired: true
   - id: R-03
     name: dedupeはlivtリポジトリ側の記録で判定し、同じルール×対象リポジトリを二重起票しない
     examples:
