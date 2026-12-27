@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: leaves-rules-and-provisional-rules-alone
+tags: [formulate-example-mapping]
+context:
+  scaffold_script: scaffold.sh

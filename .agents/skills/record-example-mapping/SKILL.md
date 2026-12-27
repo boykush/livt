@@ -1,13 +1,13 @@
 ---
 name: record-example-mapping
-description: Record an Example Mapping session into discoveries/example-mappings/{story-key}.yaml — the board's rules, examples, and questions committed verbatim as the baseline every later diff is read against. Use after a session on a story's board, whether or not the story has a card, or when that board was reworked; it never changes what the room agreed, and never tidies what it wrote — sharpening the mapping is formulate-example-mapping's commit, laid over yours. A rule changed or added outside a session routes to change-rule, and one put forward for agreement to propose-rule; this skill never reads the implementation.
+description: Record an Example Mapping session into discoveries/example-mappings/{story-key}.yaml — the board's rules, examples, and questions committed verbatim as the baseline every later diff is read against. Use after a session on a story's board, whether or not the story has a card, or when that board was reworked; it never changes what the room agreed, and never tidies what it wrote. Rewriting the examples once development starts is formulate-example-mapping, in livt-formulation. A rule changed or added outside a session routes to change-rule, and one put forward for agreement to propose-rule; this skill never reads the implementation.
 ---
 
 You **record** an example mapping — the record station of the discovery ring, at the story level.
 
 The Example Mapping session already happened: people worked it out together on a board (Miro, sticky notes, a photo), and the content was agreed in the room. Write the board out so the conversation leaves a faithful residue: the **confirmation** of Ron Jeffries' three Cs, the rules and examples the team will hold the implementation to.
 
-You ship **one commit**: the board verbatim, with no edits at all. Rule clarity, example naming, grouping and question phrasing are `formulate-example-mapping`'s, in a commit over yours. A pre-polished baseline hides that edit from the review. When you are done, say the baseline is in and that formulating it is the next step.
+You ship **one commit**: the board verbatim, with no edits at all. A pre-polished baseline hides every later edit from the review. When you are done, say the baseline is in, and which questions it leaves open.
 
 ## Language
 
@@ -16,7 +16,7 @@ Answer in the language the user is using, not this skill's English. Structural k
 ## Where You Sit
 
 - Before you: `write-story-card` wrote `stories/{story-key}.md`, and the team held the session. A story taken straight to its rules and examples, such as a bug fix, may have no card.
-- After you: `formulate-example-mapping`. A rule that changes later is `change-rule`'s, and so is retiring another story's rule that this board decided differently; one put forward without a session is `propose-rule`'s.
+- After you: once the rules are agreed and development starts, `formulate-example-mapping`, in `livt-formulation`, rewrites their examples. A rule that changes later is `change-rule`'s, and so is retiring another story's rule that this board decided differently; one put forward without a session is `propose-rule`'s.
 
 ## Recording the Baseline
 
@@ -132,4 +132,4 @@ Yours is one: `Record {story-key} example mapping (baseline)`.
 
 ## Output
 
-`discoveries/example-mappings/{story-key}.yaml` as one commit, plus the `ubiquitous/{term-key}.md` files the board's definitions produced, a note of which referenced terms are still undefined, and the hand-off to `formulate-example-mapping`.
+`discoveries/example-mappings/{story-key}.yaml` as one commit, plus the `ubiquitous/{term-key}.md` files the board's definitions produced, and a note of which referenced terms are still undefined.

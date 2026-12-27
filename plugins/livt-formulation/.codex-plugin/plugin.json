@@ -1,0 +1,35 @@
+{
+  "name": "livt-formulation",
+  "version": "8.1.0",
+  "description": "Formulation in a livt repository: during development, rewrite the examples of agreed rules so that every reader takes the same behaviour from them, propose the examples a rule lacks, and send what is not decided back to discovery",
+  "author": {
+    "name": "boykush",
+    "email": "boykush315@gmail.com"
+  },
+  "homepage": "https://boykush.github.io/livt",
+  "repository": "https://github.com/boykush/livt",
+  "license": "MIT",
+  "keywords": [
+    "livt",
+    "bdd",
+    "formulation",
+    "example-mapping"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "livt Formulation",
+    "shortDescription": "Formulate the examples of agreed rules during development",
+    "longDescription": "Formulation in a livt repository: during development, rewrite the examples of agreed rules so that every reader takes the same behaviour from them, propose the examples a rule lacks, and send what is not decided back to discovery",
+    "developerName": "boykush",
+    "category": "Engineering",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://boykush.github.io/livt/",
+    "defaultPrompt": [
+      "Formulate the examples of the rule we are about to build"
+    ],
+    "screenshots": []
+  }
+}
