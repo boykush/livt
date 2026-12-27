@@ -20,6 +20,14 @@ Coding agents can now take on automating what a team agreed. Following the test 
 
 <!-- figure: One Example Mapping's rules and examples, cited by livt URI with `livt:automates` by a backend test (Go), a frontend test (TypeScript) and an end-to-end test; livt (`livt automations`) collects the citations and writes them out as the automation report. The tests are made up for the example. -->
 
+### Rules: they outlive their story
+
+*Formulation* (pp. 127–128 of the Japanese edition) has a finished story deleted and the specification organised by feature.
+
+A user story is a snapshot of exploring value. What lives on is the rule a team agreed and automated with a test. livt keeps the rule under the story to show which story it was born in, and the rule lives on after that story is finished.
+
+When a later story decides differently, a new rule is born in that story, and the old one is retired and points at it.
+
 ## Learn it from the people who wrote it down
 
 Most of what livt renders was worked out and published by the BDD community.
