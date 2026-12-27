@@ -1,6 +1,6 @@
 {
   "name": "livt-docs",
-  "version": "8.1.0",
+  "version": "9.0.0",
   "description": "What livt's own words mean, for people who use livt: connect a coding agent to livt's public MCP server, which returns livt's glossary and domain rules, so it reads a word such as a provisional rule, a domain rule or a design rule the way livt means it",
   "author": {
     "name": "boykush",

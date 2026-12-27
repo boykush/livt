@@ -1,6 +1,6 @@
 {
   "name": "livt-implementation",
-  "version": "8.1.0",
+  "version": "9.0.0",
   "description": "Build from a livt repository, in an implementation repository: connect a coding agent to a locally running livt MCP server (livt mcp --http) so it reads the product's text — stories, example mappings, rules, ubiquitous language — and cites it by livt URI, with skills for citing the rules that tests automate, for marking the domain rules the code promises, and for pointing at the design rules a component keeps",
   "author": {
     "name": "boykush",
