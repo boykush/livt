@@ -1007,7 +1007,7 @@ func TestBuildKeepsAMappingsNameApartFromItsStorys(t *testing.T) {
 	}
 
 	sticky := storySticky(t, readRendered(t, filepath.Join(b.OutDir, "mapping", "checkout.html")))
-	if !strings.HasPrefix(sticky, `<a href="../story/checkout.html"`) || !strings.Contains(sticky, "決済の境界") {
+	if !strings.Contains(sticky, `<a href="../story/checkout.html"`) || !strings.Contains(sticky, "決済の境界") {
 		t.Errorf("yellow sticky = %q, want the board's own name linking to the story page", sticky)
 	}
 	story := readRendered(t, filepath.Join(b.OutDir, "story", "checkout.html"))
@@ -1105,7 +1105,7 @@ func renderBoardWithPremises(t *testing.T) string {
 
 // livt:automates livt://mapping/write-design-rules-by-interface/rule/R-12
 // livt:automates livt://mapping/write-design-rules-by-interface/rule/R-12/example/EX-01
-// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-12/example/EX-02
+// livt:automates livt://mapping/write-design-rules-by-interface/rule/R-12/example/EX-06
 // What the board's rules point at stands above them, each once, as a sticky
 // with a name and no id, and an arrow runs to every rule that points at it:
 // solid from a design rule, dashed from a domain rule.
@@ -1124,8 +1124,8 @@ func TestBoardJoinsWhatItsRulesPointAtByArrows(t *testing.T) {
 		"../design-rules.html#lists-narrow-by-opportunity": "Lists narrow by opportunity",
 		"../term/rule.html#domain-rule-closed-is-done":     "A closed rule is done",
 	} {
-		if text, _ := linkText(premises, href); !strings.Contains(text, name) {
-			t.Errorf("the sticky leading to %s reads %q, want %q", href, text, name)
+		if !strings.Contains(premises, `<a href="`+href+`" title="Open its page" aria-label="Open its page: `+name+`" class="page-link `) {
+			t.Errorf("the sticky reading %q does not open %s", name, href)
 		}
 	}
 	for _, want := range []string{

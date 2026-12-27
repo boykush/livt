@@ -1,5 +1,6 @@
 // One sticky of a board, for each kind of livt resource read on the board itself.
-// A sticky that leads to another page is in resource-link.stories.js.
+// A sticky with a mark that opens its page is in page-link.stories.js, and one that
+// moves the board in sticky-link.stories.js.
 // The pages are written from the site's own templates
 // (internal/builder/components_resource.go), where the states are listed.
 export default { title: "Components/Sticky" };

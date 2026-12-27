@@ -8,7 +8,8 @@ import (
 
 // resourceLink is a link to a livt resource with a face of its own, for where
 // it is not text: the resource-chip partial draws it in a list, resource-button
-// on a page, and resource-sticky on a board, where the whole sticky is the link.
+// on a page. On a board resource-sticky draws the resource itself, to be read
+// there, with a pageLink on it to the page at Href.
 //
 // Label is the kind of resource it leads to, left out where the place has said
 // it already. Name is what the destination is called, left out only where it has
@@ -25,9 +26,7 @@ type resourceLink struct {
 	// Class is the text of a sticky and the room around it, which follow the
 	// sticky's part on its board.
 	Class string
-	// Icon marks a kind that is not told apart by colour alone, and Term is the
-	// name of the term a domain rule is about.
-	Icon string
+	// Term is the name of the term a domain rule is about.
 	Term string
 }
 
@@ -36,7 +35,8 @@ type resourceLink struct {
 type resourceFace struct{ rest, hover, label string }
 
 // resourceFaces is the colour a link to each kind of resource wears.
-// stickyFaces is the same for a sticky, whose fill is the deeper one of a board.
+// stickyFaces is the same for a sticky, whose fill is the deeper one of a board,
+// and which does not answer the pointer: only the pageLink on it does.
 var resourceFaces = map[uri.Kind]resourceFace{
 	uri.KindOpportunity:       {"bg-orange-50 text-orange-700 border-orange-200", "hover:bg-orange-100", "text-orange-600"},
 	uri.KindOpportunityCanvas: {"bg-orange-50 text-orange-700 border-orange-200", "hover:bg-orange-100", "text-orange-600"},
@@ -46,10 +46,10 @@ var resourceFaces = map[uri.Kind]resourceFace{
 }
 
 var stickyFaces = map[uri.Kind]resourceFace{
-	uri.KindOpportunity: {"bg-orange-100 border-orange-400", "hover:bg-orange-200", "text-orange-700"},
-	uri.KindStory:       {"bg-yellow-100 border-yellow-400", "hover:bg-yellow-200", "text-yellow-800"},
-	uri.KindDesignRule:  {"bg-teal-50 border-teal-400", "hover:bg-teal-100", "text-teal-700"},
-	kindDomainRule:      {"bg-slate-100 border-slate-400", "hover:bg-slate-200", "text-slate-600"},
+	uri.KindOpportunity: {rest: "bg-orange-100 border-orange-400", label: "text-orange-700"},
+	uri.KindStory:       {rest: "bg-yellow-100 border-yellow-400", label: "text-yellow-800"},
+	uri.KindDesignRule:  {rest: "bg-teal-50 border-teal-400", label: "text-teal-700"},
+	kindDomainRule:      {rest: "bg-slate-100 border-slate-400", label: "text-slate-600"},
 }
 
 // kindDomainRule is no kind of livt URI: a domain rule is read from the
@@ -77,12 +77,12 @@ func newStoryCardSticky(card storyMapViewStory) (resourceLink, error) {
 
 // newPremiseSticky is a rule that the rules below it on an example mapping rest on.
 func newPremiseSticky(premise boardPremise, label string) (resourceLink, error) {
-	kind, icon := uri.KindDesignRule, "design-rule"
+	kind := uri.KindDesignRule
 	if premise.Domain {
-		kind, icon = kindDomainRule, "domain-rule"
+		kind = kindDomainRule
 	}
 	return faced(stickyFaces, kind, resourceLink{
-		Label: label, Name: premise.Name, Href: premise.Href, Icon: icon, Term: premise.Term,
+		Label: label, Name: premise.Name, Href: premise.Href, Term: premise.Term,
 		// As tall as its row, so that every arrow starts at a sticky's foot.
 		Class: "h-full p-3 text-sm text-gray-800",
 	})
@@ -94,7 +94,7 @@ func faced(faces map[uri.Kind]resourceFace, kind uri.Kind, link resourceLink) (r
 		return resourceLink{}, fmt.Errorf("no colour for a link to a %q", kind)
 	}
 	link.Face, link.LabelFace = face.rest, face.label
-	if link.Href != "" {
+	if link.Href != "" && face.hover != "" {
 		link.Face += " " + face.hover + " transition"
 	}
 	return link, nil

@@ -28,7 +28,7 @@
         <dt class="font-mono text-xs text-gray-500 w-40 shrink-0">{{.Key}}</dt>
         <dd class="text-sm text-gray-700 min-w-0 break-words">
         {{if .Href}}
-          <a href="{{.Href}}" class="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 hover:underline">{{.Value}} <span aria-hidden="true">&#8599;</span></a>
+          <a href="{{.Href}}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 hover:underline">{{.Value}} <span aria-hidden="true">&#8599;</span></a>
         {{else}}
           {{.Value}}
         {{end}}
