@@ -21,11 +21,14 @@ rules:
         retired: true
   - id: R-03
     name: dedupeはlivtリポジトリ側の記録で判定し、同じルール×対象リポジトリを二重起票しない
+    status: retired
     examples:
       - id: EX-01
         name: ruleのissuesに対象リポジトリのIssueが既にあればスキップする
+        retired: true
       - id: EX-02
         name: 別の実装リポジトリへの起票は、既存の紐づけがあっても妨げない
+        retired: true
   - id: R-04
     name: Issue本文はルール・具体例の本文とlivtリポジトリへのバックポインタを運ぶ
     examples:
