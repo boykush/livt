@@ -5,18 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{.Name}} - livt</title>
 <script src="https://cdn.tailwindcss.com"></script>
-{{/*
-Settled before the body is parsed, so a reader who chose the list never sees
-the board flash first. A framed page is an overview tile, which previews the
-board whatever the reader chose.
-*/}}
-<script>
-  try {
-    if (window.self === window.top && localStorage.getItem("livt.mapping-view") === "list") {
-      document.documentElement.setAttribute("data-view", "list");
-    }
-  } catch (e) {}
-</script>
 {{template "mapping-style"}}
 {{template "board-frame-style"}}
 </head>
@@ -24,17 +12,8 @@ board whatever the reader chose.
 {{template "board-bar" .Back}}
 
 <main class="px-6 py-8">
-<div class="mb-2 flex max-sm:flex-col sm:items-center gap-x-4 gap-y-2">
+<div class="mb-2">
 {{template "board-title" (boardTitle .Name (print "../" (mappingPage .Mapping.StoryKey.Value)) .Mapping.StoryKey.Value)}}
-{{/*
-The switch is the filter bar's chip row, the control this site already uses
-to pick one of a few — same shape, same pressed fill.
-*/}}
-<div role="group" aria-labelledby="view-label" class="sticky left-6 sm:left-auto sm:right-6 sm:ml-auto w-max shrink-0 flex items-center gap-1">
-  <span id="view-label" class="text-xs font-semibold uppercase tracking-wide text-gray-400 mr-1">{{t "mapping.view"}}</span>
-  <button type="button" data-view-toggle="board" aria-pressed="true" class="text-xs text-gray-700 bg-gray-50 border border-gray-200 hover:bg-gray-100 rounded-full px-3 py-1 transition">{{t "mapping.view-board"}}</button>
-  <button type="button" data-view-toggle="list" aria-pressed="false" class="text-xs text-gray-700 bg-gray-50 border border-gray-200 hover:bg-gray-100 rounded-full px-3 py-1 transition">{{t "mapping.view-list"}}</button>
-</div>
 </div>
 <div class="board-frame">
 {{template "mapping-legend" .}}
@@ -43,6 +22,5 @@ to pick one of a few — same shape, same pressed fill.
 </main>
 {{template "copy-url-script"}}
 {{template "board-drag"}}
-{{template "mapping-script"}}
 </body>
 </html>

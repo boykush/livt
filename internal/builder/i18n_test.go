@@ -97,6 +97,7 @@ func TestBuildRendersEveryPageInEveryLanguage(t *testing.T) {
 	for _, lang := range i18n.Langs {
 		t.Run(string(lang), func(t *testing.T) {
 			b := filledBuilder(t)
+			b.singlePages = true
 			b.Lang = lang
 			if err := b.Build(); err != nil {
 				t.Fatal(err)
@@ -124,6 +125,7 @@ func TestBuildRendersEveryPageInEveryLanguage(t *testing.T) {
 // repository says.
 func TestBuildTranslatesTheChromeAndLeavesTheProseAlone(t *testing.T) {
 	b := filledBuilder(t)
+	b.singlePages = true
 	b.Lang = i18n.Ja
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
@@ -135,8 +137,8 @@ func TestBuildTranslatesTheChromeAndLeavesTheProseAlone(t *testing.T) {
 		"stories.html":                                         {"オポチュニティ", "すべて"},
 		"ubiquitous.html":                                      {"用語", "キー", "定義", "文脈"},
 		"tasks.html":                                           {"未解決の疑問", "会話で閉じる", "提案中のルール", "合意で閉じる", "未自動化のルール", "テストで閉じる"},
-		filepath.Join("story", "checkout.html"):                {"メタデータ", "関連", "説明"},
-		filepath.Join("mapping", "checkout.html"):              {"ルール", "具体例", "疑問点", "テストが自動化している", "提案中のルール", "まだ合意されていない提案", "ユビキタス言語", "ボード", "リスト"},
+		filepath.Join("story", "checkout.html"):                {"メタデータ", "関連", "説明", "実例マッピング", "ルール", "具体例", "疑問点"},
+		filepath.Join("mapping", "checkout.html"):              {"ルール", "具体例", "疑問点", "テストが自動化している", "提案中のルール", "まだ合意されていない提案", "ユビキタス言語"},
 		filepath.Join("story-map", "shopping.html"):            {"オポチュニティ", "アクティビティ", "ユーザータスク", "ストーリー"},
 		filepath.Join("term", "cart.html"):                     {"定義", "使われているボード", "実例マッピング", "ユーザーストーリーマップ"},
 		filepath.Join("term", "order", "cart.html"):            {"まだどのボードでも使われていません。"},

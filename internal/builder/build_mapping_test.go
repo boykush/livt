@@ -226,6 +226,7 @@ func TestBuildReadsNoAutomationOffTheRetiredFlag(t *testing.T) {
 			"    automated: true\n")
 	writeAutomations(t, b, "livt://mapping/checkout/rule/R-01")
 
+	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
@@ -757,21 +758,32 @@ func renderFoldedBoard(t *testing.T) string {
 	return buf.String()
 }
 
-// livt:automates livt://mapping/review-example-mapping-as-list/rule/R-01/example/EX-01
-// A mapping opens on the board, with the list one press away.
-func TestRenderMappingOpensOnTheBoardWithAListToSwitchTo(t *testing.T) {
-	html := renderFoldedBoard(t)
-
-	if !strings.Contains(html, `<html lang="en">`) {
-		t.Fatal("expected the page served with no view chosen, which is the board")
+// renderFoldedList is the same mapping as its story's page lists it.
+func renderFoldedList(t *testing.T) string {
+	t.Helper()
+	em := foldedBoard()
+	em.StoryKey = domain.StoryKey{Value: "checkout"}
+	views := map[string]mappingView{"checkout": newMappingView(board{Mapping: em.Active()}, "Story", "", nil, nil, nil)}
+	var buf bytes.Buffer
+	if err := renderStory(&buf, i18n.En, &domain.Story{Key: em.StoryKey, Name: "Story"}, "", "", nil, nil, asList(views, "checkout"), nil); err != nil {
+		t.Fatal(err)
 	}
-	for _, want := range []string{
-		`data-view-toggle="board" aria-pressed="true"`,
-		`data-view-toggle="list" aria-pressed="false"`,
-	} {
-		if !strings.Contains(html, want) {
-			t.Errorf("expected the view switch to carry %s", want)
+	return buf.String()
+}
+
+// livt:automates livt://mapping/review-example-mapping-as-list/rule/R-05/example/EX-01
+// livt:automates livt://mapping/review-example-mapping-as-list/rule/R-05/example/EX-02
+// A story's page lists its example mapping; the board has stickies only, with
+// nothing to switch.
+func TestStoryPageListsItsExampleMapping(t *testing.T) {
+	list := renderFoldedList(t)
+	for _, want := range []string{`<div data-view="list">`, "A rule with examples", "First example", "A rule without examples", "An open question"} {
+		if !strings.Contains(list, want) {
+			t.Errorf("the story's page lacks %q", want)
 		}
+	}
+	if board := renderFoldedBoard(t); strings.Contains(board, "data-view-toggle") || strings.Contains(board, `<div data-view="list">`) {
+		t.Error("the board still has a list to switch to")
 	}
 }
 
@@ -779,9 +791,9 @@ func TestRenderMappingOpensOnTheBoardWithAListToSwitchTo(t *testing.T) {
 // EX-02: what the list shows on a rule's one row is all on the rule's own
 // card, ahead of the examples folded under it.
 func TestRenderMappingRuleRowCarriesItsWholeLine(t *testing.T) {
-	html := renderFoldedBoard(t)
+	html := renderFoldedList(t)
 
-	start := strings.Index(html, `id="rule-R-01"`)
+	start := strings.Index(html, `<div class="rule-card `)
 	end := strings.Index(html, `id="examples-0"`)
 	if start < 0 || end < start {
 		t.Fatalf("expected R-01's card ahead of its examples (card at %d, examples at %d)", start, end)
@@ -797,18 +809,18 @@ func TestRenderMappingRuleRowCarriesItsWholeLine(t *testing.T) {
 // livt:automates livt://mapping/review-example-mapping-as-list/rule/R-02/example/EX-03
 // Questions come after every rule, one row each.
 func TestRenderMappingListsQuestionsAfterTheRules(t *testing.T) {
-	html := renderFoldedBoard(t)
+	html := renderFoldedList(t)
 
-	if strings.Index(html, `id="question-Q-01"`) < strings.Index(html, `id="rule-R-02"`) {
+	if strings.Index(html, "An open question") < strings.Index(html, "A rule without examples") {
 		t.Fatal("expected the question after the last rule")
 	}
 }
 
-// livt:automates livt://mapping/review-example-mapping-as-list/rule/R-03/example/EX-01
+// livt:automates livt://mapping/review-example-mapping-as-list/rule/R-03/example/EX-05
 // EX-03: a rule's examples sit inside the block its fold controls, which
 // starts closed; a rule with no examples has nothing to fold.
 func TestRenderMappingFoldsExamplesUnderTheirRule(t *testing.T) {
-	html := renderFoldedBoard(t)
+	html := renderFoldedList(t)
 
 	if got := strings.Count(html, "data-fold aria-expanded="); got != 1 {
 		t.Fatalf("rendered %d folds, want one: R-02 has no examples to fold", got)
@@ -816,7 +828,7 @@ func TestRenderMappingFoldsExamplesUnderTheirRule(t *testing.T) {
 	if !strings.Contains(html, `data-fold aria-expanded="false" aria-controls="examples-0"`) {
 		t.Fatal("expected R-01's fold to start closed, over its own examples")
 	}
-	order := []string{`id="examples-0"`, `id="rule-R-01-example-EX-01"`, `id="rule-R-01-example-EX-02"`, `id="rule-R-02"`}
+	order := []string{`id="examples-0"`, "First example", "Second example", "A rule without examples"}
 	for i := 1; i < len(order); i++ {
 		if strings.Index(html, order[i-1]) > strings.Index(html, order[i]) {
 			t.Errorf("expected %s before %s, so the fold holds exactly its rule's examples", order[i-1], order[i])
@@ -824,19 +836,21 @@ func TestRenderMappingFoldsExamplesUnderTheirRule(t *testing.T) {
 	}
 }
 
-// livt:automates livt://mapping/review-example-mapping-as-list/rule/R-04/example/EX-02
-// The list re-lays the board's stickies rather than repeating them, so each
-// anchor, and the copy-link aimed at it, exists once whichever view is
-// showing.
-func TestRenderMappingKeepsOneStickyPerAnchorAcrossViews(t *testing.T) {
-	html := renderFoldedBoard(t)
+// livt:automates livt://mapping/review-example-mapping-as-list/rule/R-06/example/EX-01
+// A row copies the URL its sticky on the board does. It carries no id of its
+// own, so that a link has one place to land: the sticky.
+func TestAListedRowCopiesTheURLOfItsSticky(t *testing.T) {
+	list, onBoard := renderFoldedList(t), renderFoldedBoard(t)
 
 	for _, anchor := range []string{"rule-R-01", "rule-R-01-example-EX-01", "rule-R-01-example-EX-02", "rule-R-02", "question-Q-01"} {
-		if got := strings.Count(html, `id="`+anchor+`"`); got != 1 {
-			t.Errorf("anchor %s rendered %d times, want once", anchor, got)
+		if got := strings.Count(list, `href="../mapping/checkout.html#`+anchor+`" data-copy-link`); got != 1 {
+			t.Errorf("the list copies the URL of %s %d times, want once", anchor, got)
 		}
-		if got := strings.Count(html, `href="#`+anchor+`" data-copy-link`); got != 1 {
-			t.Errorf("copy-link to %s rendered %d times, want once", anchor, got)
+		if strings.Contains(list, `id="`+anchor+`"`) {
+			t.Errorf("the list is a second place for %s to land", anchor)
+		}
+		if got := strings.Count(onBoard, `id="`+anchor+`"`); got != 1 {
+			t.Errorf("anchor %s rendered %d times on the board, want once", anchor, got)
 		}
 	}
 }
@@ -868,7 +882,7 @@ func TestResolveStoryNameFallsBackToTheKey(t *testing.T) {
 // The list heads its rules and its questions the way the Tasks page heads the
 // two lists it makes of the same items.
 func TestRenderMappingHeadsTheListsSections(t *testing.T) {
-	html := renderFoldedBoard(t)
+	html := renderFoldedList(t)
 
 	for _, want := range []string{">Rules</h2>", ">Questions</h2>"} {
 		if !strings.Contains(html, want) {
@@ -902,6 +916,7 @@ func TestBuildNamesABoardByItsOwnNameThenItsStorysThenItsKey(t *testing.T) {
 	writeFile(t, filepath.Join(b.StoriesDir, "storied.md"), "---\nname: ストーリーの名前\n---\n")
 	writeFile(t, filepath.Join(b.MappingsDir, "bare.yaml"), "rules: []\n")
 
+	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
@@ -923,6 +938,7 @@ func TestBuildNamesABoardByItsOwnNameThenItsStorysThenItsKey(t *testing.T) {
 }
 
 // livt:automates livt://mapping/name-example-mapping-itself/rule/R-01/example/EX-03
+// livt:automates livt://mapping/review-example-mapping-as-list/rule/R-05/example/EX-03
 // With no story to lean on, the name is what every surface naming the board
 // shows: its sticky, its frame, and the chip its unfinished items wear.
 func TestBuildCallsAStorylessMappingByItsNameEverywhere(t *testing.T) {
@@ -937,6 +953,7 @@ func TestBuildCallsAStorylessMappingByItsNameEverywhere(t *testing.T) {
 			"  - id: R-01\n"+
 			"    name: パスワードの前後の空白は取り除かない\n")
 
+	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
@@ -964,6 +981,7 @@ func TestBuildKeepsAMappingsNameApartFromItsStorys(t *testing.T) {
 	writeFile(t, filepath.Join(b.MappingsDir, "checkout.yaml"), "name: 決済の境界\nrules: []\n")
 	writeFile(t, filepath.Join(b.StoriesDir, "checkout.md"), "---\nname: 決済する\n---\n")
 
+	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
@@ -1153,8 +1171,9 @@ func TestRuleNamesWhatItRestsOnWhereNoArrowIsDrawn(t *testing.T) {
 	html := renderBoardWithPremises(t)
 	for _, want := range []string{
 		`.board-links { display: none; }`,
-		`html:not([data-view="list"]) .board-links { display: block; }`,
-		`html:not([data-view="list"]) .rule-premises { display: none; }`,
+		`    .board-links { display: block; }`,
+		`    .rule-premises { display: none; }`,
+		`[data-view="list"] .rule-premises { display: flex; }`,
 		`<li class="design-rule-ref `,
 		`href="../design-rules.html#lists-narrow-by-opportunity">Lists narrow by opportunity</a>`,
 		`<span class="design-rule-unknown font-mono text-gray-400" title="This design rule is not written yet">not-written</span>`,

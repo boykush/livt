@@ -15,6 +15,7 @@ func TestEveryLivtResourceCanHaveItsURLCopied(t *testing.T) {
 	b := filledBuilder(t)
 	b.DesignRulesDir = t.TempDir()
 	writeFile(t, filepath.Join(b.DesignRulesDir, "lists-narrow.yaml"), "interfaces: [gui]\nname: 一覧は絞り込める\n")
+	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}

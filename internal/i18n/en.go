@@ -161,9 +161,6 @@ var en = Catalog{
 	"mapping.proposed-legend":  "Proposed rule",
 	"mapping.proposed-badge":   "proposed",
 	"mapping.proposed-title":   "A proposal not yet agreed",
-	"mapping.view":             "View",
-	"mapping.view-board":       "Board",
-	"mapping.view-list":        "List",
 	"nav.opportunities":        "Opportunities",
 
 	"label.story-map":            "Story Map",

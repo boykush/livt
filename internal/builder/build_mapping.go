@@ -188,6 +188,16 @@ func (b *Builder) collectTasks(em *domain.ExampleMapping, mappingName, storyPath
 	return out
 }
 
+// asList is a story's example mapping as its page lists it, nil when it has none.
+func asList(views map[string]mappingView, storyKey string) *mappingView {
+	view, ok := views[storyKey]
+	if !ok {
+		return nil
+	}
+	view.List, view.Page = true, "../"+uri.MappingPage(storyKey)
+	return &view
+}
+
 func (b *Builder) resolveStoryName(key domain.StoryKey) string {
 	return parser.FindStoryByKey(b.StoriesDir, key).DisplayName()
 }
@@ -223,6 +233,9 @@ func (b *Builder) domainRuleHrefs(em *domain.ExampleMapping, rules *codification
 }
 
 func (b *Builder) buildMapping(path string, em *domain.ExampleMapping, name, storyPath string, ubiquitous []termCard, known bool, domainRuleHrefs, domainRuleTerms map[string]string) error {
+	if moved, err := b.moveToBoard(uri.Parsed{Kind: uri.KindMapping, StoryKey: em.StoryKey.Value}); moved || err != nil {
+		return err
+	}
 	f, err := os.Create(path)
 	if err != nil {
 		return err

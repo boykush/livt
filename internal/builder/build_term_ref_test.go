@@ -136,6 +136,7 @@ func TestEveryBoardSharesItsFrameAndItsTermsSticky(t *testing.T) {
 		"activities:\n  - key: buy\n    name: 買う\n    steps:\n      - key: pay\n        name: 払う\n")
 	writeFile(t, filepath.Join(b.MappingsDir, "checkout.yaml"), terms+
 		"rules:\n  - id: R-01\n    name: 在庫があれば買える\n    examples: []\nquestions: []\n")
+	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}

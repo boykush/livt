@@ -55,6 +55,10 @@ type Builder struct {
 	// Every page that is also a frame leads back through it, so it is derived
 	// before the pages are written.
 	boards *boardIndex
+	// singlePages draws each canvas, map and mapping on a page of its own beside
+	// its board. Only a diff build does, for the marks a board does not carry;
+	// any other leaves at that page one that leads to the frame.
+	singlePages bool
 	// reports are the run's collected reports. `livt serve` rebuilds on every
 	// edit, so they are reloaded per build rather than held across them.
 	reports *collect.Reports
@@ -274,6 +278,11 @@ func (b *Builder) Build() error {
 	}
 	storyToMaps := maps.StoryOpportunities
 
+	mappingViews, open, tallies, err := b.buildMappings()
+	if err != nil {
+		return err
+	}
+
 	var storyItems []storyItem
 	var storyOpportunitySets [][]opportunityRef
 	for _, story := range stories {
@@ -286,7 +295,7 @@ func (b *Builder) Build() error {
 		opportunities := storyToMaps[story.Key.Value]
 
 		storyOutPath := filepath.Join(b.OutDir, "story", story.Key.Value+".html")
-		if err := b.buildStory(storyOutPath, story, mappingPath, opportunities, maps.StoryCards[story.Key.Value]); err != nil {
+		if err := b.buildStory(storyOutPath, story, mappingPath, opportunities, maps.StoryCards[story.Key.Value], asList(mappingViews, story.Key.Value)); err != nil {
 			return err
 		}
 		fmt.Printf("  %s\n", strings.TrimPrefix(storyOutPath, b.OutDir+"/"))
@@ -305,11 +314,6 @@ func (b *Builder) Build() error {
 			MappingPath:   listMappingPath,
 			Links:         urlMetaFieldViews(story.Meta),
 		})
-	}
-
-	mappingViews, open, tallies, err := b.buildMappings()
-	if err != nil {
-		return err
 	}
 
 	// An opportunity's progress is summed from the mappings its stories have,
@@ -384,6 +388,7 @@ func (b *Builder) Build() error {
 // asked one for.
 func (b *Builder) computeDiff() error {
 	b.diffResult, b.diffByURI = nil, nil
+	b.singlePages = b.singlePages || b.Diff != nil
 	if b.Diff == nil {
 		return nil
 	}

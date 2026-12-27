@@ -497,6 +497,7 @@ func TestStoryMapPageIsFiledUnderItsKey(t *testing.T) {
 	b := emptyDirsBuilder(t)
 	writeFile(t, filepath.Join(b.USMDir, "discovery.yaml"), "name: 協働ディスカバリー\nactivities: []\n")
 	writeFile(t, filepath.Join(b.USMDir, "nameless.yaml"), "activities: []\n")
+	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
@@ -523,6 +524,7 @@ func TestKeyWithOnlyAMappingLeadsToIt(t *testing.T) {
 			"          - key: fix-login-with-full-width-space\n            name: 全角スペースでログインできない\n")
 	writeFile(t, filepath.Join(b.MappingsDir, "fix-login-with-full-width-space.yaml"),
 		"name: 全角スペースを含むパスワードでログインできる\nrules:\n  - id: R-01\n    name: パスワードは入力どおりに比較する\n")
+	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}

@@ -36,12 +36,12 @@ func TestEveryShapeOfALivtURIHasItsPlaceOnTheSite(t *testing.T) {
 			continue
 		}
 		file, anchor, _ := strings.Cut(shape.Page(p), "#")
-		html, err := os.ReadFile(filepath.Join(b.OutDir, filepath.FromSlash(file)))
-		if err != nil {
+		if _, err := os.Stat(filepath.Join(b.OutDir, filepath.FromSlash(file))); err != nil {
 			t.Errorf("%s lands on %s, which the site does not have: %v", raw, file, err)
 			continue
 		}
-		if anchor != "" && !strings.Contains(string(html), `id="`+anchor+`"`) {
+		file, anchor = follow(t, b, file, anchor)
+		if anchor != "" && !strings.Contains(readPage(t, b, file), `id="`+anchor+`"`) {
 			t.Errorf("%s lands on %s#%s, and the page has no such place", raw, file, anchor)
 		}
 	}

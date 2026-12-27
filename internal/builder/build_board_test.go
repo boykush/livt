@@ -2,6 +2,7 @@ package builder
 
 import (
 	"os"
+	"path"
 	"path/filepath"
 	"regexp"
 	"slices"
@@ -180,10 +181,12 @@ func TestBoardRepeatsNoAnchor(t *testing.T) {
 	}
 }
 
-// livt:automates livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-07/example/EX-02
-// livt:automates livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-07/example/EX-03
+// livt:automates livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-09/example/EX-04
+// livt:automates livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-09/example/EX-05
+// A diff build keeps the single pages, for the marks they carry.
 func TestSinglePagesLeadBackToTheirBoard(t *testing.T) {
 	b := boardsBuilder(t)
+	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
@@ -197,12 +200,68 @@ func TestSinglePagesLeadBackToTheirBoard(t *testing.T) {
 			t.Errorf("%s does not lead back to %s", page, back)
 		}
 	}
-	if !strings.Contains(readPage(t, b, "mapping/z-first.html"), `data-view-toggle="list"`) {
-		t.Error("the mapping's own page has no list view")
+}
+
+var movedTo = regexp.MustCompile(`var to = "([^"#]+)#([^"]+)", on = "([^"]*)"`)
+
+// follow is where a link to a page and a place on it ends up, as the script of
+// a page that moved takes it there.
+func follow(t *testing.T, b Builder, page, anchor string) (string, string) {
+	t.Helper()
+	m := movedTo.FindStringSubmatch(readPage(t, b, page))
+	if m == nil {
+		return page, anchor
 	}
-	// livt:automates livt://mapping/review-example-mapping-as-list/rule/R-01/example/EX-04
-	if strings.Contains(readPage(t, b, "board/demo.html"), "livt.mapping-view") {
-		t.Error("the board reads which view the reader chose for a single mapping")
+	to := path.Join(path.Dir(page), m[1])
+	if anchor == "" {
+		return to, m[2]
+	}
+	return to, m[3] + anchor
+}
+
+// livt:automates livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-09/example/EX-01
+// livt:automates livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-09/example/EX-02
+// livt:automates livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-09/example/EX-03
+// Every place on a single page that a livt resource's URL can name is walked
+// from the pages as they were drawn, so none that was shared leads nowhere.
+func TestEverySharedURLLandsOnTheBoard(t *testing.T) {
+	drawn := filledBuilder(t)
+	drawn.singlePages = true
+	if err := drawn.Build(); err != nil {
+		t.Fatal(err)
+	}
+	b := drawn
+	b.singlePages, b.OutDir = false, t.TempDir()
+	if err := b.Build(); err != nil {
+		t.Fatal(err)
+	}
+
+	place := regexp.MustCompile(` id="((?:rule|question|story)-[^"]+)"`)
+	kinds := map[string]bool{}
+	for _, page := range []string{"mapping/checkout.html", "story-map/shopping.html", "opportunity-canvas/shopping.html"} {
+		anchors := []string{""}
+		for _, m := range place.FindAllStringSubmatch(readPage(t, drawn, page), -1) {
+			anchors = append(anchors, m[1])
+			kind, _, _ := strings.Cut(m[1], "-")
+			kinds[kind] = true
+		}
+		for _, anchor := range anchors {
+			to, at := follow(t, b, page, anchor)
+			if to == page {
+				t.Fatalf("%s does not lead to a board", page)
+			}
+			if !strings.Contains(readPage(t, b, to), ` id="`+at+`"`) {
+				t.Errorf("%s#%s lands on %s#%s, which is not there", page, anchor, to, at)
+			}
+		}
+		if !strings.Contains(readPage(t, b, page), `<noscript><meta http-equiv="refresh"`) {
+			t.Errorf("%s leads nowhere without a script", page)
+		}
+	}
+	for _, kind := range []string{"rule", "question", "story"} {
+		if !kinds[kind] {
+			t.Errorf("no %s was walked", kind)
+		}
 	}
 }
 
@@ -240,7 +299,7 @@ func TestLinksFromOtherPagesLandOnTheirPlaceOnTheBoard(t *testing.T) {
 			t.Errorf("the board has no %s to land on", c.anchor)
 		}
 	}
-	// livt:automates livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-08/example/EX-04
+	// livt:automates livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-08/example/EX-06
 	if !strings.Contains(readPage(t, b, "tasks.html"), `<a href="mapping/a-second.html#question-Q-01" data-copy-link`) {
 		t.Error("the URL copied from a task is not the sticky's own")
 	}

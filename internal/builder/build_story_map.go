@@ -69,8 +69,14 @@ func (b *Builder) buildStoryMaps(opportunities map[string]*domain.Opportunity, s
 		out.Views[key] = view
 		view.Diff = b.diffMark("../", uri.StoryMap(key))
 		outPath := filepath.Join(b.OutDir, uri.StoryMapPage(key))
-		if err := b.buildStoryMap(outPath, view); err != nil {
+		moved, err := b.moveToBoard(uri.Parsed{Kind: uri.KindStoryMap, OpportunityKey: key})
+		if err != nil {
 			return storyMapBuild{}, err
+		}
+		if !moved {
+			if err := b.buildStoryMap(outPath, view); err != nil {
+				return storyMapBuild{}, err
+			}
 		}
 		fmt.Printf("  %s\n", strings.TrimPrefix(outPath, b.OutDir+"/"))
 

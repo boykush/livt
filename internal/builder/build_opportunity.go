@@ -305,6 +305,10 @@ func (b *Builder) buildOpportunityCanvas(canvas *domain.OpportunityCanvas, o *do
 		view.OpportunityPath = "../" + uri.OpportunityPage(key)
 	}
 
+	if moved, err := b.moveToBoard(uri.Parsed{Kind: uri.KindOpportunityCanvas, OpportunityKey: key}); moved || err != nil {
+		return view, err
+	}
+
 	outPath := filepath.Join(b.OutDir, uri.OpportunityCanvasPage(key))
 	f, err := os.Create(outPath)
 	if err != nil {

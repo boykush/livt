@@ -152,9 +152,6 @@ var ja = Catalog{
 	"mapping.proposed-legend":  "提案中のルール",
 	"mapping.proposed-badge":   "提案中",
 	"mapping.proposed-title":   "まだ合意されていない提案",
-	"mapping.view":             "表示",
-	"mapping.view-board":       "ボード",
-	"mapping.view-list":        "リスト",
 	"nav.opportunities":        "オポチュニティ",
 
 	"label.story-map":            "ユーザーストーリーマップ",

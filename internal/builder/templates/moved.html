@@ -3,10 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="refresh" content="0; url={{.}}">
 <title>livt</title>
+{{/*
+A sticky is named by the fragment, which only a script can carry over. Without one a
+reader still lands on the frame the sticky is in.
+*/}}
+<script>
+  (function () {
+    var to = {{.To}}, on = {{.On}}, sticky = location.hash.slice(1);
+    location.replace(sticky ? to.split("#")[0] + "#" + on + sticky : to);
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url={{.To}}"></noscript>
 </head>
 <body>
-<p><a href="{{.}}">{{t "page.moved"}}</a></p>
+<p><a href="{{.To}}">{{t "page.moved"}}</a></p>
 </body>
 </html>

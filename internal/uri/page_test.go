@@ -83,7 +83,7 @@ func TestPagesCarryNoDeployment(t *testing.T) {
 	}
 }
 
-// livt:automates livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-07/example/EX-01
+// livt:automates livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-09/example/EX-01
 // A board holds several resources and has no livt URI of its own, so it takes a
 // path no resource's page is under.
 func TestBoardsTakeNoResourcesPage(t *testing.T) {

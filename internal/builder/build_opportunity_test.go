@@ -68,6 +68,7 @@ func TestRenderOpportunityCanvasLaysOutTheThreeZones(t *testing.T) {
 func TestCanvasWithNoOpportunityFileStillRenders(t *testing.T) {
 	b := emptyDirsBuilder(t)
 	writeFile(t, filepath.Join(b.CanvasesDir, "unframed.yaml"), demoCanvasYAML)
+	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
@@ -90,6 +91,7 @@ func TestCanvasLeadsBackToItsOpportunity(t *testing.T) {
 	b := emptyDirsBuilder(t)
 	writeFile(t, filepath.Join(b.OpportunitiesDir, "demo.md"), "---\nname: デモ\n---\n\n一文\n")
 	writeFile(t, filepath.Join(b.CanvasesDir, "demo.yaml"), demoCanvasYAML)
+	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
@@ -133,6 +135,7 @@ func TestOpportunityAndStoryMapLinkEachOtherByKindAndName(t *testing.T) {
 	writeFile(t, filepath.Join(b.OpportunitiesDir, "demo.md"), "---\nname: デモ\n---\n\n一文\n")
 	writeFile(t, filepath.Join(b.USMDir, "demo.yaml"),
 		"name: デモ\nactivities:\n  - key: a\n    name: A\n    steps:\n      - key: s\n        name: S\n")
+	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}

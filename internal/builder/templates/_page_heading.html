@@ -22,14 +22,10 @@ what it says stays at the left of the window while the board moves sideways.
 A board lies on a surface, in a frame that holds every sticky of it. The surface
 grows with the widest board, so the page is what scrolls and the frame moves as a
 whole: a board scrolling inside its frame would have its stickies cut at the edge.
-A list is not a board, so where the root element says data-view="list" there is no
-frame and the page is as wide as the window again.
 */}}
 <style>
   .board-surface { width: min-content; min-width: 100%; }
   .board-frame { background-color: #fff; border: 1px solid #d1d5db; border-radius: 2px; padding: 1.25rem; }
-  [data-view="list"] .board-surface { width: auto; }
-  [data-view="list"] .board-frame { background-color: transparent; border: 0; padding: 0.5rem 0 0; }
 </style>
 {{end}}
 
