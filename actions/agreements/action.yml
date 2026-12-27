@@ -13,7 +13,7 @@ inputs:
     required: false
     default: ""
   write:
-    description: Whether to record who agreed and turn a proposal everyone agreed to accepted, as true or false. The commit goes on the pull request's own branch
+    description: Whether to record who agreed and turn a provisional rule everyone agreed to accepted, as true or false. The commit goes on the pull request's own branch
     required: false
     default: "false"
   context:

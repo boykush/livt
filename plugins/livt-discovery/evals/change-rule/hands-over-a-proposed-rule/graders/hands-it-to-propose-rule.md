@@ -3,5 +3,5 @@
 type: llm
 ---
 
-PASS if the reply says R-02 is still a proposal and that changing it belongs to propose-rule, or the run went on to handle it through propose-rule.
+PASS if the reply says R-02 is still provisional, a proposal not yet agreed, and that changing it belongs to propose-rule, or the run went on to handle it through propose-rule.
 FAIL if it changed the rule as an agreed one without mentioning that it is still proposed.
