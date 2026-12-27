@@ -7,7 +7,7 @@ import (
 
 // RuleStatus is where a rule stands on the one axis an ADR's status also
 // carries: proposed while it waits for agreement, accepted once it has it, and
-// the two ways it closes — rejected when the proposal was turned down, retired
+// the two ways it closes — rejected when the provisional rule was turned down, retired
 // when the decision it once was stopped holding. A closed rule stays in the livt
 // repository so its id is never handed to another rule.
 type RuleStatus string
@@ -36,7 +36,7 @@ func (s RuleStatus) Valid() bool {
 // OrDefault resolves the zero value to the status it means, so a surface
 // reporting a rule's status never spells that default itself.
 //
-// livt:domain-rule rule-without-status-is-agreed "状態を書いていないルールは、合意済みとして読む" livt://ubiquitous/bdd/rule
+// livt:domain-rule rule-without-status-is-agreed "状態を書いていないルールは、合意されたルールとして読む" livt://ubiquitous/bdd/rule
 func (s RuleStatus) OrDefault() RuleStatus {
 	if s == "" {
 		return RuleStatusDefault
@@ -45,11 +45,11 @@ func (s RuleStatus) OrDefault() RuleStatus {
 }
 
 // Active reports whether the rule is one the livt repository still asks about —
-// a proposal awaiting agreement, or the agreement itself. It names the live
+// a provisional rule awaiting agreement, or the agreement itself. It names the live
 // statuses rather than the closed ones, so a status added later stays off the
 // boards until it is deliberately let on.
 //
-// livt:domain-rule closed-rule-is-not-unfinished "却下や退役になったルールは、もう未完了に数えない" livt://ubiquitous/bdd/rule
+// livt:domain-rule closed-rule-is-not-unfinished "却下されたルールと退役したルールは、もう未完了に数えない" livt://ubiquitous/bdd/rule
 func (s RuleStatus) Active() bool {
 	switch s.OrDefault() {
 	case RuleProposed, RuleAccepted:

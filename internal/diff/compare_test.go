@@ -327,7 +327,7 @@ func TestCompareKeepsTheSuccessorOfAWithdrawnItem(t *testing.T) {
 }
 
 // livt:automates livt://mapping/review-diff-between-revisions/rule/R-04/example/EX-02
-// A proposal being agreed is the one-line change it is on the file, and reads
+// A provisional rule being agreed is the one-line change it is on the file, and reads
 // as one here. The status is always spelled, so accepting it is not a line
 // arriving out of nowhere.
 func TestCompareReadsAnAgreedProposalAsAOneLineChange(t *testing.T) {

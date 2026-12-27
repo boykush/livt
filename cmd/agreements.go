@@ -19,7 +19,7 @@ var (
 func init() {
 	agreementsCheckCmd.Flags().StringVar(&agreementsRoot, "root", ".", "the livt repository to check")
 	agreementsCheckCmd.Flags().StringVar(&agreementsApprovals, "approvals", "", "file saying who wrote and who approved the change (default: nobody)")
-	agreementsCheckCmd.Flags().BoolVar(&agreementsWrite, "write", false, "record who agreed, and accept proposed rules everyone has agreed to")
+	agreementsCheckCmd.Flags().BoolVar(&agreementsWrite, "write", false, "record who agreed, and accept provisional rules everyone has agreed to")
 	agreementsCmd.AddCommand(agreementsCheckCmd)
 	rootCmd.AddCommand(agreementsCmd)
 }
@@ -35,7 +35,7 @@ var agreementsCheckCmd = &cobra.Command{
 	Long: `Check a change against the people its rules name.
 
 A rule may name the people whose agreement it needs as decision_makers. A
-change that makes such a rule accepted — by turning a proposal accepted, or by
+change that makes such a rule accepted — by turning a provisional rule accepted, or by
 adding the rule already accepted — passes only when every one of them stands
 behind it: as the author of the change, as someone who approved it, or as
 someone already on record in agreements/{story-key}.json.
@@ -48,7 +48,7 @@ It is read from --approvals, a file whatever speaks to your forge writes:
 The change is the difference between <base> and [head], or between <base> and
 the working tree when no head is given. With --write, which needs the working
 tree, the people who stand behind a rule the change touches are added to the
-record, and a proposed rule everyone has agreed to is rewritten accepted.
+record, and a provisional rule everyone has agreed to is rewritten accepted.
 
 Exits non-zero when a rule is accepted without its people.`,
 	Args: cobra.RangeArgs(1, 2),

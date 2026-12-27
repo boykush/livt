@@ -120,7 +120,7 @@ func TestParseExampleMappingReadsStatus(t *testing.T) {
 		"    name: 仮ルール\n" +
 		"    status: proposed\n" +
 		"  - id: R-02\n" +
-		"    name: 合意済みのルール\n" +
+		"    name: 合意されたルール\n" +
 		"    status: accepted\n" +
 		"  - id: R-03\n" +
 		"    name: statusのないルール\n" +
@@ -318,7 +318,7 @@ func TestParseExampleMappingReadsDecisionMakers(t *testing.T) {
 		"    status: proposed\n" +
 		"    decision_makers: [\"@alice\", \"@acme/design\"]\n" +
 		"  - id: R-02\n" +
-		"    name: 合意済みのルール\n" +
+		"    name: 合意されたルール\n" +
 		"    decision_makers:\n" +
 		"      - \"@ghost\"\n")
 	if err := os.WriteFile(path, data, 0o644); err != nil {
@@ -331,7 +331,7 @@ func TestParseExampleMappingReadsDecisionMakers(t *testing.T) {
 	}
 
 	if got, want := em.Rules[0].DecisionMakers, []string{"@alice", "@acme/design"}; !slices.Equal(got, want) {
-		t.Errorf("proposed rule decision makers = %v, want %v as written", got, want)
+		t.Errorf("provisional rule decision makers = %v, want %v as written", got, want)
 	}
 	if got, want := em.Rules[1].DecisionMakers, []string{"@ghost"}; !slices.Equal(got, want) {
 		t.Errorf("accepted rule decision makers = %v, want %v carried unchecked", got, want)
@@ -342,12 +342,12 @@ func TestParseExampleMappingReadsDecisionMakers(t *testing.T) {
 // livt:automates livt://mapping/name-decision-makers-per-rule/rule/R-02/example/EX-01
 // livt:automates livt://mapping/name-decision-makers-per-rule/rule/R-02/example/EX-02
 // The field is optional. A mapping written before it existed reads as it
-// always has, and a proposal may go without it.
+// always has, and a provisional rule may go without it.
 func TestParseExampleMappingReadsRulesWithoutDecisionMakers(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "story.yaml")
 	data := []byte("rules:\n" +
 		"  - id: R-01\n" +
-		"    name: 合意済みのルール\n" +
+		"    name: 合意されたルール\n" +
 		"  - id: R-02\n" +
 		"    name: 仮ルール\n" +
 		"    status: proposed\n")

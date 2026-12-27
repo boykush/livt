@@ -135,7 +135,7 @@ var en = Catalog{
 
 	// A rule's status as a word. "accepted" is how the file spells it, not how
 	// the rule is read.
-	"diff.status.proposed": "Provisional",
+	"diff.status.proposed": "Proposed",
 	"diff.status.accepted": "Agreed",
 	"diff.status.rejected": "Rejected",
 	"diff.status.retired":  "Retired",

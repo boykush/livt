@@ -356,7 +356,7 @@ type Sidebar struct {
 	// Opportunities counts the committed opportunities, canvas or not: the
 	// opportunity is the unit, and a canvas is one thing that may be said of it.
 	Opportunities int
-	// Tasks is what the Tasks page lists: open questions, proposed rules, and
+	// Tasks is what the Tasks page lists: open questions, provisional rules, and
 	// accepted rules with no automation recorded.
 	Tasks       int
 	Boards      int
@@ -545,14 +545,14 @@ type taskItem struct {
 	StoryPath   string
 	BoardPath   string
 	Page        string
-	// DecisionMakers says who a proposed rule is waiting on, where the rule
+	// DecisionMakers says who a provisional rule is waiting on, where the rule
 	// names them. Empty for every other kind of item.
 	DecisionMakers []string
 	Opportunities  []opportunityRef
 }
 
 // tasksView is what the livt repository leaves unfinished, one list per way of
-// closing it: questions by a conversation, proposed rules by agreement,
+// closing it: questions by a conversation, provisional rules by agreement,
 // un-automated rules by a test. One FilterOpportunities set serves every list,
 // since a single filter bar drives the page.
 type tasksView struct {

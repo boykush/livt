@@ -61,7 +61,7 @@ func TestWriteLeavesUntouchedRulesOffTheRecord(t *testing.T) {
 
 // livt:automates livt://mapping/require-decision-makers-approval-to-accept/rule/R-04/example/EX-01
 // livt:automates livt://mapping/require-decision-makers-approval-to-accept/rule/R-04/example/EX-02
-// Once everyone a proposal names stands behind it, writing turns it accepted
+// Once everyone a provisional rule names stands behind it, writing turns it accepted
 // by changing its status line and nothing else — and what is left passes the
 // check that would have refused it a moment before.
 func TestWriteAcceptsAProposalEveryoneAgreedTo(t *testing.T) {
@@ -95,7 +95,7 @@ func TestWriteAcceptsAProposalEveryoneAgreedTo(t *testing.T) {
 	}
 }
 
-// A proposal still short of someone stays a proposal.
+// A provisional rule still short of someone stays a provisional rule.
 func TestWriteLeavesAProposalSomeoneHasNotAgreedTo(t *testing.T) {
 	base := sides(t, noMapping, "")
 	root, head := tree(t, rule("proposed", "@alice", "@bob"), "")

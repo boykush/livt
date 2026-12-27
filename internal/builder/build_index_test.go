@@ -118,7 +118,7 @@ func TestBuildTasksLeavesAutomationOffWhenNothingWasCollected(t *testing.T) {
 	}
 	// The other two lists close by a conversation and by agreement, and neither
 	// waits on a report.
-	for _, want := range []string{"Open Questions", "A question", "Provisional Rules", "A proposal"} {
+	for _, want := range []string{"Open Questions", "A question", "Provisional Rules", "A provisional rule"} {
 		if !strings.Contains(html, want) {
 			t.Fatalf("tasks.html dropped %q, which does not depend on a report", want)
 		}
@@ -130,7 +130,7 @@ func TestBuildTasksLeavesAutomationOffWhenNothingWasCollected(t *testing.T) {
 func oneOfEachTask(opp []opportunityRef) taskSet {
 	return taskSet{
 		Questions:        []taskItem{{Kind: "question", Text: "A question", MappingName: "S", Opportunities: opp}},
-		ProposedRules:    []taskItem{{Kind: "proposed-rule", Text: "A proposal", MappingName: "S", Opportunities: opp}},
+		ProposedRules:    []taskItem{{Kind: "proposed-rule", Text: "A provisional rule", MappingName: "S", Opportunities: opp}},
 		UnautomatedRules: []taskItem{{Kind: "rule", Text: "A rule", MappingName: "S", Opportunities: opp}},
 	}
 }
@@ -151,7 +151,7 @@ func TestBuildTasksFilterCoversEveryList(t *testing.T) {
 		t.Fatalf("filter bar rendered %d times, want one bar driving every list", got)
 	}
 	if got := strings.Count(html, `data-filter-values="[&#34;協働ディスカバリー&#34;]"`); got != 3 {
-		t.Fatalf("filter hook on %d cards, want the question, the proposal and the rule", got)
+		t.Fatalf("filter hook on %d cards, want the question, the provisional rule and the rule", got)
 	}
 	if !strings.Contains(html, `data-filter-value="協働ディスカバリー"`) {
 		t.Fatal("expected a filter button carrying the opportunity name")
@@ -381,7 +381,7 @@ func TestBuildStoriesIndexFilterIsClientSideAndSyncsURL(t *testing.T) {
 }
 
 // livt:automates livt://mapping/propose-rule-before-agreement/rule/R-03
-// Proposed rules get a list of their own, closed by agreement rather than by
+// Provisional rules get a list of their own, closed by agreement rather than by
 // a test.
 func TestBuildTasksListsProposedRulesApart(t *testing.T) {
 	b := emptyDirsBuilder(t)
@@ -400,7 +400,7 @@ func TestBuildTasksListsProposedRulesApart(t *testing.T) {
 		"仮ルール",
 		`href="mapping/checkout.html#rule-R-02"`,
 		// livt:automates livt://mapping/propose-rule-before-agreement/rule/R-03/example/EX-03
-		// With only a proposal on file, the un-automated list's empty line must not
+		// With only a provisional rule on file, the un-automated list's empty line must not
 		// claim every rule is automated.
 		"Every accepted rule is automated.",
 	} {
@@ -411,7 +411,7 @@ func TestBuildTasksListsProposedRulesApart(t *testing.T) {
 }
 
 // livt:automates livt://mapping/name-decision-makers-per-rule/rule/R-03/example/EX-03
-// The Tasks page lists who each proposed rule is waiting on beside it.
+// The Tasks page lists who each provisional rule is waiting on beside it.
 func TestBuildTasksShowsDecisionMakersOnProposedRules(t *testing.T) {
 	b := emptyDirsBuilder(t)
 	proposed := []taskItem{{
@@ -426,7 +426,7 @@ func TestBuildTasksShowsDecisionMakersOnProposedRules(t *testing.T) {
 
 	for _, who := range []string{">@alice</span>", ">@bob</span>"} {
 		if !strings.Contains(html, who) {
-			t.Fatalf("tasks.html missing %q beside the proposed rule", who)
+			t.Fatalf("tasks.html missing %q beside the provisional rule", who)
 		}
 	}
 }

@@ -23,7 +23,7 @@ func TestReadRuleReturnsTheDomainRulesItNamesWithTheirNames(t *testing.T) {
 	writeFile(t, filepath.Join(s.cfg.Root, "automations", "acme", "app.json"), `{
   "repo": "acme/app", "rev": "abc1", "citations": [],
   "domain_rules": [
-    {"key": "closed-rule-is-not-unfinished", "name": "却下や退役になったルールは、もう未完了に数えない",
+    {"key": "closed-rule-is-not-unfinished", "name": "却下されたルールと退役したルールは、もう未完了に数えない",
      "terms": ["livt://ubiquitous/bdd/rule"], "file": "internal/domain/rule_status.go", "line": 40}
   ]
 }`)
@@ -34,7 +34,7 @@ func TestReadRuleReturnsTheDomainRulesItNamesWithTheirNames(t *testing.T) {
 		t.Fatalf("domain rules = %+v, want the two the rule names", rule.DomainRules)
 	}
 	known := rule.DomainRules[0]
-	if known.Key != "closed-rule-is-not-unfinished" || len(known.Names) != 1 || known.Names[0] != "却下や退役になったルールは、もう未完了に数えない" {
+	if known.Key != "closed-rule-is-not-unfinished" || len(known.Names) != 1 || known.Names[0] != "却下されたルールと退役したルールは、もう未完了に数えない" {
 		t.Errorf("first = %+v, want the key with the name the implementation gives it", known)
 	}
 	// No report holds this key, so the reference comes back as written.

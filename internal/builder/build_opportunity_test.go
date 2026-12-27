@@ -589,7 +589,7 @@ func TestOpportunityDashboardMetersCarryTheirWhole(t *testing.T) {
 // is counted among all the rules, as the provisional meter shows.
 func TestOpportunityAutomationFiguresLeaveOutProvisionalRules(t *testing.T) {
 	b := progressBuilder(t)
-	// half-story: one plain rule, one bare proposal, and one proposal whose
+	// half-story: one plain rule, one bare provisional rule, and one provisional rule whose
 	// test was written first.
 	writeFile(t, filepath.Join(b.MappingsDir, "half-story.yaml"),
 		"rules:\n"+

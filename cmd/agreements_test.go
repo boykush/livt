@@ -61,7 +61,7 @@ func TestCheckAgreementsPassesAChangeWithNothingToCheck(t *testing.T) {
 }
 
 // livt:automates livt://mapping/require-decision-makers-approval-to-accept/rule/R-04/example/EX-04
-// A person turning the proposal accepted by hand is held to the same check as
+// A person turning the provisional rule accepted by hand is held to the same check as
 // a rewrite would be: refused while someone is missing, passed once they are not.
 func TestCheckAgreementsHoldsAHandWrittenAcceptance(t *testing.T) {
 	root := agreementsRepo(t, proposedMapping)
@@ -81,7 +81,7 @@ func TestCheckAgreementsHoldsAHandWrittenAcceptance(t *testing.T) {
 }
 
 // livt:automates livt://mapping/require-decision-makers-approval-to-accept/rule/R-04/example/EX-01
-// Rewriting happens only when asked for. Without --write the proposal on the
+// Rewriting happens only when asked for. Without --write the provisional rule on the
 // working tree is left as it is however many people have approved. It needs a
 // working tree to rewrite, so it is refused against a revision.
 func TestCheckAgreementsRewritesOnlyWhenAsked(t *testing.T) {
@@ -104,7 +104,7 @@ func TestCheckAgreementsRewritesOnlyWhenAsked(t *testing.T) {
 	}
 	data, _ := os.ReadFile(path)
 	if !strings.Contains(string(data), "status: accepted") {
-		t.Errorf("mapping = %q, want the proposal accepted", data)
+		t.Errorf("mapping = %q, want the provisional rule accepted", data)
 	}
 	if _, err := os.Stat(filepath.Join(root, "agreements", "checkout.json")); err != nil {
 		t.Errorf("no record written: %v", err)

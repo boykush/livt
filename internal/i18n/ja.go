@@ -97,8 +97,8 @@ var ja = Catalog{
 	"tasks.proposed-empty-filtered":  "このオポチュニティに仮ルールはありません。",
 	"tasks.rules":                    "未自動化のルール",
 	"tasks.rules-hint":               "テストで閉じる",
-	"tasks.rules-empty":              "合意済みのルールはすべて自動化されています。",
-	"tasks.rules-empty-filtered":     "このオポチュニティの合意済みのルールはすべて自動化されています。",
+	"tasks.rules-empty":              "合意されたルールはすべて自動化されています。",
+	"tasks.rules-empty-filtered":     "このオポチュニティの合意されたルールはすべて自動化されています。",
 
 	"diff.added":        "追加",
 	"diff.changed":      "変更",
@@ -126,10 +126,10 @@ var ja = Catalog{
 	"diff.field.retired":        "退役",
 	"diff.field.release":        "リリース",
 
-	"diff.status.proposed": "仮ルール",
-	"diff.status.accepted": "合意済み",
-	"diff.status.rejected": "却下",
-	"diff.status.retired":  "退役",
+	"diff.status.proposed": "提案された",
+	"diff.status.accepted": "合意された",
+	"diff.status.rejected": "却下された",
+	"diff.status.retired":  "退役した",
 
 	"glossary.term":       "用語",
 	"glossary.key":        "キー",

@@ -9,7 +9,7 @@ import (
 )
 
 // buildTasks renders tasks.html: what the livt repository leaves unfinished —
-// open questions, proposed rules, and un-automated rules. filterOpportunities
+// open questions, provisional rules, and un-automated rules. filterOpportunities
 // are the opportunity axes every list can be filtered by, and automationKnown
 // whether anything has spoken about automation at all — with nothing said, the
 // un-automated list is left off rather than printed as complete.
