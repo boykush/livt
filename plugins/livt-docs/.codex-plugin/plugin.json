@@ -1,0 +1,37 @@
+{
+  "name": "livt-docs",
+  "version": "8.1.0",
+  "description": "What livt's own words mean, for people who use livt: connect a coding agent to livt's public MCP server, which returns livt's glossary and domain rules, so it reads a word such as a provisional rule, a domain rule or a design rule the way livt means it",
+  "author": {
+    "name": "boykush",
+    "email": "boykush315@gmail.com"
+  },
+  "homepage": "https://boykush.github.io/livt",
+  "repository": "https://github.com/boykush/livt",
+  "license": "MIT",
+  "keywords": [
+    "livt",
+    "ubiquitous-language"
+  ],
+  "mcpServers": {
+    "livt-docs": {
+      "type": "http",
+      "url": "https://livt-mcp.boykush.com/mcp"
+    }
+  },
+  "interface": {
+    "displayName": "livt Docs",
+    "shortDescription": "Look up what livt's own words mean",
+    "longDescription": "What livt's own words mean, for people who use livt: connect a coding agent to livt's public MCP server, which returns livt's glossary and domain rules, so it reads a word such as a provisional rule, a domain rule or a design rule the way livt means it",
+    "developerName": "boykush",
+    "category": "Engineering",
+    "capabilities": [
+      "Read"
+    ],
+    "websiteURL": "https://boykush.github.io/livt/",
+    "defaultPrompt": [
+      "What does livt mean by a provisional rule?"
+    ],
+    "screenshots": []
+  }
+}

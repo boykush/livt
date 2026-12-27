@@ -18,6 +18,10 @@ livt には別冊のマニュアルはありません。知りたいことは次
 
 `livt mcp` — サーバーが自分のツールとリソースを説明します
 
+## livt の言葉の意味
+
+[livt-docs](https://github.com/boykush/livt/blob/main/plugins/livt-docs/README.md) — AI エージェントが livt の用語を引けるようにする plugin
+
 ## URI が指している先
 
 `livt resolve <uri>`

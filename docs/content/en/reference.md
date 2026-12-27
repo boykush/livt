@@ -18,6 +18,10 @@ The skills that write them, under [plugins/](https://github.com/boykush/livt/tre
 
 `livt mcp` — the server describes its own tools and resources
 
+## What livt's own words mean
+
+[livt-docs](https://github.com/boykush/livt/blob/main/plugins/livt-docs/README.md) — a plugin that lets your coding agent look them up
+
 ## What a URI points at
 
 `livt resolve <uri>`

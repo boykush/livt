@@ -13,6 +13,8 @@ metadata:
     - url: https://boykush.github.io/livt/
       title: ドキュメント
       icon: docs
+  annotations:
+    backstage.io/kubernetes-label-selector: app.kubernetes.io/part-of=livt
   tags:
     - go
 spec:
@@ -20,11 +22,36 @@ spec:
   lifecycle: production
   owner: user:boykush
   system: product
+  providesApis:
+    - livt-mcp
   consumesApis:
     - adr-mcp
   dependsOn:
     - component:adr
     - component:workflows
     - resource:github-pages
+    - resource:doks-cluster
+    - resource:cloudflare-tunnel
+    - resource:ghcr
     - resource:boykush-repo-writer
     - resource:boykush-pr-approver
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: livt-mcp
+  description: >-
+    livt 自身の用語集とドメインルールを返す remote MCP サーバー。読み取り専用・無認証。
+    公開エンドポイントは infrastructure-as-code が持つ
+  links:
+    - url: https://github.com/boykush/livt/blob/main/plugins/livt-docs/.claude-plugin/plugin.json
+      title: 接続先の持ち主（plugin livt-docs）
+      icon: github
+spec:
+  type: mcp-server
+  lifecycle: production
+  owner: user:boykush
+  system: product
+  remotes:
+    - type: streamable-http
+      url: https://livt-mcp.boykush.com/mcp
