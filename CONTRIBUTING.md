@@ -73,7 +73,7 @@ A pull request that changes livt's code gets a comment picturing each of Storybo
 mise run ui-diff    # writes ui-diff/out/index.html
 ```
 
-It draws the stories with the livt of `main` and with yours, in Japanese, at the width of a desktop and of a phone, and shows the phone's only where it differs from the desktop's. The site's own pages and the Foundations pages are not compared: to have a look pictured, give it a story.
+It draws the stories with the livt of `main` and with yours, in Japanese, at the width of a desktop. The site's own pages and the Foundations pages are not compared: to have a look pictured, give it a story.
 
 The comment never fails a check. A pull request from a fork gets no comment, since its token cannot write one: the report is the `ui-diff` artifact of the workflow's run.
 

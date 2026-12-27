@@ -4,12 +4,8 @@ import { join, sep } from "node:path";
 import { chromium } from "playwright";
 import { PNG } from "pngjs";
 
-const screens = [
-  { name: "wide", width: 1280, height: 800 },
-  { name: "narrow", width: 390, height: 844 },
-];
-// How much of the empty page is left around a component. Less than a phone leaves
-// beside it, so that a component alike on both screens gives the same picture.
+const screen = { width: 1280, height: 800 };
+// How much of the empty page is left around a component.
 const margin = 12;
 
 export async function compare(beforeDir, afterDir, images) {
@@ -38,19 +34,13 @@ export async function compare(beforeDir, afterDir, images) {
     await context.route(/^https?:/, serveOnce());
     const pictureAll = async (stories, into) => {
       await eachOf(stories, async (story) => {
-        const shots = [];
-        for (const screen of screens) {
-          const shot = {
-            screen: screen.name,
-            before: before.has(story) ? await picture(context, before.get(story), screen) : undefined,
-            after: await picture(context, after.get(story), screen),
-          };
-          if (shot.before && alike(shot.before, shot.after)) continue;
-          trim(shot);
-          // Most components are as wide on a phone, and one picture says it.
-          if (!shots.some((other) => alike(other.before, shot.before) && alike(other.after, shot.after))) shots.push(shot);
-        }
-        if (shots.length > 0) into.push({ story, shots: save(story, shots, images) });
+        const shot = {
+          before: before.has(story) ? await picture(context, before.get(story)) : undefined,
+          after: await picture(context, after.get(story)),
+        };
+        if (shot.before && alike(shot.before, shot.after)) return;
+        trim(shot);
+        into.push({ story, ...save(story, shot, images) });
       });
       into.sort((a, b) => a.story.localeCompare(b.story));
     };
@@ -96,10 +86,10 @@ function serveOnce() {
   };
 }
 
-async function picture(context, html, { width, height }) {
+async function picture(context, html) {
   const page = await context.newPage();
   try {
-    await page.setViewportSize({ width, height });
+    await page.setViewportSize(screen);
     await page.setContent(html, { waitUntil: "load" });
     // Tailwind's script writes the styles after the page has loaded.
     if (html.includes("cdn.tailwindcss.com")) {
@@ -113,7 +103,7 @@ async function picture(context, html, { width, height }) {
 }
 
 // Both sides were drawn by one browser on one machine, so no pixel is let off.
-const alike = (a, b) => a === b || (!!a && !!b && a.width === b.width && a.height === b.height && a.data.equals(b.data));
+const alike = (a, b) => a.width === b.width && a.height === b.height && a.data.equals(b.data);
 
 // Cuts the empty page from around the component, alike on both sides so that
 // they line up.
@@ -154,16 +144,14 @@ function contents({ width, height, data }) {
 }
 
 // Writes the pictures, and returns the files' names and widths.
-function save(story, shots, images) {
-  return shots.map(({ screen, before, after }) => {
-    const write = (side, png) => {
-      if (!png) return undefined;
-      const file = `${story.replaceAll("/", "--")}.${screen}.${side}.png`;
-      writeFileSync(join(images, file), PNG.sync.write(png));
-      return { file: `img/${file}`, width: png.width };
-    };
-    return { screen, before: write("before", before), after: write("after", after) };
-  });
+function save(story, { before, after }, images) {
+  const write = (side, png) => {
+    if (!png) return undefined;
+    const file = `${story.replaceAll("/", "--")}.${side}.png`;
+    writeFileSync(join(images, file), PNG.sync.write(png));
+    return { file: `img/${file}`, width: png.width };
+  };
+  return { before: write("before", before), after: write("after", after) };
 }
 
 async function eachOf(items, work) {
