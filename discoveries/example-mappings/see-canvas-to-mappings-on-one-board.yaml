@@ -75,8 +75,13 @@ rules:
         name: タスクページで未解決の疑問点を選ぶと、ボードの中のその付箋に着き、付箋が強調される
       - id: EX-04
         name: コピーしたURLは、1件だけのページを指す
+        retired: true
+        superseded_by:
+          - livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-08/example/EX-06
       - id: EX-05
         name: 差分ページのリンクは、差分の印が付く1件だけのページに着く
+      - id: EX-06
+        name: コピーしたURLは、どのボードに載っていても変わらない、そのリソース自身のURLになる
 
 questions: []
 
