@@ -107,13 +107,17 @@ rules:
         retired: true
   - id: R-11
     name: Issue本文の一次参照はlivt URIで、デプロイ済みURLは補助にとどめる
+    status: retired
     examples:
       - id: EX-01
         name: ルール・具体例のlivt URIをIssue本文に載せる
+        retired: true
       - id: EX-02
         name: 人が踏めるHTTPリンクは併記してよいが、一次はlivt URI
+        retired: true
       - id: EX-03
         name: 他リポジトリのIssueは後から直せないので、デプロイ先に依存させない
+        retired: true
 
 ubiquitous:
   - livt-uri
