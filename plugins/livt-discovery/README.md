@@ -85,7 +85,7 @@ What stays yours is the trigger, the ruleset, and the token. An action can ship 
 
 ### Formulate
 
-- **`/formulate-example-mapping`** — formulate a recorded example mapping: rule wording, example naming, grouping, merging examples that show the same behaviour, and question phrasing, consulting `bdd-expert`, as one structural edit over the committed baseline, for the product owner to review. It runs on a mapping recorded minutes or months ago, and changes expression and structure only — never what the room agreed.
+- **`/formulate-example-mapping`** — formulate a recorded example mapping: rule wording, example naming, grouping, merging examples that show the same behaviour, and question phrasing, consulting `bdd-expert`, as one structural edit over the committed baseline, for the product owner to review. It runs on a mapping recorded minutes or months ago, and changes expression and structure only — never what the room agreed. Examples a rule lacks are proposed in commits of their own, and merging the pull request is the agreement.
 
 ### Card
 

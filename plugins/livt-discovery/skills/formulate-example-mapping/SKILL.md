@@ -1,6 +1,6 @@
 ---
 name: formulate-example-mapping
-description: Formulate a recorded Example Mapping — rule wording, example naming, grouping, and question phrasing — as one structural edit over a committed baseline, consulting the bdd-expert skill, whose diff is what the review reads. Use after record-example-mapping, or to work a mapping recorded long ago; it changes expression and structure only, never what the room agreed. A rule whose meaning changed routes to change-rule, and this skill never reads the implementation.
+description: Formulate a recorded Example Mapping — rule wording, example naming, grouping, and question phrasing — as one structural edit over a committed baseline, consulting the bdd-expert skill, whose diff is what the review reads. Use after record-example-mapping, or to work a mapping recorded long ago; it changes expression and structure only, never what the room agreed, and proposes the examples a rule lacks in commits of their own. A rule whose meaning changed routes to change-rule, and this skill never reads the implementation.
 ---
 
 You **formulate** an example mapping — the formulation station of the discovery ring, at the story level.
@@ -46,10 +46,16 @@ An open question does not stop the formulation; it holds back only the items it 
 3. Re-read the diff against the baseline: every change is structural, none is a meaning change. A line you cannot defend as expression is a line that belongs to `change-rule`.
 4. Commit it (see Commit Contract).
 
+## Propose What Is Missing
+
+A rule needs at least one example of the behaviour wanted and, where it can go wrong, one for each kind of misbehaviour (*Agile Testing Condensed* p. 16, applied here to example mapping). Where one is missing, propose it: add the example, with its outcome and the next example ID, in a commit of its own on top of the edit, one commit per rule.
+
+On the branch it is a proposal, and merging the pull request is the agreement. So list the examples you added in the pull request's description, or in your report when you open none, and ask the product owner to judge them. One that is not agreed is dropped with its commit. An outcome or a value nobody could reasonably guess is asked there, not made up.
+
 ## What the Edit Never Touches
 
-- Don't add rules or examples that weren't discovered. A rule with no example is a gap to name in your report, not one to fill.
-- Don't add data the record doesn't hold. A line that can only be read one way with a value the room never gave — a threshold, a date, a count — is a gap in the record, not a line to complete: the number you would write is a decision, and it is the room's. Leave the line as it is and name the gap in your report and the commit body, so the team takes it back to the room. Don't mint a Question for it either; the red cards are the room's.
+- Don't add rules or examples that weren't discovered. A missing example is a proposal, in its own commit.
+- Don't add data the record doesn't hold. A threshold, a date or a count the room never gave is a decision, and it is the room's. Leave the line as it is and name the gap in your report and the commit body. Don't mint a Question for it either; the red cards are the room's.
 - Don't fold in rule changes or additions decided after the session — `change-rule` ships those as their own fine-grained commits.
 - Don't resolve or delete open Questions.
 - Don't check the mapping against the implementation or design — no discovery skill reads code.
@@ -61,7 +67,7 @@ An open question does not stop the formulation; it holds back only the items it 
 
 ## ID Contract
 
-Canonical statement in `change-rule`; these bullets are verbatim from it. Regrouping is the one place you mint an ID — and a tidier numbering is never a reason to renumber, a temptation this station puts right in front of you.
+Canonical statement in `change-rule`; these bullets are verbatim from it. Regrouping and proposing an example are where you mint an ID — and a tidier numbering is never a reason to renumber, a temptation this station puts right in front of you.
 
 - **Numbering** — a new ID is one past the highest ever used in its scope, **retired IDs included**. Rules and questions are numbered within the story (`R-NN`, `Q-NN`), examples within their rule (each rule starts from `EX-01`). With R-01/R-02/R-03 on file and R-03 retired, the next rule is R-04 — never R-03 again.
 - **Immutability** — an ID, once used, keeps pointing at the same thing. Never renumber, never reuse, and never move an item to where its ID would change. This holds whether or not an automation issue was filed: the item's livt URI is quoted by MCP consumers, by the board's copy-link, in test comments, and in commit messages, and the livt repository records none of those — there is no list of references to check before breaking one.
@@ -78,7 +84,7 @@ Canonical statement in `change-rule`; these bullets are verbatim from it.
 - **The message carries the why.** The subject names what changed; the body states the reason a reviewer weighs. It is written once, in the commit, where it cannot drift from the diff it explains.
 - **How commits are grouped into pull requests is yours.** One per commit, one per session, one per chat thread — that is your team's branch and review convention, and no skill here has an opinion on it. Sending several up together is not batching, as long as each decision arrived as its own commit.
 
-Yours is one commit: `Formulate {story-key} example mapping`, on top of the baseline. The body says what the edit changed and why, so the review can confirm that no meaning moved.
+The edit is one commit: `Formulate {story-key} example mapping`, on top of the baseline. The body says what the edit changed and why, so the review can confirm that no meaning moved. Proposed examples follow as `Propose examples for rule R-02 in {story-key}`, with the reason each is needed.
 
 ## Output
 
