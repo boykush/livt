@@ -91,7 +91,7 @@ python3 -m http.server --directory docs/site
 
 ## livt's own glossary
 
-`livt help glossary` tells people who use livt what its words mean. `ubiquitous/` and the report in `automations/boykush/livt.json` are built into the binary, so there is no copy to keep, and a changed definition or domain rule reaches them with the next release.
+`livt help glossary` tells people who use livt what its words mean. `ubiquitous/`, its English in `internal/glossary/en/`, and the report in `automations/boykush/livt.json` are built into the binary; a Japanese locale shows the Japanese, and any other the English. There is no copy to keep, and a changed definition or domain rule reaches them with the next release.
 
 ## Commits and pull requests
 

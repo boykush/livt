@@ -11,7 +11,7 @@ import (
 // is what this repository said when it was built. Embedding reaches only below
 // the package's directory, which is why they are named here and not in cmd.
 //
-//go:embed ubiquitous automations/boykush/livt.json
+//go:embed ubiquitous internal/glossary/en automations/boykush/livt.json
 var own embed.FS
 
 func main() {

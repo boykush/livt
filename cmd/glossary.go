@@ -1,6 +1,7 @@
 package cmd
 
 import (
+	"cmp"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -12,6 +13,7 @@ import (
 	"github.com/boykush/livt/internal/collect"
 	"github.com/boykush/livt/internal/parser"
 	"github.com/boykush/livt/internal/uri"
+	"github.com/caarlos0/env/v11"
 	"github.com/spf13/cobra"
 )
 
@@ -25,11 +27,22 @@ func newGlossaryCmd(own fs.FS) *cobra.Command {
 		Hidden: true,
 	}
 	topic.SetHelpFunc(func(cmd *cobra.Command, _ []string) {
-		if err := writeGlossary(cmd.OutOrStdout(), own); err != nil {
+		if err := writeGlossary(cmd.OutOrStdout(), own, glossaryDir()); err != nil {
 			cmd.PrintErrln("Error:", err)
 		}
 	})
 	return topic
+}
+
+// glossaryDir is where the terms are read from: Japanese for a Japanese locale,
+// and English for any other, which is livt's own default.
+func glossaryDir() string {
+	// String fields have no conversion to fail, so ParseAs cannot return an error.
+	cfg, _ := env.ParseAs[environment]()
+	if strings.HasPrefix(cmp.Or(cfg.LCAll, cfg.LCMessages, cfg.Lang), "ja") {
+		return "ubiquitous"
+	}
+	return "internal/glossary/en"
 }
 
 // livtLink is a link to a livt URI. In livt's own definitions it is an address
@@ -37,12 +50,12 @@ func newGlossaryCmd(own fs.FS) *cobra.Command {
 // so only the words of the link are shown.
 var livtLink = regexp.MustCompile(`\[([^\]]*)\]\(livt://[^)\s]*\)`)
 
-func writeGlossary(out io.Writer, own fs.FS) error {
-	ubiquitous, err := fs.Sub(own, "ubiquitous")
+func writeGlossary(out io.Writer, own fs.FS, dir string) error {
+	glossary, err := fs.Sub(own, dir)
 	if err != nil {
 		return err
 	}
-	terms, err := parser.ParseAllTermsFS(ubiquitous)
+	terms, err := parser.ParseAllTermsFS(glossary)
 	if err != nil {
 		return err
 	}

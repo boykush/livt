@@ -71,6 +71,10 @@ func isCleanShutdown(err error) bool {
 // environment declares every environment variable livt reads.
 type environment struct {
 	Root string `env:"LIVT_ROOT"`
+	// The locale, in the order POSIX gives them: the first one set decides.
+	LCAll      string `env:"LC_ALL"`
+	LCMessages string `env:"LC_MESSAGES"`
+	Lang       string `env:"LANG"`
 }
 
 // resolveRoot selects the livt repository location: the --root flag wins, then the
