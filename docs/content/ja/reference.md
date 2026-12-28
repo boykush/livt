@@ -20,7 +20,7 @@ livt には別冊のマニュアルはありません。知りたいことは次
 
 ## livt の言葉の意味
 
-[livt-docs](https://github.com/boykush/livt/blob/main/plugins/livt-docs/README.md) — AI エージェントが livt の用語を引けるようにする plugin
+`livt help glossary`
 
 ## URI が指している先
 

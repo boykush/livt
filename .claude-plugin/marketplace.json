@@ -5,7 +5,7 @@
     "email": "boykush315@gmail.com"
   },
   "metadata": {
-    "description": "Claude Code plugins for livt: livt-repository writes a livt repository, from deciding what to build to the examples of agreed rules, livt-implementation lets an implementation repository's agent read the product's text over MCP and point at it from tests and code, and livt-docs looks up what livt's own words mean",
+    "description": "Claude Code plugins for livt: livt-repository writes a livt repository, from deciding what to build to the examples of agreed rules, and livt-implementation lets an implementation repository's agent read the product's text over MCP and point at it from tests and code",
     "version": "9.0.0"
   },
   "plugins": [
@@ -16,10 +16,6 @@
     {
       "name": "livt-implementation",
       "source": "./plugins/livt-implementation"
-    },
-    {
-      "name": "livt-docs",
-      "source": "./plugins/livt-docs"
     }
   ],
   "renames": {
@@ -29,6 +25,7 @@
     "livt-automation": "livt-implementation",
     "livt-codification": "livt-implementation",
     "livt-ubiquitous": "livt-implementation",
+    "livt-docs": null,
     "livt-design": null,
     "livt-delivery": null
   }

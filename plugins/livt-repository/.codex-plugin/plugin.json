@@ -1,7 +1,7 @@
 {
   "name": "livt-repository",
   "version": "9.0.0",
-  "description": "Write a livt repository, where a product's text is kept: skills for product discovery (story maps, with experts on the Opportunity Canvas and User Story Mapping), BDD's discovery (story cards, example mappings) and formulation (the examples of agreed rules), for design rules, and for what every phase shares: changing a rule, provisional or agreed, defining a term of the ubiquitous language, and previewing the change",
+  "description": "Write a livt repository, where a product's text is kept: skills for product discovery (story maps, with experts on the Opportunity Canvas and User Story Mapping), BDD's discovery (story cards, example mappings) and formulation (the examples of agreed rules), for design rules, and for what every phase shares: changing a rule, provisional or agreed, defining a term of the ubiquitous language, previewing the change, and looking up what livt's own words mean",
   "author": {
     "name": "boykush",
     "email": "boykush315@gmail.com"
@@ -22,7 +22,7 @@
   "interface": {
     "displayName": "livt Repository",
     "shortDescription": "Record what a team decided, and keep its rules",
-    "longDescription": "Write a livt repository, where a product's text is kept: skills for product discovery (story maps, with experts on the Opportunity Canvas and User Story Mapping), BDD's discovery (story cards, example mappings) and formulation (the examples of agreed rules), for design rules, and for what every phase shares: changing a rule, provisional or agreed, defining a term of the ubiquitous language, and previewing the change",
+    "longDescription": "Write a livt repository, where a product's text is kept: skills for product discovery (story maps, with experts on the Opportunity Canvas and User Story Mapping), BDD's discovery (story cards, example mappings) and formulation (the examples of agreed rules), for design rules, and for what every phase shares: changing a rule, provisional or agreed, defining a term of the ubiquitous language, previewing the change, and looking up what livt's own words mean",
     "developerName": "boykush",
     "category": "Engineering",
     "capabilities": [

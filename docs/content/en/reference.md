@@ -20,7 +20,7 @@ The skills that write them, under [plugins/](https://github.com/boykush/livt/tre
 
 ## What livt's own words mean
 
-[livt-docs](https://github.com/boykush/livt/blob/main/plugins/livt-docs/README.md) — a plugin that lets your coding agent look them up
+`livt help glossary`
 
 ## What a URI points at
 

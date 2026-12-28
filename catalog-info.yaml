@@ -43,10 +43,6 @@ metadata:
   description: >-
     livt 自身の用語集とドメインルールを返す remote MCP サーバー。読み取り専用・無認証。
     公開エンドポイントは infrastructure-as-code が持つ
-  links:
-    - url: https://github.com/boykush/livt/blob/main/plugins/livt-docs/.claude-plugin/plugin.json
-      title: 接続先の持ち主（plugin livt-docs）
-      icon: github
 spec:
   type: mcp-server
   lifecycle: production

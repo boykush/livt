@@ -21,7 +21,12 @@ func splitFrontmatter(path string) (key, frontmatter, body string, err error) {
 		return "", "", "", err
 	}
 
-	key = strings.TrimSuffix(filepath.Base(path), ".md")
+	frontmatter, body = cutFrontmatter(data)
+	return strings.TrimSuffix(filepath.Base(path), ".md"), frontmatter, body, nil
+}
+
+// cutFrontmatter separates the frontmatter from the body of a file already read.
+func cutFrontmatter(data []byte) (frontmatter, body string) {
 	lines := strings.Split(string(data), "\n")
 
 	// Frontmatter is only recognized when the file opens with a --- fence.
@@ -30,14 +35,14 @@ func splitFrontmatter(path string) (key, frontmatter, body string, err error) {
 			if strings.TrimRight(lines[i], "\r") == "---" {
 				frontmatter = strings.Join(lines[1:i], "\n")
 				body = strings.TrimSpace(strings.Join(lines[i+1:], "\n"))
-				return key, frontmatter, body, nil
+				return frontmatter, body
 			}
 		}
 		// Unterminated fence: treat the remainder as frontmatter, no body.
-		return key, strings.Join(lines[1:], "\n"), "", nil
+		return strings.Join(lines[1:], "\n"), ""
 	}
 
-	return key, "", strings.TrimSpace(string(data)), nil
+	return "", strings.TrimSpace(string(data))
 }
 
 // parseNamedFrontmatter pulls out the reserved name field and keeps every other

@@ -2,7 +2,9 @@ package parser
 
 import (
 	"fmt"
-	"path/filepath"
+	"io/fs"
+	"os"
+	"path"
 	"strings"
 
 	"github.com/boykush/livt/internal/domain"
@@ -24,17 +26,18 @@ func ParseTerm(ubiquitousDir, ref string) (*domain.Term, error) {
 	if !ok {
 		return nil, fmt.Errorf("invalid term reference %q", ref)
 	}
-	return parseTermFile(filepath.Join(ubiquitousDir, ctx, key+".md"), ctx)
+	return parseTermFile(os.DirFS(ubiquitousDir), path.Join(ctx, key+".md"), ctx)
 }
 
 // parseTermFile reads one term file. The context comes from the caller rather
 // than the path: only the caller knows which directory is the ubiquitous root,
 // and so which leading segment is a context rather than part of it.
-func parseTermFile(path, ctx string) (*domain.Term, error) {
-	key, frontmatter, body, err := splitFrontmatter(path)
+func parseTermFile(ubiquitous fs.FS, name, ctx string) (*domain.Term, error) {
+	data, err := fs.ReadFile(ubiquitous, name)
 	if err != nil {
 		return nil, err
 	}
+	frontmatter, body := cutFrontmatter(data)
 
 	var fm termFrontmatter
 	if frontmatter != "" {
@@ -45,7 +48,7 @@ func parseTermFile(path, ctx string) (*domain.Term, error) {
 
 	term := &domain.Term{
 		Ctx:         ctx,
-		Key:         key,
+		Key:         strings.TrimSuffix(path.Base(name), ".md"),
 		Name:        fm.Name,
 		Definition:  strings.TrimSpace(fm.Definition),
 		Explanation: body,
@@ -62,25 +65,31 @@ func parseTermFile(path, ctx string) (*domain.Term, error) {
 // context is one path segment, the same shape its URI carries — and each glob
 // sorts, so the order a build renders is the order the filesystem lays out.
 func ParseAllTerms(ubiquitousDir string) ([]*domain.Term, error) {
-	rooted, err := filepath.Glob(filepath.Join(ubiquitousDir, "*.md"))
+	return ParseAllTermsFS(os.DirFS(ubiquitousDir))
+}
+
+// ParseAllTermsFS is ParseAllTerms for a ubiquitous directory that is not on
+// disk, such as the one built into livt.
+func ParseAllTermsFS(ubiquitous fs.FS) ([]*domain.Term, error) {
+	rooted, err := fs.Glob(ubiquitous, "*.md")
 	if err != nil {
 		return nil, err
 	}
-	scoped, err := filepath.Glob(filepath.Join(ubiquitousDir, "*", "*.md"))
+	scoped, err := fs.Glob(ubiquitous, "*/*.md")
 	if err != nil {
 		return nil, err
 	}
 
 	var terms []*domain.Term
 	for _, f := range rooted {
-		term, err := parseTermFile(f, "")
+		term, err := parseTermFile(ubiquitous, f, "")
 		if err != nil {
 			return nil, err
 		}
 		terms = append(terms, term)
 	}
 	for _, f := range scoped {
-		term, err := parseTermFile(f, filepath.Base(filepath.Dir(f)))
+		term, err := parseTermFile(ubiquitous, f, path.Dir(f))
 		if err != nil {
 			return nil, err
 		}
