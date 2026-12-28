@@ -95,7 +95,7 @@ func filterState(state, param, label string, values []string) ComponentState {
 			if value == "" {
 				on, name = nil, "—"
 			}
-			if added, ok := sampleOpportunitiesAdded[domain.OpportunityKey{Value: value}]; ok && param == opportunityFilterParam {
+			if added, ok := sampleOpportunitiesAdded[domain.OpportunityKey{Value: value}]; ok && state == "by-opportunity" {
 				name += " (" + added.Format(time.DateOnly) + ")"
 			}
 			fmt.Fprintf(&buf, `<div data-filter-values="%s" class="bg-white rounded-lg border border-gray-200 px-5 py-4 mb-3 text-sm text-gray-700">%s</div>`,
