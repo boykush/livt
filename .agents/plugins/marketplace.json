@@ -27,18 +27,6 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Engineering"
-    },
-    {
-      "name": "livt-docs",
-      "source": {
-        "source": "local",
-        "path": "./plugins/livt-docs"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Engineering"
     }
   ]
 }

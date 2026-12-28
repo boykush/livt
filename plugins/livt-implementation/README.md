@@ -2,7 +2,7 @@
 
 Build from a livt repository, in the repository your code lives in. The plugin connects your coding agent to a locally running livt MCP server, so it can read the product's text — story maps, stories, example mappings, rules, and the ubiquitous language — and brings the skills for pointing back at that text from tests and code.
 
-Install it in each implementation repository. The livt repository itself has [livt-repository](../livt-repository/README.md) instead, and nothing here writes there. To let your agent look up what livt's own words mean, add [livt-docs](../livt-docs/README.md) beside it.
+Install it in each implementation repository. The livt repository itself has [livt-repository](../livt-repository/README.md) instead, and nothing here writes there. `livt help glossary` says what livt's own words mean.
 
 ## Where it sits
 

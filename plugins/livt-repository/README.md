@@ -51,6 +51,7 @@ The rules a product keeps at an interface it is used through, such as a GUI, an 
 
 - **`/change-rule`** — add, reword, replace or retire a rule, with its examples, each step as its own fine-grained commit. A change to an agreed rule is agreed in the pull request, and merging it is the agreement. A new rule that is not agreed yet goes on file as a provisional rule, with `status: proposed` and the people whose agreement it needs, so the team can go ahead on it meanwhile; the same skill records that they agreed or turned it down. It rewords an unclear question too.
 - **`/define-term`** — define a term of the ubiquitous language in the team's own words, or decide that it needs no definition. No two definitions set out to explain the same thing.
+- **`/livt-glossary`** — look up what livt's own words mean, such as a provisional rule or a domain rule, with `livt help glossary`. It needs a `livt` that has that topic, and answers for the version you have. Your product's words stay in your `ubiquitous/`.
 - **`/preview-changes`** — serve the livt site with the diff of the current branch and open it in a browser, from the start of the work, so every edit is read as livt renders it. It is the one skill here that names platforms, because how a browser gets opened is a fact about each of them.
 
 ## What these skills teach, and what they leave to you
@@ -110,7 +111,6 @@ What stays yours is the trigger, the ruleset, and the token. An action can ship 
 ```
 /plugin marketplace add boykush/livt
 /plugin install livt-repository@livt-claude-code-plugins
-/plugin install livt-docs@livt-claude-code-plugins
 ```
 
 For Codex:
@@ -118,10 +118,7 @@ For Codex:
 ```bash
 codex plugin marketplace add boykush/livt
 codex plugin add livt-repository@livt-codex-plugins
-codex plugin add livt-docs@livt-codex-plugins
 ```
-
-[livt-docs](../livt-docs/README.md) is recommended beside this plugin: it lets your agent look up what livt's own words mean, such as a provisional rule. It is a plugin apart because it connects to an MCP server outside your machine, and everything here works without it.
 
 ### With apm
 
