@@ -112,7 +112,7 @@ func boardFrameState(state string, steps int) ComponentState {
 		if err != nil {
 			return "", err
 		}
-		step := `<div class="shrink-0 w-[180px] bg-blue-100 border-l-4 border-blue-400 p-3 rounded shadow text-sm font-semibold text-gray-800">` + sampleStory + `</div>`
+		step := `<div class="shrink-0 w-[180px] bg-white border-l-4 border-gray-300 p-3 rounded shadow text-sm font-semibold text-gray-800">` + sampleStory + `</div>`
 		return template.HTML(style.String() + `<div class="board-surface"><div class="px-6 py-4"><div class="mb-2">` + string(title) +
 			`</div><div class="board-frame"><div class="flex gap-2 w-max">` + strings.Repeat(step, steps) + `</div></div></div></div>` + drag.String()), nil
 	}}

@@ -49,7 +49,7 @@ var stickyFaces = map[uri.Kind]resourceFace{
 	uri.KindOpportunity: {rest: "bg-orange-100 border-orange-400", label: "text-orange-700"},
 	uri.KindStory:       {rest: "bg-yellow-100 border-yellow-400", label: "text-yellow-800"},
 	uri.KindDesignRule:  {rest: "bg-teal-50 border-teal-400", label: "text-teal-700"},
-	kindDomainRule:      {rest: "bg-slate-100 border-slate-400", label: "text-slate-600"},
+	kindDomainRule:      {rest: "bg-pink-50 border-pink-300", label: "text-pink-700"},
 }
 
 // kindDomainRule is no kind of livt URI: a domain rule is read from the

@@ -70,7 +70,7 @@ func searchKinds() []searchKind {
 		{searchMapping, "label.example-mapping", "bg-yellow-400", "text-yellow-800", "text-yellow-800 bg-yellow-50 border-yellow-200 hover:bg-yellow-100 aria-pressed:bg-yellow-700 aria-pressed:border-yellow-700"},
 		{searchTerm, "glossary.term", "bg-pink-400", "text-pink-700", "text-pink-700 bg-pink-50 border-pink-200 hover:bg-pink-100 aria-pressed:bg-pink-600 aria-pressed:border-pink-600"},
 		{searchDesignRule, "mapping.design-rule", "bg-teal-400", "text-teal-700", "text-teal-700 bg-teal-50 border-teal-200 hover:bg-teal-100 aria-pressed:bg-teal-700 aria-pressed:border-teal-700"},
-		{searchDomainRule, "label.domain-rule", "bg-slate-400", "text-slate-600", "text-slate-700 bg-slate-100 border-slate-200 hover:bg-slate-200 aria-pressed:bg-slate-600 aria-pressed:border-slate-600"},
+		{searchDomainRule, "label.domain-rule", "bg-pink-300", "text-pink-600", "text-pink-600 bg-white border-pink-200 hover:bg-pink-50 aria-pressed:bg-pink-600 aria-pressed:border-pink-600"},
 		{searchRule, "label.rule", "bg-blue-400", "text-blue-700", "text-blue-700 bg-blue-50 border-blue-200 hover:bg-blue-100 aria-pressed:bg-blue-600 aria-pressed:border-blue-600"},
 		{searchProvisional, "label.provisional-rule", "bg-sky-300", "text-sky-700", "text-sky-700 bg-sky-50 border-sky-200 hover:bg-sky-100 aria-pressed:bg-sky-700 aria-pressed:border-sky-700"},
 		{searchQuestion, "label.question", "bg-red-400", "text-red-700", "text-red-700 bg-red-50 border-red-200 hover:bg-red-100 aria-pressed:bg-red-600 aria-pressed:border-red-600"},

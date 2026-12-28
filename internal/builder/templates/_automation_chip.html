@@ -5,12 +5,13 @@
 {{define "test-chip"}}
 {{/*
 A test that cites the sticky, and the sticky's only automation mark: a document
-with a play button, BDD's executable specification, on a filled chip. The chip
-is violet on rules and examples alike, since the sticky's own colour already
-says which it is, and it stays off the greens and reds test runners spend on
-results — livt knows a test cites the sticky, not that it passes.
+with a play button, BDD's executable specification, on a white chip. Its
+violet is GitHub's for merged, since the tests livt collects are those on main,
+and it is the same on rules and examples alike, since the sticky's own colour
+already says which it is. It stays off the greens and reds test runners spend
+on results — livt knows a test cites the sticky, not that it passes.
 */}}
-{{if .URL}}<a href="{{.URL}}" target="_blank" rel="noopener" title="{{t "mapping.automated-title"}}" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline">{{template "icon-test"}}<span class="min-w-0 break-all">{{.Label}}:{{.Line}}</span></a>{{else}}<span title="{{t "mapping.automated-title"}}" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200">{{template "icon-test"}}<span class="min-w-0 break-all">{{.Label}}:{{.Line}}</span></span>{{end}}
+{{if .URL}}<a href="{{.URL}}" target="_blank" rel="noopener" title="{{t "mapping.automated-title"}}" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-white font-semibold text-violet-700 ring-1 ring-inset ring-violet-400 hover:underline">{{template "icon-test"}}<span class="min-w-0 break-all">{{.Label}}:{{.Line}}</span></a>{{else}}<span title="{{t "mapping.automated-title"}}" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-white font-semibold text-violet-700 ring-1 ring-inset ring-violet-400">{{template "icon-test"}}<span class="min-w-0 break-all">{{.Label}}:{{.Line}}</span></span>{{end}}
 {{end}}
 
 {{define "issue-chip"}}

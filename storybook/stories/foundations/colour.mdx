@@ -3,20 +3,67 @@ import { Sample } from "../../.storybook/sample.js";
 
 <Meta title="Foundations/Colour" />
 
+export const swatches = (rows) => `
+<div class="grid grid-cols-3 gap-x-8 gap-y-6">
+  ${rows
+    .map(
+      ([name, ...colours]) => `
+  <div class="flex items-center gap-4">
+    <div class="flex shrink-0 overflow-hidden rounded border border-gray-200">${colours.map((colour) => `<span class="w-10 h-10 bg-${colour}"></span>`).join("")}</div>
+    <div><div class="text-sm font-semibold text-gray-800">${name}</div><code class="whitespace-nowrap text-xs font-mono text-gray-500">${colours.join(" / ")}</code></div>
+  </div>`,
+    )
+    .join("")}
+</div>`;
+
 # Colour
 
-付箋や印の色で、何を表すものかを見分ける。ルールの青は、ユーザータスクの付箋にも使っている。
+## livtリソースの色
 
-<Sample html={`
-<div class="space-y-3">
-  <div class="flex items-center gap-4"><span class="w-2.5 h-2.5 rounded-sm bg-yellow-400"></span><span class="w-48 text-sm text-gray-700">ストーリー</span><code class="text-xs font-mono text-gray-500">yellow-400</code></div>
-  <div class="flex items-center gap-4"><span class="w-2.5 h-2.5 rounded-sm bg-blue-400"></span><span class="w-48 text-sm text-gray-700">ルール</span><code class="text-xs font-mono text-gray-500">blue-400</code></div>
-  <div class="flex items-center gap-4"><span class="w-2.5 h-2.5 rounded-sm bg-sky-300"></span><span class="w-48 text-sm text-gray-700">仮ルール</span><code class="text-xs font-mono text-gray-500">sky-300</code></div>
-  <div class="flex items-center gap-4"><span class="w-2.5 h-2.5 rounded-sm bg-green-400"></span><span class="w-48 text-sm text-gray-700">具体例</span><code class="text-xs font-mono text-gray-500">green-400</code></div>
-  <div class="flex items-center gap-4"><span class="w-2.5 h-2.5 rounded-sm bg-red-400"></span><span class="w-48 text-sm text-gray-700">疑問点</span><code class="text-xs font-mono text-gray-500">red-400</code></div>
-  <div class="flex items-center gap-4"><span class="w-2.5 h-2.5 rounded-sm bg-orange-400"></span><span class="w-48 text-sm text-gray-700">オポチュニティ</span><code class="text-xs font-mono text-gray-500">orange-400</code></div>
-  <div class="flex items-center gap-4"><span class="w-2.5 h-2.5 rounded-sm bg-purple-400"></span><span class="w-48 text-sm text-gray-700">ユーザーストーリーマップ</span><code class="text-xs font-mono text-gray-500">purple-400</code></div>
-  <div class="flex items-center gap-4"><span class="w-2.5 h-2.5 rounded-sm bg-pink-400"></span><span class="w-48 text-sm text-gray-700">ユビキタス言語</span><code class="text-xs font-mono text-gray-500">pink-400</code></div>
-  <div class="flex items-center gap-4"><span class="w-2.5 h-2.5 rounded-sm bg-teal-400"></span><span class="w-48 text-sm text-gray-700">デザインルール</span><code class="text-xs font-mono text-gray-500">teal-400</code></div>
-</div>
-`} />
+**目的**：livt で重要な livtリソースを、ほかの情報より目立たせる。
+
+どの色を使うかは、実例マッピングなどの一般的なプラクティスに従う。ストーリーの黄、ルールの青、具体例の緑、疑問点の赤は、実例マッピングの付箋の色である。
+
+<Sample
+  html={swatches([
+    ["オポチュニティ", "orange-400", "orange-100"],
+    ["ユーザーストーリーマップ", "purple-400", "purple-100"],
+    ["ストーリー", "yellow-400", "yellow-100"],
+    ["ルール", "blue-400", "blue-100"],
+    ["仮ルール", "sky-300", "sky-50"],
+    ["具体例", "green-400", "green-100"],
+    ["疑問点", "red-400", "red-100"],
+    ["ユビキタス言語", "pink-400", "pink-100"],
+    ["デザインルール", "teal-400", "teal-50"],
+  ])}
+/>
+
+- livtリソースの色は、ドメインルールを除いて、livtリソースにだけ使う。
+- 仮ルールは、疑問点の赤ではなく、ルールより薄い青にする。
+- ドメインルールは livtリソースではないが、用語に紐づくので、ユビキタス言語の桃色を薄くして使う。
+
+<Sample html={swatches([["ドメインルール", "pink-300", "pink-50"]])} />
+
+使っている部品：[Sticky](?path=/docs/components-sticky--docs)、[List item](?path=/docs/components-list-item--docs)、[Side menu](?path=/docs/components-side-menu--docs)
+
+## 差分の色
+
+**目的**：livt は Git をベースにしたツールなので、差分を Git の見せ方に近づけ、親しみを持って読めるようにする。
+
+<Sample
+  html={swatches([
+    ["追加", "green-300", "green-100"],
+    ["廃止", "red-300", "red-100"],
+    ["変更", "amber-100"],
+  ])}
+/>
+
+緑は具体例、赤は疑問点の色でもある。差分では、Git と同じ意味で使う。
+
+使っている部品：[Body text diff](?path=/docs/components-body-text-diff--docs)
+
+## 自動化の色
+
+**目的**：自動化は main に入ったテストで示すので、GitHub のマージ済みの紫に近づけ、親しみを持って読めるようにする。
+
+<Sample html={swatches([["自動化", "violet-700", "violet-400", "white"]])} />
