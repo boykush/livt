@@ -3045,7 +3045,7 @@
     
     
     <div class="rule-body min-w-0">
-    <span class="rule-name sticky-text">用語の定義は frontmatter の definition から、説明は本文から読む</span>
+    <span class="rule-name sticky-text">用語の定義は frontmatter の definition から、説明は本文から読み、definition がなければ本文を定義として読む</span>
     
     
     
@@ -3100,7 +3100,7 @@
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">definition のない用語は、本文があっても定義が空になり、本文は説明として読める</span>
+  <span class="sticky-text">definition のない用語は、本文が定義として用語集にも用語のページにも出て、説明の欄はない</span>
   
   
   
@@ -3124,7 +3124,7 @@
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">本文のない用語のページには、説明の欄がない</span>
+  <span class="sticky-text">definition だけを書いて本文のない用語のページにも、説明の欄はない</span>
   
   
   
@@ -4550,7 +4550,7 @@
 <div class="list-head items-baseline gap-2">
   <span class="w-2.5 h-2.5 rounded-sm bg-blue-400"></span>
   <h2 class="text-sm font-semibold text-gray-800">ルール</h2>
-  <span class="text-xs text-gray-400">6</span>
+  <span class="text-xs text-gray-400">7</span>
 </div>
 
 
@@ -4736,7 +4736,7 @@
 
 
   <div class="example-body min-w-0">
-  <span class="sticky-text">本文に書いた説明は、どれだけ長くても警告されない</span>
+  <span class="sticky-text">definition のある用語の本文は説明で、どれだけ長くても警告されない</span>
   
   
   
@@ -5413,6 +5413,95 @@
 <a href="https://github.com/boykush/livt/blob/7332ba5775de84940b1618a8fe8fff694aed27f8/internal/config/config_test.go#L103" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: config_test.go:103</span></a>
 
   </div>
+  
+  </div>
+</div>
+
+
+  
+  </div>
+  
+</div>
+
+
+  
+
+
+<div class="rule-group" data-rule-group data-foldable>
+  
+  
+  <div id="frame-mapping-warn-about-long-term-definitions-rule-R-07" class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+    
+    
+    
+
+
+
+<a href="../mapping/warn-about-long-term-definitions.html#rule-R-07" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: R-07"
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-400/70 hover:text-blue-600"><span data-copy-idle class="truncate">R-07</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+
+
+    
+    
+    <div class="rule-body min-w-0">
+    <span class="rule-name sticky-text">本文が定義になっている用語が長いときは、definition に短く書き、残りを説明として本文に残せることを案内する</span>
+    
+    
+    
+    
+    
+    
+    
+    </div>
+    
+    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>2</span>
+    
+  </div>
+  
+  <div class="example-stack">
+  
+  
+
+
+
+
+<div id="frame-mapping-warn-about-long-term-definitions-rule-R-07-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
+
+
+
+<a href="../mapping/warn-about-long-term-definitions.html#rule-R-07-example-EX-01" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-01"
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+
+
+  <div class="example-body min-w-0">
+  <span class="sticky-text">definition のない用語の本文が251字のとき、警告とともに案内される</span>
+  
+  
+  
+  </div>
+</div>
+
+
+  
+  
+
+
+
+
+<div id="frame-mapping-warn-about-long-term-definitions-rule-R-07-example-EX-02" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+  
+
+
+
+<a href="../mapping/warn-about-long-term-definitions.html#rule-R-07-example-EX-02" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-02"
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+
+
+  <div class="example-body min-w-0">
+  <span class="sticky-text">definition が251字の用語だけのときは、案内されない</span>
+  
+  
   
   </div>
 </div>
