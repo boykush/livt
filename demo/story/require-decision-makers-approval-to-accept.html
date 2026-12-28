@@ -139,12 +139,15 @@
   
   <section class="mt-7">
     <h2 class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-3">説明</h2>
-    <div class="bg-white rounded-lg border border-gray-200 px-6 py-5">
-      <div class="prose prose-sm max-w-none text-gray-700 leading-loose"><p>実例マッピングメンテナーとして<br>
+    
+
+<div class="bg-white rounded-lg border border-gray-200 px-6 py-5">
+  <div class="prose prose-sm max-w-none text-gray-700 leading-loose"><p>実例マッピングメンテナーとして<br>
 ルールを合意された状態にする変更に、合意が要る人の承認を求めたい<br>
 そうすれば合意していないルールが、合意されたルールとして記録されずに済む</p>
 </div>
-    </div>
+</div>
+
   </section>
   
 
@@ -1303,7 +1306,11 @@
     var blocks = document.querySelectorAll('pre > code.language-mermaid');
     if (!blocks.length) return;
     function draw(i) {
-      if (i === blocks.length) return;
+      if (i === blocks.length) {
+        
+        document.documentElement.dataset.mermaidDone = '';
+        return;
+      }
       window.mermaid.render('mermaid-' + i, blocks[i].textContent).then(function (drawn) {
         var figure = document.createElement('figure');
         

@@ -93,12 +93,15 @@
   
   <section class="mt-7">
     <h2 class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-3">オポチュニティ</h2>
-    <div class="bg-white rounded-lg border border-gray-200 px-6 py-5">
-      <div class="prose prose-sm max-w-none text-gray-700 leading-loose"><p>合意した決定がディスカバリー側に留まり、実装リポジトリの開発者が読みに来ない。<br>
+    
+
+<div class="bg-white rounded-lg border border-gray-200 px-6 py-5">
+  <div class="prose prose-sm max-w-none text-gray-700 leading-loose"><p>合意した決定がディスカバリー側に留まり、実装リポジトリの開発者が読みに来ない。<br>
 ルール単位で決定を引けて、テストからルールや具体例へ戻れるようにすると、<br>
 「実装したつもり」の取り違えが減り、仕様が生き続けるドキュメントとして機能する。</p>
 </div>
-    </div>
+</div>
+
   </section>
   
 </main>
@@ -154,7 +157,11 @@
     var blocks = document.querySelectorAll('pre > code.language-mermaid');
     if (!blocks.length) return;
     function draw(i) {
-      if (i === blocks.length) return;
+      if (i === blocks.length) {
+        
+        document.documentElement.dataset.mermaidDone = '';
+        return;
+      }
       window.mermaid.render('mermaid-' + i, blocks[i].textContent).then(function (drawn) {
         var figure = document.createElement('figure');
         

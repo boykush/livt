@@ -155,12 +155,15 @@
   
   <section class="mt-7">
     <h2 class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-3">説明</h2>
-    <div class="bg-white rounded-lg border border-gray-200 px-6 py-5">
-      <div class="prose prose-sm max-w-none text-gray-700 leading-loose"><p>ユビキタス言語をメンテナンスする人として<br>
+    
+
+<div class="bg-white rounded-lg border border-gray-200 px-6 py-5">
+  <div class="prose prose-sm max-w-none text-gray-700 leading-loose"><p>ユビキタス言語をメンテナンスする人として<br>
 長くなりすぎた用語の定義に警告で気づきたい<br>
 そうすればユビキタス言語が、誰もメンテナンスできない文書に膨れ上がる前に手を打てる</p>
 </div>
-    </div>
+</div>
+
   </section>
   
 
@@ -1250,7 +1253,11 @@
     var blocks = document.querySelectorAll('pre > code.language-mermaid');
     if (!blocks.length) return;
     function draw(i) {
-      if (i === blocks.length) return;
+      if (i === blocks.length) {
+        
+        document.documentElement.dataset.mermaidDone = '';
+        return;
+      }
       window.mermaid.render('mermaid-' + i, blocks[i].textContent).then(function (drawn) {
         var figure = document.createElement('figure');
         

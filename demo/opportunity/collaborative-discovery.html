@@ -93,12 +93,15 @@
   
   <section class="mt-7">
     <h2 class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-3">オポチュニティ</h2>
-    <div class="bg-white rounded-lg border border-gray-200 px-6 py-5">
-      <div class="prose prose-sm max-w-none text-gray-700 leading-loose"><p>ディスカバリーの成果はボードに置かれたまま古びていく。素のままの記録は粗く、バージョン管理も整合性チェックも効かない。<br>
+    
+
+<div class="bg-white rounded-lg border border-gray-200 px-6 py-5">
+  <div class="prose prose-sm max-w-none text-gray-700 leading-loose"><p>ディスカバリーの成果はボードに置かれたまま古びていく。素のままの記録は粗く、バージョン管理も整合性チェックも効かない。<br>
 記録し、ルールが変わるたびに更新し続けられるようにすると、<br>
 同じ議論をやり直さずに済み、協働結果がそのまま決定の記録として使えるようになる。</p>
 </div>
-    </div>
+</div>
+
   </section>
   
 </main>
@@ -154,7 +157,11 @@
     var blocks = document.querySelectorAll('pre > code.language-mermaid');
     if (!blocks.length) return;
     function draw(i) {
-      if (i === blocks.length) return;
+      if (i === blocks.length) {
+        
+        document.documentElement.dataset.mermaidDone = '';
+        return;
+      }
       window.mermaid.render('mermaid-' + i, blocks[i].textContent).then(function (drawn) {
         var figure = document.createElement('figure');
         
