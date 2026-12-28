@@ -1,8 +1,20 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 import { Sample } from "../../.storybook/sample.js";
-import { change, compare, kinds, mark, menu, opportunityCard, resources, row, status, sticky, testChip } from "../../.storybook/parts.js";
 
 <Meta title="Foundations/Colour" />
+
+export const swatches = (rows) => `
+<div class="grid grid-cols-3 gap-x-8 gap-y-6">
+  ${rows
+    .map(
+      ([name, ...colours]) => `
+  <div class="flex items-center gap-4">
+    <div class="flex shrink-0 overflow-hidden rounded border border-gray-200">${colours.map((colour) => `<span class="w-10 h-10 bg-${colour}"></span>`).join("")}</div>
+    <div><div class="text-sm font-semibold text-gray-800">${name}</div><code class="whitespace-nowrap text-xs font-mono text-gray-500">${colours.join(" / ")}</code></div>
+  </div>`,
+    )
+    .join("")}
+</div>`;
 
 # Colour
 
@@ -12,71 +24,43 @@ import { change, compare, kinds, mark, menu, opportunityCard, resources, row, st
 
 どの色を使うかは、実例マッピングなどの一般的なプラクティスに従う。ストーリーの黄、ルールの青、具体例の緑、疑問点の赤は、実例マッピングの付箋の色である。
 
-ボードの付箋は塗り、一覧の行は左端だけ、メニューや見出しは小さな印に、同じ色を使う。サイトにない組み合わせは空けてある。
+<Sample
+  html={swatches([
+    ["オポチュニティ", "orange-400", "orange-100"],
+    ["ユーザーストーリーマップ", "purple-400", "purple-100"],
+    ["ストーリー", "yellow-400", "yellow-100"],
+    ["ルール", "blue-400", "blue-100"],
+    ["仮ルール", "sky-300", "sky-50"],
+    ["具体例", "green-400", "green-100"],
+    ["疑問点", "red-400", "red-100"],
+    ["ユビキタス言語", "pink-400", "pink-100"],
+    ["デザインルール", "teal-400", "teal-50"],
+  ])}
+/>
 
-<Sample html={`
-<div class="grid grid-cols-[11rem_180px_minmax(0,1fr)_3rem] gap-x-6 gap-y-3 items-center">
-  <span></span><span class="text-xs text-gray-500">ボードの付箋</span><span class="text-xs text-gray-500">一覧の行</span><span class="text-xs text-gray-500">印</span>
-  ${resources
-    .map(
-      (kind) => `
-  <div><div class="text-sm font-semibold text-gray-800">${kinds[kind].name}</div><code class="text-xs font-mono text-gray-500">${kinds[kind].mark.replace("bg-", "")}</code></div>
-  <div>${sticky(kind)}</div>
-  <div>${kinds[kind].row ? row(kind) : kind === "opportunity" ? opportunityCard() : ""}</div>
-  <div>${mark(kind)}</div>`,
-    )
-    .join("")}
-</div>
-`} />
+- livtリソースの色は、livtリソースにだけ使う。
+- 仮ルールは、疑問点の赤ではなく、ルールより薄い青にする。
 
-### 使い方
-
-<Sample html={`
-${compare(
-  { text: "livtリソースの一覧にだけ、印を付ける", html: menu() },
-  { text: "ボードやタスクにも、印を付ける", html: menu("bg-indigo-400") },
-)}
-${compare(
-  { text: "赤い付箋は、疑問点だけにする", html: `<div class="flex flex-col gap-2">${sticky("provisionalRule", "発送前なら取り消しできる")}${sticky("question", "一部だけ取り消せるか")}</div>` },
-  { text: "仮ルールも、赤い付箋にする", html: `<div class="flex flex-col gap-2">${sticky("question", "発送前なら取り消しできる", "!text-base font-semibold")}${sticky("question", "一部だけ取り消せるか")}</div>` },
-)}
-`} />
-
-付箋は[Sticky](?path=/docs/components-sticky--docs)、一覧の行は[List item](?path=/docs/components-list-item--docs)、メニューは[Side menu](?path=/docs/components-side-menu--docs)にある。
+使っている部品：[Sticky](?path=/docs/components-sticky--docs)、[List item](?path=/docs/components-list-item--docs)、[Side menu](?path=/docs/components-side-menu--docs)
 
 ## 差分の色
 
 **目的**：livt は Git をベースにしたツールなので、差分を Git の見せ方に近づけ、親しみを持って読めるようにする。
 
-緑は追加、赤は廃止、黄土は変更。変更では、消えた言葉を赤、加わった言葉を緑で示す。
+<Sample
+  html={swatches([
+    ["追加", "green-300", "green-100"],
+    ["廃止", "red-300", "red-100"],
+    ["変更", "amber-100"],
+  ])}
+/>
 
-<Sample html={`
-<div class="flex flex-col gap-8">
-  ${change("added", "", sticky("example", "注文した5分後に取り消す"))}
-  ${change("changed", sticky("rule", '<span class="rounded-sm bg-red-300 line-through decoration-red-700">いつでも</span>取り消しできる'), sticky("rule", '<span class="rounded-sm bg-green-300">発送前なら</span>取り消しできる'))}
-  ${change("withdrawn", sticky("example", "発送したあとに取り消す"), "")}
-</div>
-`} />
+緑は具体例、赤は疑問点の色でもある。差分では、Git と同じ意味で使う。
 
-本文の差分は[Body text diff](?path=/docs/components-body-text-diff--docs)にある。
-
-## 同じ色が、2つの意味を持つ所
-
-<Sample html={`
-<div class="grid grid-cols-[4rem_180px_minmax(0,1fr)] gap-x-8 gap-y-6 items-start text-sm text-gray-700">
-  <span class="font-semibold text-gray-800">緑</span>
-  <div>${sticky("example")}<div class="mt-2 text-xs text-gray-500">実例マッピング</div></div>
-  <div>${status("added")}<div class="mt-2 text-xs text-gray-500">差分</div></div>
-  <span class="font-semibold text-gray-800">赤</span>
-  <div>${sticky("question")}<div class="mt-2 text-xs text-gray-500">実例マッピング</div></div>
-  <div>${status("withdrawn")}<div class="mt-2 text-xs text-gray-500">差分</div></div>
-</div>
-`} />
+使っている部品：[Body text diff](?path=/docs/components-body-text-diff--docs)
 
 ## 自動化の色
 
 **目的**：自動化は main に入ったテストで示すので、GitHub のマージ済みの紫に近づけ、親しみを持って読めるようにする。
 
-付箋にある、自動化しているテストへのリンク。
-
-<Sample html={`<div class="flex gap-4">${sticky("rule", `<div class="mb-2">発送前なら取り消しできる</div>${testChip}`)}${sticky("example", `<div class="mb-2">注文した5分後に取り消す</div>${testChip}`)}</div>`} />
+<Sample html={swatches([["自動化", "violet-700", "violet-400", "white"]])} />
