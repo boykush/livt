@@ -19,7 +19,7 @@ Don't create the release ahead of the tag push to write into it. `.goreleaser.ya
 
 Each reader uses one or more of these, and the notes answer for each:
 
-- **The `livt` binary** — the CLI, the site it builds, and `livt mcp`, built from the tag. It changes only when `main.go`, `cmd/`, `internal/`, `go.mod`, or `go.sum` do.
+- **The `livt` binary** — the CLI, the site it builds, and `livt mcp`, built from the tag. It changes only when `main.go`, `cmd/`, `internal/`, `go.mod`, or `go.sum` do, apart from what `livt help glossary` says, which is built in from `ubiquitous/` and `automations/`.
 - **The reader's own livt repository** — the files the binary reads. A renamed field, a removed flag, or a new file layout breaks it even when every command still runs.
 - **The Claude Code plugins** — `livt-repository`, `livt-implementation`, `livt-docs`, served from `main` by the marketplace in `.claude-plugin/marketplace.json`, by path rather than by tag. Their shared version is in `plugins/*/.claude-plugin/plugin.json`; `plugin-tags.yml` tags each one `<plugin>--v<version>` once that version lands on `main`, for apm users who pin a plugin by tag.
 - **The docs site** — its text in `docs/content/`, published from `main`: why livt exists and when it fits. It keeps no reference, so a release rarely moves it.

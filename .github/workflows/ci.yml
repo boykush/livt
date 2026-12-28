@@ -37,6 +37,7 @@ jobs:
         run: |
           changed=$(git diff --name-only HEAD^1 HEAD -- \
             '*.go' go.mod go.sum actions cmd docs internal \
+            ubiquitous automations \
             .golangci.yml .mise.toml .github/workflows/ci.yml)
           if [ -n "$changed" ]; then
             echo "$changed"

@@ -89,6 +89,10 @@ To look at the site:
 python3 -m http.server --directory docs/site
 ```
 
+## livt's own glossary
+
+`livt help glossary` tells people who use livt what its words mean. `ubiquitous/` and the report in `automations/boykush/livt.json` are built into the binary, so there is no copy to keep, and a changed definition or domain rule reaches them with the next release.
+
 ## Commits and pull requests
 
 - Use conventional-commit style titles (`feat:`, `fix:`, `docs:`, ...) — the release changelog is grouped by them.
