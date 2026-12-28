@@ -1,15 +1,15 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 import { Sample } from "../../.storybook/sample.js";
+import { board, boardFrame, examples, listPage, pageSubject, row, sticky } from "../../.storybook/parts.js";
 
 <Meta title="Foundations/Layout" />
 
 # Layout
 
-一覧のページは、サイドメニューと中身の2列に分ける。768px より狭い画面では、サイドメニューが上に移る。見本は、広い画面のときの形。
+ページの分け方は、一覧、ボード、1件のページで違う。見本は、広い画面のときの形を縮めたもの。
 
-<Sample html={`
-<div class="flex border border-gray-200 text-sm text-gray-700">
-  <div class="w-60 shrink-0 bg-white border-r border-gray-200 p-4">サイドメニュー<br><code class="text-xs font-mono text-gray-500">md:w-60</code></div>
-  <div class="flex-1 min-w-0 px-8 py-8">中身<br><code class="text-xs font-mono text-gray-500">flex-1 px-4 md:px-8 py-6 md:py-8</code></div>
-</div>
-`} />
+<Sample html={examples(
+  { where: "一覧のページ", values: ["メニュー md:w-60", "中身 flex-1 px-8 py-8", "768pxより狭いと、メニューが上に移る"], html: listPage(`<div class="space-y-3">${row("story", "注文を取り消したい")}${row("story", "届け先を変えたい")}</div>`) },
+  { where: "ボード", values: ["メニューなし", "幅いっぱい"], html: `<div class="border border-gray-200"><div class="bg-white border-b border-gray-200 px-6 py-3 flex items-center gap-3 text-sm text-gray-500">&larr; ボード一覧<span class="text-gray-300">|</span><span class="text-xl font-bold text-gray-900 tracking-tight">livt</span></div>${board(boardFrame(`<div class="flex gap-4">${sticky("story", "注文を取り消したい")}${sticky("rule", "発送前なら取り消しできる")}</div>`))}</div>` },
+  { where: "ストーリーなど、1件のページ", values: ["メニューなし", "中央に max-w-3xl"], html: `<div class="border border-gray-200 bg-gray-50"><div class="bg-white border-b border-gray-200"><div class="w-3/5 mx-auto py-3 flex items-center gap-3 text-sm text-gray-500">&larr; ストーリー一覧<span class="text-gray-300">|</span><span class="text-xl font-bold text-gray-900 tracking-tight">livt</span></div></div><div class="w-3/5 mx-auto py-6">${pageSubject()}</div></div>` },
+)} />

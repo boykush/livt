@@ -1,5 +1,6 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 import { Sample } from "../../.storybook/sample.js";
+import { board, boardFrame, examples, listPage, pageSubject, row, sticky } from "../../.storybook/parts.js";
 
 <Meta title="Foundations/Typography" />
 
@@ -7,11 +8,10 @@ import { Sample } from "../../.storybook/sample.js";
 
 文字の大きさと太さで、見出し、本文、補足を分ける。キーは等幅で書く。
 
-<Sample html={`
-<div class="space-y-3">
-  <div class="flex items-center gap-4"><span class="w-64 text-lg font-semibold text-gray-800">ページの見出し</span><code class="text-xs font-mono text-gray-500">text-lg font-semibold</code></div>
-  <div class="flex items-center gap-4"><span class="w-64 text-sm text-gray-700">本文</span><code class="text-xs font-mono text-gray-500">text-sm</code></div>
-  <div class="flex items-center gap-4"><span class="w-64 text-xs text-gray-400">件数などの補足</span><code class="text-xs font-mono text-gray-500">text-xs</code></div>
-  <div class="flex items-center gap-4"><span class="w-64 text-xs font-mono text-gray-500">discovery-development-gap</span><code class="text-xs font-mono text-gray-500">text-xs font-mono</code></div>
-</div>
-`} />
+<Sample html={examples(
+  { where: "ページの見出し", values: ["名前 text-2xl font-bold", "キー text-xs font-mono"], html: pageSubject() },
+  { where: "一覧のページ", values: ["ページの名前 text-lg font-semibold", "行の名前 text-base font-medium", "キー text-xs font-mono"], html: listPage(row("story", `注文を取り消したい<span class="block mt-2 text-xs font-mono font-normal text-gray-500">cancel-an-order</span>`)) },
+  { where: "ボード", values: ["ボードの名前 text-sm font-semibold", "ルール font-semibold", "具体例 text-sm"], html: board(boardFrame(`<div class="flex flex-col gap-2">${sticky("rule", "発送前なら取り消しできる")}${sticky("example", "注文した5分後に取り消す")}</div>`)) },
+  { where: "ページの中の節の見出しと、本文", values: ["見出し text-xs font-semibold", "本文 text-sm"], html: `<div><div class="text-xs font-semibold tracking-wide text-gray-400 mb-3">説明</div><div class="bg-white rounded-lg border border-gray-200 px-6 py-5 text-sm text-gray-700">予定が変わったときに、電話をかけずに注文を取り消したい。</div></div>` },
+  { where: "タスクのページの件数と補足", values: "text-xs", html: `<div class="flex items-baseline gap-2"><span class="text-sm font-semibold text-gray-800">未解決の疑問点</span><span class="text-xs text-gray-400">8</span><span class="text-xs text-gray-400">&mdash; 会話で閉じる</span></div>` },
+)} />
