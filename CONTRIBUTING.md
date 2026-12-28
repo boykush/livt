@@ -46,7 +46,7 @@ The menu has two groups, after the [Digital Agency Design System](https://design
 
 Only the classification is borrowed; the looks are livt's own. To choose between the two: a single material goes in Foundations, and anything that puts materials together, such as a sticky, is a component. Add only what is used in more than one place, and name it by its role and not by its looks: `story`, not `yellow`. The names are the language the project shares when it talks about the UI.
 
-The two groups sort by what a thing is made of. What the interface promises wherever it is used, and why, is a [design rule](design-rules/) in livt. A component points at the design rules it keeps and does not restate them. It may point at several or at none. A rule is pointed at once, from the component that keeps it, and not from the components or pages that use that one.
+The two groups sort by what a thing is made of. What the interface promises wherever it is used, and why, is a [design rule](design-rules/) in livt. A component points at the design rules it keeps and does not restate them. It may point at several or at none. In Storybook a rule is pointed at once, from the component that keeps it, and not from the components or pages that use that one.
 
 A whole page has no story; the [demo](https://boykush.github.io/livt/demo/) and `livt serve` show those.
 
@@ -59,7 +59,7 @@ To add a component:
    export const ByOpportunity = { name: "オポチュニティで絞り込む", args: { page: "filter/by-opportunity.html" } };
    ```
 
-3. Give it a page, `storybook/stories/{component}.mdx`, with its states. For a design rule the component keeps, put one `livt:design-rule` mark, the rule's `purpose`, and its `name` as a link, both imported from `design-rule:{key}` rather than copied. They go under the component's name, or beside a state when only that state shows the rule. A component made with another that keeps the rule says nothing of it: List item and Sticky carry Copy URL, and only Copy URL has the mark. A rule no component keeps is marked once in the code that keeps it for every place, and not in its tests: `opportunities-newest-first` is in `internal/domain/opportunity_order.go`. Leave out what livt or the code already says.
+3. Give it a page, `storybook/stories/{component}.mdx`, with its states. For a design rule the component keeps, put one `livt:design-rule` mark, the rule's `purpose`, and its `name` as a link, both imported from `design-rule:{key}` rather than copied. They go under the component's name, or beside a state when only that state shows the rule. A component made with another that keeps the rule says nothing of it: List item and Sticky carry Copy URL, and only Copy URL has the mark. A design rule the GUI keeps is always pointed at from here: one no component keeps, such as an order, goes beside the state where it can be seen. An interface Storybook does not show, such as `mcp`, has its own mark, once in the code that keeps the rule there and not in its tests: `opportunities-newest-first` is on Filter and in `internal/domain/opportunity_order.go`. Leave out what livt or the code already says.
 
 Every story can be read in both of the site's languages from the toolbar.
 

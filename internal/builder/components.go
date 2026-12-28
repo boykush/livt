@@ -6,9 +6,13 @@ import (
 	"encoding/json"
 	"fmt"
 	"html/template"
+	"maps"
 	"os"
 	"path/filepath"
+	"slices"
+	"time"
 
+	"github.com/boykush/livt/internal/domain"
 	"github.com/boykush/livt/internal/i18n"
 )
 
@@ -28,7 +32,7 @@ type ComponentState struct {
 // has states worth looking at apart from the pages it sits in.
 func ComponentStates() []ComponentState {
 	states := []ComponentState{
-		filterState("by-opportunity", "opportunity", "label.opportunity", []string{"discovery-development-gap", "onboarding", "billing"}),
+		filterState("by-opportunity", "opportunity", "label.opportunity", sampleOpportunitiesInOrder()),
 		filterState("by-context", "context", "label.context", []string{"bdd", "sales"}),
 		filterState("by-interface", "interface", "label.interface", []string{"gui", "mcp", "cli"}),
 		filterState("many-values", "opportunity", "label.opportunity", []string{
@@ -54,6 +58,24 @@ func ComponentStates() []ComponentState {
 	return append(states, stickyStates()...)
 }
 
+// sampleOpportunitiesAdded says when each sample opportunity was added. The cards
+// under the filter show it, since the bar's own order says nothing by itself.
+var sampleOpportunitiesAdded = domain.OpportunityOrder{
+	{Value: "billing"}:                   time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
+	{Value: "onboarding"}:                time.Date(2026, 3, 2, 0, 0, 0, 0, time.UTC),
+	{Value: "discovery-development-gap"}: time.Date(2026, 5, 20, 0, 0, 0, 0, time.UTC),
+}
+
+// sampleOpportunitiesInOrder puts them in the order the site's own lists use.
+func sampleOpportunitiesInOrder() []string {
+	keys := slices.SortedFunc(maps.Keys(sampleOpportunitiesAdded), sampleOpportunitiesAdded.Compare)
+	values := make([]string, len(keys))
+	for i, key := range keys {
+		values[i] = key.Value
+	}
+	return values
+}
+
 // filterState shows the filter bar above a few plain cards, one per value and
 // one on no value, with the script that narrows them: the bar does nothing
 // seen alone.
@@ -72,6 +94,9 @@ func filterState(state, param, label string, values []string) ComponentState {
 			name := value
 			if value == "" {
 				on, name = nil, "—"
+			}
+			if added, ok := sampleOpportunitiesAdded[domain.OpportunityKey{Value: value}]; ok && param == opportunityFilterParam {
+				name += " (" + added.Format(time.DateOnly) + ")"
 			}
 			fmt.Fprintf(&buf, `<div data-filter-values="%s" class="bg-white rounded-lg border border-gray-200 px-5 py-4 mb-3 text-sm text-gray-700">%s</div>`,
 				template.HTMLEscapeString(filterValuesJSON(on)), template.HTMLEscapeString(name))
