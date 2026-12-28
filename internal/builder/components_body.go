@@ -17,24 +17,29 @@ const (
 	sampleBrokenDiagram = "注文は、次の順に進む。\n\n```mermaid\nflowchart LR\n  A[受付 --> B[準備]\n```\n"
 )
 
-// bodyTextStates lists the Markdown body of a livt resource, on its own page and
-// on the two sides of a diff.
+// bodyTextStates lists the Markdown body of a livt resource on its own page.
 func bodyTextStates() []ComponentState {
+	return []ComponentState{
+		bodyTextState("text", sampleBody),
+		bodyTextState("diagram", sampleDiagram),
+		bodyTextState("diagram-that-cannot-be-drawn", sampleBrokenDiagram),
+	}
+}
+
+// bodyTextDiffStates lists a body on the two sides of a diff.
+func bodyTextDiffStates() []ComponentState {
 	line := func(op diff.Op, value string, parts ...diff.Part) diff.Line {
 		return diff.Line{Op: op, Field: diff.Field{Value: value, Prose: true}, Parts: parts}
 	}
 	same := func(value string) diff.Line { return line(diff.OpContext, value) }
 	return []ComponentState{
-		bodyTextState("text", sampleBody),
-		bodyTextState("diagram", sampleDiagram),
-		bodyTextState("diagram-that-cannot-be-drawn", sampleBrokenDiagram),
-		bodyDiffState("changed-line", []diff.Line{
+		bodyTextDiffState("changed-line", []diff.Line{
 			same("購入者として"),
 			line(diff.OpDel, "発送される前の注文をキャンセルしたい", diff.Part{Text: "発送"}, diff.Part{Text: "される", Changed: true}, diff.Part{Text: "前の注文をキャンセルしたい"}),
 			line(diff.OpAdd, "発送の準備前の注文をキャンセルしたい", diff.Part{Text: "発送"}, diff.Part{Text: "の準備", Changed: true}, diff.Part{Text: "前の注文をキャンセルしたい"}),
 			same("そうすれば、買い直しをすぐに始められる"),
 		}),
-		bodyDiffState("changed-diagram", []diff.Line{
+		bodyTextDiffState("changed-diagram", []diff.Line{
 			same("注文は、次の順に進む。"), same(""),
 			same("```mermaid"), same("flowchart LR"), same("  A[受付] --> B[準備]"),
 			line(diff.OpDel, "  B --> C[発送]"),
@@ -50,9 +55,9 @@ func bodyTextState(state, body string) ComponentState {
 	}}
 }
 
-// bodyDiffState is a story whose body changed, as the diff page compares it.
-func bodyDiffState(state string, lines []diff.Line) ComponentState {
-	return ComponentState{Component: "body-text", State: state, render: func(set *template.Template, cat i18n.Catalog) (template.HTML, error) {
+// bodyTextDiffState is a story whose body changed, as the diff page compares it.
+func bodyTextDiffState(state string, lines []diff.Line) ComponentState {
+	return ComponentState{Component: "body-text-diff", State: state, render: func(set *template.Template, cat i18n.Catalog) (template.HTML, error) {
 		var style bytes.Buffer
 		if err := set.ExecuteTemplate(&style, "diff-style", nil); err != nil {
 			return "", err

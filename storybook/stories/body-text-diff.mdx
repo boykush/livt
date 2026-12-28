@@ -1,0 +1,25 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import { name, purpose } from "design-rule:diffs-omit-unchanged-body-text";
+import * as BodyTextDiff from "./body-text-diff.stories.js";
+
+<Meta of={BodyTextDiff} />
+
+# Body text diff
+
+{/*
+livt:design-rule livt://design-rule/diffs-omit-unchanged-body-text
+*/}
+
+目的：{purpose}
+
+- [{name}](https://boykush.github.io/livt/demo/design-rules.html#diffs-omit-unchanged-body-text)
+
+## 状態
+
+### {BodyTextDiff.ChangedLine.name}
+
+<Canvas of={BodyTextDiff.ChangedLine} />
+
+### {BodyTextDiff.ChangedDiagram.name}
+
+<Canvas of={BodyTextDiff.ChangedDiagram} />
