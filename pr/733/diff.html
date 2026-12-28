@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>livt - 差分</title>
+<script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+<style>
+  
+  .diff-del { background-color: #fee2e2; text-decoration: line-through; text-decoration-color: #b91c1c; }
+  .diff-add { background-color: #dcfce7; }
+  .diff-del .moved { background-color: #fca5a5; }
+  .diff-add .moved { background-color: #86efac; }
+  .diff-del .moved, .diff-add .moved { border-radius: 0.125rem; }
+  .diff-del .moved { text-decoration: line-through; text-decoration-color: #b91c1c; }
+  .reworded { background-color: transparent; text-decoration: none; }
+  .diff-fold { margin: 0.25rem 0; }
+  .diff-fold > summary { cursor: pointer; font-size: 0.75rem; color: #6b7280; list-style: none; border: 1px dashed #d1d5db; border-radius: 0.25rem; padding: 0.125rem 0.5rem; width: fit-content; }
+  .diff-fold[open] > summary { margin-bottom: 0.5rem; }
+  .ghost { border-style: dashed; box-shadow: none; opacity: 0.8; }
+  .diff-card.nested:target { box-shadow: 0 0 0 2px #fff, 0 0 0 5px #7c3aed; }
+  [data-nav][aria-current="true"] { background-color: #f5f3ff; box-shadow: inset 3px 0 0 #7c3aed; font-weight: 600; }
+</style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+<div class="min-h-screen flex flex-col">
+  <header class="bg-white border-b border-gray-200 px-8 py-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+    <a href="index.html" class="text-xl font-bold text-gray-900 tracking-tight">livt</a>
+    <h2 class="text-lg font-semibold text-gray-800">差分</h2>
+    
+
+<button type="button" command="show-modal" commandfor="search-window" class="flex items-center gap-2.5 h-9 pl-3 pr-2.5 border border-gray-300 rounded-lg bg-white text-sm text-gray-600 hover:bg-gray-50 ">
+  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" class="shrink-0"><circle cx="7" cy="7" r="4.75"/><path d="M10.6 10.6 14 14"/></svg>検索<kbd data-search-key class="ml-auto border border-gray-300 rounded px-1.5 text-[11px] leading-4 font-sans">⌘K</kbd>
+</button>
+
+    <span class="text-sm font-mono text-gray-500">0f8a069e &rarr; d4d4c12c</span>
+    <div class="ml-auto flex items-center gap-2 text-xs">
+      <span class="rounded-full px-2.5 py-1 bg-green-50 text-green-700 border border-green-200">追加 11</span>
+      <span class="rounded-full px-2.5 py-1 bg-amber-50 text-amber-700 border border-amber-200">変更 1</span>
+      <span class="rounded-full px-2.5 py-1 bg-red-50 text-red-700 border border-red-200">廃止 0</span>
+    </div>
+  </header>
+  
+  <div class="flex-1 flex flex-col md:flex-row min-h-0">
+    
+    <nav aria-label="変更一覧" class="md:w-80 shrink-0 bg-white border-b md:border-b-0 md:border-r border-gray-200 py-4 text-sm md:sticky md:top-0 md:self-start md:max-h-screen md:overflow-y-auto">
+      
+      <div class="px-5 pt-3 pb-1 text-xs font-semibold uppercase tracking-wide text-gray-400">実例マッピング</div>
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">実装リポジトリがlivtリポジトリを見てテスト駆動で自動化する</span>
+        
+      </div>
+      
+<a href="#mapping/automate-from-master-in-impl-repos/rule/R-11" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">R-11 <span class="text-gray-500">実装リポジトリはユビキタス言語の用語をリソースとして取得できる</span></span>
+  <span class="shrink-0 text-[11px] text-gray-500">具体例 1</span>
+  
+</a>
+
+<a href="#mapping/automate-from-master-in-impl-repos/rule/R-16" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">R-16 <span class="text-gray-500">実装リポジトリはユビキタス言語の用語の一覧を取得できる</span></span>
+  <span class="shrink-0 text-[11px] text-gray-500">具体例 1</span>
+  
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">本文から、用語をlivt URIでリンクする</span>
+        
+      </div>
+      
+<a href="#mapping/link-artifacts-from-body-text/rule/R-05" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">R-05 <span class="text-gray-500">リンクが解決されるのは、用語の定義と説明、ストーリーとオポチュニティの本文</span></span>
+  
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">用語を1つずつ、詳細ページで読む</span>
+        
+      </div>
+      
+<a href="#mapping/read-each-term-on-its-own-page/rule/R-05" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">R-05 <span class="text-gray-500">用語の定義は frontmatter の definition から、説明は本文から読む</span></span>
+  <span class="shrink-0 text-[11px] text-gray-500">具体例 3</span>
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+</a>
+
+<a href="#mapping/read-each-term-on-its-own-page/rule/R-06" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">R-06 <span class="text-gray-500">用語集では長い定義を省略し、全体は用語のページで読む</span></span>
+  <span class="shrink-0 text-[11px] text-gray-500">具体例 3</span>
+  <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+</a>
+
+      
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">長くなりすぎた用語の定義に警告で気づく</span>
+        
+      </div>
+      
+<a href="#mapping/warn-about-long-term-definitions/rule/R-01" data-nav class="flex items-center gap-2 pl-9 pr-5 py-2 text-gray-800 hover:bg-gray-50">
+  <span class="flex-1 min-w-0 truncate">R-01 <span class="text-gray-500">livt lint は、定義が上限より長い用語を警告する</span></span>
+  <span class="shrink-0 text-[11px] text-gray-500">具体例 1</span>
+  
+</a>
+
+      
+      
+      
+    </nav>
+    <main class="flex-1 min-w-0 px-8 py-6">
+      
+      <div class="sticky top-0 z-10 -mx-8 px-8 py-2 mb-4 bg-gray-50/95 border-b border-gray-200 flex items-center gap-4 text-sm" data-pager hidden>
+        <button type="button" data-step="-1" class="py-1.5 px-3 rounded border border-gray-300 bg-white text-gray-700 hover:bg-gray-100">&larr; 前の変更</button>
+        <button type="button" data-step="1" class="py-1.5 px-3 rounded border border-gray-300 bg-white text-gray-700 hover:bg-gray-100">次の変更 &rarr;</button>
+        <span class="text-gray-500" data-position></span>
+      </div>
+      
+<section data-item="mapping/automate-from-master-in-impl-repos/rule/R-11" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        
+        <span class="font-semibold text-gray-900">R-11</span>
+      </div>
+      
+      
+      <a href="mapping/automate-from-master-in-impl-repos.html#rule-R-11" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/automate-from-master-in-impl-repos/rule/R-11 &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-11</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">実装リポジトリはユビキタス言語の用語をリソースとして取得できる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意された</span></div>
+  
+  
+  
+  
+</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-11 EX-05 なし</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/automate-from-master-in-impl-repos/rule/R-11" class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-11</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">実装リポジトリはユビキタス言語の用語をリソースとして取得できる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意された</span></div>
+  
+  
+  
+  
+</div>
+
+
+
+<div id="mapping/automate-from-master-in-impl-repos/rule/R-11/example/EX-05" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-11 EX-05</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">本文に説明を書いた用語は、定義とは別に説明も取得できる</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/733/files#diff-429d42997aa3b9fefcfa8cd36dad9fe6167b2a7df792fa46d7fe615306607fb2R120" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/automate-from-master-in-impl-repos.html#rule-R-11-example-EX-05" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/automate-from-master-in-impl-repos/rule/R-11/example/EX-05</a>
+  </div>
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/automate-from-master-in-impl-repos/rule/R-16" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        
+        <span class="font-semibold text-gray-900">R-16</span>
+      </div>
+      
+      
+      <a href="mapping/automate-from-master-in-impl-repos.html#rule-R-16" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/automate-from-master-in-impl-repos/rule/R-16 &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-16</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">実装リポジトリはユビキタス言語の用語の一覧を取得できる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意された</span></div>
+  
+  
+  
+  
+</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-16 EX-06 なし</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/automate-from-master-in-impl-repos/rule/R-16" class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-16</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">実装リポジトリはユビキタス言語の用語の一覧を取得できる</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意された</span></div>
+  
+  
+  
+  
+</div>
+
+
+
+<div id="mapping/automate-from-master-in-impl-repos/rule/R-16/example/EX-06" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-16 EX-06</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">説明は一覧に含めず、用語のリソースで読む</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/733/files#diff-429d42997aa3b9fefcfa8cd36dad9fe6167b2a7df792fa46d7fe615306607fb2R205" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/automate-from-master-in-impl-repos.html#rule-R-16-example-EX-06" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/automate-from-master-in-impl-repos/rule/R-16/example/EX-06</a>
+  </div>
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/link-artifacts-from-body-text/rule/R-05" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span>
+        <span class="font-semibold text-gray-900">R-05</span>
+      </div>
+      
+      
+      <a href="mapping/link-artifacts-from-body-text.html#rule-R-05" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/link-artifacts-from-body-text/rule/R-05 &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-05</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words diff-del reworded">リンクが解決されるのは、用語の定義<span class="moved">・</span>ストーリー<span class="moved">・</span>オポチュニティの本文</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意された</span></div>
+  
+  
+  
+  
+</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/link-artifacts-from-body-text/rule/R-05" class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-05</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words diff-add reworded">リンクが解決されるのは、用語の定義<span class="moved">と説明、</span>ストーリー<span class="moved">と</span>オポチュニティの本文</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意された</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/733/files#diff-be89a94082caf9c0eecfd54550f91dd97d5a0cde0c009ba0e46238a665e766aeR48" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/read-each-term-on-its-own-page/rule/R-05" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+        <span class="font-semibold text-gray-900">R-05</span>
+      </div>
+      
+      
+      <a href="mapping/read-each-term-on-its-own-page.html#rule-R-05" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/read-each-term-on-its-own-page/rule/R-05 &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-05 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-05 EX-01 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-05 EX-02 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-05 EX-03 なし</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/read-each-term-on-its-own-page/rule/R-05" class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-05</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">用語の定義は frontmatter の definition から、説明は本文から読む</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意された</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/733/files#diff-63501d924442a5fbcd7c31cb1e853b57a9dae2935c67a4436f32ceee37314fccR46" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+
+<div id="mapping/read-each-term-on-its-own-page/rule/R-05/example/EX-01" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-05 EX-01</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">definition と本文の両方を書いた用語のページには、定義と説明が別々の欄に並ぶ</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/733/files#diff-63501d924442a5fbcd7c31cb1e853b57a9dae2935c67a4436f32ceee37314fccR49" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/read-each-term-on-its-own-page.html#rule-R-05-example-EX-01" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/read-each-term-on-its-own-page/rule/R-05/example/EX-01</a>
+  </div>
+  
+</div>
+
+
+
+<div id="mapping/read-each-term-on-its-own-page/rule/R-05/example/EX-02" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-05 EX-02</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">definition のない用語は、本文があっても定義が空になり、本文は説明として読める</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/733/files#diff-63501d924442a5fbcd7c31cb1e853b57a9dae2935c67a4436f32ceee37314fccR51" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/read-each-term-on-its-own-page.html#rule-R-05-example-EX-02" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/read-each-term-on-its-own-page/rule/R-05/example/EX-02</a>
+  </div>
+  
+</div>
+
+
+
+<div id="mapping/read-each-term-on-its-own-page/rule/R-05/example/EX-03" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-05 EX-03</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">本文のない用語のページには、説明の欄がない</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/733/files#diff-63501d924442a5fbcd7c31cb1e853b57a9dae2935c67a4436f32ceee37314fccR53" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/read-each-term-on-its-own-page.html#rule-R-05-example-EX-03" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/read-each-term-on-its-own-page/rule/R-05/example/EX-03</a>
+  </div>
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/read-each-term-on-its-own-page/rule/R-06" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+        <span class="font-semibold text-gray-900">R-06</span>
+      </div>
+      
+      
+      <a href="mapping/read-each-term-on-its-own-page.html#rule-R-06" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/read-each-term-on-its-own-page/rule/R-06 &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-06 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-06 EX-01 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-06 EX-02 なし</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-06 EX-03 なし</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/read-each-term-on-its-own-page/rule/R-06" class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-06</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">用語集では長い定義を省略し、全体は用語のページで読む</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意された</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/733/files#diff-63501d924442a5fbcd7c31cb1e853b57a9dae2935c67a4436f32ceee37314fccR55" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+</div>
+
+
+
+<div id="mapping/read-each-term-on-its-own-page/rule/R-06/example/EX-01" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-06 EX-01</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">3行に収まらない定義は、用語集では3行目までで省略される</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/733/files#diff-63501d924442a5fbcd7c31cb1e853b57a9dae2935c67a4436f32ceee37314fccR58" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/read-each-term-on-its-own-page.html#rule-R-06-example-EX-01" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/read-each-term-on-its-own-page/rule/R-06/example/EX-01</a>
+  </div>
+  
+</div>
+
+
+
+<div id="mapping/read-each-term-on-its-own-page/rule/R-06/example/EX-02" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-06 EX-02</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">用語のページでは、長い定義も最後まで読める</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/733/files#diff-63501d924442a5fbcd7c31cb1e853b57a9dae2935c67a4436f32ceee37314fccR60" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/read-each-term-on-its-own-page.html#rule-R-06-example-EX-02" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/read-each-term-on-its-own-page/rule/R-06/example/EX-02</a>
+  </div>
+  
+</div>
+
+
+
+<div id="mapping/read-each-term-on-its-own-page/rule/R-06/example/EX-03" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-06 EX-03</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">本文に書いた説明は、用語集には並ばない</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/733/files#diff-63501d924442a5fbcd7c31cb1e853b57a9dae2935c67a4436f32ceee37314fccR62" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/read-each-term-on-its-own-page.html#rule-R-06-example-EX-03" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/read-each-term-on-its-own-page/rule/R-06/example/EX-03</a>
+  </div>
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section data-item="mapping/warn-about-long-term-definitions/rule/R-01" class="mb-12">
+  <div class="flex flex-wrap items-start gap-4 mb-4">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        
+        <span class="font-semibold text-gray-900">R-01</span>
+      </div>
+      
+      
+      <a href="mapping/warn-about-long-term-definitions.html#rule-R-01" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">livt://mapping/warn-about-long-term-definitions/rule/R-01 &nearr;</a>
+      
+    </div>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更前</div>
+      
+
+<div class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-01</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">livt lint は、定義が上限より長い用語を警告する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意された</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">テストで自動化済み: boykush/livt</span></div>
+  
+  
+  
+  
+</div>
+
+
+
+<div class="ml-5 border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">R-01 EX-05 なし</div>
+
+
+    </div>
+    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+      <div class="text-xs font-semibold text-gray-600">変更後</div>
+      
+
+<div id="mapping/warn-about-long-term-definitions/rule/R-01" class="diff-card bg-blue-100 border-blue-400 font-semibold shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-01</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">livt lint は、定義が上限より長い用語を警告する</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">状態: 合意された</span></div>
+  
+  
+  
+  
+  <div class="text-xs font-normal text-gray-600 mt-1"><span class="whitespace-pre-wrap break-words">テストで自動化済み: boykush/livt</span></div>
+  
+  
+  
+  
+</div>
+
+
+
+<div id="mapping/warn-about-long-term-definitions/rule/R-01/example/EX-05" class="diff-card nested ml-5 bg-green-100 border-green-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-500 mb-1">R-01 EX-05</div>
+  
+  
+  
+  <div class=""><span class="whitespace-pre-wrap break-words">本文に書いた説明は、どれだけ長くても警告されない</span></div>
+  
+  
+  
+  
+  <a href="https://github.com/boykush/livt/pull/733/files#diff-bf34e40c446614867fc10fd89a6a297d76ab03d4ae21481c1b5bb03c22df4326R14" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>GitHubでコメント &nearr;</a>
+  
+  
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+    <span class="shrink-0 text-[11px] font-semibold rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span>
+    <a href="mapping/warn-about-long-term-definitions.html#rule-R-01-example-EX-05" class="font-mono text-violet-700 underline underline-offset-2 break-all">livt://mapping/warn-about-long-term-definitions/rule/R-01/example/EX-05</a>
+  </div>
+  
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+    </main>
+  </div>
+  
+</div>
+<script>
+  (function () {
+    var items = Array.prototype.slice.call(document.querySelectorAll("[data-item]"));
+    if (!items.length) return;
+    var links = document.querySelectorAll("[data-nav]");
+    var pager = document.querySelector("[data-pager]");
+    var position = document.querySelector("[data-position]");
+    var current = 0;
+    function show(id, scroll) {
+      var target = id && document.getElementById(id);
+      var item = target ? target.closest("[data-item]") : null;
+      current = Math.max(0, items.indexOf(item));
+      items.forEach(function (el, i) { el.hidden = i !== current; });
+      links.forEach(function (a) { a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + items[current].dataset.item)); });
+      pager.hidden = false;
+      position.textContent = (current + 1) + " / " + items.length;
+      if (target && target.id !== items[current].dataset.item) target.scrollIntoView({ block: "center" });
+      else if (scroll) window.scrollTo(0, 0);
+    }
+    pager.addEventListener("click", function (e) {
+      var step = e.target.closest("[data-step]");
+      if (!step) return;
+      var next = (current + Number(step.dataset.step) + items.length) % items.length;
+      location.hash = items[next].dataset.item;
+    });
+    window.addEventListener("hashchange", function () { show(decodeURIComponent(location.hash.slice(1)), true); });
+    show(decodeURIComponent(location.hash.slice(1)), false);
+  })();
+</script>
+
+
+<dialog id="search-window" closedby="any" aria-label="検索" data-search data-index="search.json" data-prefix="" class="open:flex flex-col max-h-[calc(100vh-7.5rem)] mx-auto mt-[88px] w-[640px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl bg-white text-gray-900 shadow-2xl backdrop:bg-gray-900/35">
+  <div class="shrink-0 flex items-center h-[60px] pr-1">
+
+<label class="flex-1 min-w-0 flex items-center gap-3 h-full pl-4 text-gray-500">
+  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" class="shrink-0"><circle cx="7" cy="7" r="4.75"/><path d="M10.6 10.6 14 14"/></svg>
+  <input type="text" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" aria-label="検索" placeholder="検索" value="" autofocus autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" class="flex-1 min-w-0 h-full bg-transparent outline-none text-base text-gray-900 placeholder:text-gray-500">
+</label>
+<button type="button" data-search-clear hidden aria-label="入力を消す" class="p-3 text-gray-600 hover:text-gray-900"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
+</div>
+  
+  <div data-search-some hidden class="shrink-0 border-t border-gray-200 px-4 py-2.5"><div data-search-kinds="すべて" data-chip="text-gray-700 bg-gray-50 border-gray-200 hover:bg-gray-100 aria-pressed:bg-gray-600 aria-pressed:border-gray-600" role="group" aria-label="種類" class="flex flex-wrap items-center gap-2">
+    <span aria-hidden="true" class="mr-1 text-xs font-semibold text-gray-500">種類</span>
+  </div></div>
+  <div data-search-found hidden class="min-h-0 flex-col [&:not([hidden])]:flex border-t border-gray-200 p-2">
+    <div id="search-results" role="listbox" aria-label="検索結果" class="min-h-0 overflow-y-auto"></div>
+  </div>
+  <div data-search-rest hidden class="border-t border-gray-200 p-5">
+<div data-search-none hidden role="status">
+  <p data-search-none-title="「%s」は見つかりませんでした" class="font-semibold text-gray-900"></p>
+  <p class="mt-1 text-sm text-gray-600">別の言葉か、短い言葉で試してください。</p>
+</div>
+<p data-search-failed hidden role="alert" class="text-sm text-gray-700">検索を読み込めませんでした。ページを開き直してください。</p>
+</div>
+  <div class="shrink-0 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-gray-200 bg-gray-50 px-4 py-2 text-xs text-gray-600">
+    <span><kbd class="border border-gray-300 rounded bg-white px-1.5 text-[11px] font-sans">↑↓</kbd> 選ぶ</span>
+    <span><kbd class="border border-gray-300 rounded bg-white px-1.5 text-[11px] font-sans">Enter</kbd> 開く</span>
+    <button type="button" command="close" commandfor="search-window" class="hover:text-gray-900"><kbd class="border border-gray-300 rounded bg-white px-1.5 text-[11px] font-sans">Esc</kbd> 閉じる</button>
+    <span data-search-total="%d 件" role="status" class="ml-auto"></span>
+  </div>
+</dialog>
+
+
+
+<template data-search-kind-of="board" data-chip="text-gray-700 bg-gray-50 border-gray-200 hover:bg-gray-100 aria-pressed:bg-gray-600 aria-pressed:border-gray-600"><span class="shrink-0 w-2.5 h-2.5 rounded-sm bg-gray-400"></span><span class="shrink-0 text-gray-600">ボード</span></template>
+
+<template data-search-kind-of="opportunity" data-chip="text-orange-700 bg-orange-50 border-orange-200 hover:bg-orange-100 aria-pressed:bg-orange-600 aria-pressed:border-orange-600"><span class="shrink-0 w-2.5 h-2.5 rounded-sm bg-orange-400"></span><span class="shrink-0 text-orange-700">オポチュニティ</span></template>
+
+<template data-search-kind-of="story" data-chip="text-yellow-800 bg-yellow-50 border-yellow-200 hover:bg-yellow-100 aria-pressed:bg-yellow-700 aria-pressed:border-yellow-700"><span class="shrink-0 w-2.5 h-2.5 rounded-sm bg-yellow-400"></span><span class="shrink-0 text-yellow-800">ストーリー</span></template>
+
+<template data-search-kind-of="mapping" data-chip="text-yellow-800 bg-yellow-50 border-yellow-200 hover:bg-yellow-100 aria-pressed:bg-yellow-700 aria-pressed:border-yellow-700"><span class="shrink-0 w-2.5 h-2.5 rounded-sm bg-yellow-400"></span><span class="shrink-0 text-yellow-800">実例マッピング</span></template>
+
+<template data-search-kind-of="term" data-chip="text-pink-700 bg-pink-50 border-pink-200 hover:bg-pink-100 aria-pressed:bg-pink-600 aria-pressed:border-pink-600"><span class="shrink-0 w-2.5 h-2.5 rounded-sm bg-pink-400"></span><span class="shrink-0 text-pink-700">用語</span></template>
+
+<template data-search-kind-of="design-rule" data-chip="text-teal-700 bg-teal-50 border-teal-200 hover:bg-teal-100 aria-pressed:bg-teal-700 aria-pressed:border-teal-700"><span class="shrink-0 w-2.5 h-2.5 rounded-sm bg-teal-400"></span><span class="shrink-0 text-teal-700">デザインルール</span></template>
+
+<template data-search-kind-of="domain-rule" data-chip="text-slate-700 bg-slate-100 border-slate-200 hover:bg-slate-200 aria-pressed:bg-slate-600 aria-pressed:border-slate-600"><span class="shrink-0 w-2.5 h-2.5 rounded-sm bg-slate-400"></span><span class="shrink-0 text-slate-600">ドメインルール</span></template>
+
+<template data-search-kind-of="rule" data-chip="text-blue-700 bg-blue-50 border-blue-200 hover:bg-blue-100 aria-pressed:bg-blue-600 aria-pressed:border-blue-600"><span class="shrink-0 w-2.5 h-2.5 rounded-sm bg-blue-400"></span><span class="shrink-0 text-blue-700">ルール</span></template>
+
+<template data-search-kind-of="provisional-rule" data-chip="text-sky-700 bg-sky-50 border-sky-200 hover:bg-sky-100 aria-pressed:bg-sky-700 aria-pressed:border-sky-700"><span class="shrink-0 w-2.5 h-2.5 rounded-sm bg-sky-300"></span><span class="shrink-0 text-sky-700">仮ルール</span></template>
+
+<template data-search-kind-of="question" data-chip="text-red-700 bg-red-50 border-red-200 hover:bg-red-100 aria-pressed:bg-red-600 aria-pressed:border-red-600"><span class="shrink-0 w-2.5 h-2.5 rounded-sm bg-red-400"></span><span class="shrink-0 text-red-700">疑問点</span></template>
+
+<template data-search-kind-of="example" data-chip="text-green-700 bg-green-50 border-green-200 hover:bg-green-100 aria-pressed:bg-green-700 aria-pressed:border-green-700"><span class="shrink-0 w-2.5 h-2.5 rounded-sm bg-green-400"></span><span class="shrink-0 text-green-700">具体例</span></template>
+
+<template id="search-kind">
+  <button type="button" class="rounded-full border px-3 py-1 text-xs transition aria-pressed:text-white"></button>
+</template>
+<template id="search-result">
+  <a role="option" class="block rounded-lg px-3 py-2 hover:bg-gray-50 aria-selected:bg-gray-100">
+    <span data-kind class="flex items-center gap-1.5 text-xs text-gray-600"></span>
+    <span data-name class="block text-[15px] leading-6 font-medium text-gray-900"></span>
+    <span data-line class="block truncate text-[13px] leading-5 text-gray-600"></span>
+  </a>
+</template>
+<script src="search.js" defer></script>
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
