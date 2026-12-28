@@ -1,0 +1,3 @@
+interfaces: [gui-diff]
+name: MDファイルで管理されるlivtリソースの本文は、差分以外を省略する
+purpose: 差分のみを読みやすくする。

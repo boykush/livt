@@ -19,10 +19,6 @@ import (
 	"github.com/boykush/livt/internal/i18n"
 )
 
-// foldMin is how many unchanged lines in a row it takes before the diff tucks
-// them away: fewer than this read faster than the toggle that would hide them.
-const foldMin = 6
-
 // diffMD is md with one more inline node, the span that marks a changed run.
 var diffMD = goldmark.New(
 	goldmark.WithExtensions(extension.GFM),
@@ -65,16 +61,18 @@ func (diffSpanRenderer) RegisterFuncs(reg renderer.NodeRendererFuncRegisterer) {
 type proseMarks struct {
 	starts []int
 	class  []string
+	blank  []bool
 	moved  [][][2]int
 }
 
 func newProseMarks(lines []diff.Line) (string, proseMarks) {
 	var src strings.Builder
-	m := proseMarks{class: make([]string, len(lines)), moved: make([][][2]int, len(lines))}
+	m := proseMarks{class: make([]string, len(lines)), blank: make([]bool, len(lines)), moved: make([][][2]int, len(lines))}
 	for i, l := range lines {
 		start := src.Len()
 		m.starts = append(m.starts, start)
 		src.WriteString(l.Field.Value)
+		m.blank[i] = strings.TrimSpace(l.Field.Value) == ""
 		if i < len(lines)-1 {
 			src.WriteByte('\n')
 		}
@@ -106,19 +104,14 @@ func (m proseMarks) lineAt(offset int) int {
 	return sort.Search(len(m.starts), func(i int) bool { return m.starts[i] > offset }) - 1
 }
 
-func (m proseMarks) changed() bool {
-	for _, c := range m.class {
-		if c != "" {
-			return true
-		}
-	}
-	return false
-}
-
 // diffProse renders a run of body lines as the markdown they are, with each
 // changed line's text marked inline rather than its block: a story's three
-// lines are one paragraph, and only the line that moved should colour.
-func (b *Builder) diffProse(lines []diff.Line, sourceDir string) template.HTML {
+// lines are one paragraph, and only the line that moved should colour. What did
+// not change is tucked behind a count of its lines, unless whole says that the
+// body itself came or went and so is all change.
+//
+// livt:design-rule livt://design-rule/diffs-omit-unchanged-body-text
+func (b *Builder) diffProse(lines []diff.Line, sourceDir string, whole bool) template.HTML {
 	src, marks := newProseMarks(lines)
 	source := []byte(src)
 	doc := diffMD.Parser().Parse(text.NewReader(source))
@@ -150,7 +143,7 @@ func (b *Builder) diffProse(lines []diff.Line, sourceDir string) template.HTML {
 	}
 
 	var buf bytes.Buffer
-	for _, run := range b.proseRuns(doc, marks) {
+	for _, run := range proseRuns(doc, marks, whole) {
 		var part bytes.Buffer
 		for _, n := range run.blocks {
 			if err := diffMD.Renderer().Render(&part, source, n); err != nil {
@@ -234,60 +227,188 @@ func inRanges(at int, ranges [][2]int) bool {
 	return false
 }
 
-// proseRun is a stretch of a body's top-level blocks, folded when it is long
-// and none of it changed.
+// proseRun is a stretch of a body, folded when none of it changed.
 type proseRun struct {
 	blocks []ast.Node
 	folded int
 }
 
-// proseRuns groups the top-level blocks by whether any of their source lines
-// changed. A body with no change at all is an addition read whole, and stays
-// open.
-func (b *Builder) proseRuns(doc ast.Node, m proseMarks) []proseRun {
-	var blocks []ast.Node
-	var starts []int
-	for n := doc.FirstChild(); n != nil; n = n.NextSibling() {
-		if at, ok := firstOffset(n); ok {
-			blocks = append(blocks, n)
-			starts = append(starts, m.lineAt(at))
-		}
-	}
-	if !m.changed() {
-		return []proseRun{{blocks: blocks}}
+// proseUnit is the least of a body that is shown or folded by itself: a line of
+// a paragraph, an item of a list, or a block that cannot be cut without
+// changing how it reads. A line or an item keeps the block it was cut from in
+// from, and its own nodes in nodes.
+type proseUnit struct {
+	from  ast.Node
+	nodes []ast.Node
+	start int
+	// number is an ordered list item's own.
+	number int
+}
+
+// proseRuns groups a body's units by whether any of their source lines changed,
+// and folds the groups that did not.
+func proseRuns(doc ast.Node, m proseMarks, whole bool) []proseRun {
+	units := proseUnits(doc, m)
+	if whole {
+		return []proseRun{{blocks: joined(units)}}
 	}
 	var runs []proseRun
-	var cur []ast.Node
-	curLines, curChanged := 0, false
-	flush := func() {
-		if len(cur) == 0 {
-			return
+	for i := 0; i < len(units); {
+		changed, _ := m.within(units, i)
+		lines, j := 0, i
+		for ; j < len(units); j++ {
+			c, n := m.within(units, j)
+			if c != changed {
+				break
+			}
+			lines += n
 		}
-		run := proseRun{blocks: cur}
-		if !curChanged && curLines >= foldMin {
-			run.folded = curLines
+		run := proseRun{blocks: joined(units[i:j])}
+		if !changed {
+			run.folded = lines
 		}
 		runs = append(runs, run)
-		cur, curLines = nil, 0
+		i = j
 	}
-	for i, n := range blocks {
-		end := len(m.class)
-		if i+1 < len(blocks) {
-			end = starts[i+1]
-		}
-		changed := false
-		for l := starts[i]; l < end; l++ {
-			changed = changed || m.class[l] != ""
-		}
-		if changed != curChanged {
-			flush()
-			curChanged = changed
-		}
-		cur = append(cur, n)
-		curLines += end - starts[i]
-	}
-	flush()
 	return runs
+}
+
+// within says whether any line of a unit changed, and how many lines it has.
+// Blank lines are neither: they part the text and say nothing themselves.
+func (m proseMarks) within(units []proseUnit, i int) (changed bool, lines int) {
+	end := len(m.class)
+	if i+1 < len(units) {
+		end = units[i+1].start
+	}
+	for l := units[i].start; l < end; l++ {
+		if m.blank[l] {
+			continue
+		}
+		lines++
+		changed = changed || m.class[l] != ""
+	}
+	return changed, lines
+}
+
+func proseUnits(doc ast.Node, m proseMarks) []proseUnit {
+	var units []proseUnit
+	for n := doc.FirstChild(); n != nil; n = n.NextSibling() {
+		at, ok := firstOffset(n)
+		if !ok {
+			continue
+		}
+		start := m.lineAt(at)
+		var cut []proseUnit
+		switch n := n.(type) {
+		case *ast.Paragraph:
+			cut = paragraphLines(n, start)
+		case *ast.List:
+			cut = listItems(n, m)
+		case *ast.FencedCodeBlock:
+			// The fence stands on the line above the code.
+			start--
+		}
+		if cut == nil {
+			cut = []proseUnit{{nodes: []ast.Node{n}, start: start}}
+		}
+		units = append(units, cut...)
+	}
+	return units
+}
+
+// paragraphLines cuts a paragraph at its line breaks. One that has a break
+// inside emphasis or a link stays whole, since a cut there would split the
+// mark-up around it.
+func paragraphLines(p *ast.Paragraph, start int) []proseUnit {
+	units := []proseUnit{{from: p, start: start}}
+	for c := p.FirstChild(); c != nil; c = c.NextSibling() {
+		last := &units[len(units)-1]
+		last.nodes = append(last.nodes, c)
+		breaks := lineBreaks(c)
+		if breaks == 0 {
+			continue
+		}
+		_, isText := c.(*ast.Text)
+		_, isSpan := c.(*diffSpan)
+		if breaks > 1 || !isText && !isSpan {
+			return nil
+		}
+		units = append(units, proseUnit{from: p, start: last.start + 1})
+	}
+	return units
+}
+
+func lineBreaks(n ast.Node) int {
+	count := 0
+	_ = ast.Walk(n, func(n ast.Node, entering bool) (ast.WalkStatus, error) {
+		if t, ok := n.(*ast.Text); ok && entering && (t.SoftLineBreak() || t.HardLineBreak()) {
+			count++
+		}
+		return ast.WalkContinue, nil
+	})
+	return count
+}
+
+// listItems cuts a list into its items. A list with an empty item stays whole,
+// since nothing says which line that item is on.
+func listItems(l *ast.List, m proseMarks) []proseUnit {
+	var units []proseUnit
+	for item := l.FirstChild(); item != nil; item = item.NextSibling() {
+		at, ok := firstOffset(item)
+		if !ok {
+			return nil
+		}
+		units = append(units, proseUnit{from: l, nodes: []ast.Node{item}, start: m.lineAt(at), number: l.Start + len(units)})
+	}
+	return units
+}
+
+// joined puts neighbouring units cut from one block back into one block of its
+// kind. An ordered list picks up its numbering where the cut fell.
+func joined(units []proseUnit) []ast.Node {
+	var blocks []ast.Node
+	for i, u := range units {
+		if u.from == nil {
+			blocks = append(blocks, u.nodes...)
+			continue
+		}
+		if i == 0 || units[i-1].from != u.from {
+			blocks = append(blocks, emptied(u))
+		}
+		block := blocks[len(blocks)-1]
+		for _, n := range u.nodes {
+			block.AppendChild(block, n)
+		}
+	}
+	for _, b := range blocks {
+		if b.Kind() == ast.KindParagraph {
+			endLine(b)
+		}
+	}
+	return blocks
+}
+
+// endLine drops the line break a paragraph would otherwise end on, once it has
+// been cut before the line that break led to.
+func endLine(n ast.Node) {
+	for n.LastChild() != nil {
+		n = n.LastChild()
+	}
+	if t, ok := n.(*ast.Text); ok {
+		t.SetSoftLineBreak(false)
+		t.SetHardLineBreak(false)
+	}
+}
+
+func emptied(u proseUnit) ast.Node {
+	l, ok := u.from.(*ast.List)
+	if !ok {
+		return ast.NewParagraph()
+	}
+	list := ast.NewList(l.Marker)
+	list.IsTight = l.IsTight
+	list.Start = u.number
+	return list
 }
 
 // firstOffset is where a block's source starts, from its own lines or, for a

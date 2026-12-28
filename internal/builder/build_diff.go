@@ -334,7 +334,8 @@ func (b *Builder) diffCards(c diff.Change, kind uri.Kind) (before, after diffCar
 		}
 	}
 	dir := b.proseDir(c.URI)
-	before.Lines, after.Lines = b.diffLineViews(beforeLines, dir), b.diffLineViews(afterLines, dir)
+	whole := c.Became != diff.BecameChanged
+	before.Lines, after.Lines = b.diffLineViews(beforeLines, dir, whole), b.diffLineViews(afterLines, dir, whole)
 	before.Empty = len(before.Lines) == 0
 	after.Ghost = c.Became == diff.BecameWithdrawn
 	if c.InBase {
@@ -386,7 +387,8 @@ var diffTone = map[uri.Kind]string{
 }
 
 // diffLineViews draws a side's lines, a run of body lines as one rendered block.
-func (b *Builder) diffLineViews(lines []diff.Line, sourceDir string) []diffLineView {
+// whole says that the item came or went, so that its body is all change.
+func (b *Builder) diffLineViews(lines []diff.Line, sourceDir string, whole bool) []diffLineView {
 	var views []diffLineView
 	for i := 0; i < len(lines); {
 		if !lines[i].Field.Prose {
@@ -398,7 +400,7 @@ func (b *Builder) diffLineViews(lines []diff.Line, sourceDir string) []diffLineV
 		for j < len(lines) && lines[j].Field.Prose {
 			j++
 		}
-		views = append(views, diffLineView{HTML: b.diffProse(lines[i:j], sourceDir)})
+		views = append(views, diffLineView{HTML: b.diffProse(lines[i:j], sourceDir, whole)})
 		i = j
 	}
 	return views
