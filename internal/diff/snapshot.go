@@ -523,7 +523,7 @@ func scanTerms(s *Snapshot, dirs Dirs) error {
 			Kind:   uri.KindTerm,
 			Live:   true,
 			Title:  t.Name,
-			Fields: append([]Field{text(t.Name)}, bodyFields(t.Body)...),
+			Fields: slices.Concat([]Field{text(t.Name)}, bodyFields(t.Definition), bodyFields(t.Explanation)),
 			Path:   path,
 			Line:   nameLine(path),
 		})

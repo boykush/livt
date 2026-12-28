@@ -12,6 +12,7 @@ Two languages, split by what the text *is* — not by who wrote it.
 
 - PR titles and bodies, commit subjects and bodies, issues
 - Go code and its comments, `docs/content/en/` (the docs site's English text), `plugins/*/skills/**`
+- `internal/glossary/en/` — livt's own glossary in English, translated from `ubiquitous/`
 - Every identifier: `key:`, `id:`, `release:`, file names, branch names
 
 **Japanese** — the prose of the livt repository itself:
@@ -32,6 +33,7 @@ Consequences worth stating:
 - Quoting the livt repository inside English text keeps the Japanese verbatim. A commit body naming a story map writes 協働ディスカバリー, not a translation of it.
 - What livt renders *of itself* — nav labels, headings, empty states — follows `lang:` in [livt.yaml](livt.yaml), which this repository sets to `ja`, matching the artifacts the site renders. That is a per-repository setting and not a property of livt, whose own default is `en`. So a string the site shows is never a literal in a template or in `internal/domain/`: it goes in `internal/i18n/en.go` and is owed a translation in `ja.go`, and the templates reach it with `{{t "…"}}`. The one exception is the wordmark and its tagline — livt's own name and slogan, English wherever livt is named.
 - `ja.go`, `docs/content/ja/` and `ubiquitous/` name the same things and must agree. A term renamed in one is renamed in the others, or a board ends up labelled 具体例 above a glossary that calls it 実例 — the drift ubiquitous language exists to prevent, on the site whose job is to show it.
+- `ubiquitous/` is where a term is defined, and `internal/glossary/en/` only translates it: nothing is added or left out there. A change to a term is owed in its English in the same pull request, and the maintainer reads the two side by side. `mise run test` fails when a term's English is missing or was written for an earlier wording, and names the `translates:` value to set once it is brought up to date.
 - A change to one language's text in `docs/content/` is owed in the other, written in that language rather than translated; [CONTRIBUTING.md](CONTRIBUTING.md#docs) has the steps.
 
 [CONTRIBUTING.md](CONTRIBUTING.md) welcomes issues and pull requests "in English or Japanese". That is an invitation to human contributors, and it stands. The rules above govern agents working in this repo.

@@ -110,6 +110,29 @@ func TestComputeReadsARevisionMissingWholeDirectories(t *testing.T) {
 	}
 }
 
+// A term's change shows wherever it is written: in the definition or in the
+// explanation.
+func TestComputeShowsAChangedDefinitionAndExplanation(t *testing.T) {
+	root := committedRepo(t)
+	path := filepath.Join(root, relDirs.Ubiquitous, "cart.md")
+	write(t, path, "---\nname: Cart\ndefinition: what a cart is\n---\n\nwhy it is one\n")
+	git(t, root, "add", ".")
+	git(t, root, "commit", "-m", "define cart")
+	for _, content := range []string{
+		"---\nname: Cart\ndefinition: what a cart holds\n---\n\nwhy it is one\n",
+		"---\nname: Cart\ndefinition: what a cart is\n---\n\nhow it fills\n",
+	} {
+		write(t, path, content)
+		result, err := Range{Base: "HEAD"}.Compute(root, relDirs)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if term := findURI(t, result.Changes, "livt://ubiquitous/cart"); term.Status != StatusModified {
+			t.Errorf("term = %s for %q, want modified", term.Status, content)
+		}
+	}
+}
+
 // livt:automates livt://mapping/review-diff-between-revisions/rule/R-01/example/EX-04
 // Both ways a diff can be asked for something unreadable stop the build, and
 // each says the thing that fixes it.

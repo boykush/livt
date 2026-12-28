@@ -135,7 +135,7 @@ func TestMarkdownLeavesOtherLinksAsWritten(t *testing.T) {
 // A term's definition is Markdown, and the links in it resolve.
 func TestBuildGlossaryRendersDefinitionsAsMarkdown(t *testing.T) {
 	b := linkRepo(t)
-	writeFile(t, filepath.Join(b.UbiquitousDir, "story.md"), "---\nname: ストーリー\n---\n\n**価値**の単位。[](livt://ubiquitous/opportunity)に紐づく。\n")
+	writeFile(t, filepath.Join(b.UbiquitousDir, "story.md"), "---\nname: ストーリー\ndefinition: |\n  **価値**の単位。[](livt://ubiquitous/opportunity)に紐づく。\n---\n")
 	if err := b.buildGlossary(); err != nil {
 		t.Fatal(err)
 	}

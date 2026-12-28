@@ -161,6 +161,7 @@ var en = Catalog{
 	"glossary.key":        "Key",
 	"glossary.definition": "Definition",
 
+	"term.explanation":     "Explanation",
 	"term.rules":           "Domain rules",
 	"term.rules.lead":      "Rules the domain code itself promises. They live in the implementation and are read from it; nothing here is decided in the livt repository.",
 	"term.rule.unnamed":    "No line names this rule yet",

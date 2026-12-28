@@ -23,6 +23,9 @@
   out of every narrowing: it holds across all contexts, so showing it under one
   would claim it is scoped there. Below the md breakpoint three columns leave the
   definition no room, so each term stacks its cells instead.
+
+  A long definition is cut at three lines, so that one term does not push the
+  others off the screen; the whole of it is on the term's page.
   */}}
   <div class="overflow-x-auto bg-white rounded-lg border border-gray-200">
   <table class="block md:table w-full text-left border-collapse">
@@ -46,7 +49,7 @@
           </div>
         </td>
         <td class="block md:table-cell px-4 md:px-5 md:py-3 text-gray-700">
-          <div class="prose prose-sm max-w-none leading-relaxed">{{.Definition}}</div>
+          <div class="term-definition line-clamp-3 prose prose-sm max-w-none leading-relaxed">{{.Definition}}</div>
           {{if .DomainRules}}{{$path := .Path}}
           <div class="term-domain-rules mt-3">
             <h3 class="text-xs text-gray-500 mb-1.5">{{t "term.rules"}}</h3>

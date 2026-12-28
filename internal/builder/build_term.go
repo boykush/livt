@@ -14,8 +14,8 @@ import (
 
 // buildTerms renders a page per ubiquitous language term. The definition is
 // meant to stay short, so the page puts beside it what would otherwise be
-// written into it: the rules the domain code promises, read from the
-// implementation, and the boards that use the word.
+// written into it: the explanation of the concept, the rules the domain code
+// promises, read from the implementation, and the boards that use the word.
 func (b *Builder) buildTerms() error {
 	terms, err := parser.ParseAllTerms(b.UbiquitousDir)
 	if err != nil {
@@ -58,14 +58,15 @@ func (b *Builder) buildTerm(t *domain.Term, rules []domain.DomainRule, standing 
 	}
 	defer f.Close()
 	if err := renderTerm(f, b.Lang, termView{
-		Prefix:     prefix,
-		Ctx:        t.Ctx,
-		Key:        t.Key,
-		Name:       orKey(t.Name, t.Key),
-		Definition: b.markdown(t.Body, filepath.Join(b.UbiquitousDir, t.Ctx), prefix),
-		Diff:       b.diffMark(prefix, termURI),
-		Rules:      domainRuleRows(rules, standing, prefix),
-		Boards:     b.termBoardGroups(boards, prefix),
+		Prefix:      prefix,
+		Ctx:         t.Ctx,
+		Key:         t.Key,
+		Name:        orKey(t.Name, t.Key),
+		Definition:  b.markdown(t.Definition, filepath.Join(b.UbiquitousDir, t.Ctx), prefix),
+		Explanation: b.markdown(t.Explanation, filepath.Join(b.UbiquitousDir, t.Ctx), prefix),
+		Diff:        b.diffMark(prefix, termURI),
+		Rules:       domainRuleRows(rules, standing, prefix),
+		Boards:      b.termBoardGroups(boards, prefix),
 	}); err != nil {
 		return err
 	}
