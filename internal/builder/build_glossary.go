@@ -36,7 +36,7 @@ func (b *Builder) buildGlossary() error {
 			Key:         t.Key,
 			Name:        orKey(t.Name, t.Key),
 			Path:        uri.TermPage(t.Ctx, t.Key),
-			Definition:  b.markdown(t.Body, filepath.Join(b.UbiquitousDir, t.Ctx), ""),
+			Definition:  b.markdown(t.Definition, filepath.Join(b.UbiquitousDir, t.Ctx), ""),
 			DomainRules: domainRuleRows(rules.For(termURI), nil, ""),
 			Diff:        b.diffMark("", termURI),
 		})

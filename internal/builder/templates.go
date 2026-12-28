@@ -604,9 +604,11 @@ type termView struct {
 	Key        string
 	Name       string
 	Definition template.HTML
-	Diff       *diffMarkView
-	Rules      []domainRuleRow
-	Boards     []termBoardGroup
+	// Explanation is empty when the term has none.
+	Explanation template.HTML
+	Diff        *diffMarkView
+	Rules       []domainRuleRow
+	Boards      []termBoardGroup
 }
 
 // termBoardGroup is the boards of one kind that list a term.

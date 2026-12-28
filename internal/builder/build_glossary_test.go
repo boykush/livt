@@ -11,7 +11,7 @@ import (
 
 func TestBuildGlossaryRendersTermAsAnchoredRow(t *testing.T) {
 	ubiquitousDir := t.TempDir()
-	if err := os.WriteFile(filepath.Join(ubiquitousDir, "story-map.md"), []byte("---\nname: Story Map\n---\n\nA board to overview the whole story.\n"), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(ubiquitousDir, "story-map.md"), []byte("---\nname: Story Map\ndefinition: |\n  A board to overview the whole story.\n---\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -47,7 +47,7 @@ func writeGlossaryTerm(t *testing.T, dir, ctx, key, name string) {
 			t.Fatal(err)
 		}
 	}
-	body := []byte("---\nname: " + name + "\n---\n\nDefinition of " + name + ".\n")
+	body := []byte("---\nname: " + name + "\ndefinition: |\n  Definition of " + name + ".\n---\n")
 	if err := os.WriteFile(filepath.Join(dir, ctx, key+".md"), body, 0o644); err != nil {
 		t.Fatal(err)
 	}

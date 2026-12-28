@@ -3,6 +3,7 @@ package parser
 import (
 	"fmt"
 	"path/filepath"
+	"strings"
 
 	"github.com/boykush/livt/internal/domain"
 	"github.com/boykush/livt/internal/uri"
@@ -10,7 +11,8 @@ import (
 )
 
 type termFrontmatter struct {
-	Name string `yaml:"name"`
+	Name       string `yaml:"name"`
+	Definition string `yaml:"definition"`
 }
 
 // ParseTerm reads the term a reference names, relative to the ubiquitous
@@ -41,12 +43,17 @@ func parseTermFile(path, ctx string) (*domain.Term, error) {
 		}
 	}
 
-	return &domain.Term{
-		Ctx:  ctx,
-		Key:  key,
-		Name: fm.Name,
-		Body: body,
-	}, nil
+	term := &domain.Term{
+		Ctx:         ctx,
+		Key:         key,
+		Name:        fm.Name,
+		Definition:  strings.TrimSpace(fm.Definition),
+		Explanation: body,
+	}
+	if term.Definition == "" {
+		term.Definition, term.Explanation, term.DefinitionInBody = body, "", true
+	}
+	return term, nil
 }
 
 // ParseAllTerms reads every term in the ubiquitous directory: first the

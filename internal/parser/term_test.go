@@ -4,6 +4,8 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+
+	"github.com/boykush/livt/internal/domain"
 )
 
 // writeTerm creates ubiquitous/{ctx}/{key}.md, or ubiquitous/{key}.md when ctx
@@ -15,15 +17,15 @@ func writeTerm(t *testing.T, dir, ctx, key, name string) {
 			t.Fatal(err)
 		}
 	}
-	data := []byte("---\nname: " + name + "\n---\n\nDefinition of " + name + ".\n")
+	data := []byte("---\nname: " + name + "\ndefinition: |\n  Definition of " + name + ".\n---\n")
 	if err := os.WriteFile(filepath.Join(dir, ctx, key+".md"), data, 0o644); err != nil {
 		t.Fatal(err)
 	}
 }
 
-func TestParseTermReadsNameAndBody(t *testing.T) {
+func TestParseTermReadsNameAndDefinition(t *testing.T) {
 	dir := t.TempDir()
-	data := []byte("---\nname: Story Map\n---\n\nA board to overview activities, steps, and stories.\n")
+	data := []byte("---\nname: Story Map\ndefinition: |\n  A board to overview activities, steps, and stories.\n---\n")
 	if err := os.WriteFile(filepath.Join(dir, "story-map.md"), data, 0o644); err != nil {
 		t.Fatal(err)
 	}
@@ -42,8 +44,39 @@ func TestParseTermReadsNameAndBody(t *testing.T) {
 	if term.Name != "Story Map" {
 		t.Fatalf("got name %q", term.Name)
 	}
-	if term.Body != "A board to overview activities, steps, and stories." {
-		t.Fatalf("got body %q", term.Body)
+	if term.Definition != "A board to overview activities, steps, and stories." {
+		t.Fatalf("got definition %q", term.Definition)
+	}
+	if term.Explanation != "" {
+		t.Fatalf("got explanation %q, want none", term.Explanation)
+	}
+}
+
+// livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-05/example/EX-02
+// The body is the explanation beside a definition, and the definition without one.
+func TestParseTermReadsTheBodyAsTheDefinitionOnlyWithoutOne(t *testing.T) {
+	dir := t.TempDir()
+	for key, content := range map[string]string{
+		"both":      "---\nname: 注文\ndefinition: 頼まれたもの。\n---\n\n頼まれてから届くまでの話。\n",
+		"body-only": "---\nname: 注文\n---\n\n頼まれてから届くまでの話。\n",
+	} {
+		if err := os.WriteFile(filepath.Join(dir, key+".md"), []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	for key, want := range map[string]domain.Term{
+		"both":      {Definition: "頼まれたもの。", Explanation: "頼まれてから届くまでの話。"},
+		"body-only": {Definition: "頼まれてから届くまでの話。", DefinitionInBody: true},
+	} {
+		want.Key, want.Name = key, "注文"
+		term, err := ParseTerm(dir, key)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if *term != want {
+			t.Errorf("term = %+v, want %+v", *term, want)
+		}
 	}
 }
 
