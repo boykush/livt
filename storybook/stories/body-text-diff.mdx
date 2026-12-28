@@ -1,5 +1,6 @@
 import { Canvas, Meta } from "@storybook/addon-docs/blocks";
 import { name, purpose } from "design-rule:diffs-omit-unchanged-body-text";
+import { name as diagram } from "design-rule:mermaid-is-shown-as-a-diagram";
 import * as BodyTextDiff from "./body-text-diff.stories.js";
 
 <Meta of={BodyTextDiff} />
@@ -21,5 +22,11 @@ livt:design-rule livt://design-rule/diffs-omit-unchanged-body-text
 <Canvas of={BodyTextDiff.ChangedLine} />
 
 ### {BodyTextDiff.ChangedDiagram.name}
+
+{/*
+livt:design-rule livt://design-rule/mermaid-is-shown-as-a-diagram
+*/}
+
+- [{diagram}](https://boykush.github.io/livt/demo/design-rules.html#mermaid-is-shown-as-a-diagram)
 
 <Canvas of={BodyTextDiff.ChangedDiagram} />
