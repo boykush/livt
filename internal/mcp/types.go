@@ -137,9 +137,9 @@ type termSummaryJSON struct {
 	// across them. A caller citing a term composes its uri from the pair.
 	Ctx  string `json:"ctx,omitempty"`
 	Name string `json:"name"`
-	// Body is the definition, as termJSON carries it. It is listed because a
-	// familiar name alone reads as already understood, and its definition here
-	// then goes unread.
+	// Body is the definition, as termJSON carries it. It is listed because a familiar name alone reads as already
+	// understood, and its definition here then goes unread. The explanation is
+	// left to the term resource.
 	Body string `json:"body"`
 	// URI is the term's own resource — livt://ubiquitous/{ctx}/{key} for a
 	// scoped term, livt://ubiquitous/{key} for one that holds across contexts.
@@ -532,7 +532,12 @@ type termJSON struct {
 	// composes its uri from the pair.
 	Ctx  string `json:"ctx,omitempty"`
 	Name string `json:"name"`
+	// Body is the definition, wherever the term's file holds it: clients read it
+	// under this name since before a term could have an explanation.
 	Body string `json:"body"`
+	// Explanation is what helps understand the concept beyond its definition,
+	// omitted when the term has none.
+	Explanation string `json:"explanation,omitempty"`
 }
 
 // termRefJSON points at a ubiquitous language term referenced from a mapping or
@@ -736,7 +741,7 @@ func (c Config) toOpportunityCanvasJSON(canvas *domain.OpportunityCanvas) opport
 }
 
 func toTermJSON(term *domain.Term) termJSON {
-	return termJSON{Key: term.Key, Ctx: term.Ctx, Name: term.Name, Body: term.Body}
+	return termJSON{Key: term.Key, Ctx: term.Ctx, Name: term.Name, Body: term.Definition, Explanation: term.Explanation}
 }
 
 // toTermRefs resolves the references a board authors against the ubiquitous

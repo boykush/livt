@@ -151,6 +151,7 @@ var ja = Catalog{
 	"glossary.key":        "キー",
 	"glossary.definition": "定義",
 
+	"term.explanation":     "説明",
 	"term.rules":           "ドメインルール",
 	"term.rules.lead":      "ドメインのコードが約束しているルールです。実装にあるものを読み取って並べており、livtリポジトリで決めたものではありません。",
 	"term.rule.unnamed":    "名前を書いた行がまだありません",

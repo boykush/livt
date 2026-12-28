@@ -48,7 +48,7 @@ questions:
     text: 予約はどうするか
 `)
 	writeFile(t, filepath.Join(b.MappingsDir, "loose.yaml"), "name: ストーリーのない実例マッピング\nrules: []\n")
-	writeFile(t, filepath.Join(b.UbiquitousDir, "order", "cart.md"), "---\nname: カート\n---\n\n[注文](cart.md)の対象。\n")
+	writeFile(t, filepath.Join(b.UbiquitousDir, "order", "cart.md"), "---\nname: カート\ndefinition: |\n  [注文](cart.md)の対象。\n---\n\n注文までの入れ物。\n")
 	writeFile(t, filepath.Join(b.DesignRulesDir, "calm.yaml"), "interfaces: [gui]\nname: 静かに知らせる\npurpose: 手を止めない。\nbehaviors:\n  - 後で読める\n")
 	report, err := json.Marshal(collect.Report{Repo: "acme/impl", Rev: "abc123", DomainRules: []codification.Mark{
 		{Key: "never-negative", Name: "合計は0円を下回らない", Terms: []string{"livt://ubiquitous/order/cart"}},
@@ -67,7 +67,7 @@ questions:
 		{Kind: "opportunity", Name: "揮発する会話", Line: "会話が残らない。", Body: "会話が残らない。\n困る。", URL: "opportunity/demo.html"},
 		{Kind: "story", Name: "注文する", Line: "そうすれば届く", Body: "買い物客として\n注文したい\nそうすれば届く\n\n補足。", URL: "story/checkout.html"},
 		{Kind: "mapping", Name: "ストーリーのない実例マッピング", URL: "other-board/index.html#frame-mapping-loose"},
-		{Kind: "term", Name: "カート", In: "order", Line: "注文の対象。", Body: "注文の対象。", URL: "term/order/cart.html"},
+		{Kind: "term", Name: "カート", In: "order", Line: "注文の対象。", Body: "注文の対象。\n\n注文までの入れ物。", URL: "term/order/cart.html"},
 		{Kind: "design-rule", Name: "静かに知らせる", Line: "手を止めない。", Body: "手を止めない。\n後で読める", URL: "design-rules.html#calm"},
 		{Kind: "domain-rule", Name: "合計は0円を下回らない", In: "用語：カート", URL: "term/order/cart.html#domain-rule-never-negative"},
 		{Kind: "rule", Name: "在庫があれば注文できる", In: "注文する", URL: "board/demo.html#frame-mapping-checkout-rule-R-01"},

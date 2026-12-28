@@ -64,9 +64,10 @@ func (b *Builder) searchItems() ([]searchItem, error) {
 	}
 	termNames := make(map[string]string, len(terms))
 	for _, t := range terms {
-		body, name := plainText(t.Body), orKey(t.Name, t.Key)
+		definition, name := plainText(t.Definition), orKey(t.Name, t.Key)
+		body := strings.TrimSpace(definition + "\n\n" + plainText(t.Explanation))
 		termNames[uri.Term(t.Ctx, t.Key)] = name
-		add(searchItem{Kind: searchTerm, Name: name, In: t.Ctx, Line: firstLine(body), Body: body, URL: uri.TermPage(t.Ctx, t.Key)})
+		add(searchItem{Kind: searchTerm, Name: name, In: t.Ctx, Line: firstLine(definition), Body: body, URL: uri.TermPage(t.Ctx, t.Key)})
 	}
 
 	designRules, err := parser.ParseAllDesignRules(b.DesignRulesDir)

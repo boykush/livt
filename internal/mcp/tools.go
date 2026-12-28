@@ -40,7 +40,7 @@ func (s *Server) registerTools(srv *mcpsdk.Server) {
 	}, s.listStoryMaps)
 	mcpsdk.AddTool(srv, &mcpsdk.Tool{
 		Name:        listTermsTool,
-		Description: "List the ubiquitous language — the team's agreed vocabulary — as every term's key, display name, definition in body, and the uri of its term resource (livt://ubiquitous/{term_key}). Look a word up here before naming things in code and tests, and before deciding what something is or where it belongs. Look up a word you already know too: its meaning here may differ from the usual one. A term scoped to one context also carries ctx; the same key can name one term across contexts and another inside one, so the pair identifies it.",
+		Description: "List the ubiquitous language — the team's agreed vocabulary — as every term's key, display name, definition in body, and the uri of its term resource (livt://ubiquitous/{term_key}), which also holds the explanation of the concept in explanation where one is written. Look a word up here before naming things in code and tests, and before deciding what something is or where it belongs. Look up a word you already know too: its meaning here may differ from the usual one. A term scoped to one context also carries ctx; the same key can name one term across contexts and another inside one, so the pair identifies it.",
 	}, s.listTerms)
 	mcpsdk.AddTool(srv, &mcpsdk.Tool{
 		Name:        listDomainRulesTool,
@@ -432,7 +432,7 @@ func (c Config) terms() ([]termSummaryJSON, error) {
 	}
 	out := make([]termSummaryJSON, 0, len(all))
 	for _, term := range all {
-		out = append(out, termSummaryJSON{Key: term.Key, Ctx: term.Ctx, Name: term.Name, Body: term.Body, URI: uri.Term(term.Ctx, term.Key)})
+		out = append(out, termSummaryJSON{Key: term.Key, Ctx: term.Ctx, Name: term.Name, Body: term.Definition, URI: uri.Term(term.Ctx, term.Key)})
 	}
 	return out, nil
 }
