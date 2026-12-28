@@ -7,7 +7,6 @@
 export const kinds = {
   opportunity: { name: "オポチュニティ", sticky: "bg-orange-100 border-orange-400", mark: "bg-orange-400" },
   storyMap: { name: "ユーザーストーリーマップ", sticky: "bg-purple-100 border-purple-400", mark: "bg-purple-400" },
-  step: { name: "ユーザータスク", sticky: "bg-blue-100 border-blue-400", text: "text-sm font-semibold" },
   story: { name: "ストーリー", sticky: "bg-yellow-100 border-yellow-400", row: "border-l-yellow-400", mark: "bg-yellow-400" },
   rule: { name: "ルール", sticky: "bg-blue-100 border-blue-400", text: "text-base font-semibold", row: "border-l-blue-400", mark: "bg-blue-400" },
   provisionalRule: { name: "仮ルール", sticky: "bg-sky-50 border-sky-300", text: "text-base font-semibold", row: "border-l-sky-300", mark: "bg-sky-300" },

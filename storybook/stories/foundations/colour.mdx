@@ -10,6 +10,8 @@ import { change, compare, kinds, mark, menu, opportunityCard, resources, row, st
 
 **目的**：livt で重要な livtリソースを、ほかの情報より目立たせる。
 
+どの色を使うかは、実例マッピングなどの一般的なプラクティスに従う。ストーリーの黄、ルールの青、具体例の緑、疑問点の赤は、実例マッピングの付箋の色である。
+
 ボードの付箋は塗り、一覧の行は左端だけ、メニューや見出しは小さな印に、同じ色を使う。サイトにない組み合わせは空けてある。
 
 <Sample html={`
@@ -62,9 +64,6 @@ ${compare(
 
 <Sample html={`
 <div class="grid grid-cols-[4rem_180px_minmax(0,1fr)] gap-x-8 gap-y-6 items-start text-sm text-gray-700">
-  <span class="font-semibold text-gray-800">青</span>
-  <div>${sticky("rule")}<div class="mt-2 text-xs text-gray-500">実例マッピング</div></div>
-  <div>${sticky("step")}<div class="mt-2 text-xs text-gray-500">ユーザーストーリーマップ</div></div>
   <span class="font-semibold text-gray-800">緑</span>
   <div>${sticky("example")}<div class="mt-2 text-xs text-gray-500">実例マッピング</div></div>
   <div>${status("added")}<div class="mt-2 text-xs text-gray-500">差分</div></div>
