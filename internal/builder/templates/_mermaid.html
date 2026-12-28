@@ -1,0 +1,37 @@
+{{define "mermaid-script"}}
+{{/*
+Draws the Mermaid code blocks of a Markdown body as diagrams. The build leaves the
+code on the page and the browser swaps each block for its drawing, so a diagram
+Mermaid cannot read, or a page that cannot reach the library, still shows the
+code. The library is 2.7 MB, so only a page with a diagram on it fetches one.
+
+A body is whatever a repository file carries: strict keeps Mermaid from running
+its scripts and links. Renovate moves the version in the library's URL
+(renovate.json), and would not move an integrity hash with it.
+*/}}
+<script>
+  (function () {
+    var blocks = document.querySelectorAll('pre > code.language-mermaid');
+    if (!blocks.length) return;
+    function draw(i) {
+      if (i === blocks.length) return;
+      window.mermaid.render('mermaid-' + i, blocks[i].textContent).then(function (drawn) {
+        var figure = document.createElement('figure');
+        // Mermaid lays its labels out itself; the body's typography would move them.
+        figure.className = 'not-prose my-5 overflow-x-auto leading-normal';
+        figure.innerHTML = drawn.svg;
+        blocks[i].parentNode.replaceWith(figure);
+      }).catch(function (err) {
+        console.warn('livt: a Mermaid diagram was left as its code', err);
+      }).then(function () { draw(i + 1); });
+    }
+    var library = document.createElement('script');
+    library.src = 'https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js';
+    library.onload = function () {
+      window.mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', suppressErrorRendering: true });
+      draw(0);
+    };
+    document.head.appendChild(library);
+  })();
+</script>
+{{end}}

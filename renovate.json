@@ -5,5 +5,18 @@
   ],
   "postUpdateOptions": [
     "gomodTidy"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "npm packages the site's pages load from jsDelivr",
+      "managerFilePatterns": [
+        "/^internal/builder/templates/.+\\.html$/"
+      ],
+      "matchStrings": [
+        "https://cdn\\.jsdelivr\\.net/npm/(?<depName>(?:@[^/@\\s]+/)?[^/@\\s]+)@(?<currentValue>[^/'\"\\s]+)"
+      ],
+      "datasourceTemplate": "npm"
+    }
   ]
 }
