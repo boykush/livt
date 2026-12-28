@@ -13,9 +13,8 @@ Answer in the language the user is using, not this skill's English. Structural k
 
 `status` records what has happened to a rule: it was proposed, accepted, rejected or retired. What to record turns on whether the rule is agreed; ask when you cannot tell.
 
-- **A new rule not agreed yet** is recorded as `status: proposed`, even when its own pull request is where people will agree to it. Until it is accepted or rejected it is a **provisional rule** (仮ルール on a Japanese site), and the team can go ahead on it. Changing it does not make it agreed; say so when the user speaks as if it were.
-- **A new rule already agreed**, or one the person asking decides alone, takes no `status`.
-- **A change to an agreed rule** takes none either: merging the pull request is the agreement.
+- **A rule not agreed yet** is a **provisional rule** (仮ルール on a Japanese site), recorded as `status: proposed`. The team may go ahead on it for now, without waiting for the agreement. Changing it does not make it agreed; say so when the user speaks as if it were.
+- **A new rule already agreed** takes no `status`.
 - **With no candidate answer** it is a question, not a rule.
 
 ## Flow
@@ -38,7 +37,7 @@ Answer in the language the user is using, not this skill's English. Structural k
 
 For a provisional rule only. The agreement is never yours to declare.
 
-- **Ask; do not guess.** Nobody but the user means the rule is not provisional. With nobody to hold it to by name, leave `decision_makers` out.
+- **Ask; do not guess.** With nobody to hold it to by name, leave `decision_makers` out.
 - **Name people, as the forge mentions them** — `"@alice"`, the handle and nothing else; a team cannot be matched to a person yet. The author may be one of them. Leave out people who should only hear about it.
 - **Do not take a conversation as approval.** Where the repository runs `livt agreements check`, a commit that says `accepted` does not merge until everyone named stands behind it. Where it does not, accept only when the user tells you they have agreed.
 - **Never write `agreements/`**; the check does. Where it is set to write, it also turns a rule everyone approved to accepted: leave it `proposed` and let the approvals arrive.
