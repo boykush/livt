@@ -1,4 +1,4 @@
-import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as a,P as e,b as r,o,s}from"./blocks-C1mEF4wR.js";import{n as i,t}from"./sample-MvQrDsFS.js";function c(n){let a={h1:`h1`,p:`p`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Colour`}),`
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as a,P as e,b as r,o,s}from"./blocks-a7Mqk4K0.js";import{n as i,t}from"./sample-xnf0U6qU.js";function c(n){let a={h1:`h1`,p:`p`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Colour`}),`
 `,u.jsx(a.h1,{id:`colour`,children:`Colour`}),`
 `,u.jsx(a.p,{children:`付箋や印の色で、何を表すものかを見分ける。ルールの青は、ユーザータスクの付箋にも使っている。`}),`
 `,u.jsx(t,{html:`
