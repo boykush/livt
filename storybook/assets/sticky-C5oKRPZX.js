@@ -1,4 +1,4 @@
-import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as m,P as e,b,n as l,o,s}from"./blocks-a7Mqk4K0.js";import{a,c,i,n as u,o as d,r,s as p,t}from"./sticky.stories-URy7ZBLI.js";var h,g;function _(){return(_=n((()=>{h=`付箋のラベルは、色だけでは説明できない「何の付箋か」を説明する`,g=`ボードを見ながら話すときに、いま指しているのが何かを、全員が同じように読めるようにする。`})))()}function v(n){let m={a:`a`,h1:`h1`,h2:`h2`,h3:`h3`,li:`li`,p:`p`,ul:`ul`,...e(),...n.components};return f.jsxs(f.Fragment,{children:[f.jsx(o,{of:c}),`
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as m,P as e,b,n as l,o,s}from"./blocks-NQyNdv9L.js";import{a,c,i,n as u,o as d,r,s as p,t}from"./sticky.stories-URy7ZBLI.js";var h,g;function _(){return(_=n((()=>{h=`付箋のラベルは、色だけでは説明できない「何の付箋か」を説明する`,g=`ボードを見ながら話すときに、いま指しているのが何かを、全員が同じように読めるようにする。`})))()}function v(n){let m={a:`a`,h1:`h1`,h2:`h2`,h3:`h3`,li:`li`,p:`p`,ul:`ul`,...e(),...n.components};return f.jsxs(f.Fragment,{children:[f.jsx(o,{of:c}),`
 `,f.jsx(m.h1,{id:`sticky`,children:`Sticky`}),`
 `,f.jsx(m.h2,{id:`状態`,children:`状態`}),`
 `,f.jsx(m.h3,{id:``,children:i.name}),`

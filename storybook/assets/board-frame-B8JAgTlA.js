@@ -1,4 +1,4 @@
-import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as u,P as e,b as l,n as a,o,s}from"./blocks-a7Mqk4K0.js";import{i,n as c,r,t}from"./board-frame.stories-DUlv7PYU.js";function d(n){let u={h1:`h1`,h2:`h2`,h3:`h3`,p:`p`,...e(),...n.components};return p.jsxs(p.Fragment,{children:[p.jsx(o,{of:r}),`
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as u,P as e,b as l,n as a,o,s}from"./blocks-NQyNdv9L.js";import{i,n as c,r,t}from"./board-frame.stories-DUlv7PYU.js";function d(n){let u={h1:`h1`,h2:`h2`,h3:`h3`,p:`p`,...e(),...n.components};return p.jsxs(p.Fragment,{children:[p.jsx(o,{of:r}),`
 `,p.jsx(u.h1,{id:`board-frame`,children:`Board frame`}),`
 `,p.jsx(u.p,{children:`どのボードも、1つの枠に入れる。ボードの名前は、枠の左上のすぐ外に出す。固有の名前を持たないボードは、種類で呼ぶ。`}),`
 `,p.jsx(u.p,{children:`付箋も凡例も枠の中に収め、枠の外にはみ出させない。`}),`
