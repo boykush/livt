@@ -109,8 +109,6 @@ func (m proseMarks) lineAt(offset int) int {
 // lines are one paragraph, and only the line that moved should colour. What did
 // not change is tucked behind a count of its lines, unless whole says that the
 // body itself came or went and so is all change.
-//
-// livt:design-rule livt://design-rule/diffs-omit-unchanged-body-text
 func (b *Builder) diffProse(lines []diff.Line, sourceDir string, whole bool) template.HTML {
 	src, marks := newProseMarks(lines)
 	source := []byte(src)

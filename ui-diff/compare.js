@@ -95,6 +95,10 @@ async function picture(context, html) {
     if (html.includes("cdn.tailwindcss.com")) {
       await page.waitForFunction(() => [...document.querySelectorAll("style")].some((style) => style.textContent.includes("--tw-")));
     }
+    // Mermaid draws after that too, over the code the page came with.
+    if (html.includes('class="language-mermaid"')) {
+      await page.waitForFunction(() => "mermaidDone" in document.documentElement.dataset);
+    }
     await page.evaluate(() => document.fonts.ready);
     return PNG.sync.read(await page.screenshot({ fullPage: true, animations: "disabled" }));
   } finally {

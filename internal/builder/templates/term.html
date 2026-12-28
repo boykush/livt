@@ -22,18 +22,14 @@
   {{if .Definition}}
   <section class="mt-7">
     <h2 class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-3">{{t "glossary.definition"}}</h2>
-    <div class="bg-white rounded-lg border border-gray-200 px-6 py-5">
-      <div class="prose prose-sm max-w-none text-gray-700 leading-loose">{{.Definition}}</div>
-    </div>
+    {{template "body-text" .Definition}}
   </section>
   {{end}}
 
   {{if .Explanation}}
   <section id="explanation" class="mt-7">
     <h2 class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-3">{{t "term.explanation"}}</h2>
-    <div class="bg-white rounded-lg border border-gray-200 px-6 py-5">
-      <div class="prose prose-sm max-w-none text-gray-700 leading-loose">{{.Explanation}}</div>
-    </div>
+    {{template "body-text" .Explanation}}
   </section>
   {{end}}
 
