@@ -1,24 +1,24 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 import { Sample } from "../../.storybook/sample.js";
-import { examples, kinds, mark, opportunityCard, resources, row, sticky, testChip } from "../../.storybook/parts.js";
+import { change, compare, kinds, mark, menu, opportunityCard, resources, row, status, sticky, testChip } from "../../.storybook/parts.js";
 
 <Meta title="Foundations/Colour" />
 
 # Colour
 
-色は、livtリソースの色と、共通の色に分ける。
-
 ## livtリソースの色
 
-左からボードの付箋、一覧の行、メニューや見出しに付く印。サイトで使っていない組み合わせは空けてある。
+**目的**：livt で重要な livtリソースを、ほかの情報より目立たせる。
+
+ボードの付箋は塗り、一覧の行は左端だけ、メニューや見出しは小さな印に、同じ色を使う。サイトにない組み合わせは空けてある。
 
 <Sample html={`
-<div class="grid grid-cols-[10rem_180px_minmax(0,1fr)_3rem] gap-x-6 gap-y-3 items-center">
+<div class="grid grid-cols-[11rem_180px_minmax(0,1fr)_3rem] gap-x-6 gap-y-3 items-center">
   <span></span><span class="text-xs text-gray-500">ボードの付箋</span><span class="text-xs text-gray-500">一覧の行</span><span class="text-xs text-gray-500">印</span>
   ${resources
     .map(
       (kind) => `
-  <div><div class="text-sm font-semibold text-gray-800">${kinds[kind].name}</div><code class="block text-xs font-mono text-gray-500">${kinds[kind].sticky.split(" ")[1].replace("border-", "")}</code></div>
+  <div><div class="text-sm font-semibold text-gray-800">${kinds[kind].name}</div><code class="text-xs font-mono text-gray-500">${kinds[kind].mark.replace("bg-", "")}</code></div>
   <div>${sticky(kind)}</div>
   <div>${kinds[kind].row ? row(kind) : kind === "opportunity" ? opportunityCard() : ""}</div>
   <div>${mark(kind)}</div>`,
@@ -27,18 +27,55 @@ import { examples, kinds, mark, opportunityCard, resources, row, sticky, testChi
 </div>
 `} />
 
-## 共通の色
+### 使い方
 
-<Sample html={examples(
-  { where: "差分のページで、変わったものの状態", values: ["追加 green", "変更 amber", "廃止 red"], html: `<div class="flex gap-2 text-[11px] font-semibold"><span class="rounded px-1.5 py-0.5 bg-green-100 text-green-800">追加</span><span class="rounded px-1.5 py-0.5 bg-amber-100 text-amber-800">変更</span><span class="rounded px-1.5 py-0.5 bg-red-100 text-red-800">廃止</span></div>` },
-  { where: "付箋にある、自動化しているテスト", values: "violet", html: sticky("rule", `<div class="mb-2">発送前なら取り消しできる</div>${testChip}`) },
-  { where: "リンクで着いた付箋の輪", values: "#7c3aed", html: `<div class="p-1.5">${sticky("rule", "発送前なら取り消しできる", "[box-shadow:0_0_0_2px_#fff,0_0_0_5px_#7c3aed]")}</div>` },
-)} />
+<Sample html={`
+${compare(
+  { text: "livtリソースの一覧にだけ、印を付ける", html: menu() },
+  { text: "ボードやタスクにも、印を付ける", html: menu("bg-indigo-400") },
+)}
+${compare(
+  { text: "赤い付箋は、疑問点だけにする", html: `<div class="flex flex-col gap-2">${sticky("provisionalRule", "発送前なら取り消しできる")}${sticky("question", "一部だけ取り消せるか")}</div>` },
+  { text: "仮ルールも、赤い付箋にする", html: `<div class="flex flex-col gap-2">${sticky("question", "発送前なら取り消しできる", "!text-base font-semibold")}${sticky("question", "一部だけ取り消せるか")}</div>` },
+)}
+`} />
 
-## まだ分けていない色
+付箋は[Sticky](?path=/docs/components-sticky--docs)、一覧の行は[List item](?path=/docs/components-list-item--docs)、メニューは[Side menu](?path=/docs/components-side-menu--docs)にある。
 
-<Sample html={examples(
-  { where: "ストーリーマップの、アクティビティとユーザータスク", values: ["indigo-400", "blue-400"], html: `<div class="flex flex-col gap-2">${sticky("activity", "注文を見直す")}${sticky("step", "注文を取り消す")}</div>` },
-  { where: "オポチュニティキャンバスの3つの区分", values: ["rose", "sky", "emerald"], html: `<div class="grid grid-cols-3 border border-gray-200 text-[13px] font-semibold text-gray-800"><div class="bg-rose-50 p-3 h-20">確かめられる事実</div><div class="bg-sky-50 border-l border-gray-200 p-3">解決策</div><div class="bg-emerald-50 border-l border-gray-200 p-3">価値についての仮説</div></div>` },
-  { where: "ドメインルール", values: "slate-400", html: `<div class="flex items-start gap-6">${sticky("domainRule", "発送した注文は変わらない")}<div class="flex-1">${row("domainRule", "発送した注文は変わらない")}</div></div>` },
-)} />
+## 差分の色
+
+**目的**：livt は Git をベースにしたツールなので、差分を Git の見せ方に近づけ、親しみを持って読めるようにする。
+
+緑は追加、赤は廃止、黄土は変更。変更では、消えた言葉を赤、加わった言葉を緑で示す。
+
+<Sample html={`
+<div class="flex flex-col gap-8">
+  ${change("added", "", sticky("example", "注文した5分後に取り消す"))}
+  ${change("changed", sticky("rule", '<span class="rounded-sm bg-red-300 line-through decoration-red-700">いつでも</span>取り消しできる'), sticky("rule", '<span class="rounded-sm bg-green-300">発送前なら</span>取り消しできる'))}
+  ${change("withdrawn", sticky("example", "発送したあとに取り消す"), "")}
+</div>
+`} />
+
+本文の差分は[Body text diff](?path=/docs/components-body-text-diff--docs)にある。
+
+## 同じ色が、2つの意味を持つ所
+
+<Sample html={`
+<div class="grid grid-cols-[4rem_180px_minmax(0,1fr)] gap-x-8 gap-y-6 items-start text-sm text-gray-700">
+  <span class="font-semibold text-gray-800">青</span>
+  <div>${sticky("rule")}<div class="mt-2 text-xs text-gray-500">実例マッピング</div></div>
+  <div>${sticky("step")}<div class="mt-2 text-xs text-gray-500">ユーザーストーリーマップ</div></div>
+  <span class="font-semibold text-gray-800">緑</span>
+  <div>${sticky("example")}<div class="mt-2 text-xs text-gray-500">実例マッピング</div></div>
+  <div>${status("added")}<div class="mt-2 text-xs text-gray-500">差分</div></div>
+  <span class="font-semibold text-gray-800">赤</span>
+  <div>${sticky("question")}<div class="mt-2 text-xs text-gray-500">実例マッピング</div></div>
+  <div>${status("withdrawn")}<div class="mt-2 text-xs text-gray-500">差分</div></div>
+</div>
+`} />
+
+## テストの印の色
+
+付箋にある、自動化しているテストへのリンク。
+
+<Sample html={`<div class="flex gap-4">${sticky("rule", `<div class="mb-2">発送前なら取り消しできる</div>${testChip}`)}${sticky("example", `<div class="mb-2">注文した5分後に取り消す</div>${testChip}`)}</div>`} />

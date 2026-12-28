@@ -1,6 +1,5 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 import { Sample } from "../../.storybook/sample.js";
-import { board, boardFrame, boardWithLegend, examples, listPage, pageWithSearch, row, sticky } from "../../.storybook/parts.js";
 
 <Meta title="Foundations/Elevation" />
 
@@ -8,14 +7,10 @@ import { board, boardFrame, boardWithLegend, examples, listPage, pageWithSearch,
 
 付箋には影を付けて浮かせ、一覧の行は影を付けずに線で囲んでいる。
 
-<Sample html={examples(
-  { where: "ボードの付箋", values: "shadow", html: board(boardFrame(`<div class="flex gap-4">${sticky("rule", "発送前なら取り消しできる")}${sticky("question", "一部だけ取り消せるか")}</div>`)) },
-  { where: "一覧の行", values: "影なし", html: listPage(row("story", "注文を取り消したい")) },
-)} />
-
-## ページの上に重なるもの
-
-<Sample html={examples(
-  { where: "ボードの「凡例」を開いたパネル", values: ["shadow-lg", "rounded-lg", "灰色の枠", "後ろはそのまま", "押した所のすぐ下に開く"], html: boardWithLegend },
-  { where: "検索ウィンドウ", values: ["shadow-2xl", "rounded-xl", "枠なし", "後ろに暗い幕", "画面の上寄りに開く"], html: pageWithSearch },
-)} />
+<Sample html={`
+<div class="space-y-3">
+  <div class="flex items-center gap-4"><span class="w-40 bg-white rounded-lg border border-gray-200 border-l-4 border-l-blue-400 px-5 py-4 text-sm text-gray-700">一覧の行</span><code class="text-xs font-mono text-gray-500">影なし</code></div>
+  <div class="flex items-center gap-4"><span class="w-40 rounded-xl border border-green-200 bg-white shadow-sm px-4 py-3 text-sm text-gray-700">プレビュー付きの行</span><code class="text-xs font-mono text-gray-500">shadow-sm</code></div>
+  <div class="flex items-center gap-4"><span class="w-40 bg-blue-100 border-l-4 border-blue-400 p-3 rounded shadow text-sm text-gray-800">付箋</span><code class="text-xs font-mono text-gray-500">shadow</code></div>
+</div>
+`} />
