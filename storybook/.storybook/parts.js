@@ -74,7 +74,7 @@ export const change = (became, before, after) => {
 const iconTest = `<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></svg>`;
 
 // _automation_chip.html
-export const testChip = `<span class="inline-flex items-center gap-1 rounded-sm px-1 bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200 font-mono text-[10px] font-normal">${iconTest}order_test.go:12</span>`;
+export const testChip = `<span class="inline-flex items-center gap-1 rounded-sm px-1 bg-white text-violet-700 ring-1 ring-inset ring-violet-400 font-mono text-[10px] font-semibold">${iconTest}order_test.go:12</span>`;
 
 // What to do beside what to avoid.
 export const compare = (right, wrong) => {
