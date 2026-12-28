@@ -84,12 +84,15 @@ rules:
     examples:
       - id: EX-01
         name: 載せるときにまだ合意していないルールは、同じPRの中で合意するつもりでも、仮ルールとして載せる
+        retired: true
       - id: EX-02
         name: すでに合意しているルールは、statusを付けずに載せる
       - id: EX-03
         name: 合意されたルールを変えるときは、statusを付けず、PRのマージで変更に合意する
+        retired: true
       - id: EX-04
         name: 頼んだ本人1人で決まり、ほかに合意が要る人がいないルールは、仮ルールにせず、statusを付けずに載せる
+        retired: true
   - id: R-06
     name: ルールの追加、変更、退役と、仮ルールを載せてから合意されるまでを、1つのスキル（change-rule）が運ぶ
     examples:
