@@ -55,6 +55,13 @@ rules:
         name: lint の definition_length に200と書くと、200字になる
       - id: EX-03
         name: 0以下の数や、lint にない項目を書くと、黙って無視せずエラーになる
+  - id: R-07
+    name: 本文が定義になっている用語が長いときは、definition に短く書き、残りを説明として本文に残せることを案内する
+    examples:
+      - id: EX-01
+        name: definition のない用語の本文が251字のとき、警告とともに案内される
+      - id: EX-02
+        name: definition が251字の用語だけのときは、案内されない
 
 ubiquitous:
   - livt-repository
