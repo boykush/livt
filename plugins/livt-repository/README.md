@@ -49,7 +49,7 @@ The rules a product keeps at an interface it is used through, such as a GUI, an 
 
 ### Common to every phase
 
-- **`/change-rule`** — add, reword, replace or retire a rule, with its examples, each step as its own fine-grained commit. A change to an agreed rule is agreed in the pull request, and merging it is the agreement. So is a new rule in a story whose tests are already on record. In any other story, a new rule that is not agreed yet goes on file as a provisional rule, with `status: proposed` and the people whose agreement it needs, so the team can go ahead on it meanwhile; the same skill records that they agreed or turned it down. It rewords an unclear question too.
+- **`/change-rule`** — add, reword, replace or retire a rule, with its examples, each step as its own fine-grained commit. A change to an agreed rule is agreed in the pull request, and merging it is the agreement. So, by default, is a new rule in a story whose tests are already on record. In any other story, or when you ask for it, a new rule that is not agreed yet goes on file as a provisional rule, with `status: proposed` and the people whose agreement it needs, so the team can go ahead on it meanwhile; the same skill records that they agreed or turned it down. It rewords an unclear question too.
 - **`/define-term`** — define a term of the ubiquitous language in the team's own words, or decide that it needs no definition. No two definitions set out to explain the same thing.
 - **`/preview-changes`** — serve the livt site with the diff of the current branch and open it in a browser, from the start of the work, so every edit is read as livt renders it. It is the one skill here that names platforms, because how a browser gets opened is a fact about each of them.
 

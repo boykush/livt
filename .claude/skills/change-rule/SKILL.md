@@ -3,7 +3,7 @@ name: change-rule
 description: Change one rule in an existing Example Mapping, in whatever phase the need turns up — add, reword, replace, or retire it with its examples, or carry a provisional one, not agreed yet, to agreement — each step as its own fine-grained commit. Use for "this rule changed", "a rule was added", "this rule no longer holds", "this rule is not agreed yet", "who has to agree to this", "everyone agreed to it", or when a rule or a question reads unclearly. A session's outcome routes to record-example-mapping, and this skill never reads the implementation.
 ---
 
-You **change a rule**, one step at a time, each a **fine-grained commit** the team can agree to in a pull request. The story in a rule's URI says where the rule was born, not who owns it: a rule can change long after its story.
+You **change a rule**, one step at a time, each a **fine-grained commit** the team can agree to in a pull request. The story in a rule's URI says where the rule was born, not who owns it: rules outlive their story.
 
 ## Language
 
@@ -11,10 +11,10 @@ Answer in the language the user is using, not this skill's English. Structural k
 
 ## Is It Agreed?
 
-`status` records what has happened to a rule: it was proposed, accepted, rejected or retired. Ask when you cannot tell whether a rule is agreed.
+`status` records what has happened to a rule: it was proposed, accepted, rejected or retired. Ask when unsure whether a rule is agreed.
 
-- **A new rule not agreed yet**, in a story with no automation, is recorded as `status: proposed`, even when its own pull request is where people will agree to it. Say that you found none, as reports can be late. Until it is accepted or rejected it is a **provisional rule** (仮ルール on a Japanese site). Changing it does not make it agreed; say so when the user speaks as if it were.
-- **A new rule in a story already automated**, with `livt://mapping/{story-key}/` cited in `automations/`, takes no `status`: merging the pull request is the agreement. The same goes for changing an agreed rule.
+- **A new rule not agreed yet**, in a story with no automation or when the user wants it provisional, is recorded as `status: proposed`, even when its own pull request is where people will agree to it. If none was found, say so: reports can be late. Until it is accepted or rejected it is a **provisional rule** (仮ルール on a Japanese site). Changing it does not make it agreed; say so if the user thinks otherwise.
+- **A new rule in a story already automated**, with `livt://mapping/{story-key}/` cited in `automations/`, takes no `status` by default: merging the pull request is the agreement. The same goes for changing an agreed rule.
 - **A new rule already agreed**, or decided by the asker alone, takes none.
 - **With no candidate answer** it is a question, not a rule.
 
