@@ -86,7 +86,7 @@ var resourceWords = map[string]resourceWording{
 	uri.TermTemplate: {
 		Name:        "ubiquitous-term",
 		Title:       "Ubiquitous language term",
-		Description: "A ubiquitous language term's name and definition, addressed by term key. This shape addresses a term that holds across contexts; one scoped to a single context is addressed by ubiquitous-term-in-context instead.",
+		Description: "A ubiquitous language term's name, definition in body, and explanation of the concept in explanation where it has one, addressed by term key. This shape addresses a term that holds across contexts; one scoped to a single context is addressed by ubiquitous-term-in-context instead.",
 	},
 	uri.DesignRuleTemplate: {
 		Name:        "design-rule",

@@ -42,6 +42,24 @@ rules:
         name: どのドメインルールも指さない用語の行には、ドメインルールの欄がない
       - id: EX-03
         name: ドメインルールが書かれている場所は、用語集には並ばない
+  - id: R-05
+    name: 用語の定義は frontmatter の definition から、説明は本文から読み、definition がなければ本文を定義として読む
+    examples:
+      - id: EX-01
+        name: definition と本文の両方を書いた用語のページには、定義と説明が別々の欄に並ぶ
+      - id: EX-02
+        name: definition のない用語は、本文が定義として用語集にも用語のページにも出て、説明の欄はない
+      - id: EX-03
+        name: definition だけを書いて本文のない用語のページにも、説明の欄はない
+  - id: R-06
+    name: 用語集では長い定義を省略し、全体は用語のページで読む
+    examples:
+      - id: EX-01
+        name: 3行に収まらない定義は、用語集では3行目までで省略される
+      - id: EX-02
+        name: 用語のページでは、長い定義も最後まで読める
+      - id: EX-03
+        name: 本文に書いた説明は、用語集には並ばない
 
 ubiquitous:
   - livt-uri

@@ -14,8 +14,8 @@ import (
 func lintRepo(t *testing.T, definitions map[string]string) string {
 	t.Helper()
 	root := t.TempDir()
-	for path, body := range definitions {
-		writeTo(t, filepath.Join(root, "ubiquitous", filepath.FromSlash(path)), "---\nname: 注文\n---\n\n"+body+"\n")
+	for path, definition := range definitions {
+		writeTo(t, filepath.Join(root, "ubiquitous", filepath.FromSlash(path)), "---\nname: 注文\ndefinition: "+definition+"\n---\n")
 	}
 	return root
 }
@@ -62,6 +62,14 @@ func TestLintWarnsAboutADefinitionOverTheLimit(t *testing.T) {
 			t.Errorf("output = %q, want %q", out, want)
 		}
 	})
+	// livt:automates livt://mapping/warn-about-long-term-definitions/rule/R-01/example/EX-05
+	t.Run("the explanation in the body has no limit", func(t *testing.T) {
+		root := t.TempDir()
+		writeTo(t, filepath.Join(root, "ubiquitous", "order.md"), "---\nname: 注文\ndefinition: 頼まれたもの。\n---\n\n"+strings.Repeat("字", 1000)+"\n")
+		if out := lintOutput(t, root); strings.Contains(out, "warning") {
+			t.Errorf("output = %q, want no warning about an explanation", out)
+		}
+	})
 }
 
 // livt:automates livt://mapping/warn-about-long-term-definitions/rule/R-03/example/EX-03
@@ -102,6 +110,29 @@ func TestLintAsksWhyADefinitionIsLong(t *testing.T) {
 			if !strings.Contains(out, want) {
 				t.Errorf("output = %q, want %q in it", out, want)
 			}
+		}
+	})
+}
+
+// livt:automates livt://mapping/warn-about-long-term-definitions/rule/R-07
+func TestLintOffersAnExplanationToADefinitionInTheBody(t *testing.T) {
+	const offer = "write a short definition"
+	long := strings.Repeat("字", 251)
+	// livt:automates livt://mapping/warn-about-long-term-definitions/rule/R-07/example/EX-01
+	t.Run("a long body with no definition beside it", func(t *testing.T) {
+		root := t.TempDir()
+		writeTo(t, filepath.Join(root, "ubiquitous", "order.md"), "---\nname: 注文\n---\n\n"+long+"\n")
+		out := lintOutput(t, root)
+		for _, want := range []string{"the definition of 注文 is 251 characters long, over 250", offer} {
+			if !strings.Contains(out, want) {
+				t.Errorf("output = %q, want %q in it", out, want)
+			}
+		}
+	})
+	// livt:automates livt://mapping/warn-about-long-term-definitions/rule/R-07/example/EX-02
+	t.Run("a long definition in the frontmatter", func(t *testing.T) {
+		if out := lintOutput(t, lintRepo(t, map[string]string{"order.md": long})); strings.Contains(out, offer) {
+			t.Errorf("output = %q, want no offer where the definition is already apart", out)
 		}
 	})
 }

@@ -14,17 +14,20 @@ type LongDefinition struct {
 	Path   string
 	Name   string
 	Length int
+	// InBody marks a definition written in the body, which is measured whole.
+	InBody bool
 }
 
 // Definitions reads every term under ubiquitousDir and answers with how many
-// it read and which of their definitions are longer than limit.
+// it read and which of their definitions are longer than limit. An explanation
+// has no limit and is not measured.
 func Definitions(ubiquitousDir string, limit int) (checked int, long []LongDefinition, err error) {
 	terms, err := parser.ParseAllTerms(ubiquitousDir)
 	if err != nil {
 		return 0, nil, err
 	}
 	for _, t := range terms {
-		n := length(t.Body)
+		n := length(t.Definition)
 		if n <= limit {
 			continue
 		}
@@ -32,7 +35,7 @@ func Definitions(ubiquitousDir string, limit int) (checked int, long []LongDefin
 		if name == "" {
 			name = t.Key
 		}
-		long = append(long, LongDefinition{Path: filepath.Join(t.Ctx, t.Key+".md"), Name: name, Length: n})
+		long = append(long, LongDefinition{Path: filepath.Join(t.Ctx, t.Key+".md"), Name: name, Length: n, InBody: t.DefinitionInBody})
 	}
 	return len(terms), long, nil
 }

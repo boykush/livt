@@ -64,8 +64,8 @@ func filledBuilder(t *testing.T) Builder {
 			"            release: v1\n")
 	writeFile(t, filepath.Join(b.OpportunitiesDir, "shopping.md"), "---\nname: 買い物体験\nissue: https://github.com/boykush/livt/issues/3\n---\n\n買い物客が迷わず注文まで進めない。\n")
 	writeFile(t, filepath.Join(b.CanvasesDir, "shopping.yaml"), demoCanvasYAML)
-	writeFile(t, filepath.Join(b.UbiquitousDir, "cart.md"), "---\nname: カート\n---\n\n購入予定の商品を貯めておく入れ物。\n")
-	writeFile(t, filepath.Join(b.UbiquitousDir, "order", "cart.md"), "---\nname: 注文カート\n---\n\n注文の対象として確定したカート。\n")
+	writeFile(t, filepath.Join(b.UbiquitousDir, "cart.md"), "---\nname: カート\ndefinition: 購入予定の商品を貯めておく入れ物。\n---\n\n注文するまで中身を変えられる。\n")
+	writeFile(t, filepath.Join(b.UbiquitousDir, "order", "cart.md"), "---\nname: 注文カート\ndefinition: 注文の対象として確定したカート。\n---\n")
 	return b
 }
 
@@ -167,7 +167,7 @@ func TestBuildTranslatesTheChromeAndLeavesTheProseAlone(t *testing.T) {
 		filepath.Join("story", "checkout.html"):                {"メタデータ", "関連", "説明", "実例マッピング", "ルール", "具体例", "疑問点"},
 		filepath.Join("mapping", "checkout.html"):              {"ルール", "具体例", "疑問点", "テストが自動化している", "仮ルール", "まだ合意されていないルール", "ユビキタス言語"},
 		filepath.Join("story-map", "shopping.html"):            {"オポチュニティ", "アクティビティ", "ユーザータスク", "ストーリー"},
-		filepath.Join("term", "cart.html"):                     {"定義", "使われているボード", "実例マッピング", "ユーザーストーリーマップ"},
+		filepath.Join("term", "cart.html"):                     {"定義", "説明", "使われているボード", "実例マッピング", "ユーザーストーリーマップ"},
 		filepath.Join("term", "order", "cart.html"):            {"まだどのボードでも使われていません。"},
 		"opportunities.html":                                   {"オポチュニティ"},
 		filepath.Join("opportunity", "shopping.html"):          {"メタデータ", "オポチュニティ"},

@@ -26,11 +26,13 @@ livt build stops at a file it cannot read. This command looks at files that
 read well, and a warning is a prompt to look again, not a verdict: warnings
 leave the exit status at zero.
 
-It checks one thing: a term whose definition in ubiquitous/ is long. Only the
-prose is counted. Code blocks, which is where a diagram is written, images,
-and the addresses of links are not. The length is in full-width characters,
-and a half-width character is half of one, so %[1]d is %[1]d characters of
-Japanese or %[2]d of English.
+It checks one thing: a term whose definition in ubiquitous/ is long. The
+definition is what the frontmatter holds as definition, or the body where the
+frontmatter has none. An explanation, the body beside a definition in the
+frontmatter, has no limit. Only the prose is counted. Code blocks, which is where a
+diagram is written, images, and the addresses of links are not. The length is
+in full-width characters, and a half-width character is half of one, so %[1]d
+is %[1]d characters of Japanese or %[2]d of English.
 
 The limit is %[1]d unless livt.yaml sets another:
 
@@ -54,6 +56,14 @@ For each, ask why it is long:
   - Does it explain another concept that is not a term yet? If that concept has
     a role of its own in the product, define it as a new term, and link to it.`
 
+// definitionInBodyAdvice is printed when one of the terms has its definition in
+// the body, where there is no telling it from an explanation.
+const definitionInBodyAdvice = `
+A term with no definition in its frontmatter has its whole body measured. If
+part of it only helps to understand the concept, write a short definition as
+definition in the frontmatter and leave the rest in the body, as an explanation
+with no limit.`
+
 func lintRepository(out io.Writer, root string) error {
 	cfg, err := config.Load(filepath.Join(root, config.Path))
 	if err != nil {
@@ -67,11 +77,16 @@ func lintRepository(out io.Writer, root string) error {
 	if len(long) == 0 {
 		fmt.Fprintf(out, "ok: %d definition(s) checked, none longer than %d\n", checked, cfg.DefinitionLength)
 	} else {
+		inBody := false
 		for _, d := range long {
+			inBody = inBody || d.InBody
 			fmt.Fprintf(out, "warning: %s: the definition of %s is %d characters long, over %d\n",
 				filepath.ToSlash(filepath.Join(ubiquitousDir, d.Path)), d.Name, d.Length, cfg.DefinitionLength)
 		}
 		fmt.Fprintln(out, longDefinitionAdvice)
+		if inBody {
+			fmt.Fprintln(out, definitionInBodyAdvice)
+		}
 	}
 	return lintDesignRules(out, root)
 }

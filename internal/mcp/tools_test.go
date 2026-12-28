@@ -5,8 +5,10 @@ package mcp
 
 import (
 	"context"
+	"encoding/json"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/boykush/livt/internal/uri"
@@ -66,7 +68,7 @@ func newTestServer(t *testing.T) *Server {
 			"            key: demo\n"+
 			"            release: mvp\n"+
 			"          - name: 候補ストーリー\n")
-	writeFile(t, filepath.Join(root, "ubiquitous", "story.md"), "---\nname: ストーリー\n---\n\nストーリーの定義\n")
+	writeFile(t, filepath.Join(root, "ubiquitous", "story.md"), "---\nname: ストーリー\ndefinition: |\n  ストーリーの定義\n---\n")
 	// Keyed demo-map so it joins the story map by filename, the way an example
 	// mapping joins its story.
 	writeFile(t, filepath.Join(root, "opportunities", "demo-map.md"),
@@ -344,8 +346,8 @@ func TestListTermsEnumeratesGlossaryWithResourceURIs(t *testing.T) {
 	s := newTestServer(t)
 	// A term under a context directory, and one no board references — the
 	// glossary is the livt repository's vocabulary, not what the boards cite.
-	writeFile(t, filepath.Join(s.cfg.Root, "ubiquitous", "unreferenced.md"), "---\nname: 未参照の用語\n---\n\n定義\n")
-	writeFile(t, filepath.Join(s.cfg.Root, "ubiquitous", "billing", "story.md"), "---\nname: ストーリー（請求）\n---\n\n請求文脈の定義\n")
+	writeFile(t, filepath.Join(s.cfg.Root, "ubiquitous", "unreferenced.md"), "---\nname: 未参照の用語\ndefinition: |\n  定義\n---\n")
+	writeFile(t, filepath.Join(s.cfg.Root, "ubiquitous", "billing", "story.md"), "---\nname: ストーリー（請求）\ndefinition: |\n  請求文脈の定義\n---\n")
 
 	_, out, err := s.listTerms(context.Background(), nil, listTermsInput{})
 	if err != nil {
@@ -383,7 +385,7 @@ func TestListTermsEnumeratesGlossaryWithResourceURIs(t *testing.T) {
 // listing of names leaves a familiar word looking already understood.
 func TestListTermsCarriesEachDefinition(t *testing.T) {
 	s := newTestServer(t)
-	writeFile(t, filepath.Join(s.cfg.Root, "ubiquitous", "billing", "story.md"), "---\nname: ストーリー（請求）\n---\n\n[ストーリー](livt://ubiquitous/story)とは別の、請求文脈の定義\n")
+	writeFile(t, filepath.Join(s.cfg.Root, "ubiquitous", "billing", "story.md"), "---\nname: ストーリー（請求）\ndefinition: |\n  [ストーリー](livt://ubiquitous/story)とは別の、請求文脈の定義\n---\n")
 
 	_, out, err := s.listTerms(context.Background(), nil, listTermsInput{})
 	if err != nil {
@@ -401,6 +403,32 @@ func TestListTermsCarriesEachDefinition(t *testing.T) {
 		if term.Body != want[term.URI] {
 			t.Errorf("body of %s = %q, want %q", term.URI, term.Body, want[term.URI])
 		}
+	}
+}
+
+// livt:automates livt://mapping/automate-from-master-in-impl-repos/rule/R-11/example/EX-05
+// livt:automates livt://mapping/automate-from-master-in-impl-repos/rule/R-16/example/EX-06
+func TestExplanationIsReadFromTheTermAndNotTheListing(t *testing.T) {
+	s := newTestServer(t)
+	writeFile(t, filepath.Join(s.cfg.Root, "ubiquitous", "order.md"), "---\nname: 注文\ndefinition: 頼まれたもの。\n---\n\n頼まれてから届くまでの話。\n")
+
+	term, err := s.cfg.term("order")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := toTermJSON(term); got.Body != "頼まれたもの。" || got.Explanation != "頼まれてから届くまでの話。" {
+		t.Errorf("term = %+v, want its definition and its explanation", got)
+	}
+	_, out, err := s.listTerms(context.Background(), nil, listTermsInput{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	listed, err := json.Marshal(out)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(listed), "頼まれたもの。") || strings.Contains(string(listed), "届くまでの話") {
+		t.Errorf("listing = %s, want the definition without the explanation", listed)
 	}
 }
 
@@ -540,12 +568,12 @@ func TestStoryRejectsTraversalKey(t *testing.T) {
 	}
 }
 
-func TestTermReturnsNameAndBody(t *testing.T) {
+func TestTermReturnsNameAndDefinition(t *testing.T) {
 	term, err := newTestServer(t).cfg.term("story")
 	if err != nil {
 		t.Fatalf("term: %v", err)
 	}
-	if term.Key != "story" || term.Name != "ストーリー" || term.Body != "ストーリーの定義" {
+	if term.Key != "story" || term.Name != "ストーリー" || term.Definition != "ストーリーの定義" {
 		t.Errorf("term = %+v, want story/ストーリー/ストーリーの定義", term)
 	}
 }

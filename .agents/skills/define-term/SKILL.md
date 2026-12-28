@@ -7,11 +7,13 @@ The definition is the team's. You ask, tidy, and write.
 
 Answer in the user's language, and write in the glossary's.
 
-- **Define only a word with a role of its own in this product.** One used as the trade uses it, or that names a part of the screen or the code, needs none: take its reference off the boards' `ubiquitous:` lists once the team agrees.
-- **Read first** every use on the boards and cards, and every definition that mentions the word. Then ask one or two questions about where the uses disagree, before showing a draft.
+- **Define only a word with a role of its own in this product.** One used as the trade uses it, or naming a part of the screen or the code, needs none: once the team agrees, take it off the boards' `ubiquitous:` lists.
+- **Read first** every use on the boards and cards, and every definition that mentions the word. Ask one or two questions about where they disagree before showing a draft.
 - **Add nothing.** Say which words in the draft are yours.
 - **Write the file only once the person has said yes to the text as it stands.** Undefined is a safe state.
-- **Stop at the concept.** A sentence that says what happens, when, or what is not allowed is behaviour. Leave it out and say where it goes: the example mapping of the story that decided it (`change-rule`), or, when its subject is the term in every story, the domain code (`mark-domain-rules`).
+- **The definition goes in the frontmatter**, as `definition: |`: the short text the glossary lists, up to 250 characters (`livt lint`). Without it, the body is read as the definition.
+- **The explanation is the body**: optional, of any length, diagrams included, and only for understanding the concept.
+- **Keep rules out of both.** A sentence that says what happens, when, or what is not allowed goes to the domain code when its subject is the term in every story (`mark-domain-rules`), or to the example mapping of the story that decided it (`change-rule`).
 - **One home for each explanation.** What another definition already explains is a link, `[{name}](livt://ubiquitous/{term-key})`. A change to another definition's meaning is a decision of its own: raise it.
 - The key a board already references is the key to use. A term sits at the top, and in `ubiquitous/{ctx}/` only when it would be misread outside that context.
 - One term, one commit, with the references that had to move and the reason.

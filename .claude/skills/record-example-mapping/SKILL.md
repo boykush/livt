@@ -32,7 +32,7 @@ ubiquitous:
 - **A red card stays a question.** Never answer it.
 - Only a rule the board marks as not yet agreed takes `status: proposed`. Others take no status.
 - `domain_rules:` and `design_rules:` are optional, and hold the keys of rules the room said this one rests on: domain rules are listed in `automations/`, design rules in `design-rules/`. Ask about one you cannot find; never invent a key.
-- A pink sticky is an `ubiquitous:` reference, `{term-key}` or `{ctx}/{term-key}` when the board scopes the word. Write `ubiquitous/{term-key}.md` only when the board carries the definition; never invent one or change one on file. Say which terms stay undefined.
+- A pink sticky is an `ubiquitous:` reference, `{term-key}` or `{ctx}/{term-key}` when the board scopes the word. Write `ubiquitous/{term-key}.md`, with `name:` and `definition:`, only when the board carries the definition; never invent one or change one on file. Say which terms stay undefined.
 - Never read the implementation. A new story on the board is not folded in.
 
 ## IDs

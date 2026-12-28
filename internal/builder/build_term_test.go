@@ -79,12 +79,64 @@ func TestBuildTermKeepsOneKeyInTwoContextsApart(t *testing.T) {
 	}
 }
 
+// livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-05
+// livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-06
+func TestBuildTermTellsDefinitionFromExplanation(t *testing.T) {
+	b := emptyDirsBuilder(t)
+	writeFile(t, filepath.Join(b.UbiquitousDir, "order.md"), "---\nname: 注文\ndefinition: 頼まれたもの。\n---\n\n頼まれてから[](livt://ubiquitous/price)が決まるまでの話。\n")
+	writeFile(t, filepath.Join(b.UbiquitousDir, "price.md"), "---\nname: 価格\ndefinition: 払う額。\n---\n")
+	writeFile(t, filepath.Join(b.UbiquitousDir, "cart.md"), "---\nname: カート\n---\n\n注文の前に入れておくところ。\n")
+	if err := b.Build(); err != nil {
+		t.Fatal(err)
+	}
+	glossary, order := readPage(t, b, "ubiquitous.html"), termHTML(t, b, "order")
+
+	// livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-05/example/EX-01
+	t.Run("both are on the term's page, each in its place", func(t *testing.T) {
+		definition, explanation, ok := strings.Cut(order, `id="explanation"`)
+		if !ok || !strings.Contains(definition, "頼まれたもの。") || !strings.Contains(explanation, `頼まれてから<a href="../term/price.html">価格</a>が決まるまでの話。`) {
+			t.Errorf("the page does not hold the definition and then the explanation:\n%s", order)
+		}
+	})
+	// livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-05/example/EX-02
+	t.Run("a body with no definition beside it is the definition", func(t *testing.T) {
+		if !strings.Contains(rowOf(t, glossary, `id="cart"`), "入れておくところ") {
+			t.Error("the glossary leaves the definition out")
+		}
+		if page := termHTML(t, b, "cart"); !strings.Contains(page, ">Definition</h2>") || !strings.Contains(page, "入れておくところ") || strings.Contains(page, `id="explanation"`) {
+			t.Errorf("want a definition and no explanation on the page:\n%s", page)
+		}
+	})
+	// livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-05/example/EX-03
+	t.Run("a term with no body has no place for an explanation", func(t *testing.T) {
+		if strings.Contains(termHTML(t, b, "price"), `id="explanation"`) {
+			t.Error("the page has an empty explanation")
+		}
+	})
+	// livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-06/example/EX-01
+	// livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-06/example/EX-02
+	t.Run("only the glossary cuts a long definition", func(t *testing.T) {
+		if !strings.Contains(rowOf(t, glossary, `id="order"`), `class="term-definition line-clamp-3 `) {
+			t.Error("the glossary does not cut a definition at three lines")
+		}
+		if strings.Contains(order, "line-clamp") {
+			t.Error("the term's page cuts the definition")
+		}
+	})
+	// livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-06/example/EX-03
+	t.Run("the explanation is not in the glossary", func(t *testing.T) {
+		if strings.Contains(glossary, "決まるまでの話") {
+			t.Error("the glossary holds an explanation")
+		}
+	})
+}
+
 // Links on the page of a term in a context climb one level more than those on
 // the page of a term without one.
 func TestBuildTermLinksFromBothDepths(t *testing.T) {
 	b := emptyDirsBuilder(t)
-	writeFile(t, filepath.Join(b.UbiquitousDir, "price.md"), "---\nname: 価格\n---\n\n[](livt://ubiquitous/billing/invoice)に載る。\n")
-	writeFile(t, filepath.Join(b.UbiquitousDir, "billing", "invoice.md"), "---\nname: 請求書\n---\n\n[](livt://ubiquitous/price)を載せる。\n")
+	writeFile(t, filepath.Join(b.UbiquitousDir, "price.md"), "---\nname: 価格\ndefinition: |\n  [](livt://ubiquitous/billing/invoice)に載る。\n---\n")
+	writeFile(t, filepath.Join(b.UbiquitousDir, "billing", "invoice.md"), "---\nname: 請求書\ndefinition: |\n  [](livt://ubiquitous/price)を載せる。\n---\n")
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
