@@ -241,6 +241,34 @@
 
 
 
+<script>
+  (function () {
+    var blocks = document.querySelectorAll('pre > code.language-mermaid');
+    if (!blocks.length) return;
+    function draw(i) {
+      if (i === blocks.length) return;
+      window.mermaid.render('mermaid-' + i, blocks[i].textContent).then(function (drawn) {
+        var figure = document.createElement('figure');
+        
+        figure.className = 'not-prose my-5 overflow-x-auto leading-normal';
+        figure.innerHTML = drawn.svg;
+        blocks[i].parentNode.replaceWith(figure);
+      }).catch(function (err) {
+        console.warn('livt: a Mermaid diagram was left as its code', err);
+      }).then(function () { draw(i + 1); });
+    }
+    var library = document.createElement('script');
+    library.src = 'https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js';
+    library.onload = function () {
+      window.mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', suppressErrorRendering: true });
+      draw(0);
+    };
+    document.head.appendChild(library);
+  })();
+</script>
+
+
+
 <dialog id="search-window" closedby="any" aria-label="検索" data-search data-index="../search.json" data-prefix="../" class="open:flex flex-col max-h-[calc(100vh-7.5rem)] mx-auto mt-[88px] w-[640px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl bg-white text-gray-900 shadow-2xl backdrop:bg-gray-900/35">
   <div class="shrink-0 flex items-center h-[60px] pr-1">
 
