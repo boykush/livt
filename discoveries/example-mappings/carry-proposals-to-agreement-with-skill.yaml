@@ -81,15 +81,30 @@ rules:
         name: チェックがacceptedに書き換えるリポジトリでは、proposedのまま承認を待つ
   - id: R-05
     name: 仮ルールにするかどうかは、もう合意しているかで決まる
+    status: retired
+    superseded_by:
+      - livt://mapping/carry-proposals-to-agreement-with-skill/rule/R-08
     examples:
       - id: EX-01
         name: 載せるときにまだ合意していないルールは、同じPRの中で合意するつもりでも、仮ルールとして載せる
+        retired: true
+        superseded_by:
+          - livt://mapping/carry-proposals-to-agreement-with-skill/rule/R-08/example/EX-01
       - id: EX-02
         name: すでに合意しているルールは、statusを付けずに載せる
+        retired: true
+        superseded_by:
+          - livt://mapping/carry-proposals-to-agreement-with-skill/rule/R-08/example/EX-03
       - id: EX-03
         name: 合意されたルールを変えるときは、statusを付けず、PRのマージで変更に合意する
+        retired: true
+        superseded_by:
+          - livt://mapping/carry-proposals-to-agreement-with-skill/rule/R-08/example/EX-04
       - id: EX-04
         name: 頼んだ本人1人で決まり、ほかに合意が要る人がいないルールは、仮ルールにせず、statusを付けずに載せる
+        retired: true
+        superseded_by:
+          - livt://mapping/carry-proposals-to-agreement-with-skill/rule/R-08/example/EX-05
   - id: R-06
     name: ルールの追加、変更、退役と、仮ルールを載せてから合意されるまでを、1つのスキル（change-rule）が運ぶ
     examples:
@@ -106,6 +121,23 @@ rules:
         name: スキルが抜けに気づいたら、ルールを足さずに尋ねる
       - id: EX-02
         name: 資料から取ったルールは、コミットの本文にその資料を書く
+  - id: R-08
+    name: まだ合意していない新しいルールは、標準では、自動化まで進んでいないストーリーなら仮ルールにし、進んだストーリーなら仮ルールにしない
+    examples:
+      - id: EX-01
+        name: ルールも具体例もまだ自動化されていないストーリーに、まだ合意していないルールを足すときは、同じPRの中で合意するつもりでも、仮ルールとして載せる
+      - id: EX-02
+        name: ルールか具体例が1つでも自動化されているストーリーに足すルールは、仮ルールにすると言われなければ、statusを付けずに載せ、PRのマージで合意する
+      - id: EX-03
+        name: すでに合意しているルールは、statusを付けずに載せる
+      - id: EX-04
+        name: 合意されたルールを変えるときは、statusを付けず、PRのマージで変更に合意する
+      - id: EX-05
+        name: 頼んだ本人1人で決まり、ほかに合意が要る人がいないルールは、仮ルールにせず、statusを付けずに載せる
+      - id: EX-06
+        name: 自動化がlivtリポジトリに見つからず仮ルールとして載せたら、見つからなかったことを伝える
+      - id: EX-07
+        name: ユーザーが仮ルールにすると言ったルールは、自動化まで進んだストーリーでも、仮ルールとして載せる
 ubiquitous:
   - example-mapping
   - bdd/discovery
