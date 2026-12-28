@@ -1,9 +1,9 @@
 ---
 name: point-at-design-rules
-description: Point at a design rule from an implementation repository with the livt:design-rule mark — once, in the definition of the design component that keeps the rule, such as its page in Storybook, or in the shared code when no component does — so livt can list where the rule is kept. A reference, not automation. Use while building or changing a screen, tool or command that a design rule of its interface covers, or when asked where a design rule is applied.
+description: Point at a design rule from an implementation repository with the livt:design-rule mark — once for each interface, in the component catalogue, such as Storybook, for a rule the GUI keeps, or in the shared code where there is no catalogue — so livt can list where the rule is kept. A reference, not automation. Use while building or changing a screen, tool or command that a design rule of its interface covers, or when asked where a design rule is applied.
 ---
 
-You **point at design rules** from the one place that keeps them for the rest.
+You **point at design rules** from the one place that keeps them for the rest of an interface.
 
 A design rule is a rule the product keeps at an interface it is used through, written in the livt repository. A comment line in the implementation says "this is what keeps that rule", livt collects those lines, and the rule's page lists them.
 
@@ -34,13 +34,14 @@ Before adding a screen, a tool or a command, call `list_design_rules` on the liv
 
 ## Where the Line Goes
 
-One line, in the comment directly above the definition of what keeps the rule. A line on every place that shows the rule fills its page with places that all say the same.
+One line for each of the rule's `interfaces`, or one for several that the same place serves, in the comment directly above the definition of what keeps the rule. With a component catalogue, a rule the GUI keeps is always pointed at from it. A line on every place that shows the rule fills its page with places that all say the same.
 
 | The rule is kept by | Point from |
 |---|---|
 | A design component | Its definition in the component catalogue, such as its documentation page in Storybook. Without a catalogue, the component's own code |
 | One state of a component and not the others | That state, in the same definition |
-| No component, such as an order or what a tool returns | The shared code that keeps it for every place, one line however many interfaces it serves |
+| No component, such as an order | The state in the catalogue where it can be seen. Without a catalogue, the shared code that keeps it for every place |
+| An interface the catalogue does not show, such as what an MCP tool returns | The shared code that keeps it there |
 | Each screen, tool or command, in its own way | Each of those places, until they share something |
 
 - What only uses the component needs no line: not a screen, and not a larger component made with it.
