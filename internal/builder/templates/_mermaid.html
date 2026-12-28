@@ -14,7 +14,11 @@ its scripts and links. Renovate moves the version in the library's URL
     var blocks = document.querySelectorAll('pre > code.language-mermaid');
     if (!blocks.length) return;
     function draw(i) {
-      if (i === blocks.length) return;
+      if (i === blocks.length) {
+        // For a script that takes a picture of the page.
+        document.documentElement.dataset.mermaidDone = '';
+        return;
+      }
       window.mermaid.render('mermaid-' + i, blocks[i].textContent).then(function (drawn) {
         var figure = document.createElement('figure');
         // Mermaid lays its labels out itself; the body's typography would move them.

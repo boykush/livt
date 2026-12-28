@@ -23,6 +23,9 @@ func TestComponentStatesAreWrittenFromTheSitesOwnTemplates(t *testing.T) {
 			if (state.Component == "sticky" || state.Component == "list-item") && !strings.Contains(string(html), "border-l-4") {
 				t.Errorf("%s/%s (%s): the resource is not on the page", state.Component, state.State, lang)
 			}
+			if (state.Component == "body-text" || state.Component == "body-text-diff") && !strings.Contains(string(html), `class="prose `) {
+				t.Errorf("%s/%s (%s): the body is not on the page", state.Component, state.State, lang)
+			}
 			if state.Component == "filter" && !strings.Contains(string(html), "data-filter-bar") {
 				t.Errorf("%s/%s (%s): the filter bar is not on the page", state.Component, state.State, lang)
 			}

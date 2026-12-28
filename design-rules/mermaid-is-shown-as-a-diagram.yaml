@@ -1,0 +1,3 @@
+interfaces: [gui, gui-diff]
+name: MDファイルで管理されるlivtリソースの本文にある Mermaid は、図で見せる
+purpose: 文章だけでは伝わりにくい流れや関係を、読んですぐつかめるようにする。
