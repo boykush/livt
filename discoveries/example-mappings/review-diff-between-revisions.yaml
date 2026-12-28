@@ -133,6 +133,17 @@ rules:
         name: PRを渡さないビルド（手元のlivt serve）では、コメントへの入口は出ない
       - id: EX-04
         name: GitHubは同じタブで開き、戻ると選んでいた変更のところに戻る（PRのコメントから来た流れのまま、タブが増えない）
+  - id: R-11
+    name: MDファイルで管理されるlivtリソースの本文は、変わった行だけが並ぶ
+    design_rules:
+      - diffs-omit-unchanged-body-text
+    examples:
+      - id: EX-01
+        name: 段落の3行のうち1行の文言が変わると、その行だけが並び、変わっていない行は「変更のない2行」のように行数だけが出る
+      - id: EX-02
+        name: 行数を押すと、省略された行がその場所で開いて読める
+      - id: EX-03
+        name: 追加・廃止されたストーリーや用語は、本文がすべて並ぶ（全部が差分）
 
 questions:
   - id: Q-01
