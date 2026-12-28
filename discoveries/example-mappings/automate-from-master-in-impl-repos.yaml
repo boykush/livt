@@ -116,6 +116,8 @@ rules:
         name: 用語ファイルがないキーはURIなしでキーのみを示す
       - id: EX-04
         name: 存在しない用語キーは not found を返す
+      - id: EX-05
+        name: 本文に説明を書いた用語は、定義とは別に説明も取得できる
   - id: R-12
     name: 公開対象の一覧はツールとリソーステンプレートで提供し、concrete resources と変更通知には広げない
     examples:
