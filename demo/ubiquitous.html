@@ -63,9 +63,9 @@
       <div class="flex items-baseline gap-2 min-w-0">
         <span class="text-xs font-medium text-gray-600">livt</span>
         
-        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.0.0-20261229045725-8e6456e0f4b1">v0.0.0-20261229045725-8e6456e0f4b1</span>
+        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.0.0-20261229050541-83e8e5f2a82b">v0.0.0-20261229050541-83e8e5f2a82b</span>
       </div>
-      <div class="text-[11px] text-gray-400 font-mono md:mt-0.5 ml-auto shrink-0 whitespace-nowrap">8e6456e · 2026-12-29 04:57</div>
+      <div class="text-[11px] text-gray-400 font-mono md:mt-0.5 ml-auto shrink-0 whitespace-nowrap">83e8e5f · 2026-12-29 05:06</div>
     </a>
   </div>
 </aside>
@@ -295,7 +295,8 @@
           </div>
         </td>
         <td class="block md:table-cell px-4 md:px-5 md:py-3 text-gray-700">
-          <div class="term-definition line-clamp-3 prose prose-sm max-w-none leading-relaxed"><p>次に開発するストーリーとして選んだ候補に書くカード。書いたら、続けて<a href="term/bdd/discovery.html">発見</a>を行う。選ぶまでは、マップ上の名前だけの候補にしておく。</p>
+          <div class="term-definition line-clamp-3 prose prose-sm max-w-none leading-relaxed"><p>次に開発するストーリーとして選んだ候補に書くカード。書いたら、続けて<a href="term/bdd/discovery.html">発見</a>を行う。選ぶまでは、マップ上の名前だけの候補にしておく。<br>
+ストーリーが終わったら、価値を探索したときのスナップショットとして残す。</p>
 </div>
           
         </td>
@@ -366,7 +367,8 @@
           </div>
         </td>
         <td class="block md:table-cell px-4 md:px-5 md:py-3 text-gray-700">
-          <div class="term-definition line-clamp-3 prose prose-sm max-w-none leading-relaxed"><p>ストーリー1つの望ましい振る舞いを探り、できるかぎり合意する会話。扱うのはルール。<a href="https://agilealliance.org/glossary/three-amigos">スリーアミーゴス</a>（ビジネス、開発、テスト）をベースに複数の職能が関わり、具体例や抜けを出す。<a href="term/story-card.html">ストーリーカード</a>を書いたら始め、疑問点が残っていなければ終える。</p>
+          <div class="term-definition line-clamp-3 prose prose-sm max-w-none leading-relaxed"><p>ストーリー1つの望ましい振る舞いを探り、できるかぎり合意する会話。扱うのはルール。<a href="https://agilealliance.org/glossary/three-amigos">スリーアミーゴス</a>（ビジネス、開発、テスト）をベースに複数の職能が関わり、具体例や抜けを出す。<a href="term/story-card.html">ストーリーカード</a>を書いたら始め、疑問点が残っていなければ終える。<br>
+ルールと具体例を行き来し、その場の誰も答えられないものは疑問点に残す。手法は実例マッピング。BDD の Discovery にあたり、<a href="term/usm/discovery.html">ディスカバリー</a>とは別のもの。</p>
 </div>
           
         </td>
@@ -387,7 +389,8 @@
           </div>
         </td>
         <td class="block md:table-cell px-4 md:px-5 md:py-3 text-gray-700">
-          <div class="term-definition line-clamp-3 prose prose-sm max-w-none leading-relaxed"><p><a href="term/bdd/discovery.html">発見</a>で合意したルールの具体例を、誰が読んでも同じ振る舞いに読める文書にすること。開発者とテスターを中心に書き、ほかの職能がレビューする。</p>
+          <div class="term-definition line-clamp-3 prose prose-sm max-w-none leading-relaxed"><p><a href="term/bdd/discovery.html">発見</a>で合意したルールの具体例を、誰が読んでも同じ振る舞いに読める文書にすること。開発者とテスターを中心に書き、ほかの職能がレビューする。<br>
+開発のあいだ、合意したルールから進め、意味が変わるときは発見に戻す。livt では Gherkin を書かず、実例マッピングそのものを書き直す。</p>
 </div>
           
         </td>
