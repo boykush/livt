@@ -94,7 +94,7 @@ func TestBuildTermTellsDefinitionFromExplanation(t *testing.T) {
 	// livt:automates livt://mapping/read-each-term-on-its-own-page/rule/R-05/example/EX-01
 	t.Run("both are on the term's page, each in its place", func(t *testing.T) {
 		definition, explanation, ok := strings.Cut(order, `id="explanation"`)
-		if !ok || !strings.Contains(definition, "頼まれたもの。") || !strings.Contains(explanation, `頼まれてから<a href="../term/price.html">価格</a>が決まるまでの話。`) {
+		if !ok || !strings.Contains(definition, "頼まれたもの。") || !strings.Contains(explanation, `頼まれてから<a href="../term/price.html" class="text-link text-link-term">価格</a>が決まるまでの話。`) {
 			t.Errorf("the page does not hold the definition and then the explanation:\n%s", order)
 		}
 	})
@@ -142,8 +142,8 @@ func TestBuildTermLinksFromBothDepths(t *testing.T) {
 	}
 
 	for ref, wants := range map[string][]string{
-		"price":           {`href="../ubiquitous.html"`, `<a href="../term/billing/invoice.html">請求書</a>`},
-		"billing/invoice": {`href="../../ubiquitous.html"`, `<a href="../../term/price.html">価格</a>`},
+		"price":           {`href="../ubiquitous.html"`, `<a href="../term/billing/invoice.html" class="text-link text-link-term">請求書</a>`},
+		"billing/invoice": {`href="../../ubiquitous.html"`, `<a href="../../term/price.html" class="text-link text-link-term">価格</a>`},
 	} {
 		html := termHTML(t, b, ref)
 		for _, want := range wants {

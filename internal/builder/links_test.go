@@ -38,7 +38,7 @@ func render(b Builder, src, sourceDir, prefix string) string {
 func TestMarkdownLinksALivtURIToItsPage(t *testing.T) {
 	b := linkRepo(t)
 	got := render(b, "[オポチュニティ](livt://ubiquitous/opportunity)", b.UbiquitousDir, "")
-	if want := `<a href="term/opportunity.html">オポチュニティ</a>`; !strings.Contains(got, want) {
+	if want := `<a href="term/opportunity.html" class="text-link text-link-term">オポチュニティ</a>`; !strings.Contains(got, want) {
 		t.Errorf("got %s, want it to contain %s", got, want)
 	}
 }
@@ -48,7 +48,7 @@ func TestMarkdownLinksALivtURIToItsPage(t *testing.T) {
 func TestMarkdownLinksARuleURIToItsSticky(t *testing.T) {
 	b := linkRepo(t)
 	got := render(b, "[ルール](livt://mapping/checkout/rule/R-01)", b.StoriesDir, "../")
-	if want := `<a href="../mapping/checkout.html#rule-R-01">ルール</a>`; !strings.Contains(got, want) {
+	if want := `<a href="../mapping/checkout.html#rule-R-01" class="text-link text-link-rule">ルール</a>`; !strings.Contains(got, want) {
 		t.Errorf("got %s, want it to contain %s", got, want)
 	}
 }
@@ -59,11 +59,11 @@ func TestMarkdownLinksARuleURIToItsSticky(t *testing.T) {
 func TestMarkdownNamesAnEmptyLinkAfterItsTarget(t *testing.T) {
 	b := linkRepo(t)
 	cases := map[string]string{
-		"[](livt://ubiquitous/opportunity)":                   `<a href="term/opportunity.html">オポチュニティ</a>`,
-		"[](livt://ubiquitous/billing/invoice)":               `<a href="term/billing/invoice.html">請求書</a>`,
-		"[](livt://mapping/checkout/rule/R-01)":               `<a href="mapping/checkout.html#rule-R-01">在庫がなければ買えない</a>`,
-		"[](livt://story/checkout)":                           `<a href="story/checkout.html">購入する</a>`,
-		"[](livt://mapping/checkout/rule/R-01/example/EX-01)": `<a href="mapping/checkout.html#rule-R-01-example-EX-01">在庫0なら買えない</a>`,
+		"[](livt://ubiquitous/opportunity)":                   `<a href="term/opportunity.html" class="text-link text-link-term">オポチュニティ</a>`,
+		"[](livt://ubiquitous/billing/invoice)":               `<a href="term/billing/invoice.html" class="text-link text-link-term">請求書</a>`,
+		"[](livt://mapping/checkout/rule/R-01)":               `<a href="mapping/checkout.html#rule-R-01" class="text-link text-link-rule">在庫がなければ買えない</a>`,
+		"[](livt://story/checkout)":                           `<a href="story/checkout.html" class="text-link text-link-story">購入する</a>`,
+		"[](livt://mapping/checkout/rule/R-01/example/EX-01)": `<a href="mapping/checkout.html#rule-R-01-example-EX-01" class="text-link text-link-example">在庫0なら買えない</a>`,
 	}
 	for src, want := range cases {
 		if got := render(b, src, b.UbiquitousDir, ""); !strings.Contains(got, want) {
@@ -77,7 +77,7 @@ func TestMarkdownNamesAnEmptyLinkAfterItsTarget(t *testing.T) {
 func TestMarkdownLinksARootPathLikeItsURI(t *testing.T) {
 	b := linkRepo(t)
 	got := render(b, "[オポチュニティ](/ubiquitous/opportunity.md)", b.StoriesDir, "")
-	if want := `<a href="term/opportunity.html">オポチュニティ</a>`; !strings.Contains(got, want) {
+	if want := `<a href="term/opportunity.html" class="text-link text-link-term">オポチュニティ</a>`; !strings.Contains(got, want) {
 		t.Errorf("got %s, want it to contain %s", got, want)
 	}
 }
@@ -87,11 +87,11 @@ func TestMarkdownLinksARootPathLikeItsURI(t *testing.T) {
 func TestMarkdownLinksARelativePathLikeItsURI(t *testing.T) {
 	b := linkRepo(t)
 	got := render(b, "[オポチュニティ](../ubiquitous/opportunity.md)", b.StoriesDir, "")
-	if want := `<a href="term/opportunity.html">オポチュニティ</a>`; !strings.Contains(got, want) {
+	if want := `<a href="term/opportunity.html" class="text-link text-link-term">オポチュニティ</a>`; !strings.Contains(got, want) {
 		t.Errorf("got %s, want it to contain %s", got, want)
 	}
 	got = render(b, "[請求書](../../ubiquitous/billing/invoice.md)", filepath.Join(b.StoriesDir, "billing"), "")
-	if want := `<a href="term/billing/invoice.html">請求書</a>`; !strings.Contains(got, want) {
+	if want := `<a href="term/billing/invoice.html" class="text-link text-link-term">請求書</a>`; !strings.Contains(got, want) {
 		t.Errorf("got %s, want it to contain %s", got, want)
 	}
 }
@@ -144,7 +144,7 @@ func TestBuildGlossaryRendersDefinitionsAsMarkdown(t *testing.T) {
 		t.Fatal(err)
 	}
 	html := string(out)
-	for _, want := range []string{"<strong>価値</strong>", `<a href="term/opportunity.html">オポチュニティ</a>`} {
+	for _, want := range []string{"<strong>価値</strong>", `<a href="term/opportunity.html" class="text-link text-link-term">オポチュニティ</a>`} {
 		if !strings.Contains(html, want) {
 			t.Errorf("glossary lacks %s", want)
 		}

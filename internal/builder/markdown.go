@@ -9,6 +9,8 @@ import (
 	"github.com/yuin/goldmark/extension"
 	"github.com/yuin/goldmark/renderer/html"
 	"github.com/yuin/goldmark/text"
+
+	"github.com/boykush/livt/internal/uri"
 )
 
 // md leaves raw HTML escaped: a body is the author's prose, and the page must
@@ -45,8 +47,24 @@ func (b *Builder) markdown(src, sourceDir, prefix string) template.HTML {
 	return template.HTML(buf.String()) //nolint:gosec // goldmark escapes raw HTML without WithUnsafe
 }
 
+// textLinkKinds names the colour link text takes, by the kind it points at. A canvas and a mapping have none of their own: they take the one their
+// links have elsewhere on the site.
+var textLinkKinds = map[uri.Kind]string{
+	uri.KindOpportunity:       "opportunity",
+	uri.KindOpportunityCanvas: "opportunity",
+	uri.KindStoryMap:          "story-map",
+	uri.KindStory:             "story",
+	uri.KindMapping:           "rule",
+	uri.KindRule:              "rule",
+	uri.KindExample:           "example",
+	uri.KindQuestion:          "question",
+	uri.KindTerm:              "term",
+	uri.KindDesignRule:        "design-rule",
+}
+
 // resolveLink points a link at the page its livt URI or file path lands on,
-// naming it after its target when the author left the text empty. A link the
+// naming it after its target when the author left the text empty. A link to a
+// livt resource carries its kind, which the theme gives a colour. A link the
 // livt repository cannot follow is unwrapped to its text, so a reader is never
 // sent to a page that was not built.
 func (b *Builder) resolveLink(l *ast.Link, sourceDir, prefix string) {
@@ -61,6 +79,7 @@ func (b *Builder) resolveLink(l *ast.Link, sourceDir, prefix string) {
 	}
 	if held && p.Page() != "" {
 		l.Destination = []byte(prefix + b.onBoard(p))
+		l.SetAttributeString("class", []byte("text-link text-link-"+textLinkKinds[p.Kind]))
 		if l.ChildCount() == 0 {
 			l.AppendChild(l, ast.NewString([]byte(name)))
 		}

@@ -5,6 +5,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/boykush/livt/internal/uri"
 )
 
 // The class names of the theme mean nothing on a page that does not load it.
@@ -31,7 +33,7 @@ func TestPagesUsingTheThemeLoadIt(t *testing.T) {
 		}
 		content, err := os.ReadFile(path)
 		page := string(content)
-		if err != nil || !strings.Contains(page, `sticky-corner`) && !strings.Contains(page, `bg-sticky-`) {
+		if err != nil || !strings.Contains(page, `sticky-corner`) && !strings.Contains(page, `bg-sticky-`) && !strings.Contains(page, `text-link`) {
 			return err
 		}
 		used++
@@ -45,5 +47,20 @@ func TestPagesUsingTheThemeLoadIt(t *testing.T) {
 	}
 	if used == 0 {
 		t.Error("no page uses the theme")
+	}
+}
+
+// A body can link to anything with a livt URI, so no kind may be left without
+// a colour.
+func TestEveryKindHasATextLinkColour(t *testing.T) {
+	theme, err := os.ReadFile(filepath.Join("templates", "_theme.html"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, shape := range uri.Shapes {
+		kind, ok := textLinkKinds[shape.Kind]
+		if !ok || !strings.Contains(string(theme), ".text-link-"+kind+" {") {
+			t.Errorf("a link to a %s has no colour", shape.Kind)
+		}
 	}
 }
