@@ -31,9 +31,9 @@ func newStickyLink(kind uri.Kind, label, name, href string) (stickyLink, error) 
 // stickyLinkFaces is the colour of a link to each kind of frame, the deeper one a
 // board's stickies wear.
 var stickyLinkFaces = map[uri.Kind]resourceFace{
-	uri.KindOpportunityCanvas: {"bg-orange-100 border-orange-400", "hover:bg-orange-200", "text-orange-700"},
-	uri.KindStoryMap:          {"bg-purple-100 border-purple-400", "hover:bg-purple-200", "text-purple-700"},
-	uri.KindMapping:           {"bg-blue-100 border-blue-400", "hover:bg-blue-200", "text-blue-700"},
+	uri.KindOpportunityCanvas: {"bg-sticky-opportunity", "hover:bg-orange-300", "text-orange-800"},
+	uri.KindStoryMap:          {"bg-sticky-story-map", "hover:bg-purple-300", "text-purple-800"},
+	uri.KindMapping:           {"bg-sticky-rule", "hover:bg-blue-300", "text-blue-800"},
 }
 
 // as is the link held in one state, for showing it: "hover:" or "focus-visible:".

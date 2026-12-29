@@ -112,7 +112,7 @@ func boardFrameState(state string, steps int) ComponentState {
 		if err != nil {
 			return "", err
 		}
-		step := `<div class="shrink-0 w-[180px] bg-white border-l-4 border-gray-300 p-3 rounded shadow text-sm font-semibold text-gray-800">` + sampleStory + `</div>`
+		step := `<div class="shrink-0 w-[180px] bg-sticky-user-task px-3.5 py-3 sticky-corner sticky-shadow text-sm font-semibold text-gray-800">` + sampleStory + `</div>`
 		return template.HTML(style.String() + `<div class="board-surface"><div class="px-6 py-4"><div class="mb-2">` + string(title) +
 			`</div><div class="board-frame"><div class="flex gap-2 w-max">` + strings.Repeat(step, steps) + `</div></div></div></div>` + drag.String()), nil
 	}}
@@ -311,7 +311,7 @@ func pageLinkStates() []ComponentState {
 		}),
 		{Component: "page-link", State: "pointed-at-and-focused", render: func(set *template.Template, _ i18n.Catalog) (template.HTML, error) {
 			var buf bytes.Buffer
-			buf.WriteString(`<div class="flex gap-8 w-[180px] bg-yellow-100 border-l-4 border-yellow-400 rounded shadow p-3">`)
+			buf.WriteString(`<div class="flex gap-8 w-[180px] bg-sticky-story sticky-corner sticky-shadow px-3.5 py-3">`)
 			link := newPageLink("#story", sampleStory)
 			for _, dot := range []pageLink{link, link.as("hover:"), link.as("focus-visible:")} {
 				if err := set.ExecuteTemplate(&buf, "page-link", dot); err != nil {

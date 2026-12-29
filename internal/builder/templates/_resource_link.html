@@ -24,9 +24,9 @@ On a board. The resource is read here, its kind above its name, and the page-lin
 in its corner opens its page. A resource with no page is the same sticky without
 one. The corner is a float, so that a name with no kind above it runs around it.
 */}}
-<div class="resource-sticky border-l-4 rounded shadow {{.Class}} {{.Face}}">{{if .Href}}<span class="float-right ml-2 inline-flex">{{template "page-link" (pageLink .Href .Name)}}</span>{{end}}{{template "resource-sticky-head" .}}{{.Name}}</div>
+<div class="resource-sticky sticky-corner sticky-shadow {{.Class}} {{.Face}}">{{if .Href}}<span class="float-right ml-2 inline-flex">{{template "page-link" (pageLink .Href .Name)}}</span>{{end}}{{template "resource-sticky-head" .}}{{.Name}}</div>
 {{end}}
 
-{{define "resource-sticky-head"}}{{if .Label}}<span class="flex items-center justify-between gap-2 mb-1 text-[11px] font-semibold {{.LabelFace}}"><span>{{.Label}}</span>{{with .Term}}<span class="font-normal text-pink-700">{{.}}</span>{{end}}</span>{{end}}{{end}}
+{{define "resource-sticky-head"}}{{if .Label}}<span class="flex items-center justify-between gap-2 mb-1 text-[11px] font-semibold {{.LabelFace}}"><span>{{.Label}}</span>{{with .Term}}<span class="font-normal text-pink-800">{{.}}</span>{{end}}</span>{{end}}{{end}}
 
 {{define "resource-link-text"}}{{if and .Label .Name}}<span class="mr-1.5 text-[11px] font-semibold {{.LabelFace}}">{{.Label}}</span>{{.Name}}{{else}}{{.Label}}{{.Name}}{{end}}{{end}}

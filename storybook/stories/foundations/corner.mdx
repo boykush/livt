@@ -5,13 +5,10 @@ import { Sample } from "../../.storybook/sample.js";
 
 # Corner
 
-角の丸みは、部品の大きさと種類で変える。
+**目的**：ボードに貼るものは角の丸みをわずかにし、実物の付箋をイメージさせる。
 
 <Sample html={`
-<div class="space-y-3">
-  <div class="flex items-center gap-4"><span class="w-40"><span class="inline-block w-2.5 h-2.5 rounded-sm bg-blue-400"></span></span><span class="w-32 text-sm text-gray-700">小さな印</span><code class="text-xs font-mono text-gray-500">rounded-sm</code></div>
-  <div class="flex items-center gap-4"><span class="w-40"><span class="inline-block w-24 h-10 rounded bg-blue-100 border-l-4 border-blue-400"></span></span><span class="w-32 text-sm text-gray-700">付箋</span><code class="text-xs font-mono text-gray-500">rounded</code></div>
-  <div class="flex items-center gap-4"><span class="w-40"><span class="inline-block w-24 h-10 rounded-lg bg-white border border-gray-200"></span></span><span class="w-32 text-sm text-gray-700">一覧の行、ボタン</span><code class="text-xs font-mono text-gray-500">rounded-lg</code></div>
-  <div class="flex items-center gap-4"><span class="w-40"><span class="inline-block rounded-full px-3 py-1 text-xs text-gray-700 bg-gray-50 border border-gray-200">すべて</span></span><span class="w-32 text-sm text-gray-700">チップ</span><code class="text-xs font-mono text-gray-500">rounded-full</code></div>
-</div>
+<div class="flex items-center gap-4"><span class="w-24 h-16 sticky-corner bg-gray-300"></span><code class="text-xs font-mono text-gray-500">sticky-corner</code></div>
 `} />
+
+使っている部品：[Sticky](?path=/docs/components-sticky--docs)、[Sticky link](?path=/docs/components-sticky-link--docs)

@@ -10,7 +10,7 @@ export const swatches = (rows) => `
       ([name, ...colours]) => `
   <div class="flex items-center gap-4">
     <div class="flex shrink-0 overflow-hidden rounded border border-gray-200">${colours.map((colour) => `<span class="w-10 h-10 bg-${colour}"></span>`).join("")}</div>
-    <div><div class="text-sm font-semibold text-gray-800">${name}</div><code class="whitespace-nowrap text-xs font-mono text-gray-500">${colours.join(" / ")}</code></div>
+    <div><div class="text-sm font-semibold text-gray-800">${name}</div><code class="block whitespace-nowrap text-xs font-mono text-gray-500">${colours.join("<br>")}</code></div>
   </div>`,
     )
     .join("")}
@@ -26,15 +26,15 @@ export const swatches = (rows) => `
 
 <Sample
   html={swatches([
-    ["オポチュニティ", "orange-400", "orange-100"],
-    ["ユーザーストーリーマップ", "purple-400", "purple-100"],
-    ["ストーリー", "yellow-400", "yellow-100"],
-    ["ルール", "blue-400", "blue-100"],
-    ["仮ルール", "sky-300", "sky-50"],
-    ["具体例", "green-400", "green-100"],
-    ["疑問点", "red-400", "red-100"],
-    ["ユビキタス言語", "pink-400", "pink-100"],
-    ["デザインルール", "teal-400", "teal-50"],
+    ["オポチュニティ", "orange-400", "sticky-opportunity"],
+    ["ユーザーストーリーマップ", "purple-400", "sticky-story-map"],
+    ["ストーリー", "yellow-400", "sticky-story"],
+    ["ルール", "blue-400", "sticky-rule"],
+    ["仮ルール", "sky-300", "sticky-provisional-rule"],
+    ["具体例", "green-400", "sticky-example"],
+    ["疑問点", "red-400", "sticky-question"],
+    ["ユビキタス言語", "pink-400", "sticky-term"],
+    ["デザインルール", "teal-400", "sticky-design-rule"],
   ])}
 />
 
@@ -42,7 +42,7 @@ export const swatches = (rows) => `
 - 仮ルールは、疑問点の赤ではなく、ルールより薄い青にする。
 - ドメインルールは livtリソースではないが、用語に紐づくので、ユビキタス言語の桃色を薄くして使う。
 
-<Sample html={swatches([["ドメインルール", "pink-300", "pink-50"]])} />
+<Sample html={swatches([["ドメインルール", "pink-300", "sticky-domain-rule"]])} />
 
 使っている部品：[Sticky](?path=/docs/components-sticky--docs)、[List item](?path=/docs/components-list-item--docs)、[Side menu](?path=/docs/components-side-menu--docs)
 
@@ -66,4 +66,4 @@ export const swatches = (rows) => `
 
 **目的**：自動化は main に入ったテストで示すので、GitHub のマージ済みの紫に近づけ、親しみを持って読めるようにする。
 
-<Sample html={swatches([["自動化", "violet-700", "violet-400", "white"]])} />
+<Sample html={swatches([["自動化", "violet-700"]])} />
