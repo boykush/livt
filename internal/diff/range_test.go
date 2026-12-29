@@ -159,6 +159,7 @@ func TestComputeFailsWhenThereIsNothingToRead(t *testing.T) {
 }
 
 // livt:automates livt://mapping/review-diff-between-revisions/rule/R-07
+// livt:automates livt://mapping/review-diff-between-revisions/rule/R-10/example/EX-05
 // Each revision is read with the reports it held, so the collect station's
 // pull request — a report committed and nothing else — reads as the rules it
 // automates rather than as a file rewritten top to bottom.
