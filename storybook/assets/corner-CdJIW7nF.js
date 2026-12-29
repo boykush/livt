@@ -1,4 +1,4 @@
-import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as a,P as e,b as r,o,s}from"./blocks-BKWMmd9w.js";import{n as i,t}from"./sample-DyMKzNBc.js";function c(n){let a={h1:`h1`,p:`p`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Corner`}),`
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as a,P as e,b as r,o,s}from"./blocks-DzEEwK4N.js";import{n as i,t}from"./sample-CJVbi5Ht.js";function c(n){let a={h1:`h1`,p:`p`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Corner`}),`
 `,u.jsx(a.h1,{id:`corner`,children:`Corner`}),`
 `,u.jsx(a.p,{children:`角の丸みは、部品の大きさと種類で変える。`}),`
 `,u.jsx(t,{html:`

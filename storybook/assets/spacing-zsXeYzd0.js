@@ -1,4 +1,4 @@
-import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as a,P as e,b as r,o,s}from"./blocks-BKWMmd9w.js";import{n as i,t}from"./sample-DyMKzNBc.js";function c(n){let a={h1:`h1`,p:`p`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Spacing`}),`
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as a,P as e,b as r,o,s}from"./blocks-DzEEwK4N.js";import{n as i,t}from"./sample-CJVbi5Ht.js";function c(n){let a={h1:`h1`,p:`p`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Spacing`}),`
 `,u.jsx(a.h1,{id:`spacing`,children:`Spacing`}),`
 `,u.jsx(a.p,{children:`付箋と一覧の行で、間と内側の余白を変えている。`}),`
 `,u.jsx(t,{html:`
