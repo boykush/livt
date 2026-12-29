@@ -1,4 +1,4 @@
-import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as a,P as e,b as r,o,s}from"./blocks-C8NPIVjV.js";import{n as i,t}from"./sample-CDeyh84G.js";function c(n){let a={a:`a`,h1:`h1`,h2:`h2`,li:`li`,p:`p`,strong:`strong`,ul:`ul`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Link text`}),`
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as a,P as e,b as r,o,s}from"./blocks-r7d5XMVd.js";import{n as i,t}from"./sample-iPTOCn5Y.js";function c(n){let a={a:`a`,h1:`h1`,h2:`h2`,li:`li`,p:`p`,strong:`strong`,ul:`ul`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Link text`}),`
 `,`
 `,u.jsx(a.h1,{id:`link-text`,children:`Link text`}),`
 `,u.jsx(a.h2,{id:`livtリソースへのリンク`,children:`livtリソースへのリンク`}),`
