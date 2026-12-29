@@ -5,6 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>デザインルール - livt</title>
 <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          sticky: {
+            opportunity: "#fed2a7",
+            "story-map": "#e4cafe",
+            story: "#fdeb8f",
+            rule: "#b6d5fd",
+            "provisional-rule": "#ceeefe",
+            example: "#b0f3c8",
+            question: "#fcc0c0",
+            term: "#fac4e1",
+            "domain-rule": "#fcdced",
+            "design-rule": "#b6f1e8",
+            activity: "#c3ccfd",
+            "user-task": "#f1f2f4",
+          },
+        },
+      },
+    },
+  };
+</script>
+<style>
+  .sticky-corner { border-radius: 2px; }
+  .sticky-shadow { position: relative; border-bottom-right-radius: 44px 4px; }
+  .sticky-shadow::after {
+    content: ""; position: absolute; z-index: -1; right: 5px; bottom: 5px; width: 38px; height: 10px;
+    box-shadow: 0 5px 3px rgb(0 0 0 / 0.24); transform: rotate(4deg);
+  }
+  a.text-link { text-decoration: underline 1.5px var(--kind); text-underline-offset: 4px; }
+  a.text-link:hover { text-decoration-thickness: 2.5px; }
+  .text-link-opportunity { --kind: #fb923c; }
+  .text-link-story-map { --kind: #c084fc; }
+  .text-link-story { --kind: #facc15; }
+  .text-link-rule { --kind: #60a5fa; }
+  .text-link-example { --kind: #4ade80; }
+  .text-link-question { --kind: #f87171; }
+  .text-link-term { --kind: #f472b6; }
+  .text-link-domain-rule { --kind: #f9a8d4; }
+  .text-link-design-rule { --kind: #2dd4bf; }
+</style>
+
 </head>
 <body class="bg-gray-50 min-h-screen">
 <div class="md:flex min-h-screen">
@@ -63,9 +109,9 @@
       <div class="flex items-baseline gap-2 min-w-0">
         <span class="text-xs font-medium text-gray-600">livt</span>
         
-        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.0.0-20261229122330-c807a84ff0e5">v0.0.0-20261229122330-c807a84ff0e5</span>
+        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.0.0-20261229122747-8c0d9d99ada9">v0.0.0-20261229122747-8c0d9d99ada9</span>
       </div>
-      <div class="text-[11px] text-gray-400 font-mono md:mt-0.5 ml-auto shrink-0 whitespace-nowrap">c807a84 · 2026-12-29 12:24</div>
+      <div class="text-[11px] text-gray-400 font-mono md:mt-0.5 ml-auto shrink-0 whitespace-nowrap">8c0d9d9 · 2026-12-29 12:28</div>
     </a>
   </div>
 </aside>
@@ -133,7 +179,7 @@
   <div class="design-rule-rules mt-3">
     <p class="text-[11px] text-gray-500">このルールを指している実例マッピングのルール</p>
     <ul class="mt-1 space-y-0.5 text-xs">
-      <li><a href="other-board/index.html#frame-mapping-review-diff-between-revisions-rule-R-11" class="text-gray-700 hover:underline">MDファイルで管理されるlivtリソースの本文は、変わった行だけが並ぶ <span class="text-gray-400">リビジョン間の差分をlivt URI単位で読む</span> <span class="font-mono text-[10px] text-gray-400">R-11</span>&nbsp;<svg width="11" height="11" class="inline-block shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.25 4.75 4.75L6 12.75"/></svg></a></li>
+      <li><a href="other-board/index.html#frame-mapping-review-diff-between-revisions-rule-R-11" class="text-gray-700 text-link text-link-rule">MDファイルで管理されるlivtリソースの本文は、変わった行だけが並ぶ</a> <span class="text-gray-400">リビジョン間の差分をlivt URI単位で読む</span> <span class="font-mono text-[10px] text-gray-400">R-11</span></li>
     </ul>
   </div>
   
@@ -173,7 +219,7 @@
   <div class="design-rule-rules mt-3">
     <p class="text-[11px] text-gray-500">このルールを指している実例マッピングのルール</p>
     <ul class="mt-1 space-y-0.5 text-xs">
-      <li><a href="board/collaborative-discovery.html#frame-mapping-filter-lists-by-opportunity-rule-R-01" class="text-gray-700 hover:underline">一覧はオポチュニティで絞り込める <span class="text-gray-400">一覧をオポチュニティで絞り込む</span> <span class="font-mono text-[10px] text-gray-400">R-01</span>&nbsp;<svg width="11" height="11" class="inline-block shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.25 4.75 4.75L6 12.75"/></svg></a></li><li><a href="board/collaborative-discovery.html#frame-mapping-overview-open-questions-rule-R-03" class="text-gray-700 hover:underline">一覧はオポチュニティで絞り込める <span class="text-gray-400">未解決の疑問点を横断で見渡す</span> <span class="font-mono text-[10px] text-gray-400">R-03</span>&nbsp;<svg width="11" height="11" class="inline-block shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.25 4.75 4.75L6 12.75"/></svg></a></li><li><a href="board/discovery-development-gap.html#frame-mapping-overview-unautomated-rules-rule-R-03" class="text-gray-700 hover:underline">一覧はオポチュニティで絞り込める <span class="text-gray-400">未自動化のルールを横断で見渡す</span> <span class="font-mono text-[10px] text-gray-400">R-03</span>&nbsp;<svg width="11" height="11" class="inline-block shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.25 4.75 4.75L6 12.75"/></svg></a></li>
+      <li><a href="board/collaborative-discovery.html#frame-mapping-filter-lists-by-opportunity-rule-R-01" class="text-gray-700 text-link text-link-rule">一覧はオポチュニティで絞り込める</a> <span class="text-gray-400">一覧をオポチュニティで絞り込む</span> <span class="font-mono text-[10px] text-gray-400">R-01</span></li><li><a href="board/collaborative-discovery.html#frame-mapping-overview-open-questions-rule-R-03" class="text-gray-700 text-link text-link-rule">一覧はオポチュニティで絞り込める</a> <span class="text-gray-400">未解決の疑問点を横断で見渡す</span> <span class="font-mono text-[10px] text-gray-400">R-03</span></li><li><a href="board/discovery-development-gap.html#frame-mapping-overview-unautomated-rules-rule-R-03" class="text-gray-700 text-link text-link-rule">一覧はオポチュニティで絞り込める</a> <span class="text-gray-400">未自動化のルールを横断で見渡す</span> <span class="font-mono text-[10px] text-gray-400">R-03</span></li>
     </ul>
   </div>
   
@@ -321,7 +367,7 @@
   <div class="design-rule-rules mt-3">
     <p class="text-[11px] text-gray-500">このルールを指している実例マッピングのルール</p>
     <ul class="mt-1 space-y-0.5 text-xs">
-      <li><a href="board/collaborative-discovery.html#frame-mapping-preview-story-map-in-browser-rule-R-04" class="text-gray-700 hover:underline">ストーリーカードのリンクを容易に取得できる <span class="text-gray-400">ブラウザでユーザーストーリーマップをプレビューする</span> <span class="font-mono text-[10px] text-gray-400">R-04</span>&nbsp;<svg width="11" height="11" class="inline-block shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.25 4.75 4.75L6 12.75"/></svg></a></li><li><a href="other-board/index.html#frame-mapping-review-example-mapping-as-list-rule-R-06" class="text-gray-700 hover:underline">リストの行からコピーしたリンクは、ボードのその付箋に着地する <span class="text-gray-400">実例マッピングをリストで見返す</span> <span class="font-mono text-[10px] text-gray-400">R-06</span>&nbsp;<svg width="11" height="11" class="inline-block shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.25 4.75 4.75L6 12.75"/></svg></a></li><li><a href="board/discovery-development-gap.html#frame-mapping-trace-test-to-rule-rule-R-03" class="text-gray-700 hover:underline">どの付箋も自分のIDを示し、そのリンクをコピーできる <span class="text-gray-400">テストからルール・具体例へ辿る</span> <span class="font-mono text-[10px] text-gray-400">R-03</span>&nbsp;<svg width="11" height="11" class="inline-block shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.25 4.75 4.75L6 12.75"/></svg></a></li>
+      <li><a href="board/collaborative-discovery.html#frame-mapping-preview-story-map-in-browser-rule-R-04" class="text-gray-700 text-link text-link-rule">ストーリーカードのリンクを容易に取得できる</a> <span class="text-gray-400">ブラウザでユーザーストーリーマップをプレビューする</span> <span class="font-mono text-[10px] text-gray-400">R-04</span></li><li><a href="other-board/index.html#frame-mapping-review-example-mapping-as-list-rule-R-06" class="text-gray-700 text-link text-link-rule">リストの行からコピーしたリンクは、ボードのその付箋に着地する</a> <span class="text-gray-400">実例マッピングをリストで見返す</span> <span class="font-mono text-[10px] text-gray-400">R-06</span></li><li><a href="board/discovery-development-gap.html#frame-mapping-trace-test-to-rule-rule-R-03" class="text-gray-700 text-link text-link-rule">どの付箋も自分のIDを示し、そのリンクをコピーできる</a> <span class="text-gray-400">テストからルール・具体例へ辿る</span> <span class="font-mono text-[10px] text-gray-400">R-03</span></li>
     </ul>
   </div>
   
@@ -413,7 +459,7 @@
   <div class="design-rule-rules mt-3">
     <p class="text-[11px] text-gray-500">このルールを指している実例マッピングのルール</p>
     <ul class="mt-1 space-y-0.5 text-xs">
-      <li><a href="board/collaborative-discovery.html#frame-mapping-propose-rule-before-agreement-rule-R-02" class="text-gray-700 hover:underline">仮ルールは、ボード上で合意されたルールと一目で見分けられる <span class="text-gray-400">合意前のルールを仮ルールとして実例マッピングに載せる</span> <span class="font-mono text-[10px] text-gray-400">R-02</span>&nbsp;<svg width="11" height="11" class="inline-block shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.25 4.75 4.75L6 12.75"/></svg></a></li>
+      <li><a href="board/collaborative-discovery.html#frame-mapping-propose-rule-before-agreement-rule-R-02" class="text-gray-700 text-link text-link-rule">仮ルールは、ボード上で合意されたルールと一目で見分けられる</a> <span class="text-gray-400">合意前のルールを仮ルールとして実例マッピングに載せる</span> <span class="font-mono text-[10px] text-gray-400">R-02</span></li>
     </ul>
   </div>
   

@@ -1,4 +1,4 @@
-import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as u,P as e,b as l,n as a,o,s}from"./blocks-tzKY9g02.js";import{i,n as c,r,t}from"./resource-link.stories-DduS0NKa.js";function d(n){let u={a:`a`,h1:`h1`,h2:`h2`,h3:`h3`,p:`p`,...e(),...n.components};return p.jsxs(p.Fragment,{children:[p.jsx(o,{of:i}),`
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as u,P as e,b as l,n as a,o,s}from"./blocks-DEzICcCl.js";import{i,n as c,r,t}from"./resource-link.stories-DduS0NKa.js";function d(n){let u={a:`a`,h1:`h1`,h2:`h2`,h3:`h3`,p:`p`,...e(),...n.components};return p.jsxs(p.Fragment,{children:[p.jsx(o,{of:i}),`
 `,p.jsx(u.h1,{id:`resource-link`,children:`Resource link`}),`
 `,p.jsx(u.p,{children:`livtリソースへのリンクのうち、文字だけではないもの。行き先の名前を必ず出す。名前を持たない行き先は、種類で呼ぶ。`}),`
 `,p.jsxs(u.p,{children:[`形は置く場所で決まる。一覧ではチップ、1件のページではボタンにする。ボードの上には置かない。ボードの中を動くリンクは`,p.jsx(u.a,{href:`?path=/docs/components-sticky-link--docs`,children:`Sticky link`}),`、ボードからページを開くリンクは`,p.jsx(u.a,{href:`?path=/docs/components-page-link--docs`,children:`Page link`}),`にある。`]}),`
