@@ -32,7 +32,7 @@ type Config struct {
 }
 
 // DefaultDefinitionLength is the limit of a repository that sets none.
-const DefaultDefinitionLength = 250
+const DefaultDefinitionLength = 200
 
 // Default is the config of a repository that ships no livt.yaml.
 func Default() Config {
