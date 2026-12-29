@@ -182,7 +182,7 @@ func TestOpportunitiesListLinksToTheCanvasWithoutPreviewingIt(t *testing.T) {
 	if strings.Contains(html, "<iframe") {
 		t.Error("the opportunities list previews a board")
 	}
-	if text, _ := linkText(html, "board/demo.html#frame-canvas-demo"); text != i18n.Of(i18n.En).Msg("label.opportunity-canvas") {
+	if text, _ := linkText(html, "board/demo.html#frame-canvas-demo"); !strings.HasPrefix(text, i18n.Of(i18n.En).Msg("label.opportunity-canvas")+"&nbsp;<svg") {
 		t.Errorf("the link to the canvas reads %q", text)
 	}
 	if strings.Contains(html, "frame-canvas-no-canvas") {
@@ -835,5 +835,31 @@ func TestStoryNamingOpportunityWithoutMapIsOnItsFilter(t *testing.T) {
 	card := html[strings.LastIndex(html[:i], "data-filter-values"):i]
 	if !strings.Contains(card, "デモ機会") {
 		t.Errorf("the story's card does not carry the opportunity it names: %s", card)
+	}
+}
+
+// Each destination has a mark of its own: an arrow is for the same board, so
+// none is on a list, whose labels wear the page mark and whose links out of livt
+// wear ↗. A card is a link as a whole and has no mark.
+func TestOpportunitiesListMarksItsLinksByWhereTheyLead(t *testing.T) {
+	b := emptyDirsBuilder(t)
+	writeFile(t, filepath.Join(b.OpportunitiesDir, "demo.md"), "---\nname: デモ\nprd: https://example.com/prd\n---\n")
+	writeFile(t, filepath.Join(b.CanvasesDir, "demo.yaml"), demoCanvasYAML)
+	if err := b.Build(); err != nil {
+		t.Fatal(err)
+	}
+
+	html := readFile(t, filepath.Join(b.OutDir, "opportunities.html"))
+	if strings.Contains(html, "&rarr;") {
+		t.Error("the list wears the arrow of a board")
+	}
+	if text, _ := linkText(html, "https://example.com/prd"); !strings.Contains(text, "&#8599;") {
+		t.Errorf("the link out of livt reads %q", text)
+	}
+	if text, _ := linkText(html, "opportunity/demo.html"); strings.Contains(text, "<svg") {
+		t.Errorf("the card wears a mark: %q", text)
+	}
+	if text, _ := linkText(html, "board/demo.html#frame-canvas-demo"); !strings.Contains(text, `<path d="m6 3.25`) {
+		t.Errorf("the label has no page mark: %q", text)
 	}
 }
