@@ -61,7 +61,7 @@ afford.
   </div>
   {{if .LinkPath}}
   <a href="{{.LinkPath}}" class="mt-2.5 pt-2 border-t border-gray-100 inline-flex items-baseline gap-1 text-[11px] text-blue-600 hover:text-blue-800 hover:underline">
-    {{.LinkLabel}} <span aria-hidden="true">&rarr;</span>
+    <span>{{.LinkLabel}}&nbsp;{{template "icon-page" 11}}</span>
   </a>
   {{end}}
 </div>

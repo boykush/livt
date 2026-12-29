@@ -8,7 +8,16 @@ display is a style of its own, so that they never show before the page's styles 
 <svg style="display:none" aria-hidden="true">
   <symbol id="icon-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8.5" rx="1.5"/><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H4a1.5 1.5 0 0 0-1.5 1.5V9A1.5 1.5 0 0 0 4 10.5h1.5"/></symbol>
   <symbol id="icon-test" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V4.5Z"/><path d="M9.5 1.75V4.5h3.25"/><path d="M6.6 7.3v4.4L10.2 9.5Z" fill="currentColor"/></symbol>
-  <symbol id="icon-page" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1.75" y="2.5" width="12.5" height="11" rx="1.5"/><path d="M1.75 5.75h12.5M4.5 8.5h5M4.5 11h3"/></symbol>
   <symbol id="icon-issue" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.1"/><circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none"/></symbol>
 </svg>
 {{end}}
+
+{{define "icon-page" -}}
+{{/*
+The mark of a link that opens another page or board of livt. An arrow (→) stays
+for what is beside the reader on the same board, and ↗ for what is outside livt.
+It is drawn in place, since pages without the icons above show it too. Its dot (.)
+is its size in pixels.
+*/ -}}
+<svg width="{{.}}" height="{{.}}" class="inline-block shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.25 4.75 4.75L6 12.75"/></svg>
+{{- end}}

@@ -7,14 +7,15 @@ link back to the page it is on.
 {{define "resource-chip"}}
 {{/*
 In a list. The chip stands above the overlay that makes its whole card a link.
-Its colour says the kind and its fill that it can be opened, so it has no arrow.
+Its colour says the kind, and the mark that it can be opened: a label beside it
+may look the same and lead nowhere.
 */}}
-{{if .Href}}<a href="{{.Href}}" class="relative z-20 text-xs border rounded-full px-2 py-0.5 {{.Face}}">{{template "resource-link-text" .}}</a>
+{{if .Href}}<a href="{{.Href}}" class="relative z-20 text-xs border rounded-full px-2 py-0.5 {{.Face}}">{{template "resource-link-text" .}}&nbsp;{{template "icon-page" 11}}</a>
 {{- else}}<span class="text-xs border rounded-full px-2 py-0.5 {{.Face}}">{{template "resource-link-text" .}}</span>{{end}}
 {{end}}
 
 {{define "resource-button"}}
-<a href="{{.Href}}" class="inline-flex items-center gap-1.5 text-sm font-medium px-4 py-2 rounded-lg border {{.Face}}"><span>{{template "resource-link-text" .}}</span><span>&rarr;</span></a>
+<a href="{{.Href}}" class="inline-flex items-center gap-1.5 text-sm font-medium px-4 py-2 rounded-lg border {{.Face}}"><span>{{template "resource-link-text" .}}</span>{{template "icon-page" 14}}</a>
 {{end}}
 
 {{define "resource-sticky"}}

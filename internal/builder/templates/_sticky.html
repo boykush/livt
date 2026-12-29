@@ -213,7 +213,7 @@ board, and in the list a row that folds. Its dot (.) is a ruleGroup.
     <ul class="rule-design-rules flex flex-col gap-1" title="{{t "mapping.design-rules"}}">
       {{range $rule.DesignRules}}
       <li class="design-rule-ref flex items-baseline gap-1 border-l-2 border-teal-400 pl-1.5">
-        {{if .Found}}<a class="underline decoration-dotted hover:text-gray-900" href="../{{designRulePage .Key}}">{{.Name}}</a>
+        {{if .Found}}<a class="underline decoration-dotted hover:text-gray-900" href="../{{designRulePage .Key}}">{{.Name}}&nbsp;{{template "icon-page" 11}}</a>
         {{else}}<span class="design-rule-unknown font-mono text-gray-400" title="{{t "mapping.design-rule.unknown"}}">{{.Key}}</span>{{end}}
       </li>
       {{end}}
@@ -223,7 +223,7 @@ board, and in the list a row that folds. Its dot (.) is a ruleGroup.
     <ul class="rule-domain-rules flex flex-col gap-1" title="{{t "mapping.domain-rules"}}">
       {{range $rule.DomainRules}}{{$href := index $.DomainRuleHrefs .Key}}
       <li class="domain-rule-ref flex items-baseline gap-1 border-l-2 border-pink-300 pl-1.5">
-        {{if .Names}}{{if $href}}<a class="underline decoration-dotted hover:text-gray-900" href="{{$href}}">{{index .Names 0}}</a>{{else}}<span>{{index .Names 0}}</span>{{end}}
+        {{if .Names}}{{if $href}}<a class="underline decoration-dotted hover:text-gray-900" href="{{$href}}">{{index .Names 0}}&nbsp;{{template "icon-page" 11}}</a>{{else}}<span>{{index .Names 0}}</span>{{end}}
         {{else}}<span class="domain-rule-unknown font-mono text-gray-400" title="{{t "mapping.domain-rule.unknown"}}">{{.Key}}</span>{{end}}
       </li>
       {{end}}

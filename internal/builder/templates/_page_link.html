@@ -1,10 +1,10 @@
 {{define "page-link"}}
 {{/*
 The way out of a board, from a sticky to the page of what it names. The sticky is
-read on the board, so only this icon of a page on it is the link; an arrow to the
+read on the board, so only this mark on it is the link; an arrow to the
 upper right is kept for what is outside livt. The padding, taken back by
 the margin, gives more to hit without making the sticky larger. With no page there
 is nothing. Its dot (.) is a pageLink.
 */}}
-{{if .Href}}<a href="{{.Href}}" title="{{t "board.open-page"}}" aria-label="{{t "board.open-page"}}: {{.Name}}" class="page-link shrink-0 inline-flex items-center justify-center w-7 h-7 -m-1.5 rounded {{.Face}}"><svg width="14" height="14" aria-hidden="true"><use href="#icon-page"/></svg></a>{{end}}
+{{if .Href}}<a href="{{.Href}}" title="{{t "board.open-page"}}" aria-label="{{t "board.open-page"}}: {{.Name}}" class="page-link shrink-0 inline-flex items-center justify-center w-7 h-7 -m-1.5 rounded {{.Face}}">{{template "icon-page" 14}}</a>{{end}}
 {{end}}

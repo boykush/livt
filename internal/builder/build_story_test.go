@@ -2,6 +2,7 @@ package builder
 
 import (
 	"bytes"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -135,5 +136,22 @@ func TestRenderStoryLinksItsCardOnEachStoryMap(t *testing.T) {
 				t.Errorf("with %d maps the link to %s reads %q, want %q and %q", len(cards), c.Path, text, label, c.Name)
 			}
 		}
+	}
+}
+
+// The label of the example mapping leads to it, as the opportunity's beside it
+// does: the card is one link, so a label that only looked alike would open the
+// story instead.
+func TestStoriesListLeadsToTheExampleMapping(t *testing.T) {
+	b := emptyDirsBuilder(t)
+	writeFile(t, filepath.Join(b.StoriesDir, "demo.md"), "---\nname: デモ\n---\n")
+	writeFile(t, filepath.Join(b.MappingsDir, "demo.yaml"), "rules:\n  - id: R-01\n    name: ルール\n")
+	if err := b.Build(); err != nil {
+		t.Fatal(err)
+	}
+
+	html := readFile(t, filepath.Join(b.OutDir, "stories.html"))
+	if text, ok := linkText(html, "other-board/index.html#frame-mapping-demo"); !ok || !strings.Contains(text, `<path d="m6 3.25`) {
+		t.Errorf("the example mapping's label reads %q, want a link with the page mark", text)
 	}
 }
