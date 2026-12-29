@@ -113,8 +113,14 @@ rules:
         name: ユーザーストーリーマップとオポチュニティキャンバスのURLも、それぞれのフレームへ移る
       - id: EX-04
         name: 差分つきのサイトでは、差分の印が付く1件だけのページがそのまま開く
+        retired: true
+        superseded_by:
+          - livt://mapping/review-diff-between-revisions/rule/R-12/example/EX-03
       - id: EX-05
         name: その1件だけのページのヘッダーから、フレームのあるボードへ戻れる（オポチュニティキャンバスなら属するオポチュニティへ）
+        retired: true
+        superseded_by:
+          - livt://mapping/review-diff-between-revisions/rule/R-12
   - id: R-10
     name: オポチュニティキャンバスとユーザーストーリーマップは、ボードの中で行き来できる
     examples:
