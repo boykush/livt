@@ -62,7 +62,7 @@ export default {
     {
       order: [
         "Foundations",
-        ["Colour", "Typography", "Icons", "Layout", "Spacing", "Corner", "Link text"],
+        ["Colour", "Icons", "Layout"],
         "Components",
       ],
       method: "alphabetical",
