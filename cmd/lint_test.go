@@ -33,14 +33,18 @@ func lintOutput(t *testing.T, root string) string {
 func TestLintWarnsAboutADefinitionOverTheLimit(t *testing.T) {
 	// livt:automates livt://mapping/warn-about-long-term-definitions/rule/R-01/example/EX-01
 	t.Run("one over the limit is named with its file and length", func(t *testing.T) {
-		out := lintOutput(t, lintRepo(t, map[string]string{"order.md": strings.Repeat("字", 251)}))
+		root := lintRepo(t, map[string]string{"order.md": strings.Repeat("字", 251)})
+		writeTo(t, filepath.Join(root, "livt.yaml"), "lint:\n  definition_length: 250\n")
+		out := lintOutput(t, root)
 		if want := "warning: ubiquitous/order.md: the definition of 注文 is 251 characters long, over 250"; !strings.Contains(out, want) {
 			t.Errorf("output = %q, want %q in it", out, want)
 		}
 	})
 	// livt:automates livt://mapping/warn-about-long-term-definitions/rule/R-01/example/EX-02
 	t.Run("one at the limit is not", func(t *testing.T) {
-		out := lintOutput(t, lintRepo(t, map[string]string{"order.md": strings.Repeat("字", 250)}))
+		root := lintRepo(t, map[string]string{"order.md": strings.Repeat("字", 250)})
+		writeTo(t, filepath.Join(root, "livt.yaml"), "lint:\n  definition_length: 250\n")
+		out := lintOutput(t, root)
 		if strings.Contains(out, "warning") {
 			t.Errorf("output = %q, want no warning at the limit", out)
 		}
@@ -58,7 +62,7 @@ func TestLintWarnsAboutADefinitionOverTheLimit(t *testing.T) {
 	// livt:automates livt://mapping/warn-about-long-term-definitions/rule/R-01/example/EX-04
 	t.Run("with nothing long it says how many it checked", func(t *testing.T) {
 		out := lintOutput(t, lintRepo(t, map[string]string{"order.md": "頼まれたもの。", "sales/order.md": "売れたもの。"}))
-		if want := "ok: 2 definition(s) checked, none longer than 250\n"; out != want {
+		if want := "ok: 2 definition(s) checked, none longer than 200\n"; out != want {
 			t.Errorf("output = %q, want %q", out, want)
 		}
 	})
@@ -123,7 +127,7 @@ func TestLintOffersAnExplanationToADefinitionInTheBody(t *testing.T) {
 		root := t.TempDir()
 		writeTo(t, filepath.Join(root, "ubiquitous", "order.md"), "---\nname: 注文\n---\n\n"+long+"\n")
 		out := lintOutput(t, root)
-		for _, want := range []string{"the definition of 注文 is 251 characters long, over 250", offer} {
+		for _, want := range []string{"the definition of 注文 is 251 characters long, over 200", offer} {
 			if !strings.Contains(out, want) {
 				t.Errorf("output = %q, want %q in it", out, want)
 			}
