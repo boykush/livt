@@ -1,0 +1,3 @@
+interfaces: [gui, gui-diff]
+name: MDファイルで管理されるlivtリソースの本文には、livtリソースへのリンクを書ける
+purpose: Markdownのリンクテキストの機能をそのまま使って、livt URIでlivtリソースを指せるようにする。

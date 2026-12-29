@@ -4,5 +4,6 @@
 export default { title: "Components/Body text" };
 
 export const Text = { name: "文章", args: { page: "body-text/text.html" } };
+export const Link = { name: "リンク", args: { page: "body-text/link.html" } };
 export const Diagram = { name: "図", args: { page: "body-text/diagram.html" } };
 export const DiagramThatCannotBeDrawn = { name: "描けない図", args: { page: "body-text/diagram-that-cannot-be-drawn.html" } };
