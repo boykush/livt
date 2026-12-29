@@ -183,27 +183,6 @@ func (b *Builder) termBoardGroups(boards []uri.Parsed, prefix string) []termBoar
 	return groups
 }
 
-// buildDomainRules writes, for each domain rule, the page its livt URI lands on,
-// which leads to its place on the page of its term. A rule with no place there
-// gets none.
-func (b *Builder) buildDomainRules() error {
-	reports, err := b.collected()
-	if err != nil {
-		return err
-	}
-	for _, rule := range reports.Codification().Rules() {
-		place, _, ok := b.domainRulePlace(rule)
-		if !ok {
-			continue
-		}
-		view := movedView{To: "../" + place}
-		if err := b.writePage(uri.DomainRulePage(rule.Key), func(f *os.File) error { return renderMoved(f, b.Lang, view) }); err != nil {
-			return err
-		}
-	}
-	return nil
-}
-
 // domainRulePlace is where a domain rule is written up, from the output root: its
 // place on the page of the term it is about. ok is false for a rule about no
 // term the livt repository defines. term is the reference of that term.
@@ -219,21 +198,6 @@ func (b *Builder) domainRulePlace(rule domain.DomainRule) (place, term string, o
 		return uri.TermPage(ctx, key) + "#" + domainRuleAnchor(rule.Key), uri.TermRef(ctx, key), true
 	}
 	return "", "", false
-}
-
-// place is where a reader is taken for a point of the livt repository, past the
-// page that would only lead there.
-func (b *Builder) place(p uri.Parsed) string {
-	if p.Kind == uri.KindDomainRule {
-		if reports, err := b.collected(); err == nil {
-			if rule, ok := reports.Codification().Rule(p.DomainRuleKey); ok {
-				if place, _, ok := b.domainRulePlace(rule); ok {
-					return place
-				}
-			}
-		}
-	}
-	return b.onBoard(p)
 }
 
 // domainRuleAnchor is a rule's place on its term's page, for a

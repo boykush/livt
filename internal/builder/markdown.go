@@ -61,7 +61,6 @@ var textLinkKinds = map[uri.Kind]string{
 	uri.KindQuestion:          "question",
 	uri.KindTerm:              "term",
 	uri.KindDesignRule:        "design-rule",
-	uri.KindDomainRule:        "domain-rule",
 }
 
 // resolveLink points a link at the page its livt URI or file path lands on,
@@ -80,7 +79,7 @@ func (b *Builder) resolveLink(l *ast.Link, sourceDir, prefix string) {
 		name, held = b.linkName(p)
 	}
 	if held && p.Page() != "" {
-		l.Destination = []byte(prefix + b.place(p))
+		l.Destination = []byte(prefix + b.onBoard(p))
 		l.SetAttributeString("class", []byte("text-link text-link-"+textLinkKinds[p.Kind]))
 		if l.ChildCount() == 0 {
 			l.AppendChild(l, ast.NewString([]byte(name)))

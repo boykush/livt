@@ -23,7 +23,6 @@ var values = map[string]string{
 	"ctx":             "bdd",
 	"interface":       "gui",
 	"design_rule_key": "no-color-alone",
-	"domain_rule_key": "story-has-one-map",
 }
 
 var placeholder = regexp.MustCompile(`\{([^}]+)\}`)
@@ -72,8 +71,6 @@ func Write(t *testing.T, root string) {
 		"ubiquitous/story.md":              "---\nname: ストーリー\n---\n\nどの文脈でも通じる定義\n",
 		"ubiquitous/bdd/story.md":          "---\nname: ストーリー\n---\n\nBDD の文脈での定義\n",
 		"design-rules/no-color-alone.yaml": "interfaces: [gui]\nname: 色だけに頼らない\npurpose: 色の見分けがつかなくても読めるようにする\n",
-		"automations/acme/app.json": `{"repo": "acme/app", "rev": "abc1", "citations": [], "domain_rules": [` +
-			`{"key": "story-has-one-map", "name": "ストーリーの載る地図は1枚", "terms": ["livt://ubiquitous/story"], "file": "story.go", "line": 3}]}`,
 	}
 	for rel, content := range files {
 		path := filepath.Join(root, filepath.FromSlash(rel))

@@ -49,8 +49,12 @@ var stickyFaces = map[uri.Kind]resourceFace{
 	uri.KindOpportunity: {rest: "bg-sticky-opportunity", label: "text-orange-800"},
 	uri.KindStory:       {rest: "bg-sticky-story", label: "text-yellow-800"},
 	uri.KindDesignRule:  {rest: "bg-sticky-design-rule", label: "text-teal-800"},
-	uri.KindDomainRule:  {rest: "bg-sticky-domain-rule", label: "text-pink-800"},
+	kindDomainRule:      {rest: "bg-sticky-domain-rule", label: "text-pink-800"},
 }
+
+// kindDomainRule is no kind of livt URI: a domain rule is read from the
+// implementation, and is shown on the page of its term.
+const kindDomainRule uri.Kind = "domain rule"
 
 func newResourceLink(kind uri.Kind, label, name, href string) (resourceLink, error) {
 	return faced(resourceFaces, kind, resourceLink{Label: label, Name: name, Href: href})
@@ -75,7 +79,7 @@ func newStoryCardSticky(card storyMapViewStory) (resourceLink, error) {
 func newPremiseSticky(premise boardPremise, label string) (resourceLink, error) {
 	kind := uri.KindDesignRule
 	if premise.Domain {
-		kind = uri.KindDomainRule
+		kind = kindDomainRule
 	}
 	return faced(stickyFaces, kind, resourceLink{
 		Label: label, Name: premise.Name, Href: premise.Href, Term: premise.Term,
