@@ -115,3 +115,39 @@ func frontmatterNameLine(text string) int {
 	}
 	return 1
 }
+
+// inChangedFile moves a change to where the revisions' own diff can show it. One
+// whose file reads the same in both was changed from elsewhere, as a rule is by a
+// report that cites it, and has no line there: it is left with no place at all. One
+// that is a file of its own opens at the first line that changed, since its name can
+// be far from it.
+func inChangedFile(c Change, base, head *Snapshot) Change {
+	if c.InBase {
+		return c
+	}
+	before, held := base.texts[c.Path]
+	after := head.texts[c.Path]
+	if !held {
+		return c
+	}
+	if before == after {
+		c.Path, c.Line = "", 0
+		return c
+	}
+	if c.Status == StatusModified && c.Parent == "" && c.Kind != uri.KindMapping {
+		c.Line = firstChangedLine(before, after)
+	}
+	return c
+}
+
+// firstChangedLine is a line of after. Where lines were only taken away it is the
+// one that moved up into their place, or the last when they were at the end.
+func firstChangedLine(before, after string) int {
+	a := strings.Split(strings.TrimSuffix(before, "\n"), "\n")
+	b := strings.Split(strings.TrimSuffix(after, "\n"), "\n")
+	i := 0
+	for i < len(a) && i < len(b) && a[i] == b[i] {
+		i++
+	}
+	return min(i+1, len(b))
+}

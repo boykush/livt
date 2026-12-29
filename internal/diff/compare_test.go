@@ -164,6 +164,10 @@ func TestCompareCoversEveryURIKind(t *testing.T) {
 	got := make(map[uri.Kind]bool)
 	for _, c := range Compare(&Snapshot{byURI: map[string]int{}}, head) {
 		got[c.Kind] = true
+		// Without its file and line, a review has no way from it to the pull request.
+		if c.Path == "" || c.Line == 0 {
+			t.Errorf("a change of %s does not say where it is written: %q line %d", c.Kind, c.Path, c.Line)
+		}
 	}
 	for _, shape := range uri.Shapes {
 		if !got[shape.Kind] {

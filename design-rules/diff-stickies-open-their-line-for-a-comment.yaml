@@ -1,0 +1,3 @@
+interfaces: [gui-diff]
+name: 差分の付箋から、PRのその行をGitHubで開いてコメントできる
+purpose: 読んで気になったことを、そのままレビューに残せるようにする。

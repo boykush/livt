@@ -7,6 +7,7 @@ package diff
 
 import (
 	"cmp"
+	"os"
 	"path/filepath"
 	"slices"
 	"strconv"
@@ -141,18 +142,27 @@ type Entry struct {
 type Snapshot struct {
 	Entries []Entry
 	byURI   map[string]int
+	// texts is each entry's file as this revision holds it, by its path in the
+	// repository. Only rebase fills it in.
+	texts map[string]string
 }
 
 // rebase makes every entry's path relative to the root it was read under, so
 // a revision read from a temporary export names the file as the repository
-// does.
+// does. It keeps the file's text too, since the export is gone once it is read.
 func (s *Snapshot) rebase(root string) {
+	s.texts = make(map[string]string)
 	for i, e := range s.Entries {
 		if e.Path == "" {
 			continue
 		}
 		if rel, err := filepath.Rel(root, e.Path); err == nil {
 			s.Entries[i].Path = filepath.ToSlash(rel)
+			if _, held := s.texts[s.Entries[i].Path]; !held {
+				if text, err := os.ReadFile(e.Path); err == nil {
+					s.texts[s.Entries[i].Path] = string(text)
+				}
+			}
 		}
 	}
 }
