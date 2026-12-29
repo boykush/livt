@@ -32,6 +32,7 @@ var diffGroups = []struct {
 	{uri.KindStoryMap, "nav.story-maps"},
 	{uri.KindStory, "nav.stories"},
 	{uri.KindTerm, "nav.ubiquitous"},
+	{uri.KindDesignRule, "nav.design-rules"},
 }
 
 // diffKindGroup says which group a kind is listed under. A canvas goes with its
@@ -47,6 +48,7 @@ var diffKindGroup = map[uri.Kind]uri.Kind{
 	uri.KindStoryMap:          uri.KindStoryMap,
 	uri.KindStory:             uri.KindStory,
 	uri.KindTerm:              uri.KindTerm,
+	uri.KindDesignRule:        uri.KindDesignRule,
 }
 
 // diffMarkView is the note a resource's own page carries when that resource
@@ -384,6 +386,7 @@ var diffTone = map[uri.Kind]string{
 	uri.KindStoryMap:          "bg-sticky-story-map border-purple-400",
 	uri.KindStory:             "bg-sticky-story border-yellow-400",
 	uri.KindTerm:              "bg-sticky-term border-pink-400",
+	uri.KindDesignRule:        "bg-sticky-design-rule border-teal-400",
 }
 
 // diffLineViews draws a side's lines, a run of body lines as one rendered block.

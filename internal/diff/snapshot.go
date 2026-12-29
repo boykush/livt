@@ -34,8 +34,9 @@ type Dirs struct {
 	// Automations holds the collected reports. Empty reads none: a reports
 	// directory the repository does not hold has no revisions to read.
 	Automations string
-	// DesignRules holds the design rules, which a rule of a mapping may take
-	// its name from. Empty reads none, and such a rule goes by its key.
+	// DesignRules holds the design rules, which are resources of their own and
+	// which a rule of a mapping may take its name from. Empty reads none, and
+	// such a rule goes by its key.
 	DesignRules string
 }
 
@@ -96,6 +97,9 @@ const (
 	LabelSupersededBy  = "diff.field.superseded-by"
 	LabelRetired       = "diff.field.retired"
 	LabelRelease       = "diff.field.release"
+	LabelInterface     = "label.interface"
+	LabelPurpose       = "diff.field.purpose"
+	LabelBehavior      = "diff.field.behavior"
 	LabelTerms         = "nav.ubiquitous"
 	LabelActivity      = "label.activity"
 	LabelStep          = "label.step"
@@ -184,6 +188,7 @@ func Scan(dirs Dirs) (*Snapshot, error) {
 		scanStoryMaps,
 		scanStories,
 		scanTerms,
+		scanDesignRules,
 	} {
 		if err := scan(s, dirs); err != nil {
 			return nil, err
@@ -524,6 +529,32 @@ func scanTerms(s *Snapshot, dirs Dirs) error {
 			Live:   true,
 			Title:  t.Name,
 			Fields: slices.Concat([]Field{text(t.Name)}, bodyFields(t.Definition), bodyFields(t.Explanation)),
+			Path:   path,
+			Line:   nameLine(path),
+		})
+	}
+	return nil
+}
+
+// scanDesignRules carries what a rule's file says and nothing of where the
+// implementation points at it, which is no part of what was decided.
+func scanDesignRules(s *Snapshot, dirs Dirs) error {
+	rules, err := parser.ParseAllDesignRules(dirs.DesignRules)
+	if err != nil {
+		return err
+	}
+	for _, r := range rules {
+		fields := append([]Field{text(r.Name)}, listed(LabelInterface, r.Interfaces)...)
+		if r.Purpose != "" {
+			fields = append(fields, labelled(LabelPurpose, r.Purpose))
+		}
+		path := filepath.Join(dirs.DesignRules, r.Key+".yaml")
+		s.add(Entry{
+			URI:    uri.DesignRule(r.Key),
+			Kind:   uri.KindDesignRule,
+			Live:   true,
+			Title:  cmp.Or(r.Name, r.Key),
+			Fields: append(fields, listed(LabelBehavior, r.Behaviors)...),
 			Path:   path,
 			Line:   nameLine(path),
 		})

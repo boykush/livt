@@ -28,6 +28,7 @@ A design rule in the list of design rules. Its dot (.) is a designRuleCard.
   <div class="mt-1 flex flex-wrap items-center gap-2">
     {{range .Interfaces}}<span class="design-rule-interface text-[11px] text-teal-700 bg-teal-50 border border-teal-200 rounded-full px-2 py-0.5">{{.}}</span>{{end}}
     {{template "copy-url" (copyURL (designRulePage .Key) .Key "text-xs text-teal-700")}}
+    {{with .Diff}}{{template "diff-mark" .}}{{end}}
   </div>
   {{if .Purpose}}<p class="design-rule-purpose mt-3 text-sm text-gray-600">{{.Purpose}}</p>{{end}}
   {{if .Behaviors}}

@@ -141,6 +141,8 @@ var ja = Catalog{
 	"diff.field.superseded-by":  "後継",
 	"diff.field.retired":        "退役",
 	"diff.field.release":        "リリース",
+	"diff.field.purpose":        "目的",
+	"diff.field.behavior":       "ふるまい",
 
 	"diff.status.proposed": "提案された",
 	"diff.status.accepted": "合意された",
