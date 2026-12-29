@@ -35,14 +35,13 @@ export const swatches = (rows) => `
     ["疑問点", "red-400", "sticky-question"],
     ["ユビキタス言語", "pink-400", "sticky-term"],
     ["デザインルール", "teal-400", "sticky-design-rule"],
+    ["ドメインルール", "pink-300", "sticky-domain-rule"],
   ])}
 />
 
-- livtリソースの色は、ドメインルールを除いて、livtリソースにだけ使う。
+- livtリソースの色は、livtリソースにだけ使う。
 - 仮ルールは、疑問点の赤ではなく、ルールより薄い青にする。
-- ドメインルールは livtリソースではないが、用語に紐づくので、ユビキタス言語の桃色を薄くして使う。
-
-<Sample html={swatches([["ドメインルール", "pink-300", "sticky-domain-rule"]])} />
+- ドメインルールは、用語に紐づくので、ユビキタス言語の桃色を薄くして使う。
 
 使っている部品：[Sticky](?path=/docs/components-sticky--docs)、[List item](?path=/docs/components-list-item--docs)、[Side menu](?path=/docs/components-side-menu--docs)
 

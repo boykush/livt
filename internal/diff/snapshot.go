@@ -101,6 +101,7 @@ const (
 	LabelInterface     = "label.interface"
 	LabelPurpose       = "diff.field.purpose"
 	LabelBehavior      = "diff.field.behavior"
+	LabelRepository    = "build.repo"
 	LabelTerms         = "nav.ubiquitous"
 	LabelActivity      = "label.activity"
 	LabelStep          = "label.step"
@@ -198,6 +199,7 @@ func Scan(dirs Dirs) (*Snapshot, error) {
 		scanStoryMaps,
 		scanStories,
 		scanTerms,
+		scanDomainRules,
 		scanDesignRules,
 	} {
 		if err := scan(s, dirs); err != nil {
@@ -541,6 +543,55 @@ func scanTerms(s *Snapshot, dirs Dirs) error {
 			Fields: slices.Concat([]Field{text(t.Name)}, bodyFields(t.Definition), bodyFields(t.Explanation)),
 			Path:   path,
 			Line:   nameLine(path),
+		})
+	}
+	return nil
+}
+
+// scanDomainRules carries what the reports say of a domain rule: its name, the
+// terms it is about, and the repositories holding it, each once. The file and line
+// it is written on are left out, since they move without the rule changing. The
+// file to open is the report that names it, the livt repository having no other.
+func scanDomainRules(s *Snapshot, dirs Dirs) error {
+	if dirs.Automations == "" {
+		return nil
+	}
+	reports, err := collect.Load(dirs.Automations)
+	if err != nil {
+		return err
+	}
+	lines := make(map[string]map[string]int)
+	for _, r := range reports.Codification().Rules() {
+		// The reports disagreeing on a name are read in no order of their own.
+		names := slices.Sorted(slices.Values(r.Names))
+		var fields []Field
+		for _, name := range names {
+			fields = append(fields, text(name))
+		}
+		for _, term := range r.Terms {
+			if ctx, key, ok := uri.ParseTerm(term); ok {
+				term = uri.TermRef(ctx, key)
+			}
+			fields = append(fields, labelled(LabelTerms, term))
+		}
+		var repos []string
+		for _, p := range r.Places {
+			repos = append(repos, p.Repo)
+		}
+		slices.Sort(repos)
+		// Places lead with the line that names the rule.
+		path := filepath.Join(dirs.Automations, filepath.FromSlash(r.Places[0].Repo)+".json")
+		if lines[path] == nil {
+			lines[path] = domainRuleLines(path)
+		}
+		s.add(Entry{
+			URI:    uri.DomainRule(r.Key),
+			Kind:   uri.KindDomainRule,
+			Live:   true,
+			Title:  cmp.Or(strings.Join(names, " / "), r.Key),
+			Fields: append(fields, listed(LabelRepository, slices.Compact(repos))...),
+			Path:   path,
+			Line:   lines[path][r.Key],
 		})
 	}
 	return nil

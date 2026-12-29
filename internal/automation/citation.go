@@ -71,5 +71,10 @@ func Read(text string) (claimed string, warning string) {
 		// of its own for that.
 		return "", fmt.Sprintf("%q is a design rule, which is pointed at and not automated: write livt:design-rule in place of %s", m[1], Marker)
 	}
+	if key, ok := uri.ParseDomainRule(m[1]); ok {
+		// Naming a domain rule already says the code keeps it, so there is
+		// nothing for a test to claim.
+		return "", fmt.Sprintf("%q is a domain rule, which is marked where the code keeps it and not automated: write livt:domain-rule %s in place of %s", m[1], key, Marker)
+	}
 	return m[1], ""
 }
