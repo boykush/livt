@@ -48,13 +48,25 @@ rules:
         name: 用語のファイルが読めないときは、警告ではなく失敗になる
   - id: R-06
     name: 上限は250字で、livt.yaml でチームが変えられる
+    status: retired
+    superseded_by:
+      - livt://mapping/warn-about-long-term-definitions/rule/R-08
     examples:
       - id: EX-01
         name: livt.yaml に何も書かなければ、250字になる
+        retired: true
+        superseded_by:
+          - livt://mapping/warn-about-long-term-definitions/rule/R-08/example/EX-01
       - id: EX-02
         name: lint の definition_length に200と書くと、200字になる
+        retired: true
+        superseded_by:
+          - livt://mapping/warn-about-long-term-definitions/rule/R-08/example/EX-02
       - id: EX-03
         name: 0以下の数や、lint にない項目を書くと、黙って無視せずエラーになる
+        retired: true
+        superseded_by:
+          - livt://mapping/warn-about-long-term-definitions/rule/R-08/example/EX-03
   - id: R-07
     name: 本文が定義になっている用語が長いときは、definition に短く書き、残りを説明として本文に残せることを案内する
     examples:
@@ -62,6 +74,15 @@ rules:
         name: definition のない用語の本文が251字のとき、警告とともに案内される
       - id: EX-02
         name: definition が251字の用語だけのときは、案内されない
+  - id: R-08
+    name: 上限は200字で、livt.yaml でチームが変えられる
+    examples:
+      - id: EX-01
+        name: livt.yaml に何も書かなければ、200字になる
+      - id: EX-02
+        name: lint の definition_length に150と書くと、150字になる
+      - id: EX-03
+        name: 0以下の数や、lint にない項目を書くと、黙って無視せずエラーになる
 
 ubiquitous:
   - livt-repository
