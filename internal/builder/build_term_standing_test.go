@@ -42,8 +42,8 @@ rules:
 	// livt:automates livt://mapping/point-at-domain-rules-from-example-mappings/rule/R-08/example/EX-01
 	t.Run("both are listed by name and lead to their stickies", func(t *testing.T) {
 		for _, want := range []string{
-			`href="../other-board/index.html#frame-mapping-coupon-rule-R-01"`, "割引が大きくても支払いは0円まで&nbsp;<svg", "クーポンで割引を受ける",
-			`href="../other-board/index.html#frame-mapping-total-rule-R-04"`, "合計は価格の和になる&nbsp;<svg", "合計を確かめる",
+			`href="../other-board/index.html#frame-mapping-coupon-rule-R-01"`, "割引が大きくても支払いは0円まで</a>", "クーポンで割引を受ける",
+			`href="../other-board/index.html#frame-mapping-total-rule-R-04"`, "合計は価格の和になる</a>", "合計を確かめる",
 		} {
 			if !strings.Contains(named, want) {
 				t.Errorf("want %s under the domain rule, got %s", want, named)

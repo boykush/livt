@@ -7,8 +7,9 @@ right after Tailwind's own script. What only follows Tailwind is not here.
 A sticky is stuck on, with only its lower right corner coming away. The shadow
 lies under the sticky and over what it is stuck on, so that surface isolates.
 
-Link text that points at a livt resource, in a body or in a table, is underlined in
-the colour of the resource's kind.
+Link text that points at a livt resource or a domain rule, wherever it stands, is
+underlined in the colour of the kind. The underline says enough, so it has no
+chevron.
 */}}
 <script>
   tailwind.config = {
@@ -41,8 +42,8 @@ the colour of the resource's kind.
     content: ""; position: absolute; z-index: -1; right: 5px; bottom: 5px; width: 38px; height: 10px;
     box-shadow: 0 5px 3px rgb(0 0 0 / 0.24); transform: rotate(4deg);
   }
-  a.text-link { text-decoration: underline 2px var(--kind); text-underline-offset: 4px; }
-  a.text-link:hover { text-decoration-thickness: 3px; }
+  a.text-link { text-decoration: underline 1.5px var(--kind); text-underline-offset: 4px; }
+  a.text-link:hover { text-decoration-thickness: 2.5px; }
   .text-link-opportunity { --kind: #fb923c; }
   .text-link-story-map { --kind: #c084fc; }
   .text-link-story { --kind: #facc15; }
@@ -50,6 +51,7 @@ the colour of the resource's kind.
   .text-link-example { --kind: #4ade80; }
   .text-link-question { --kind: #f87171; }
   .text-link-term { --kind: #f472b6; }
+  .text-link-domain-rule { --kind: #f9a8d4; }
   .text-link-design-rule { --kind: #2dd4bf; }
 </style>
 {{end}}
