@@ -4,3 +4,4 @@
 export default { title: "Diff components/Resource diff" };
 
 export const SeveralResources = { name: "いくつかのlivtリソースが変わった", args: { page: "resource-diff/several-resources.html" } };
+export const InAPullRequest = { name: "PRのレビューで開いている", args: { page: "resource-diff/in-a-pull-request.html" } };
