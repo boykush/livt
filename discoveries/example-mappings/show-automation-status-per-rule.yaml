@@ -27,10 +27,15 @@ rules:
         name: 引用のある付箋には、それを自動化しているテストへのリンクがチップとして並び、そのチップが印を兼ねる（実装リポジトリとファイル・行）
       - id: EX-08
         name: テストのチップと自動化Issueのチップは、アイコンと形（塗りか破線の枠か）で見分けられ、色だけに頼らない
+        retired: true
+        superseded_by:
+          - livt://mapping/show-automation-status-per-rule/rule/R-01/example/EX-11
       - id: EX-09
         name: テストのチップの色はルールと具体例で共通で、どちらの付箋かは付箋の色が言う
       - id: EX-10
         name: テストのチップはテストの結果を表す色（通過の緑・失敗の赤など）を使わない（livtが知るのは引用の有無で、テストが通ったかではない）
+      - id: EX-11
+        name: テストのチップと自動化Issueのチップは、アイコンで見分けられ、色だけに頼らない
   - id: R-02
     name: 表示はlivtリポジトリの記録だけから導出され、buildはネットワークに出ない
     examples:

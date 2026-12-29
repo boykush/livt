@@ -297,11 +297,11 @@ func TestRenderMappingLinksRuleIssues(t *testing.T) {
 }
 
 // livt:automates livt://mapping/show-automation-status-per-rule/rule/R-01/example/EX-07
-// livt:automates livt://mapping/show-automation-status-per-rule/rule/R-01/example/EX-08
-// A sticky links each test that automates it by repository, file and line, on
-// a filled chip with the executable-specification icon. An automation issue
-// beside it is an outlined, dashed chip with an icon of its own: off GitHub
-// an issue's label is nothing but its host, so the two must part by shape.
+// livt:automates livt://mapping/show-automation-status-per-rule/rule/R-01/example/EX-11
+// A sticky links each test that automates it by repository, file and line, with
+// the executable-specification icon. An automation issue beside it has an icon
+// of its own: off GitHub an issue's label is nothing but its host, so the icon
+// is what tells the two apart.
 func TestRenderMappingTellsATestFromAnAutomationIssue(t *testing.T) {
 	em := &domain.ExampleMapping{
 		Rules: []domain.Rule{{
@@ -347,12 +347,6 @@ func TestRenderMappingTellsATestFromAnAutomationIssue(t *testing.T) {
 	}
 	if test.icon == issue.icon {
 		t.Error("a test and an issue wear the same icon")
-	}
-	if !strings.Contains(issue.class, "border-dashed") || strings.Contains(issue.class, "bg-") {
-		t.Errorf("issue chip %q is not an unfilled dashed outline", issue.class)
-	}
-	if !strings.Contains(test.class, "bg-") || strings.Contains(test.class, "border-dashed") {
-		t.Errorf("test chip %q is not a filled chip", test.class)
 	}
 	if !strings.Contains(page, "Automation issue</span>") {
 		t.Error("the legend does not explain the issue chip")
