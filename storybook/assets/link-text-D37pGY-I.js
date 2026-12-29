@@ -1,9 +1,9 @@
-import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as a,P as e,b as r,o,s}from"./blocks-r7d5XMVd.js";import{n as i,t}from"./sample-iPTOCn5Y.js";function c(n){let a={a:`a`,h1:`h1`,h2:`h2`,li:`li`,p:`p`,strong:`strong`,ul:`ul`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Link text`}),`
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as a,P as e,b as r,o,s}from"./blocks-xN7N4v58.js";import{n as i,t}from"./sample-BPhJyNQq.js";function c(n){let a={a:`a`,h1:`h1`,h2:`h2`,li:`li`,p:`p`,strong:`strong`,ul:`ul`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Link text`}),`
 `,`
 `,u.jsx(a.h1,{id:`link-text`,children:`Link text`}),`
 `,u.jsx(a.h2,{id:`livtリソースへのリンク`,children:`livtリソースへのリンク`}),`
 `,u.jsxs(a.p,{children:[u.jsx(a.strong,{children:`目的`}),`：リンクテキストが、どの種類のlivtリソースを指しているか分かるようにする。`]}),`
-`,u.jsx(t,{html:d([[`オポチュニティ`,`opportunity`],[`ユーザーストーリーマップ`,`story-map`],[`ストーリー`,`story`],[`ルール`,`rule`],[`具体例`,`example`],[`疑問点`,`question`],[`ユビキタス言語`,`term`],[`デザインルール`,`design-rule`]])}),`
+`,u.jsx(t,{html:d([[`オポチュニティ`,`opportunity`],[`ユーザーストーリーマップ`,`story-map`],[`ストーリー`,`story`],[`ルール`,`rule`],[`具体例`,`example`],[`疑問点`,`question`],[`ユビキタス言語`,`term`],[`デザインルール`,`design-rule`],[`ドメインルール`,`domain-rule`]])}),`
 `,u.jsxs(a.ul,{children:[`
 `,u.jsxs(a.li,{children:[`下線の色は、`,u.jsx(a.a,{href:`?path=/docs/foundations-colour--docs`,children:`Colour`}),` にある種類の色を使う。`]}),`
 `,u.jsx(a.li,{children:`オポチュニティキャンバスはオポチュニティ、実例マッピングはルールと同じ色にする。`}),`

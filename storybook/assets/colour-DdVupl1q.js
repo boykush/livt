@@ -1,16 +1,15 @@
-import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as t,P as e,b as r,o,s}from"./blocks-r7d5XMVd.js";import{n as i,t as a}from"./sample-iPTOCn5Y.js";function c(n){let t={a:`a`,h1:`h1`,h2:`h2`,li:`li`,p:`p`,strong:`strong`,ul:`ul`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Colour`}),`
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as t,P as e,b as r,o,s}from"./blocks-xN7N4v58.js";import{n as i,t as a}from"./sample-BPhJyNQq.js";function c(n){let t={a:`a`,h1:`h1`,h2:`h2`,li:`li`,p:`p`,strong:`strong`,ul:`ul`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Colour`}),`
 `,`
 `,u.jsx(t.h1,{id:`colour`,children:`Colour`}),`
 `,u.jsx(t.h2,{id:`livtリソースの色`,children:`livtリソースの色`}),`
 `,u.jsxs(t.p,{children:[u.jsx(t.strong,{children:`目的`}),`：livt で重要な livtリソースを、ほかの情報より目立たせる。`]}),`
 `,u.jsx(t.p,{children:`どの色を使うかは、実例マッピングなどの一般的なプラクティスに従う。ストーリーの黄、ルールの青、具体例の緑、疑問点の赤は、実例マッピングの付箋の色である。`}),`
-`,u.jsx(a,{html:d([[`オポチュニティ`,`orange-400`,`sticky-opportunity`],[`ユーザーストーリーマップ`,`purple-400`,`sticky-story-map`],[`ストーリー`,`yellow-400`,`sticky-story`],[`ルール`,`blue-400`,`sticky-rule`],[`仮ルール`,`sky-300`,`sticky-provisional-rule`],[`具体例`,`green-400`,`sticky-example`],[`疑問点`,`red-400`,`sticky-question`],[`ユビキタス言語`,`pink-400`,`sticky-term`],[`デザインルール`,`teal-400`,`sticky-design-rule`]])}),`
+`,u.jsx(a,{html:d([[`オポチュニティ`,`orange-400`,`sticky-opportunity`],[`ユーザーストーリーマップ`,`purple-400`,`sticky-story-map`],[`ストーリー`,`yellow-400`,`sticky-story`],[`ルール`,`blue-400`,`sticky-rule`],[`仮ルール`,`sky-300`,`sticky-provisional-rule`],[`具体例`,`green-400`,`sticky-example`],[`疑問点`,`red-400`,`sticky-question`],[`ユビキタス言語`,`pink-400`,`sticky-term`],[`デザインルール`,`teal-400`,`sticky-design-rule`],[`ドメインルール`,`pink-300`,`sticky-domain-rule`]])}),`
 `,u.jsxs(t.ul,{children:[`
-`,u.jsx(t.li,{children:`livtリソースの色は、ドメインルールを除いて、livtリソースにだけ使う。`}),`
+`,u.jsx(t.li,{children:`livtリソースの色は、livtリソースにだけ使う。`}),`
 `,u.jsx(t.li,{children:`仮ルールは、疑問点の赤ではなく、ルールより薄い青にする。`}),`
-`,u.jsx(t.li,{children:`ドメインルールは livtリソースではないが、用語に紐づくので、ユビキタス言語の桃色を薄くして使う。`}),`
+`,u.jsx(t.li,{children:`ドメインルールは、用語に紐づくので、ユビキタス言語の桃色を薄くして使う。`}),`
 `]}),`
-`,u.jsx(a,{html:d([[`ドメインルール`,`pink-300`,`sticky-domain-rule`]])}),`
 `,u.jsxs(t.p,{children:[`使っている部品：`,u.jsx(t.a,{href:`?path=/docs/components-sticky--docs`,children:`Sticky`}),`、`,u.jsx(t.a,{href:`?path=/docs/components-list-item--docs`,children:`List item`}),`、`,u.jsx(t.a,{href:`?path=/docs/components-side-menu--docs`,children:`Side menu`})]}),`
 `,u.jsx(t.h2,{id:`差分の色`,children:`差分の色`}),`
 `,u.jsxs(t.p,{children:[u.jsx(t.strong,{children:`目的`}),`：livt は Git をベースにしたツールなので、差分を Git の見せ方に近づけ、親しみを持って読めるようにする。`]}),`
