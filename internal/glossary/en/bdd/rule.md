@@ -1,8 +1,6 @@
 ---
 name: Rule
-translates: 63166dd8cc5b
+translates: 0f76c8692945
 definition: |
-  What was decided in example mapping about how the product should behave. Where an example shows one situation, a rule applies to many.
+  What was decided in example mapping about how the product should behave. Where an example shows one situation, a rule applies to many. It is born in a story and lives on after that story is finished.
 ---
-
-It is born in a story and lives on after that story is finished.
