@@ -47,8 +47,9 @@ func (b *Builder) markdown(src, sourceDir, prefix string) template.HTML {
 	return template.HTML(buf.String()) //nolint:gosec // goldmark escapes raw HTML without WithUnsafe
 }
 
-// textLinkKinds names the colour link text takes, by the kind it points at. A canvas and a mapping have none of their own: they take the one their
-// links have elsewhere on the site.
+// textLinkKinds names the colour link text takes, by the kind it points at. A
+// canvas and a mapping have none of their own: they take the one their links have
+// elsewhere on the site.
 var textLinkKinds = map[uri.Kind]string{
 	uri.KindOpportunity:       "opportunity",
 	uri.KindOpportunityCanvas: "opportunity",
