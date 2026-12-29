@@ -84,6 +84,18 @@ func (b *Builder) linkName(p uri.Parsed) (string, bool) {
 			return "", false
 		}
 		return orKey(r.Name, r.Key), true
+	case uri.KindDomainRule:
+		// A key no report holds is left as text: a report comes later than the
+		// code, so it says nothing about the link being wrong.
+		reports, err := b.collected()
+		if err != nil {
+			return "", false
+		}
+		rule, ok := reports.Codification().Rule(p.DomainRuleKey)
+		if _, _, onPage := b.domainRulePlace(rule); !ok || !onPage {
+			return "", false
+		}
+		return orKey(strings.Join(rule.Names, " / "), rule.Key), true
 	case uri.KindStory:
 		s, err := parser.ParseStory(filepath.Join(b.StoriesDir, p.StoryKey+".md"))
 		if err != nil {

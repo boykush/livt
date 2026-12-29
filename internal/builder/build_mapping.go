@@ -215,17 +215,9 @@ func (b *Builder) domainRuleHrefs(em *domain.ExampleMapping, rules *codification
 			if !ok {
 				continue
 			}
-			for _, term := range rule.Terms {
-				p, ok := uri.Parse(term)
-				if !ok || p.Kind != uri.KindTerm {
-					continue
-				}
-				if _, err := os.Stat(filepath.Join(b.UbiquitousDir, p.TermCtx, p.TermKey+".md")); err != nil {
-					continue
-				}
-				hrefs[ref.Key] = prefix + uri.TermPage(p.TermCtx, p.TermKey) + "#" + domainRuleAnchor(ref.Key)
-				terms[ref.Key] = b.resolveTermCard(uri.TermRef(p.TermCtx, p.TermKey), prefix).Name
-				break
+			if place, term, ok := b.domainRulePlace(rule); ok {
+				hrefs[ref.Key] = prefix + place
+				terms[ref.Key] = b.resolveTermCard(term, prefix).Name
 			}
 		}
 	}

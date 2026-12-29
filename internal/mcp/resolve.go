@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"github.com/boykush/livt/internal/collect"
+	"github.com/boykush/livt/internal/domain"
 	"github.com/boykush/livt/internal/uri"
 )
 
@@ -110,6 +111,12 @@ func (s *Server) Resolve(p uri.Parsed) (any, error) {
 		}
 		references := reports.DesignRuleReferences().For(uri.DesignRule(rule.Key))
 		return designRuleResult{versioned: s.versioned(), DesignRule: toDesignRuleJSON(rule, references)}, nil
+	case uri.KindDomainRule:
+		rule, err := s.cfg.domainRule(p.DomainRuleKey)
+		if err != nil {
+			return nil, err
+		}
+		return domainRuleResult{versioned: s.versioned(), DomainRule: toDomainRuleJSON(rule)}, nil
 	}
 	return nil, fmt.Errorf("cannot resolve livt URI kind %q", p.Kind)
 }
@@ -141,6 +148,22 @@ func (c Config) Verify(p uri.Parsed) error {
 		_, err = c.term(uri.TermRef(p.TermCtx, p.TermKey))
 	case uri.KindDesignRule:
 		_, err = c.designRule(p.DesignRuleKey)
+	case uri.KindDomainRule:
+		var rule domain.DomainRule
+		if rule, err = c.domainRule(p.DomainRuleKey); err != nil {
+			return err
+		}
+		// It is read on the page of its term, so with no term it has no page.
+		for _, raw := range rule.Terms {
+			ctx, key, ok := uri.ParseTerm(raw)
+			if !ok {
+				continue
+			}
+			if _, err := c.term(uri.TermRef(ctx, key)); err == nil {
+				return nil
+			}
+		}
+		return notFound(fmt.Errorf("domain rule %q is about no term the livt repository defines, so it has no page", rule.Key))
 	default:
 		return fmt.Errorf("cannot verify livt URI kind %q", p.Kind)
 	}

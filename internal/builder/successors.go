@@ -63,5 +63,11 @@ func verifySuccessor(cfg mcp.Config, raw string) error {
 	if !ok {
 		return errors.New("not a livt URI")
 	}
-	return cfg.Verify(p)
+	err := cfg.Verify(p)
+	if p.Kind == uri.KindDomainRule && errors.Is(err, mcp.ErrNotFound) {
+		// Reports arrive later than the code, so a rule in none of them may
+		// only be new.
+		return nil
+	}
+	return err
 }
