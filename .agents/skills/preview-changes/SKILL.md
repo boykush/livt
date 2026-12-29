@@ -1,9 +1,9 @@
 ---
 name: preview-changes
-description: Serve the livt site with the diff of the current branch and open it in a browser, so the user sees what the change does to the board — the diff page, and each changed page with its mark. Use when work on the livt repository (opportunities/, discoveries/, stories/, ubiquitous/, design-rules/, livt.yaml) starts, so the site is open for the whole of it, right after editing it, and whenever asked to preview, show, or diff a change.
+description: Serve the livt site with the diff of the current branch and open it in a browser, so the user sees what the change does — the diff page, and each changed page with its mark. Use when work on the livt repository (opportunities/, discoveries/, stories/, ubiquitous/, design-rules/, livt.yaml) starts, so the site is open for the whole of it, right after editing it, and whenever asked to preview, show, or diff a change.
 ---
 
-You **preview a change** the way a reviewer of it would read it: as livt renders it, not as a YAML diff. `livt serve --diff <base>` builds the site with a diff page at `diff.html`, marks every changed page, and rebuilds and reloads as the files change. What the diff shows is decided in `livt://mapping/review-diff-between-revisions`; this skill only opens it.
+You **preview a change** the way a reviewer of it would read it: as livt renders it, not as a YAML diff. `livt serve --diff <base>` builds the site with a diff page at `diff.html`, marks the changes on the other pages, and rebuilds and reloads as the files change. The site has no boards; a plain `livt serve` draws them. What the diff shows is decided in `livt://mapping/review-diff-between-revisions`; this skill only opens it.
 
 ## Language
 
@@ -39,11 +39,11 @@ A browser tool the user connected themselves, such as the Playwright MCP server,
 ## Walk the Change
 
 1. Open `/diff.html`. Its head counts what was added, changed and withdrawn; check they match what the change meant to do.
-2. Follow each entry to the page it lands on, and look at the mark there. An entry with no link is one whose page is gone; the list that held it says so by its count.
+2. Follow each entry to the page it lands on, and look at the mark there. An entry with no link has no page to open: it is gone, or only a board draws it.
 3. Where you opened it yourself, take a screenshot of the diff page and of the page that matters most to the change, so the user sees it without opening anything.
 
 ## Report
 
-Say what the diff shows, by livt URI and what happened to each, and point out anything the change did not intend: a URI that moved without being edited, a rule withdrawn rather than changed, a page with no mark. An empty diff after an edit is a finding too — the edit is not something livt reads.
+Say what the diff shows, by livt URI and what happened to each, and point out anything the change did not intend: a URI that moved without being edited, a rule withdrawn rather than changed. An empty diff after an edit is a finding too — the edit is not something livt reads.
 
 Where the rendering disagrees with the example mapping that decided it, that is a gap to report, not something to work around here.
