@@ -120,14 +120,6 @@ var Shapes = []Shape{
 		},
 		page: func(p Parsed) string { return DesignRulePage(p.DesignRuleKey) },
 	},
-	{
-		Template: DomainRuleTemplate, Kind: KindDomainRule,
-		parse: func(s string) (Parsed, bool) {
-			key, ok := ParseDomainRule(s)
-			return Parsed{Kind: KindDomainRule, DomainRuleKey: key}, ok
-		},
-		page: func(p Parsed) string { return DomainRulePage(p.DomainRuleKey) },
-	},
 }
 
 func termPage(p Parsed) string { return TermPage(p.TermCtx, p.TermKey) }

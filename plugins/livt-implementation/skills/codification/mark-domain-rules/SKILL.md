@@ -27,7 +27,7 @@ Answer in the language the user is using, not this skill's English. A rule's nam
 // livt:domain-rule {key}
 ```
 
-One comment line, in your language's comment syntax. The first shape names the rule and points at the term it is about; the second points at a rule named elsewhere. Lines with the same key are one rule, in whichever repository they are written. `livt://domain-rule/{key}` is its livt URI, for citing the rule in text such as an issue or a definition.
+One comment line, in your language's comment syntax. The first shape names the rule and points at the term it is about; the second points at a rule named elsewhere. Lines with the same key are one rule, in whichever repository they are written.
 
 - The key is words of lowercase letters and digits joined by hyphens.
 - The name stands in double quotes, so it cannot contain one. A line with a curly brace anywhere is read as a template and skipped without a warning, so keep braces out of the name too.

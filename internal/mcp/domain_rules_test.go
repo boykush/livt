@@ -82,6 +82,25 @@ func TestListDomainRulesReachesARuleNamedInAnotherRepository(t *testing.T) {
 	}
 }
 
+// livt:automates livt://mapping/point-at-domain-rules-from-example-mappings/rule/R-10/example/EX-02
+func TestADomainRuleIsListedByKeyWithNoURI(t *testing.T) {
+	s := newTestServer(t)
+	writeFile(t, filepath.Join(s.cfg.Root, "automations", "acme", "app.json"), `{"repo": "acme/app", "citations": [],
+  "domain_rules": [{"key": "price-includes-tax", "name": "価格は税込みで持つ", "terms": ["livt://ubiquitous/story"], "file": "price.go", "line": 4}]}`)
+
+	rules, err := s.cfg.domainRules()
+	if err != nil {
+		t.Fatal(err)
+	}
+	listed, err := json.Marshal(rules)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(listed), `"key":"price-includes-tax"`) || strings.Contains(string(listed), `"uri"`) {
+		t.Errorf("listed %s, want the key and no uri", listed)
+	}
+}
+
 // livt:automates livt://mapping/read-ubiquitous-rules-from-implementation/rule/R-01/example/EX-03
 func TestListDomainRulesIsEmptyWhenNoRepositoryReportedOne(t *testing.T) {
 	out, _ := callListDomainRules(t, newTestServer(t))

@@ -14,7 +14,6 @@ const (
 	KindStory             Kind = "story"
 	KindTerm              Kind = "ubiquitous language term"
 	KindDesignRule        Kind = "design rule"
-	KindDomainRule        Kind = "domain rule"
 )
 
 // Parsed is a livt URI taken apart. Only the fields its Kind addresses are set.
@@ -28,7 +27,6 @@ type Parsed struct {
 	TermKey        string // term
 	TermCtx        string // term, empty when the term holds across contexts
 	DesignRuleKey  string // design rule
-	DomainRuleKey  string // domain rule
 }
 
 // Parse recognises any livt URI shape. A caller that already knows which shape
@@ -68,8 +66,6 @@ func (p Parsed) String() string {
 		return Term(p.TermCtx, p.TermKey)
 	case KindDesignRule:
 		return DesignRule(p.DesignRuleKey)
-	case KindDomainRule:
-		return DomainRule(p.DomainRuleKey)
 	}
 	return ""
 }

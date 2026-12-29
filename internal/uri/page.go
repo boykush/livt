@@ -76,14 +76,6 @@ func DesignRulePage(key string) string {
 	return DesignRulesPage + "#" + key
 }
 
-// DomainRulePage is where DomainRule lands: a page that leads to the rule's place
-// on the page of its term. The URI does not say which term that is, and the
-// implementation can come to point the rule at another, so what is shared is
-// this page and not the place.
-func DomainRulePage(key string) string {
-	return "domain-rule/" + key + ".html"
-}
-
 // TermAnchor is the id of a term's row in the glossary table. The term's livt
 // URI lands on its page, not here; the row keeps its anchor for the links
 // shared before a term had a page. It is the term's reference verbatim,

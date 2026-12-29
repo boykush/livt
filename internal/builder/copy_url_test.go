@@ -15,8 +15,6 @@ func TestEveryLivtResourceCanHaveItsURLCopied(t *testing.T) {
 	b := filledBuilder(t)
 	b.DesignRulesDir = t.TempDir()
 	writeFile(t, filepath.Join(b.DesignRulesDir, "lists-narrow.yaml"), "interfaces: [gui]\nname: 一覧は絞り込める\n")
-	writeFile(t, filepath.Join(b.AutomationsDir, "domain.json"), `{"repo": "acme/domain", "citations": [], "domain_rules": [
-  {"key": "cart-is-not-an-order", "name": "カートは注文ではない", "terms": ["livt://ubiquitous/cart"], "file": "cart.go", "line": 1}]}`)
 	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
@@ -47,7 +45,6 @@ func TestEveryLivtResourceCanHaveItsURLCopied(t *testing.T) {
 		{uri.KindTerm, "ubiquitous.html", "term/order/cart.html"},
 		{uri.KindTerm, "term/cart.html", "../term/cart.html"},
 		{uri.KindTerm, "term/order/cart.html", "../../term/order/cart.html"},
-		{uri.KindDomainRule, "term/cart.html", "../domain-rule/cart-is-not-an-order.html"},
 		{uri.KindDesignRule, "design-rules.html", "design-rules.html#lists-narrow"},
 	}
 

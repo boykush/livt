@@ -1,7 +1,7 @@
 // Package uri builds and parses livt URIs — the deployment-independent way to
 // address one point of the livt repository: an opportunity, its canvas, a story map, a
-// story, an example mapping, a rule, an example, a question, a ubiquitous
-// language term, a design rule, or a domain rule. The MCP server,
+// story, an example mapping, a rule, an example, a question, or a ubiquitous
+// language term. The MCP server,
 // the CLI, and the site build all have to agree on the form, so it lives here
 // rather than inside any one of them.
 package uri
@@ -35,10 +35,6 @@ const (
 	// kept at are labels on it and not part of the address, so a rule that comes
 	// to be kept at one more interface stays where it is.
 	DesignRuleTemplate = "livt://design-rule/{design_rule_key}"
-	// DomainRuleTemplate addresses a domain rule by the key its marks carry in
-	// the implementation. The term it is about is no part of the address, so a
-	// rule that comes to point at another term stays where it is.
-	DomainRuleTemplate = "livt://domain-rule/{domain_rule_key}"
 )
 
 const (
@@ -49,7 +45,6 @@ const (
 	storyPrefix             = "livt://story/"
 	termPrefix              = "livt://ubiquitous/"
 	designRulePrefix        = "livt://design-rule/"
-	domainRulePrefix        = "livt://domain-rule/"
 	ruleInfix               = "/rule/"
 	exampleInfix            = "/example/"
 	questionInfix           = "/question/"
@@ -254,20 +249,6 @@ func DesignRule(key string) string {
 // ParseDesignRule extracts the key from a design rule URI.
 func ParseDesignRule(s string) (key string, ok bool) {
 	key, found := strings.CutPrefix(s, designRulePrefix)
-	if !found || !ValidSegment(key) {
-		return "", false
-	}
-	return key, true
-}
-
-// DomainRule builds the URI for a domain rule.
-func DomainRule(key string) string {
-	return domainRulePrefix + key
-}
-
-// ParseDomainRule extracts the key from a domain rule URI.
-func ParseDomainRule(s string) (key string, ok bool) {
-	key, found := strings.CutPrefix(s, domainRulePrefix)
 	if !found || !ValidSegment(key) {
 		return "", false
 	}
