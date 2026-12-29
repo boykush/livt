@@ -5,6 +5,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>発見 - livt</title>
 <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          sticky: {
+            opportunity: "#fed2a7",
+            "story-map": "#e4cafe",
+            story: "#fdeb8f",
+            rule: "#b6d5fd",
+            "provisional-rule": "#ceeefe",
+            example: "#b0f3c8",
+            question: "#fcc0c0",
+            term: "#fac4e1",
+            "domain-rule": "#fcdced",
+            "design-rule": "#b6f1e8",
+            activity: "#c3ccfd",
+            "user-task": "#f1f2f4",
+          },
+        },
+      },
+    },
+  };
+</script>
+<style>
+  .sticky-corner { border-radius: 2px; }
+  .sticky-shadow { position: relative; border-bottom-right-radius: 44px 4px; }
+  .sticky-shadow::after {
+    content: ""; position: absolute; z-index: -1; right: 5px; bottom: 5px; width: 38px; height: 10px;
+    box-shadow: 0 5px 3px rgb(0 0 0 / 0.24); transform: rotate(4deg);
+  }
+  a.text-link { text-decoration: underline 2px var(--kind); text-underline-offset: 4px; }
+  a.text-link:hover { text-decoration-thickness: 3px; }
+  .text-link-opportunity { --kind: #fb923c; }
+  .text-link-story-map { --kind: #c084fc; }
+  .text-link-story { --kind: #facc15; }
+  .text-link-rule { --kind: #60a5fa; }
+  .text-link-example { --kind: #4ade80; }
+  .text-link-question { --kind: #f87171; }
+  .text-link-term { --kind: #f472b6; }
+  .text-link-design-rule { --kind: #2dd4bf; }
+</style>
+
 </head>
 <body class="bg-gray-50 min-h-screen">
 <header class="bg-white border-b border-gray-200">
@@ -50,8 +95,8 @@
     
 
 <div class="bg-white rounded-lg border border-gray-200 px-6 py-5">
-  <div class="prose prose-sm max-w-none text-gray-700 leading-loose"><p>ストーリー1つの望ましい振る舞いを探り、できるかぎり合意する会話。扱うのはルール。<a href="https://agilealliance.org/glossary/three-amigos">スリーアミーゴス</a>（ビジネス、開発、テスト）をベースに複数の職能が関わり、具体例や抜けを出す。<a href="../../term/story-card.html">ストーリーカード</a>を書いたら始め、疑問点が残っていなければ終える。<br>
-ルールと具体例を行き来し、その場の誰も答えられないものは疑問点に残す。手法は実例マッピング。BDD の Discovery にあたり、<a href="../../term/usm/discovery.html">ディスカバリー</a>とは別のもの。</p>
+  <div class="prose prose-sm max-w-none text-gray-700 leading-loose"><p>ストーリー1つの望ましい振る舞いを探り、できるかぎり合意する会話。扱うのはルール。<a href="https://agilealliance.org/glossary/three-amigos">スリーアミーゴス</a>（ビジネス、開発、テスト）をベースに複数の職能が関わり、具体例や抜けを出す。<a href="../../term/story-card.html" class="text-link text-link-term">ストーリーカード</a>を書いたら始め、疑問点が残っていなければ終える。<br>
+ルールと具体例を行き来し、その場の誰も答えられないものは疑問点に残す。手法は実例マッピング。BDD の Discovery にあたり、<a href="../../term/usm/discovery.html" class="text-link text-link-term">ディスカバリー</a>とは別のもの。</p>
 </div>
 </div>
 

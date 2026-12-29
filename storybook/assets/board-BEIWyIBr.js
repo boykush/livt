@@ -1,4 +1,4 @@
-import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as l,P as e,b as c,n as i,o,s}from"./blocks-DpvqrVV8.js";import{n as a,r,t}from"./board.stories-BiTQqQaO.js";function u(n){let l={a:`a`,h1:`h1`,h2:`h2`,h3:`h3`,p:`p`,...e(),...n.components};return f.jsxs(f.Fragment,{children:[f.jsx(o,{of:a}),`
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as l,P as e,b as c,n as i,o,s}from"./blocks-COYL3bg3.js";import{n as a,r,t}from"./board.stories-BiTQqQaO.js";function u(n){let l={a:`a`,h1:`h1`,h2:`h2`,h3:`h3`,p:`p`,...e(),...n.components};return f.jsxs(f.Fragment,{children:[f.jsx(o,{of:a}),`
 `,f.jsx(l.h1,{id:`board`,children:`Board`}),`
 `,f.jsxs(l.p,{children:[`複数のフレームを1つの面に並べたボード。フレーム1つずつの枠は`,f.jsx(l.a,{href:`?path=/docs/components-board-frame--docs`,children:`Board frame`}),`と同じ。`]}),`
 `,f.jsx(l.h2,{id:`状態`,children:`状態`}),`
