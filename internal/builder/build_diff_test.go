@@ -641,17 +641,13 @@ func TestBuildDiffLinksAURLValue(t *testing.T) {
 
 // livt:automates livt://mapping/review-diff-between-revisions/rule/R-02/example/EX-03
 // A kind with no group is left off the page without a word, and one with no
-// tone has no sticky to be drawn on. A domain rule is defined in the
-// implementation and not in the livt repository, so it is never compared.
+// tone has no sticky to be drawn on.
 func TestTheDiffPageHasAPlaceForEveryKind(t *testing.T) {
 	groups := make(map[uri.Kind]bool)
 	for _, g := range diffGroups {
 		groups[g.kind] = true
 	}
 	for _, shape := range uri.Shapes {
-		if shape.Template == "livt://domain-rule/{domain_rule_key}" {
-			continue
-		}
 		if !groups[diffKindGroup[shape.Kind]] {
 			t.Errorf("a changed %s is under no group of the list", shape.Kind)
 		}

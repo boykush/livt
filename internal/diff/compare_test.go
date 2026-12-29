@@ -16,7 +16,6 @@ import (
 	"time"
 
 	"github.com/boykush/livt/internal/automation"
-	"github.com/boykush/livt/internal/codification"
 	"github.com/boykush/livt/internal/collect"
 	"github.com/boykush/livt/internal/uri"
 )
@@ -148,8 +147,6 @@ func TestCompareLeavesUnchangedURIsOut(t *testing.T) {
 // livt:automates livt://mapping/review-diff-between-revisions/rule/R-02/example/EX-03
 // Every kind of URI is diffed, not only the ones on an example mapping. The
 // kinds are taken from uri.Shapes, so one added there and not read here fails.
-// A domain rule alone is left out: the livt repository does not define it, and
-// only holds what the implementation reports of it.
 func TestCompareCoversEveryURIKind(t *testing.T) {
 	dirs := repoDirs(t.TempDir())
 	write(t, filepath.Join(dirs.Opportunities, "growth.md"), "---\nname: Growth\n---\n\nwhy it matters\n")
@@ -159,7 +156,6 @@ func TestCompareCoversEveryURIKind(t *testing.T) {
 	write(t, filepath.Join(dirs.Mappings, "checkout.yaml"), oneRule+"questions:\n  - id: Q-01\n    text: a question\n")
 	write(t, filepath.Join(dirs.Ubiquitous, "cart.md"), "---\nname: Cart\n---\n\nwhat a cart is\n")
 	write(t, filepath.Join(dirs.DesignRules, "confirm.yaml"), "interfaces: [gui]\nname: Confirm\n")
-	writeReport(t, dirs.Automations, collect.Report{Repo: "acme/api", DomainRules: []codification.Mark{{Key: "price-includes-tax", Name: "Prices include tax", File: "price.go", Line: 1}}})
 	head, err := Scan(dirs)
 	if err != nil {
 		t.Fatal(err)
@@ -170,8 +166,8 @@ func TestCompareCoversEveryURIKind(t *testing.T) {
 		got[c.Kind] = true
 	}
 	for _, shape := range uri.Shapes {
-		if got[shape.Kind] == (shape.Template == "livt://domain-rule/{domain_rule_key}") {
-			t.Errorf("a change to a %s is reported: %v", shape.Kind, got[shape.Kind])
+		if !got[shape.Kind] {
+			t.Errorf("no change reported for %s", shape.Kind)
 		}
 	}
 }
