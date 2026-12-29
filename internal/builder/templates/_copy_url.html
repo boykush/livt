@@ -13,9 +13,9 @@ around it, and z-20 keeps it above the link a card stretches over itself.
 
 {{define "id-badge"}}
 {{/*
-A sticky's own ID, bottom-right, copying the sticky's URL. It stays monochrome
-and tinted to its sticky because a dense board carries 30-40 of these, and a
-full-colour mark on each would outshout the tints themselves.
+A sticky's own ID, bottom-right, copying the sticky's URL. It stays small and in a
+dark shade of its sticky's own colour, because a dense board carries 30-40 of
+these, and a mark in another colour on each would outshout the stickies.
 */}}
 {{template "copy-url" .CopyURL}}
 {{end}}

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>livt - {{t "nav.diff"}}</title>
 <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+{{template "theme"}}
 {{block "diff-style" .}}<style>
   {{/*
   Red and green are git's, so a reader arriving from a pull request already
@@ -146,11 +147,11 @@ stickies side by side needs the width the sidebar would take.
     </div>
   </div>
   <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
-    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+    <div class="diff-before isolate bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
       <div class="text-xs font-semibold text-gray-600">{{t "diff.before"}}</div>
       {{range .Before}}{{template "diff-card" .}}{{end}}
     </div>
-    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+    <div class="diff-after isolate bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
       <div class="text-xs font-semibold text-gray-600">{{t "diff.after"}}</div>
       {{range .After}}{{template "diff-card" .}}{{end}}
     </div>
@@ -160,17 +161,17 @@ stickies side by side needs the width the sidebar would take.
 
 {{define "diff-card"}}
 {{if .Empty}}
-<div class="{{if .Nested}}ml-5 {{end}}border border-dashed border-gray-300 rounded px-3 py-3 text-sm text-gray-500">{{.Title}} {{t "diff.none"}}</div>
+<div class="{{if .Nested}}ml-5 {{end}}border border-dashed border-gray-300 sticky-corner px-3 py-3 text-sm text-gray-500">{{.Title}} {{t "diff.none"}}</div>
 {{else}}
-<div{{if .Anchor}} id="{{.Anchor}}"{{end}} class="diff-card {{if .Nested}}nested ml-5 {{end}}{{.Tone}}{{if .Ghost}} ghost{{else}} shadow{{end}} border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
-  <div class="text-[11px] font-semibold text-gray-500 mb-1">{{.Title}}</div>
+<div{{if .Anchor}} id="{{.Anchor}}"{{end}} class="diff-card {{if .Nested}}nested ml-5 {{end}}{{.Tone}}{{if .Ghost}} ghost border{{else}} sticky-shadow{{end}} sticky-corner px-3.5 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-600 mb-1">{{.Title}}</div>
   {{range .Lines}}
   {{if .HTML}}
   <div class="prose prose-sm max-w-none text-gray-800 font-normal">{{.HTML}}</div>
   {{else}}
   {{/* A line with no label is the item speaking for itself; a labelled one is
   something said about it, so it sits smaller beneath. */}}
-  <div class="{{if .Label}}text-xs font-normal text-gray-600 mt-1{{end}}"><span class="whitespace-pre-wrap break-words{{if eq .Op "+"}} diff-add{{else if eq .Op "-"}} diff-del{{end}}{{if .Parts}} reworded{{end}}">{{if .Href}}{{if .Label}}{{.Label}}: {{end}}<a href="{{.Href}}" class="text-blue-700 underline underline-offset-2 hover:text-blue-900">{{if .Parts}}{{range .Parts}}{{if .Changed}}<span class="moved">{{.Text}}</span>{{else}}{{.Text}}{{end}}{{end}}{{else}}{{.Href}}{{end}} <span aria-hidden="true">&#8599;</span></a>{{else if .Parts}}{{if .Label}}{{.Label}}: {{end}}{{range .Parts}}{{if .Changed}}<span class="moved">{{.Text}}</span>{{else}}{{.Text}}{{end}}{{end}}{{else}}{{.Text}}{{end}}</span></div>
+  <div class="{{if .Label}}text-xs font-normal text-gray-600 mt-1{{end}}"><span class="whitespace-pre-wrap break-words{{if eq .Op "+"}} diff-add{{else if eq .Op "-"}} diff-del{{end}}{{if .Parts}} reworded{{end}}">{{if .Href}}{{if .Label}}{{.Label}}: {{end}}<a href="{{.Href}}" class="text-blue-800 underline underline-offset-2 hover:text-blue-900">{{if .Parts}}{{range .Parts}}{{if .Changed}}<span class="moved">{{.Text}}</span>{{else}}{{.Text}}{{end}}{{end}}{{else}}{{.Href}}{{end}} <span aria-hidden="true">&#8599;</span></a>{{else if .Parts}}{{if .Label}}{{.Label}}: {{end}}{{range .Parts}}{{if .Changed}}<span class="moved">{{.Text}}</span>{{else}}{{.Text}}{{end}}{{end}}{{else}}{{.Text}}{{end}}</span></div>
   {{end}}
   {{end}}
   {{if .Comment}}
@@ -181,7 +182,7 @@ stickies side by side needs the width the sidebar would take.
   {{if and .Nested .Status}}
   <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
     {{template "diff-status" .Status}}
-    {{if .Path}}<a href="{{.Path}}" class="font-mono text-violet-700 underline underline-offset-2 break-all">{{.URI}}&nbsp;{{template "icon-page" 11}}</a>{{else}}<span class="font-mono text-gray-500 break-all">{{.URI}}</span>{{end}}
+    {{if .Path}}<a href="{{.Path}}" class="font-mono text-violet-700 underline underline-offset-2 break-all">{{.URI}}&nbsp;{{template "icon-page" 11}}</a>{{else}}<span class="font-mono text-gray-600 break-all">{{.URI}}</span>{{end}}
   </div>
   {{end}}
 </div>

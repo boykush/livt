@@ -55,6 +55,23 @@ function designRules() {
   };
 }
 
+// Gives the samples of Foundations the site's own theme, as
+// `import theme from "livt-theme"`, so a value stands in that template alone.
+function livtTheme() {
+  const file = join(source, "builder/templates/_theme.html");
+  return {
+    name: "livt-theme",
+    resolveId: (id) => (id === "livt-theme" ? `\0${id}` : undefined),
+    load(id) {
+      if (id !== "\0livt-theme") return;
+      this.addWatchFile(file);
+      const head = readFileSync(file, "utf8").match(/<script>.*<\/style>/s)?.[0];
+      if (!head) throw new Error(`${file}: no script and style`);
+      return `export default ${JSON.stringify(head)};`;
+    },
+  };
+}
+
 export default {
   framework: "@storybook/html-vite",
   // The classification is in CONTRIBUTING.md. Components are in name order.
@@ -62,7 +79,7 @@ export default {
     {
       order: [
         "Foundations",
-        ["Colour", "Icons", "Layout", "Corner", "Link text"],
+        ["Colour", "Icons", "Layout", "Corner", "Elevation", "Link text"],
         "Components",
       ],
       method: "alphabetical",
@@ -72,5 +89,5 @@ export default {
   addons: ["@storybook/addon-docs"],
   staticDirs: [{ from: "../pages", to: "/pages" }],
   core: { disableTelemetry: true },
-  viteFinal: (config) => ({ ...config, plugins: [...(config.plugins ?? []), livtPages(), designRules()] }),
+  viteFinal: (config) => ({ ...config, plugins: [...(config.plugins ?? []), livtPages(), designRules(), livtTheme()] }),
 };

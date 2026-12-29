@@ -634,7 +634,7 @@ func TestBuildDiffLinksAURLValue(t *testing.T) {
 	if !strings.Contains(page, `issues: <a href="https://github.com/o/r/issues/1"`) {
 		t.Error("a URL value is not a link")
 	}
-	if !strings.Contains(page, `href="https://github.com/o/r/pull/2" class="text-blue-700 underline underline-offset-2 hover:text-blue-900">https://github.com/o/r/pull/<span class="moved">2</span> <span aria-hidden="true">&#8599;</span></a>`) {
+	if !strings.Contains(page, `href="https://github.com/o/r/pull/2" class="text-blue-800 underline underline-offset-2 hover:text-blue-900">https://github.com/o/r/pull/<span class="moved">2</span> <span aria-hidden="true">&#8599;</span></a>`) {
 		t.Error("a reworded URL loses its link or its moved part")
 	}
 }

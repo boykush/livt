@@ -12,9 +12,9 @@ visible record of a question the opportunity has not answered yet.
   <p class="text-[10px] text-gray-400 mt-0.5 leading-snug">{{t (printf "canvas.%s.prompt" .Key)}}</p>
   <div class="mt-2 flex flex-col gap-1.5">
   {{range .Items}}
-    <div class="bg-white border border-gray-200 rounded px-2.5 py-1.5 text-[12px] text-gray-700 leading-relaxed whitespace-pre-line shadow-sm">{{.}}</div>
+    <div class="bg-white border border-gray-200 sticky-corner px-2.5 py-1.5 text-[12px] text-gray-700 leading-relaxed whitespace-pre-line sticky-shadow">{{.}}</div>
   {{else}}
-    <div class="border border-dashed border-gray-200 rounded px-2.5 py-1.5 text-[10px] text-gray-300">{{t "canvas.empty-box"}}</div>
+    <div class="border border-dashed border-gray-200 sticky-corner px-2.5 py-1.5 text-[10px] text-gray-300">{{t "canvas.empty-box"}}</div>
   {{end}}
   </div>
 </section>
@@ -26,7 +26,7 @@ visible record of a question the opportunity has not answered yet.
      sharing their borders, and every box stretches to the panel it sits in, so
      the canvas reads as the printed placemat it is modelled on. */
   .canvas { display: grid; grid-template-columns: 1fr 1fr 1fr; }
-  .panel { display: flex; flex-direction: column; min-width: 0; }
+  .panel { display: flex; flex-direction: column; min-width: 0; isolation: isolate; }
   .panel + .panel { border-left: 1px solid #e5e7eb; }
   .box { flex: 1; padding: 0.75rem 0.9rem; min-width: 0; }
   .box + .box { border-top: 1px solid #e5e7eb; }

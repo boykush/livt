@@ -146,8 +146,8 @@ func newCopyPageURL(href, label string) copyURL {
 
 // idBadge is a sticky's own ID rendered bottom-right by the id-badge partial.
 // Label is the ID as the livt repository numbers it, which for an example is local to
-// its rule and so shorter than Anchor. Tint follows the sticky's own
-// border-{colour}-400 so the badge recedes into the card it belongs to.
+// its rule and so shorter than Anchor. Tint is the 800 of the sticky's own colour,
+// the lightest that is easy to read on every kind's fill.
 type idBadge struct {
 	// Page is the resource's own page, empty when the sticky is on it: a board
 	// shows the sticky again as part of a frame, and there it copies the same URL.
@@ -167,26 +167,26 @@ func (b idBadge) CopyURL() copyURL {
 }
 
 func ruleBadge(page, ruleID string, provisional bool) idBadge {
-	tint := "text-blue-400/70 hover:text-blue-600"
+	tint := "text-blue-800"
 	if provisional {
-		tint = "text-sky-500/70 hover:text-sky-700"
+		tint = "text-sky-800"
 	}
 	return idBadge{Page: page, Anchor: uri.RuleAnchor(ruleID), Label: ruleID, Tint: tint}
 }
 
 func exampleBadge(page, ruleID, exampleID string) idBadge {
-	return idBadge{Page: page, Anchor: uri.ExampleAnchor(ruleID, exampleID), Label: exampleID, Tint: "text-green-400/70 hover:text-green-600"}
+	return idBadge{Page: page, Anchor: uri.ExampleAnchor(ruleID, exampleID), Label: exampleID, Tint: "text-green-800"}
 }
 
 func questionBadge(page, questionID string) idBadge {
-	return idBadge{Page: page, Anchor: uri.QuestionAnchor(questionID), Label: questionID, Tint: "text-red-400/70 hover:text-red-600"}
+	return idBadge{Page: page, Anchor: uri.QuestionAnchor(questionID), Label: questionID, Tint: "text-red-800"}
 }
 
 // storyBadge labels a story card with its story key. Yellow breaks the
 // border-matching shade the other three share: yellow-400 on the card's
 // yellow-100 is barely there, so the badge drops to yellow-600.
 func storyBadge(page, storyKey string) idBadge {
-	return idBadge{Page: page, Anchor: uri.StoryCardAnchor(storyKey), Label: storyKey, Tint: "text-yellow-600/70 hover:text-yellow-700"}
+	return idBadge{Page: page, Anchor: uri.StoryCardAnchor(storyKey), Label: storyKey, Tint: "text-yellow-800"}
 }
 
 // issueLabel shortens an automation Issue URL to a sticky-sized link label:

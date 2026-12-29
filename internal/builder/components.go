@@ -113,7 +113,7 @@ func filterState(state, param, label string, values []string) ComponentState {
 func copyURLState(state string, control copyURL) ComponentState {
 	before, after := `<div class="p-2">`, `</div>`
 	if control.Sticky {
-		before = `<div class="relative w-[180px] h-20 bg-yellow-100 border-l-4 border-yellow-400 rounded shadow">`
+		before = `<div class="relative w-[180px] h-20 bg-sticky-story sticky-corner sticky-shadow">`
 	}
 	return ComponentState{Component: "copy-url", State: state, render: func(set *template.Template, _ i18n.Catalog) (template.HTML, error) {
 		var buf bytes.Buffer
@@ -188,6 +188,7 @@ var componentPage = template.Must(template.New("component").Parse(`<!DOCTYPE htm
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>livt - {{.Component}} / {{.State}}</title>
 <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+{{.Theme}}
 </head>
 <body class="bg-gray-50 min-h-screen">
 <main class="px-4 md:px-8 py-6 md:py-8 max-w-3xl">
@@ -210,11 +211,14 @@ func WriteComponentStates(dir string, lang i18n.Lang) error {
 		if err != nil {
 			return err
 		}
-		var page bytes.Buffer
+		var theme, page bytes.Buffer
+		if err := set.ExecuteTemplate(&theme, "theme", nil); err != nil {
+			return err
+		}
 		if err := componentPage.Execute(&page, struct {
 			Lang, Component, State string
-			Body                   template.HTML
-		}{code, state.Component, state.State, body}); err != nil {
+			Theme, Body            template.HTML
+		}{code, state.Component, state.State, template.HTML(theme.String()), body}); err != nil {
 			return err
 		}
 		path := filepath.Join(dir, state.Component, state.State+".html")

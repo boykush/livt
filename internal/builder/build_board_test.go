@@ -213,7 +213,7 @@ func TestCanvasOpensItsOpportunityOnceThatIsWritten(t *testing.T) {
 	if !strings.Contains(before, `href="#frame-map-demo"`) || !strings.Contains(before, `href="#frame-canvas-demo"`) {
 		t.Error("a canvas and a map with no opportunity do not lead to each other")
 	}
-	if strings.Contains(before, `<div class="resource-sticky border-l-4 rounded shadow p-3 font-bold`) {
+	if strings.Contains(before, `<div class="resource-sticky sticky-corner sticky-shadow p-3 font-bold`) {
 		t.Error("an opportunity nobody has written has a sticky")
 	}
 

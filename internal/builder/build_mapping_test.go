@@ -71,7 +71,7 @@ func TestRenderMappingIDBadgesAreTintedNotEmoji(t *testing.T) {
 	if strings.Contains(html, "🔗") {
 		t.Error("expected the ID badges to carry no emoji")
 	}
-	for _, tint := range []string{"text-blue-400/70", "text-green-400/70", "text-red-400/70"} {
+	for _, tint := range []string{"text-blue-800", "text-green-800", "text-red-800"} {
 		if !strings.Contains(html, tint) {
 			t.Errorf("expected a badge tinted %s to follow its own sticky", tint)
 		}
@@ -636,10 +636,10 @@ func TestRenderMappingSetsProposedRulesApart(t *testing.T) {
 	html := buf.String()
 
 	// livt:automates livt://mapping/propose-rule-before-agreement/rule/R-02/example/EX-08
-	if class := stickyClass(t, html, "rule-R-02"); !strings.Contains(class, "bg-sky-50") {
+	if class := stickyClass(t, html, "rule-R-02"); !strings.Contains(class, "bg-sticky-provisional-rule") {
 		t.Errorf("rule-R-02 class = %q, want the pale blue of a provisional rule", class)
 	}
-	if class := stickyClass(t, html, "rule-R-01"); !strings.Contains(class, "bg-blue-100") {
+	if class := stickyClass(t, html, "rule-R-01"); !strings.Contains(class, "bg-sticky-rule") {
 		t.Errorf("rule-R-01 class = %q, want the blue of an agreed rule", class)
 	}
 	// livt:automates livt://mapping/propose-rule-before-agreement/rule/R-02/example/EX-06
@@ -650,7 +650,7 @@ func TestRenderMappingSetsProposedRulesApart(t *testing.T) {
 		t.Errorf("proposed stamp rendered %d times, want once (only on the provisional rule)", got)
 	}
 	// livt:automates livt://mapping/propose-rule-before-agreement/rule/R-02/example/EX-09
-	for _, face := range []string{"bg-blue-100", "bg-sky-50", "bg-red-100"} {
+	for _, face := range []string{"bg-sticky-rule", "bg-sticky-provisional-rule", "bg-sticky-question"} {
 		if got := strings.Count(html, "h-3 "+face); got != 1 {
 			t.Errorf("the legend has %d %s entries, want one", got, face)
 		}
@@ -1131,7 +1131,7 @@ func TestBoardJoinsWhatItsRulesPointAtByArrows(t *testing.T) {
 	}
 	for _, want := range []string{
 		// The term a domain rule is about, and a key nothing holds as written.
-		`text-pink-700">Rule</span>`,
+		`text-pink-800">Rule</span>`,
 		`premise-unknown`,
 		`>not-written</span>`,
 	} {
@@ -1197,7 +1197,7 @@ func TestRuleNamesWhatItRestsOnWhereNoArrowIsDrawn(t *testing.T) {
 		`[data-view="list"] .rule-premises { display: flex; }`,
 		`<li class="design-rule-ref `,
 		`href="../design-rules.html#lists-narrow-by-opportunity">Lists narrow by opportunity&nbsp;<svg`,
-		`<span class="design-rule-unknown font-mono text-gray-400" title="This design rule is not written yet">not-written</span>`,
+		`<span class="design-rule-unknown font-mono text-gray-600" title="This design rule is not written yet">not-written</span>`,
 		`href="../term/rule.html#domain-rule-closed-is-done">A closed rule is done&nbsp;<svg`,
 	} {
 		if !strings.Contains(html, want) {

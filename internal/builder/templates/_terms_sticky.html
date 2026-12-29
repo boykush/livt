@@ -10,12 +10,12 @@ the board is reaching for. A term with no Href is a reference resolving to no
 term file, and is shown without a link.
 */}}
 {{if .}}
-<div class="board-terms w-[180px] bg-pink-100 border-l-4 border-pink-400 p-3 rounded shadow flex flex-col gap-0.5">
-  <div class="text-[11px] font-semibold text-pink-700">{{t "nav.ubiquitous"}}</div>
+<div class="board-terms w-[180px] bg-sticky-term px-3.5 py-3 sticky-corner sticky-shadow flex flex-col gap-0.5">
+  <div class="text-[11px] font-semibold text-pink-800">{{t "nav.ubiquitous"}}</div>
   <ul class="flex flex-col">
   {{range .}}
     <li>
-      <span class="flex items-center gap-x-2 py-1 text-sm text-gray-700">{{if .Ctx}}<span class="font-mono text-[11px] text-pink-700">{{.Ctx}}</span>{{end}}<span class="min-w-0">{{.Name}}</span>{{if .Href}}<span class="ml-auto shrink-0 inline-flex">{{template "page-link" (pageLink .Href .Name)}}</span>{{end}}</span>
+      <span class="flex items-center gap-x-2 py-1 text-sm text-gray-700">{{if .Ctx}}<span class="font-mono text-[11px] text-pink-800">{{.Ctx}}</span>{{end}}<span class="min-w-0">{{.Name}}</span>{{if .Href}}<span class="ml-auto shrink-0 inline-flex">{{template "page-link" (pageLink .Href .Name)}}</span>{{end}}</span>
     </li>
   {{end}}
   </ul>

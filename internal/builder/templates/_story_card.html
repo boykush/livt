@@ -36,12 +36,12 @@ Its dot (.) is a storyMapView.
 <div class="flex gap-8 items-start">
 {{range .StoryMap.Activities}}
   <div class="flex flex-col gap-2">
-    <div class="bg-indigo-100 border-l-4 border-indigo-400 p-3 rounded shadow font-semibold text-gray-800 w-[180px]">
+    <div class="bg-sticky-activity px-3.5 py-3 sticky-corner sticky-shadow font-semibold text-gray-800 w-[180px]">
       {{.Name}}
     </div>
     <div class="flex gap-2">
     {{range .Steps}}
-      <div class="bg-white border-l-4 border-gray-300 p-3 rounded shadow text-sm font-semibold text-gray-800 w-[180px]">
+      <div class="bg-sticky-user-task px-3.5 py-3 sticky-corner sticky-shadow text-sm font-semibold text-gray-800 w-[180px]">
         {{.Name}}
       </div>
     {{end}}
@@ -88,9 +88,9 @@ Its dot (.) is a storyMapView.
 {{define "story-map-legend"}}
 {{/* What the colours on a story map say. */}}
 <div class="flex items-center gap-4 text-xs text-gray-500 mb-4">
-  <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-indigo-100 border-l-2 border-indigo-400 rounded-sm"></span>{{t "label.activity"}}</span>
-  <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-white border border-l-2 border-gray-300 rounded-sm"></span>{{t "label.step"}}</span>
-  <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-yellow-100 border-l-2 border-yellow-400 rounded-sm"></span>{{t "label.story"}}</span>
-  <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-pink-100 border-l-2 border-pink-400 rounded-sm"></span>{{t "nav.ubiquitous"}}</span>
+  <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-sticky-activity sticky-corner"></span>{{t "label.activity"}}</span>
+  <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-sticky-user-task sticky-corner"></span>{{t "label.step"}}</span>
+  <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-sticky-story sticky-corner"></span>{{t "label.story"}}</span>
+  <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 bg-sticky-term sticky-corner"></span>{{t "nav.ubiquitous"}}</span>
 </div>
 {{end}}

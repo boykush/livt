@@ -20,7 +20,7 @@ func TestComponentStatesAreWrittenFromTheSitesOwnTemplates(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if (state.Component == "sticky" || state.Component == "list-item") && !strings.Contains(string(html), "border-l-4") {
+			if (state.Component == "sticky" || state.Component == "list-item") && !strings.Contains(string(html), "border-l-4") && !strings.Contains(string(html), " sticky-corner") {
 				t.Errorf("%s/%s (%s): the resource is not on the page", state.Component, state.State, lang)
 			}
 			if (state.Component == "body-text" || state.Component == "body-text-diff") && !strings.Contains(string(html), `class="prose `) {

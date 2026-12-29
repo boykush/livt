@@ -375,15 +375,15 @@ func diffSummary(lines []diff.Line) string {
 
 // diffTone is each kind's sticky, the colours the boards already use for it.
 var diffTone = map[uri.Kind]string{
-	uri.KindMapping:           "bg-yellow-100 border-yellow-400",
-	uri.KindRule:              "bg-blue-100 border-blue-400 font-semibold",
-	uri.KindExample:           "bg-green-100 border-green-400",
-	uri.KindQuestion:          "bg-red-100 border-red-400",
-	uri.KindOpportunity:       "bg-orange-100 border-orange-400",
-	uri.KindOpportunityCanvas: "bg-orange-100 border-orange-400",
-	uri.KindStoryMap:          "bg-purple-100 border-purple-400",
-	uri.KindStory:             "bg-yellow-100 border-yellow-400",
-	uri.KindTerm:              "bg-pink-100 border-pink-400",
+	uri.KindMapping:           "bg-sticky-story border-yellow-400",
+	uri.KindRule:              "bg-sticky-rule border-blue-400 font-semibold",
+	uri.KindExample:           "bg-sticky-example border-green-400",
+	uri.KindQuestion:          "bg-sticky-question border-red-400",
+	uri.KindOpportunity:       "bg-sticky-opportunity border-orange-400",
+	uri.KindOpportunityCanvas: "bg-sticky-opportunity border-orange-400",
+	uri.KindStoryMap:          "bg-sticky-story-map border-purple-400",
+	uri.KindStory:             "bg-sticky-story border-yellow-400",
+	uri.KindTerm:              "bg-sticky-term border-pink-400",
 }
 
 // diffLineViews draws a side's lines, a run of body lines as one rendered block.
