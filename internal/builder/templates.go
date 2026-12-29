@@ -920,6 +920,7 @@ func renderGlossary(w io.Writer, lang i18n.Lang, view glossaryView) error {
 
 // designRulesView is the page every design rule is on.
 type designRulesView struct {
+	DiffGone   *diffGoneView
 	Sidebar    Sidebar
 	Interfaces []string
 	Rules      []designRuleCard
@@ -940,6 +941,7 @@ type designRuleCard struct {
 	// Rules are the rules of example mappings that take their name from this
 	// design rule: where the stories say it holds.
 	Rules []namedByDesignRule
+	Diff  *diffMarkView
 }
 
 // namedByDesignRule is one rule of an example mapping that points at a design

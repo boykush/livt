@@ -1,0 +1,21 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import { name, purpose } from "design-rule:livt-resource-diffs-are-compared-one-at-a-time";
+import * as ResourceDiff from "./resource-diff.stories.js";
+
+<Meta of={ResourceDiff} />
+
+# Resource diff
+
+{/*
+livt:design-rule livt://design-rule/livt-resource-diffs-are-compared-one-at-a-time
+*/}
+
+目的：{purpose}
+
+- [{name}](https://boykush.github.io/livt/demo/design-rules.html#livt-resource-diffs-are-compared-one-at-a-time)
+
+## 状態
+
+### {ResourceDiff.SeveralResources.name}
+
+<Canvas of={ResourceDiff.SeveralResources} />
