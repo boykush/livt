@@ -13,7 +13,7 @@ Answer in the user's language, and write in the glossary's.
 - **Write the file only once the person has said yes to the text as it stands.** Undefined is a safe state.
 - **The definition is `definition: |` in the frontmatter**: up to 200 characters (`livt lint`), with when the thing begins and ends. Without it, the body is the definition.
 - **The explanation is the body**: optional, any length, diagrams included, only what helps people understand the concept.
-- **Keep rules out of the definition.** Behaviour in the explanation is discouraged, not forbidden: a copy of the code breaks easily. It may stand until it is a domain rule (`mark-domain-rules`), then comes out. A rule one story decided goes to its example mapping (`change-rule`).
+- **Keep rules out of the definition**, and behaviour in the explanation is discouraged: rather than let it drift from the code, leave it out and make it a domain rule (`mark-domain-rules`). A rule one story decided goes to its example mapping (`change-rule`).
 - **One home for each explanation.** What another definition already explains is a link, `[{name}](livt://ubiquitous/{term-key})`. A change to another definition's meaning is a decision of its own: raise it.
 - The key a board already references is the key to use. A term sits at the top, and in `ubiquitous/{ctx}/` only when it would be misread outside that context.
 - One term, one commit, with the references that had to move and the reason.
