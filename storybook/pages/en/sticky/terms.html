@@ -5,6 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>livt - sticky / terms</title>
 <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          sticky: {
+            opportunity: "#fed2a7",
+            "story-map": "#e4cafe",
+            story: "#fdeb8f",
+            rule: "#b6d5fd",
+            "provisional-rule": "#ceeefe",
+            example: "#b0f3c8",
+            question: "#fcc0c0",
+            term: "#fac4e1",
+            "domain-rule": "#fcdced",
+            "design-rule": "#b6f1e8",
+            activity: "#c3ccfd",
+            "user-task": "#f1f2f4",
+          },
+        },
+      },
+    },
+  };
+</script>
+<style>
+  .sticky-corner { border-radius: 2px; }
+  .sticky-shadow { position: relative; border-bottom-right-radius: 44px 4px; }
+  .sticky-shadow::after {
+    content: ""; position: absolute; z-index: -1; right: 5px; bottom: 5px; width: 38px; height: 10px;
+    box-shadow: 0 5px 3px rgb(0 0 0 / 0.24); transform: rotate(4deg);
+  }
+</style>
+
 </head>
 <body class="bg-gray-50 min-h-screen">
 <main class="px-4 md:px-8 py-6 md:py-8 max-w-3xl">
@@ -57,6 +92,7 @@
     border-top-color: #e5e7eb; border-right-color: #e5e7eb; border-bottom-color: #e5e7eb;
   }
   [data-view="list"] :is(.rule-card, .example-card, .question-card):not(:target) { box-shadow: none; }
+  [data-view="list"] :is(.rule-card, .example-card, .question-card)::after { content: none; }
   [data-view="list"] [data-foldable] > .rule-card:hover { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
   
   [data-view="list"] .ghost { border-style: solid solid solid dashed; }
@@ -64,6 +100,8 @@
   .ghost .sticky-text { text-decoration: line-through; text-decoration-color: #9ca3af; }
   
   .unchanged { opacity: 0.4; }
+  
+  .unchanged::after { content: none; }
   [data-view="list"] :is(.rule-card, .question-card) { color: #111827; }
   [data-view="list"] .question-card { font-size: 1rem; }
   [data-view="list"] .example-card { padding: 0.625rem 1.25rem; }
@@ -81,12 +119,12 @@
 <div class="w-[180px]">
 
 
-<div class="board-terms w-[180px] bg-pink-100 border-l-4 border-pink-400 p-3 rounded shadow flex flex-col gap-0.5">
-  <div class="text-[11px] font-semibold text-pink-700">Ubiquitous Language</div>
+<div class="board-terms w-[180px] bg-sticky-term px-3.5 py-3 sticky-corner sticky-shadow flex flex-col gap-0.5">
+  <div class="text-[11px] font-semibold text-pink-800">Ubiquitous Language</div>
   <ul class="flex flex-col">
   
     <li>
-      <span class="flex items-center gap-x-2 py-1 text-sm text-gray-700"><span class="font-mono text-[11px] text-pink-700">sales</span><span class="min-w-0">注文</span><span class="ml-auto shrink-0 inline-flex">
+      <span class="flex items-center gap-x-2 py-1 text-sm text-gray-700"><span class="font-mono text-[11px] text-pink-800">sales</span><span class="min-w-0">注文</span><span class="ml-auto shrink-0 inline-flex">
 
 <a href="#../ubiquitous/sales/order.html" title="Open its page" aria-label="Open its page: 注文" class="page-link shrink-0 inline-flex items-center justify-center w-7 h-7 -m-1.5 rounded text-gray-500 hover:bg-white hover:text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-600"><svg width="14" height="14" class="inline-block shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.25 4.75 4.75L6 12.75"/></svg></a>
 </span></span>

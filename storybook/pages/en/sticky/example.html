@@ -5,6 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>livt - sticky / example</title>
 <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          sticky: {
+            opportunity: "#fed2a7",
+            "story-map": "#e4cafe",
+            story: "#fdeb8f",
+            rule: "#b6d5fd",
+            "provisional-rule": "#ceeefe",
+            example: "#b0f3c8",
+            question: "#fcc0c0",
+            term: "#fac4e1",
+            "domain-rule": "#fcdced",
+            "design-rule": "#b6f1e8",
+            activity: "#c3ccfd",
+            "user-task": "#f1f2f4",
+          },
+        },
+      },
+    },
+  };
+</script>
+<style>
+  .sticky-corner { border-radius: 2px; }
+  .sticky-shadow { position: relative; border-bottom-right-radius: 44px 4px; }
+  .sticky-shadow::after {
+    content: ""; position: absolute; z-index: -1; right: 5px; bottom: 5px; width: 38px; height: 10px;
+    box-shadow: 0 5px 3px rgb(0 0 0 / 0.24); transform: rotate(4deg);
+  }
+</style>
+
 </head>
 <body class="bg-gray-50 min-h-screen">
 <main class="px-4 md:px-8 py-6 md:py-8 max-w-3xl">
@@ -57,6 +92,7 @@
     border-top-color: #e5e7eb; border-right-color: #e5e7eb; border-bottom-color: #e5e7eb;
   }
   [data-view="list"] :is(.rule-card, .example-card, .question-card):not(:target) { box-shadow: none; }
+  [data-view="list"] :is(.rule-card, .example-card, .question-card)::after { content: none; }
   [data-view="list"] [data-foldable] > .rule-card:hover { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
   
   [data-view="list"] .ghost { border-style: solid solid solid dashed; }
@@ -64,6 +100,8 @@
   .ghost .sticky-text { text-decoration: line-through; text-decoration-color: #9ca3af; }
   
   .unchanged { opacity: 0.4; }
+  
+  .unchanged::after { content: none; }
   [data-view="list"] :is(.rule-card, .question-card) { color: #111827; }
   [data-view="list"] .question-card { font-size: 1rem; }
   [data-view="list"] .example-card { padding: 0.625rem 1.25rem; }
@@ -83,13 +121,13 @@
 
 
 
-<div id="rule-R-01-example-EX-01" class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div id="rule-R-01-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
 
 <a href="#rule-R-01-example-EX-01" data-copy-link title="Copy link" aria-label="Copy link: EX-01"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-800"><span data-copy-idle class="truncate">EX-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
   <div class="example-body min-w-0">

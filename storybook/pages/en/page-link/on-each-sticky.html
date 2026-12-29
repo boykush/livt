@@ -5,22 +5,57 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>livt - page-link / on-each-sticky</title>
 <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          sticky: {
+            opportunity: "#fed2a7",
+            "story-map": "#e4cafe",
+            story: "#fdeb8f",
+            rule: "#b6d5fd",
+            "provisional-rule": "#ceeefe",
+            example: "#b0f3c8",
+            question: "#fcc0c0",
+            term: "#fac4e1",
+            "domain-rule": "#fcdced",
+            "design-rule": "#b6f1e8",
+            activity: "#c3ccfd",
+            "user-task": "#f1f2f4",
+          },
+        },
+      },
+    },
+  };
+</script>
+<style>
+  .sticky-corner { border-radius: 2px; }
+  .sticky-shadow { position: relative; border-bottom-right-radius: 44px 4px; }
+  .sticky-shadow::after {
+    content: ""; position: absolute; z-index: -1; right: 5px; bottom: 5px; width: 38px; height: 10px;
+    box-shadow: 0 5px 3px rgb(0 0 0 / 0.24); transform: rotate(4deg);
+  }
+</style>
+
 </head>
 <body class="bg-gray-50 min-h-screen">
 <main class="px-4 md:px-8 py-6 md:py-8 max-w-3xl">
 <div class="flex flex-wrap items-start gap-4"><div class="w-[180px]">
 
-<div class="resource-sticky border-l-4 rounded shadow p-3 font-bold text-gray-800 bg-orange-100 border-orange-400"><span class="float-right ml-2 inline-flex">
+<div class="resource-sticky sticky-corner sticky-shadow px-3.5 py-3 font-bold text-gray-800 bg-sticky-opportunity"><span class="float-right ml-2 inline-flex">
 
 <a href="#opportunity" title="Open its page" aria-label="Open its page: 注文したあとの変更" class="page-link shrink-0 inline-flex items-center justify-center w-7 h-7 -m-1.5 rounded text-gray-500 hover:bg-white hover:text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-600"><svg width="14" height="14" class="inline-block shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.25 4.75 4.75L6 12.75"/></svg></a>
-</span><span class="flex items-center justify-between gap-2 mb-1 text-[11px] font-semibold text-orange-700"><span>Opportunity</span></span>注文したあとの変更</div>
+</span><span class="flex items-center justify-between gap-2 mb-1 text-[11px] font-semibold text-orange-800"><span>Opportunity</span></span>注文したあとの変更</div>
 </div><div class="w-[180px]">
 
 
 <div id="story-cancel-an-order" class="story-card relative scroll-mt-24">
   
 
-<div class="resource-sticky border-l-4 rounded shadow p-3 pb-6 text-sm text-gray-700 bg-yellow-100 border-yellow-400"><span class="float-right ml-2 inline-flex">
+<div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
 
 <a href="#story" title="Open its page" aria-label="Open its page: 注文をキャンセルする" class="page-link shrink-0 inline-flex items-center justify-center w-7 h-7 -m-1.5 rounded text-gray-500 hover:bg-white hover:text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-600"><svg width="14" height="14" class="inline-block shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.25 4.75 4.75L6 12.75"/></svg></a>
 </span>注文をキャンセルする</div>
@@ -30,7 +65,7 @@
 
 
 <a href="#story-cancel-an-order" data-copy-link title="Copy link" aria-label="Copy link: cancel-an-order"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-yellow-600/70 hover:text-yellow-700"><span data-copy-idle class="truncate">cancel-an-order</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-yellow-800"><span data-copy-idle class="truncate">cancel-an-order</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
 </div>
@@ -39,12 +74,12 @@
 </div><div class="w-[180px]">
 
 
-<div class="board-terms w-[180px] bg-pink-100 border-l-4 border-pink-400 p-3 rounded shadow flex flex-col gap-0.5">
-  <div class="text-[11px] font-semibold text-pink-700">Ubiquitous Language</div>
+<div class="board-terms w-[180px] bg-sticky-term px-3.5 py-3 sticky-corner sticky-shadow flex flex-col gap-0.5">
+  <div class="text-[11px] font-semibold text-pink-800">Ubiquitous Language</div>
   <ul class="flex flex-col">
   
     <li>
-      <span class="flex items-center gap-x-2 py-1 text-sm text-gray-700"><span class="font-mono text-[11px] text-pink-700">sales</span><span class="min-w-0">注文</span><span class="ml-auto shrink-0 inline-flex">
+      <span class="flex items-center gap-x-2 py-1 text-sm text-gray-700"><span class="font-mono text-[11px] text-pink-800">sales</span><span class="min-w-0">注文</span><span class="ml-auto shrink-0 inline-flex">
 
 <a href="#../ubiquitous/sales/order.html" title="Open its page" aria-label="Open its page: 注文" class="page-link shrink-0 inline-flex items-center justify-center w-7 h-7 -m-1.5 rounded text-gray-500 hover:bg-white hover:text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-600"><svg width="14" height="14" class="inline-block shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.25 4.75 4.75L6 12.75"/></svg></a>
 </span></span>
@@ -65,10 +100,10 @@
 <div class="premise premise-design" data-link-node="">
   
 
-<div class="resource-sticky border-l-4 rounded shadow h-full p-3 text-sm text-gray-800 bg-teal-50 border-teal-400"><span class="float-right ml-2 inline-flex">
+<div class="resource-sticky sticky-corner sticky-shadow h-full px-3.5 py-3 text-sm text-gray-800 bg-sticky-design-rule"><span class="float-right ml-2 inline-flex">
 
 <a href="#../design-rules.html#confirm-what-cannot-be-undone" title="Open its page" aria-label="Open its page: 取り消せない操作の前に、結果を確かめられる" class="page-link shrink-0 inline-flex items-center justify-center w-7 h-7 -m-1.5 rounded text-gray-500 hover:bg-white hover:text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-600"><svg width="14" height="14" class="inline-block shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.25 4.75 4.75L6 12.75"/></svg></a>
-</span><span class="flex items-center justify-between gap-2 mb-1 text-[11px] font-semibold text-teal-700"><span>Design rule</span></span>取り消せない操作の前に、結果を確かめられる</div>
+</span><span class="flex items-center justify-between gap-2 mb-1 text-[11px] font-semibold text-teal-800"><span>Design rule</span></span>取り消せない操作の前に、結果を確かめられる</div>
 
   
 </div>
@@ -77,10 +112,10 @@
 <div class="premise premise-domain" data-link-node="">
   
 
-<div class="resource-sticky border-l-4 rounded shadow h-full p-3 text-sm text-gray-800 bg-pink-50 border-pink-300"><span class="float-right ml-2 inline-flex">
+<div class="resource-sticky sticky-corner sticky-shadow h-full px-3.5 py-3 text-sm text-gray-800 bg-sticky-domain-rule"><span class="float-right ml-2 inline-flex">
 
 <a href="#../ubiquitous/sales/order.html" title="Open its page" aria-label="Open its page: 発送した注文は変更できない" class="page-link shrink-0 inline-flex items-center justify-center w-7 h-7 -m-1.5 rounded text-gray-500 hover:bg-white hover:text-gray-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-600"><svg width="14" height="14" class="inline-block shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3.25 4.75 4.75L6 12.75"/></svg></a>
-</span><span class="flex items-center justify-between gap-2 mb-1 text-[11px] font-semibold text-pink-700"><span>Domain rules</span><span class="font-normal text-pink-700">注文</span></span>発送した注文は変更できない</div>
+</span><span class="flex items-center justify-between gap-2 mb-1 text-[11px] font-semibold text-pink-800"><span>Domain rules</span><span class="font-normal text-pink-800">注文</span></span>発送した注文は変更できない</div>
 
   
 </div>

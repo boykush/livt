@@ -5,25 +5,60 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>livt - sticky-link / to-each-kind</title>
 <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          sticky: {
+            opportunity: "#fed2a7",
+            "story-map": "#e4cafe",
+            story: "#fdeb8f",
+            rule: "#b6d5fd",
+            "provisional-rule": "#ceeefe",
+            example: "#b0f3c8",
+            question: "#fcc0c0",
+            term: "#fac4e1",
+            "domain-rule": "#fcdced",
+            "design-rule": "#b6f1e8",
+            activity: "#c3ccfd",
+            "user-task": "#f1f2f4",
+          },
+        },
+      },
+    },
+  };
+</script>
+<style>
+  .sticky-corner { border-radius: 2px; }
+  .sticky-shadow { position: relative; border-bottom-right-radius: 44px 4px; }
+  .sticky-shadow::after {
+    content: ""; position: absolute; z-index: -1; right: 5px; bottom: 5px; width: 38px; height: 10px;
+    box-shadow: 0 5px 3px rgb(0 0 0 / 0.24); transform: rotate(4deg);
+  }
+</style>
+
 </head>
 <body class="bg-gray-50 min-h-screen">
 <main class="px-4 md:px-8 py-6 md:py-8 max-w-3xl">
 <div class="flex flex-wrap items-start gap-4">
 
-<a href="#frame" class="sticky-link block w-[180px] border-l-4 rounded shadow px-3 py-3 bg-purple-100 border-purple-400 hover:bg-purple-200 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600">
-  <span class="block text-[11px] font-semibold text-purple-700">ユーザーストーリーマップ</span>
+<a href="#frame" class="sticky-link block w-[180px] sticky-corner sticky-shadow px-3.5 py-3 bg-sticky-story-map hover:bg-purple-300 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600">
+  <span class="block text-[11px] font-semibold text-purple-800">ユーザーストーリーマップ</span>
   <span class="block mt-1 font-bold text-gray-800">注文から受け取りまで&nbsp;&rarr;</span>
 </a>
 
 
-<a href="#frame" class="sticky-link block w-[180px] border-l-4 rounded shadow px-3 py-1.5 bg-blue-100 border-blue-400 hover:bg-blue-200 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600">
-  <span class="block text-[11px] font-semibold text-blue-700">実例マッピング&nbsp;&rarr;</span>
+<a href="#frame" class="sticky-link block w-[180px] sticky-corner sticky-shadow px-3.5 py-1.5 bg-sticky-rule hover:bg-blue-300 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600">
+  <span class="block text-[11px] font-semibold text-blue-800">実例マッピング&nbsp;&rarr;</span>
   
 </a>
 
 
-<a href="#frame" class="sticky-link block w-[180px] border-l-4 rounded shadow px-3 py-1.5 bg-orange-100 border-orange-400 hover:bg-orange-200 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600">
-  <span class="block text-[11px] font-semibold text-orange-700">オポチュニティキャンバス&nbsp;&rarr;</span>
+<a href="#frame" class="sticky-link block w-[180px] sticky-corner sticky-shadow px-3.5 py-1.5 bg-sticky-opportunity hover:bg-orange-300 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600">
+  <span class="block text-[11px] font-semibold text-orange-800">オポチュニティキャンバス&nbsp;&rarr;</span>
   
 </a>
 </div>

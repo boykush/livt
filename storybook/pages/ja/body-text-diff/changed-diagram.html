@@ -5,6 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>livt - body-text-diff / changed-diagram</title>
 <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          sticky: {
+            opportunity: "#fed2a7",
+            "story-map": "#e4cafe",
+            story: "#fdeb8f",
+            rule: "#b6d5fd",
+            "provisional-rule": "#ceeefe",
+            example: "#b0f3c8",
+            question: "#fcc0c0",
+            term: "#fac4e1",
+            "domain-rule": "#fcdced",
+            "design-rule": "#b6f1e8",
+            activity: "#c3ccfd",
+            "user-task": "#f1f2f4",
+          },
+        },
+      },
+    },
+  };
+</script>
+<style>
+  .sticky-corner { border-radius: 2px; }
+  .sticky-shadow { position: relative; border-bottom-right-radius: 44px 4px; }
+  .sticky-shadow::after {
+    content: ""; position: absolute; z-index: -1; right: 5px; bottom: 5px; width: 38px; height: 10px;
+    box-shadow: 0 5px 3px rgb(0 0 0 / 0.24); transform: rotate(4deg);
+  }
+</style>
+
 </head>
 <body class="bg-gray-50 min-h-screen">
 <main class="px-4 md:px-8 py-6 md:py-8 max-w-3xl">
@@ -39,12 +74,12 @@
     </div>
   </div>
   <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
-    <div class="diff-before bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+    <div class="diff-before isolate bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
       <div class="text-xs font-semibold text-gray-600">変更前</div>
       
 
-<div class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
-  <div class="text-[11px] font-semibold text-gray-500 mb-1">注文をキャンセルする</div>
+<div class="diff-card bg-sticky-story border-yellow-400 sticky-shadow sticky-corner px-3.5 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-600 mb-1">注文をキャンセルする</div>
   
   
   <div class="prose prose-sm max-w-none text-gray-800 font-normal"><details class="diff-fold"><summary>変更のない1行</summary><p>注文は、次の順に進む。</p>
@@ -61,12 +96,12 @@
 
 
     </div>
-    <div class="diff-after bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
+    <div class="diff-after isolate bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
       <div class="text-xs font-semibold text-gray-600">変更後</div>
       
 
-<div id="story/cancel-an-order" class="diff-card bg-yellow-100 border-yellow-400 shadow border-l-4 rounded px-3 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
-  <div class="text-[11px] font-semibold text-gray-500 mb-1">注文をキャンセルする</div>
+<div id="story/cancel-an-order" class="diff-card bg-sticky-story border-yellow-400 sticky-shadow sticky-corner px-3.5 py-3 text-sm text-gray-800 leading-relaxed scroll-mt-24">
+  <div class="text-[11px] font-semibold text-gray-600 mb-1">注文をキャンセルする</div>
   
   
   <div class="prose prose-sm max-w-none text-gray-800 font-normal"><details class="diff-fold"><summary>変更のない1行</summary><p>注文は、次の順に進む。</p>

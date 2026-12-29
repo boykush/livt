@@ -7,6 +7,41 @@
 <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
 
 
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          sticky: {
+            opportunity: "#fed2a7",
+            "story-map": "#e4cafe",
+            story: "#fdeb8f",
+            rule: "#b6d5fd",
+            "provisional-rule": "#ceeefe",
+            example: "#b0f3c8",
+            question: "#fcc0c0",
+            term: "#fac4e1",
+            "domain-rule": "#fcdced",
+            "design-rule": "#b6f1e8",
+            activity: "#c3ccfd",
+            "user-task": "#f1f2f4",
+          },
+        },
+      },
+    },
+  };
+</script>
+<style>
+  .sticky-corner { border-radius: 2px; }
+  .sticky-shadow { position: relative; border-bottom-right-radius: 44px 4px; }
+  .sticky-shadow::after {
+    content: ""; position: absolute; z-index: -1; right: 5px; bottom: 5px; width: 38px; height: 10px;
+    box-shadow: 0 5px 3px rgb(0 0 0 / 0.24); transform: rotate(4deg);
+  }
+</style>
+
+
+
 <style>
   
   body:not([data-board]) :is(.rule-card, .example-card, .question-card):target {
@@ -54,6 +89,7 @@
     border-top-color: #e5e7eb; border-right-color: #e5e7eb; border-bottom-color: #e5e7eb;
   }
   [data-view="list"] :is(.rule-card, .example-card, .question-card):not(:target) { box-shadow: none; }
+  [data-view="list"] :is(.rule-card, .example-card, .question-card)::after { content: none; }
   [data-view="list"] [data-foldable] > .rule-card:hover { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
   
   [data-view="list"] .ghost { border-style: solid solid solid dashed; }
@@ -61,6 +97,8 @@
   .ghost .sticky-text { text-decoration: line-through; text-decoration-color: #9ca3af; }
   
   .unchanged { opacity: 0.4; }
+  
+  .unchanged::after { content: none; }
   [data-view="list"] :is(.rule-card, .question-card) { color: #111827; }
   [data-view="list"] .question-card { font-size: 1rem; }
   [data-view="list"] .example-card { padding: 0.625rem 1.25rem; }
@@ -183,7 +221,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+  <div class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     <button type="button" data-fold aria-expanded="false" aria-controls="examples-0" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
@@ -192,7 +230,7 @@
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#rule-R-01" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: R-01"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-400/70 hover:text-blue-600"><span data-copy-idle class="truncate">R-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-800"><span data-copy-idle class="truncate">R-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
     
@@ -208,7 +246,7 @@
     
     </div>
     
-    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>2</span>
+    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-sticky-example sticky-corner" aria-hidden="true"></span><span class="sr-only">具体例</span>2</span>
     
   </div>
   
@@ -219,13 +257,13 @@
 
 
 
-<div class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#rule-R-01-example-EX-03" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-03"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-03</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-800"><span data-copy-idle class="truncate">EX-03</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
   <div class="example-body min-w-0">
@@ -236,7 +274,7 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/mcp/domain_rules_test.go#L85" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-white font-semibold text-violet-700 ring-1 ring-inset ring-violet-400 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rules_test.go:85</span></a>
+<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/mcp/domain_rules_test.go#L85" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rules_test.go:85</span></a>
 
   </div>
   
@@ -250,13 +288,13 @@
 
 
 
-<div class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#rule-R-01-example-EX-04" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-04"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-04</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-800"><span data-copy-idle class="truncate">EX-04</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
   <div class="example-body min-w-0">
@@ -267,7 +305,7 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/collect/domain_rule_test.go#L22" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-white font-semibold text-violet-700 ring-1 ring-inset ring-violet-400 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rule_test.go:22</span></a>
+<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/collect/domain_rule_test.go#L22" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rule_test.go:22</span></a>
 
   </div>
   
@@ -287,7 +325,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+  <div class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     <button type="button" data-fold aria-expanded="false" aria-controls="examples-1" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
@@ -296,7 +334,7 @@
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#rule-R-02" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: R-02"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-400/70 hover:text-blue-600"><span data-copy-idle class="truncate">R-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-800"><span data-copy-idle class="truncate">R-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
     
@@ -312,7 +350,7 @@
     
     </div>
     
-    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>2</span>
+    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-sticky-example sticky-corner" aria-hidden="true"></span><span class="sr-only">具体例</span>2</span>
     
   </div>
   
@@ -323,13 +361,13 @@
 
 
 
-<div class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#rule-R-02-example-EX-01" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-01"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-800"><span data-copy-idle class="truncate">EX-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
   <div class="example-body min-w-0">
@@ -340,10 +378,10 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/collect/domain_rule_test.go#L56" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-white font-semibold text-violet-700 ring-1 ring-inset ring-violet-400 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rule_test.go:56</span></a>
+<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/collect/domain_rule_test.go#L56" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rule_test.go:56</span></a>
 
 
-<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/mcp/domain_rules_test.go#L94" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-white font-semibold text-violet-700 ring-1 ring-inset ring-violet-400 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rules_test.go:94</span></a>
+<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/mcp/domain_rules_test.go#L94" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rules_test.go:94</span></a>
 
   </div>
   
@@ -357,13 +395,13 @@
 
 
 
-<div class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#rule-R-02-example-EX-02" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-02"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-800"><span data-copy-idle class="truncate">EX-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
   <div class="example-body min-w-0">
@@ -387,7 +425,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+  <div class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     <button type="button" data-fold aria-expanded="false" aria-controls="examples-2" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
@@ -396,7 +434,7 @@
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#rule-R-03" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: R-03"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-400/70 hover:text-blue-600"><span data-copy-idle class="truncate">R-03</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-800"><span data-copy-idle class="truncate">R-03</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
     
@@ -412,7 +450,7 @@
     
     </div>
     
-    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>2</span>
+    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-sticky-example sticky-corner" aria-hidden="true"></span><span class="sr-only">具体例</span>2</span>
     
   </div>
   
@@ -423,13 +461,13 @@
 
 
 
-<div class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#rule-R-03-example-EX-01" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-01"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-800"><span data-copy-idle class="truncate">EX-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
   <div class="example-body min-w-0">
@@ -440,7 +478,7 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/collect/domain_rule_test.go#L76" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-white font-semibold text-violet-700 ring-1 ring-inset ring-violet-400 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rule_test.go:76</span></a>
+<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/collect/domain_rule_test.go#L76" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rule_test.go:76</span></a>
 
   </div>
   
@@ -454,13 +492,13 @@
 
 
 
-<div class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#rule-R-03-example-EX-02" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-02"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-800"><span data-copy-idle class="truncate">EX-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
   <div class="example-body min-w-0">
@@ -471,7 +509,7 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/collect/domain_rule_test.go#L93" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-white font-semibold text-violet-700 ring-1 ring-inset ring-violet-400 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rule_test.go:93</span></a>
+<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/collect/domain_rule_test.go#L93" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rule_test.go:93</span></a>
 
   </div>
   
@@ -491,7 +529,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+  <div class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     <button type="button" data-fold aria-expanded="false" aria-controls="examples-3" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
@@ -500,7 +538,7 @@
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#rule-R-04" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: R-04"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-400/70 hover:text-blue-600"><span data-copy-idle class="truncate">R-04</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-800"><span data-copy-idle class="truncate">R-04</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
     
@@ -516,7 +554,7 @@
     
     </div>
     
-    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>2</span>
+    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-sticky-example sticky-corner" aria-hidden="true"></span><span class="sr-only">具体例</span>2</span>
     
   </div>
   
@@ -527,13 +565,13 @@
 
 
 
-<div class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#rule-R-04-example-EX-02" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-02"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-800"><span data-copy-idle class="truncate">EX-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
   <div class="example-body min-w-0">
@@ -544,7 +582,7 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/codification/index_test.go#L40" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-white font-semibold text-violet-700 ring-1 ring-inset ring-violet-400 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: index_test.go:40</span></a>
+<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/codification/index_test.go#L40" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: index_test.go:40</span></a>
 
   </div>
   
@@ -558,13 +596,13 @@
 
 
 
-<div class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#rule-R-04-example-EX-03" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-03"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-03</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-800"><span data-copy-idle class="truncate">EX-03</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
   <div class="example-body min-w-0">
@@ -575,10 +613,10 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/builder/build_term_test.go#L230" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-white font-semibold text-violet-700 ring-1 ring-inset ring-violet-400 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: build_term_test.go:230</span></a>
+<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/builder/build_term_test.go#L230" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: build_term_test.go:230</span></a>
 
 
-<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/collect/domain_rule_test.go#L106" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-white font-semibold text-violet-700 ring-1 ring-inset ring-violet-400 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rule_test.go:106</span></a>
+<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/collect/domain_rule_test.go#L106" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rule_test.go:106</span></a>
 
   </div>
   
@@ -598,7 +636,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+  <div class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     <button type="button" data-fold aria-expanded="false" aria-controls="examples-4" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
@@ -607,7 +645,7 @@
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#rule-R-06" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: R-06"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-400/70 hover:text-blue-600"><span data-copy-idle class="truncate">R-06</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-800"><span data-copy-idle class="truncate">R-06</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
     
@@ -623,7 +661,7 @@
     
     </div>
     
-    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>1</span>
+    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-sticky-example sticky-corner" aria-hidden="true"></span><span class="sr-only">具体例</span>1</span>
     
   </div>
   
@@ -634,13 +672,13 @@
 
 
 
-<div class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#rule-R-06-example-EX-01" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-01"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-800"><span data-copy-idle class="truncate">EX-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
   <div class="example-body min-w-0">
@@ -651,13 +689,13 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/codification/index_test.go#L72" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-white font-semibold text-violet-700 ring-1 ring-inset ring-violet-400 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: index_test.go:72</span></a>
+<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/codification/index_test.go#L72" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: index_test.go:72</span></a>
 
 
-<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/collect/changed_test.go#L147" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-white font-semibold text-violet-700 ring-1 ring-inset ring-violet-400 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: changed_test.go:147</span></a>
+<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/collect/changed_test.go#L147" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: changed_test.go:147</span></a>
 
 
-<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/collect/domain_rule_test.go#L181" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-white font-semibold text-violet-700 ring-1 ring-inset ring-violet-400 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rule_test.go:181</span></a>
+<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/collect/domain_rule_test.go#L181" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rule_test.go:181</span></a>
 
   </div>
   
@@ -677,7 +715,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+  <div class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     <button type="button" data-fold aria-expanded="false" aria-controls="examples-5" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
@@ -686,7 +724,7 @@
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#rule-R-07" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: R-07"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-400/70 hover:text-blue-600"><span data-copy-idle class="truncate">R-07</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-800"><span data-copy-idle class="truncate">R-07</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
     
@@ -702,7 +740,7 @@
     
     </div>
     
-    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>1</span>
+    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-sticky-example sticky-corner" aria-hidden="true"></span><span class="sr-only">具体例</span>1</span>
     
   </div>
   
@@ -713,13 +751,13 @@
 
 
 
-<div class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#rule-R-07-example-EX-02" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-02"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-800"><span data-copy-idle class="truncate">EX-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
   <div class="example-body min-w-0">
@@ -730,7 +768,7 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/mcp/domain_rules_test.go#L44" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-white font-semibold text-violet-700 ring-1 ring-inset ring-violet-400 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rules_test.go:44</span></a>
+<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/mcp/domain_rules_test.go#L44" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rules_test.go:44</span></a>
 
   </div>
   
@@ -750,7 +788,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div class="rule-card relative bg-blue-100 border-blue-400 shadow text-gray-800 border-l-4 px-3 pt-3 pb-6 rounded font-semibold scroll-mt-24">
+  <div class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     <button type="button" data-fold aria-expanded="false" aria-controls="examples-6" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
@@ -759,7 +797,7 @@
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#rule-R-08" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: R-08"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-400/70 hover:text-blue-600"><span data-copy-idle class="truncate">R-08</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-blue-800"><span data-copy-idle class="truncate">R-08</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
     
@@ -775,7 +813,7 @@
     
     </div>
     
-    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-green-100 border-l-2 border-green-400 rounded-sm" aria-hidden="true"></span><span class="sr-only">具体例</span>5</span>
+    <span class="example-count shrink-0 items-center gap-1 text-xs font-normal text-gray-400"><span class="inline-block w-3 h-3 bg-sticky-example sticky-corner" aria-hidden="true"></span><span class="sr-only">具体例</span>5</span>
     
   </div>
   
@@ -786,13 +824,13 @@
 
 
 
-<div class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#rule-R-08-example-EX-01" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-01"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-800"><span data-copy-idle class="truncate">EX-01</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
   <div class="example-body min-w-0">
@@ -803,7 +841,7 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/collect/domain_rule_test.go#L145" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-white font-semibold text-violet-700 ring-1 ring-inset ring-violet-400 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rule_test.go:145</span></a>
+<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/collect/domain_rule_test.go#L145" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rule_test.go:145</span></a>
 
   </div>
   
@@ -817,13 +855,13 @@
 
 
 
-<div class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#rule-R-08-example-EX-02" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-02"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-800"><span data-copy-idle class="truncate">EX-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
   <div class="example-body min-w-0">
@@ -834,7 +872,7 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/collect/domain_rule_test.go#L131" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-white font-semibold text-violet-700 ring-1 ring-inset ring-violet-400 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rule_test.go:131</span></a>
+<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/collect/domain_rule_test.go#L131" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rule_test.go:131</span></a>
 
   </div>
   
@@ -848,13 +886,13 @@
 
 
 
-<div class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#rule-R-08-example-EX-03" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-03"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-03</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-800"><span data-copy-idle class="truncate">EX-03</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
   <div class="example-body min-w-0">
@@ -865,10 +903,10 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/builder/build_term_test.go#L160" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-white font-semibold text-violet-700 ring-1 ring-inset ring-violet-400 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: build_term_test.go:160</span></a>
+<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/builder/build_term_test.go#L160" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: build_term_test.go:160</span></a>
 
 
-<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/codification/index_test.go#L93" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-white font-semibold text-violet-700 ring-1 ring-inset ring-violet-400 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: index_test.go:93</span></a>
+<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/codification/index_test.go#L93" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: index_test.go:93</span></a>
 
   </div>
   
@@ -882,13 +920,13 @@
 
 
 
-<div class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#rule-R-08-example-EX-04" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-04"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-04</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-800"><span data-copy-idle class="truncate">EX-04</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
   <div class="example-body min-w-0">
@@ -899,7 +937,7 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/collect/domain_rule_test.go#L107" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-white font-semibold text-violet-700 ring-1 ring-inset ring-violet-400 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rule_test.go:107</span></a>
+<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/collect/domain_rule_test.go#L107" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rule_test.go:107</span></a>
 
   </div>
   
@@ -913,13 +951,13 @@
 
 
 
-<div class="example-card relative bg-green-100 border-green-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#rule-R-08-example-EX-05" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: EX-05"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-400/70 hover:text-green-600"><span data-copy-idle class="truncate">EX-05</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-green-800"><span data-copy-idle class="truncate">EX-05</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
   <div class="example-body min-w-0">
@@ -930,7 +968,7 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/collect/domain_rule_test.go#L164" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full rounded-sm px-1 bg-white font-semibold text-violet-700 ring-1 ring-inset ring-violet-400 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rule_test.go:164</span></a>
+<a href="https://github.com/boykush/livt/blob/706280a18a5fcd76f0d002e326260d11f0fe0c87/internal/collect/domain_rule_test.go#L164" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rule_test.go:164</span></a>
 
   </div>
   
@@ -958,13 +996,13 @@
 
 
 
-<div class="question-card relative bg-red-100 border-red-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div class="question-card relative bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#question-Q-02" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: Q-02"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-red-400/70 hover:text-red-600"><span data-copy-idle class="truncate">Q-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-red-800"><span data-copy-idle class="truncate">Q-02</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
   <span class="sticky-text">名前がどこにも書かれていないIDや、名前が2つあるIDをどう扱うか（気づけるのは報告が集まるlivtリポジトリの側だけ）</span>
@@ -978,13 +1016,13 @@
 
 
 
-<div class="question-card relative bg-red-100 border-red-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div class="question-card relative bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#question-Q-03" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: Q-03"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-red-400/70 hover:text-red-600"><span data-copy-idle class="truncate">Q-03</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-red-800"><span data-copy-idle class="truncate">Q-03</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
   <span class="sticky-text">別々のリポジトリが、違う決まりに偶然同じIDを付けたらどうするか（ストーリーのキーと違い、ファイル名が一意性を守らない）</span>
@@ -998,13 +1036,13 @@
 
 
 
-<div class="question-card relative bg-red-100 border-red-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div class="question-card relative bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#question-Q-04" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: Q-04"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-red-400/70 hover:text-red-600"><span data-copy-idle class="truncate">Q-04</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-red-800"><span data-copy-idle class="truncate">Q-04</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
   <span class="sticky-text">実例マッピングのルールからドメインルールを指せるようにするか（今回は入れない）</span>
@@ -1018,13 +1056,13 @@
 
 
 
-<div class="question-card relative bg-red-100 border-red-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div class="question-card relative bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#question-Q-06" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: Q-06"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-red-400/70 hover:text-red-600"><span data-copy-idle class="truncate">Q-06</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-red-800"><span data-copy-idle class="truncate">Q-06</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
   <span class="sticky-text">livtで合意したルールと、実装から読んだドメインルールの見た目をどう分けるか（オポチュニティの進み具合や未自動化の一覧に数えるかを含む）</span>
@@ -1038,13 +1076,13 @@
 
 
 
-<div class="question-card relative bg-red-100 border-red-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div class="question-card relative bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#question-Q-07" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: Q-07"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-red-400/70 hover:text-red-600"><span data-copy-idle class="truncate">Q-07</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-red-800"><span data-copy-idle class="truncate">Q-07</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
   <span class="sticky-text">名前だけが変わったときも報告を更新するか（いまの報告は、引用しているlivt URIの集まりが変わったときだけ更新する）</span>
@@ -1058,13 +1096,13 @@
 
 
 
-<div class="question-card relative bg-red-100 border-red-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div class="question-card relative bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#question-Q-08" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: Q-08"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-red-400/70 hover:text-red-600"><span data-copy-idle class="truncate">Q-08</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-red-800"><span data-copy-idle class="truncate">Q-08</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
   <span class="sticky-text">このストーリーはどのオポチュニティのものか</span>
@@ -1078,13 +1116,13 @@
 
 
 
-<div class="question-card relative bg-red-100 border-red-400 shadow text-gray-700 border-l-4 px-3 pt-3 pb-6 rounded text-sm scroll-mt-24">
+<div class="question-card relative bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
 
 <a href="../mapping/read-ubiquitous-rules-from-implementation.html#question-Q-09" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: Q-09"
-   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-red-400/70 hover:text-red-600"><span data-copy-idle class="truncate">Q-09</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none absolute bottom-1 right-2 max-w-[calc(100%-0.25rem)] text-[10px] text-red-800"><span data-copy-idle class="truncate">Q-09</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
 
   <span class="sticky-text">コードのコメントに書いたドメインルールの文から、属する用語のほかに、別の用語などを参照できるようにするか（文の中にリンクを書くか、後ろにlivt URIを並べるか）</span>

@@ -5,6 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>livt - board-frame / fits-the-window</title>
 <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          sticky: {
+            opportunity: "#fed2a7",
+            "story-map": "#e4cafe",
+            story: "#fdeb8f",
+            rule: "#b6d5fd",
+            "provisional-rule": "#ceeefe",
+            example: "#b0f3c8",
+            question: "#fcc0c0",
+            term: "#fac4e1",
+            "domain-rule": "#fcdced",
+            "design-rule": "#b6f1e8",
+            activity: "#c3ccfd",
+            "user-task": "#f1f2f4",
+          },
+        },
+      },
+    },
+  };
+</script>
+<style>
+  .sticky-corner { border-radius: 2px; }
+  .sticky-shadow { position: relative; border-bottom-right-radius: 44px 4px; }
+  .sticky-shadow::after {
+    content: ""; position: absolute; z-index: -1; right: 5px; bottom: 5px; width: 38px; height: 10px;
+    box-shadow: 0 5px 3px rgb(0 0 0 / 0.24); transform: rotate(4deg);
+  }
+</style>
+
 </head>
 <body class="bg-gray-50 min-h-screen">
 <main class="px-4 md:px-8 py-6 md:py-8 max-w-3xl">
@@ -12,7 +47,7 @@
 
 <style>
   .board-surface { width: min-content; min-width: 100%; }
-  .board-frame { background-color: #fff; border: 1px solid #d1d5db; border-radius: 2px; padding: 1.25rem; }
+  .board-frame { isolation: isolate; background-color: #fff; border: 1px solid #d1d5db; border-radius: 2px; padding: 1.25rem; }
 </style>
 <div class="board-surface"><div class="px-6 py-4"><div class="mb-2">
 
@@ -68,7 +103,7 @@
     });
   })();
 </script>
-</div><div class="board-frame"><div class="flex gap-2 w-max"><div class="shrink-0 w-[180px] bg-white border-l-4 border-gray-300 p-3 rounded shadow text-sm font-semibold text-gray-800">注文をキャンセルする</div><div class="shrink-0 w-[180px] bg-white border-l-4 border-gray-300 p-3 rounded shadow text-sm font-semibold text-gray-800">注文をキャンセルする</div><div class="shrink-0 w-[180px] bg-white border-l-4 border-gray-300 p-3 rounded shadow text-sm font-semibold text-gray-800">注文をキャンセルする</div></div></div></div></div>
+</div><div class="board-frame"><div class="flex gap-2 w-max"><div class="shrink-0 w-[180px] bg-sticky-user-task px-3.5 py-3 sticky-corner sticky-shadow text-sm font-semibold text-gray-800">注文をキャンセルする</div><div class="shrink-0 w-[180px] bg-sticky-user-task px-3.5 py-3 sticky-corner sticky-shadow text-sm font-semibold text-gray-800">注文をキャンセルする</div><div class="shrink-0 w-[180px] bg-sticky-user-task px-3.5 py-3 sticky-corner sticky-shadow text-sm font-semibold text-gray-800">注文をキャンセルする</div></div></div></div></div>
 
 <style>
   .board-surface { cursor: grab; }
