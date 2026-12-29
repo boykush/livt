@@ -44,11 +44,11 @@ dependencies:
   - .claude/skills/define-term
   - .claude/skills/define-term/SKILL.md
   deployed_file_hashes:
-    .agents/skills/define-term/SKILL.md: sha256:790da0e9a75ab2b861bafa01b489d91576d757bc9a5b2a7557645883aa143ac9
-    .claude/skills/define-term/SKILL.md: sha256:790da0e9a75ab2b861bafa01b489d91576d757bc9a5b2a7557645883aa143ac9
+    .agents/skills/define-term/SKILL.md: sha256:9ee91438af0be5bbeb330767e1daec83ffe918f8ff4c7c4adfd2052311186fb8
+    .claude/skills/define-term/SKILL.md: sha256:9ee91438af0be5bbeb330767e1daec83ffe918f8ff4c7c4adfd2052311186fb8
   source: local
   local_path: ./plugins/livt-repository/skills/common/define-term
-  content_hash: sha256:a19661784db657ffdb5b7e9e50454c9d5c1fa2dfff555fcea689d99164312440
+  content_hash: sha256:2ebb9385a6903e3f4d52b0c4acbfe1dcb458ae81c3dde217ad086f1604eb6686
 - repo_url: _local/formulate-example-mapping
   name: formulate-example-mapping
   version: unknown
@@ -369,7 +369,7 @@ deployments:
   owners:
   - ./plugins/livt-repository/skills/common/define-term
   active_owner: ./plugins/livt-repository/skills/common/define-term
-  content_hash: sha256:790da0e9a75ab2b861bafa01b489d91576d757bc9a5b2a7557645883aa143ac9
+  content_hash: sha256:9ee91438af0be5bbeb330767e1daec83ffe918f8ff4c7c4adfd2052311186fb8
 - kind: project-relative
   target: claude
   value: .claude/skills/enrich-release-notes
@@ -693,7 +693,7 @@ deployments:
   owners:
   - ./plugins/livt-repository/skills/common/define-term
   active_owner: ./plugins/livt-repository/skills/common/define-term
-  content_hash: sha256:790da0e9a75ab2b861bafa01b489d91576d757bc9a5b2a7557645883aa143ac9
+  content_hash: sha256:9ee91438af0be5bbeb330767e1daec83ffe918f8ff4c7c4adfd2052311186fb8
 - kind: project-relative
   target: codex
   value: .agents/skills/enrich-release-notes

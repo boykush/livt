@@ -11,8 +11,8 @@ Answer in the user's language, and write in the glossary's.
 - **Read first** every use on the boards and cards, and every definition that mentions the word. Ask one or two questions about where they disagree before showing a draft.
 - **Add nothing.** Say which words in the draft are yours.
 - **Write the file only once the person has said yes to the text as it stands.** Undefined is a safe state.
-- **The definition goes in the frontmatter**, as `definition: |`: the short text the glossary lists, up to 200 characters (`livt lint`). Without it, the body is read as the definition.
-- **The explanation is the body**: optional, of any length, diagrams included, and only for understanding the concept.
+- **The definition goes in the frontmatter**, as `definition: |`: the short text the glossary lists, up to 200 characters (`livt lint`). When the thing begins and ends belongs here. Without it, the body is read as the definition.
+- **The explanation is the body**: optional, of any length, diagrams included, and only what helps a person understand the concept. How the work goes, who does it, and how the product treats it do not: they are what makes it swell.
 - **Keep rules out of both.** A sentence that says what happens, when, or what is not allowed goes to the domain code when its subject is the term in every story (`mark-domain-rules`), or to the example mapping of the story that decided it (`change-rule`).
 - **One home for each explanation.** What another definition already explains is a link, `[{name}](livt://ubiquitous/{term-key})`. A change to another definition's meaning is a decision of its own: raise it.
 - The key a board already references is the key to use. A term sits at the top, and in `ubiquitous/{ctx}/` only when it would be misread outside that context.
