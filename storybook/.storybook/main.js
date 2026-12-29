@@ -74,13 +74,15 @@ function livtTheme() {
 
 export default {
   framework: "@storybook/html-vite",
-  // The classification is in CONTRIBUTING.md. Components are in name order.
+  // The classification is in CONTRIBUTING.md. Within Components and Diff
+  // components, the order is by name.
   storySorts: [
     {
       order: [
         "Foundations",
         ["Colour", "Icons", "Layout", "Corner", "Elevation", "Link text"],
         "Components",
+        "Diff components",
       ],
       method: "alphabetical",
     },
