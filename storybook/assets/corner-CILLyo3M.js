@@ -1,4 +1,4 @@
-import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as a,P as e,b as r,o,s}from"./blocks-sHOyaVg5.js";import{n as i,t}from"./sample-DncaBqMV.js";function c(n){let a={a:`a`,h1:`h1`,p:`p`,strong:`strong`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Corner`}),`
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as a,P as e,b as r,o,s}from"./blocks-Dp9EFHpW.js";import{n as i,t}from"./sample-CLz-zu2Q.js";function c(n){let a={a:`a`,h1:`h1`,p:`p`,strong:`strong`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Corner`}),`
 `,u.jsx(a.h1,{id:`corner`,children:`Corner`}),`
 `,u.jsxs(a.p,{children:[u.jsx(a.strong,{children:`目的`}),`：ボードに貼るものは角の丸みをわずかにし、実物の付箋をイメージさせる。`]}),`
 `,u.jsx(t,{html:`

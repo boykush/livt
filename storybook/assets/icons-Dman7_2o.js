@@ -1,4 +1,4 @@
-import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as t,P as e,b as r,o,s}from"./blocks-sHOyaVg5.js";import{n as i,t as a}from"./sample-DncaBqMV.js";function c(n){let t={a:`a`,h1:`h1`,h2:`h2`,li:`li`,p:`p`,strong:`strong`,ul:`ul`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Icons`}),`
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as t,P as e,b as r,o,s}from"./blocks-Dp9EFHpW.js";import{n as i,t as a}from"./sample-CLz-zu2Q.js";function c(n){let t={a:`a`,h1:`h1`,h2:`h2`,li:`li`,p:`p`,strong:`strong`,ul:`ul`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Icons`}),`
 `,`
 `,`
 `,u.jsx(t.h1,{id:`icons`,children:`Icons`}),`
@@ -11,7 +11,7 @@ import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as t,P as e,b as r,o,s}fr
 `,u.jsx(a,{html:d([[f(`<path d="m6 3.25 4.75 4.75L6 12.75"/>`),`icon-page`]])}),`
 `,u.jsxs(t.ul,{children:[`
 `,u.jsx(t.li,{children:`別のボードを開くリンクにも付ける。`}),`
-`,u.jsxs(t.li,{children:[`リンクテキストには付けない。`,u.jsx(t.a,{href:`?path=/docs/foundations-link-text--docs`,children:`Link text`}),` の下線で示す。`]}),`
+`,u.jsxs(t.li,{children:[`livtリソースを指すリンクテキストには付けない。`,u.jsx(t.a,{href:`?path=/docs/foundations-link-text--docs`,children:`Link text`}),` の下線で示す。`]}),`
 `,u.jsx(t.li,{children:`一覧の行は、行の中のラベルにだけ付け、行そのものには付けない。`}),`
 `]}),`
 `,u.jsxs(t.p,{children:[`使っている部品：`,u.jsx(t.a,{href:`?path=/docs/components-page-link--docs`,children:`Page link`}),`、`,u.jsx(t.a,{href:`?path=/docs/components-resource-link--docs`,children:`Resource link`})]}),`

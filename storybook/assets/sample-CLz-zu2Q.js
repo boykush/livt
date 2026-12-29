@@ -1,4 +1,4 @@
-import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t}from"./iframe-C2Z5H-hN.js";import{F as e}from"./blocks-sHOyaVg5.js";var r;function i(){return(i=n((()=>{r=`<script>
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t}from"./iframe-BWmoI5J1.js";import{F as e}from"./blocks-Dp9EFHpW.js";var r;function i(){return(i=n((()=>{r=`<script>
   tailwind.config = {
     theme: {
       extend: {
@@ -38,6 +38,5 @@ import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t}from"./iframe-C2Z5H-
   .text-link-example { --kind: #4ade80; }
   .text-link-question { --kind: #f87171; }
   .text-link-term { --kind: #f472b6; }
-  .text-link-domain-rule { --kind: #f9a8d4; }
   .text-link-design-rule { --kind: #2dd4bf; }
 </style>`})))()}function a({html:n}){return o.createElement(`iframe`,{title:`見本`,srcDoc:`<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"><\/script>${r}</head><body class="bg-gray-50 p-6">${n}</body></html>`,onLoad:({currentTarget:n})=>t(n,n.contentDocument.body),style:{display:`block`,width:`100%`,border:`1px solid #e5e7eb`,borderRadius:4}})}var o;function s(){return(s=n((()=>{o=e(),i()})))()}export{s as n,a as t};
