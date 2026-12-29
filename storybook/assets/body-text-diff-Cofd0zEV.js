@@ -1,4 +1,4 @@
-import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as c,P as e,b as d,n as l,o,s}from"./blocks-NQyNdv9L.js";import{n as a,t}from"./_design-rule_mermaid-is-shown-as-a-diagram-cLZ3OsuP.js";import{i,n as u,r,t as f}from"./body-text-diff.stories-DnPtG3P-.js";var p,m;function h(){return(h=n((()=>{p=`MDファイルで管理されるlivtリソースの本文は、差分以外を省略する`,m=`本文が長くても、何が変わったかだけをすぐ確かめられるようにする。`})))()}function g(n){let c={a:`a`,h1:`h1`,h2:`h2`,h3:`h3`,li:`li`,p:`p`,ul:`ul`,...e(),...n.components};return v.jsxs(v.Fragment,{children:[v.jsx(o,{of:r}),`
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as c,P as e,b as d,n as l,o,s}from"./blocks-BKWMmd9w.js";import{n as a,t}from"./_design-rule_mermaid-is-shown-as-a-diagram-cLZ3OsuP.js";import{i,n as u,r,t as f}from"./body-text-diff.stories-DnPtG3P-.js";var p,m;function h(){return(h=n((()=>{p=`MDファイルで管理されるlivtリソースの本文は、差分以外を省略する`,m=`本文が長くても、何が変わったかだけをすぐ確かめられるようにする。`})))()}function g(n){let c={a:`a`,h1:`h1`,h2:`h2`,h3:`h3`,li:`li`,p:`p`,ul:`ul`,...e(),...n.components};return v.jsxs(v.Fragment,{children:[v.jsx(o,{of:r}),`
 `,v.jsx(c.h1,{id:`body-text-diff`,children:`Body text diff`}),`
 `,`
 `,v.jsxs(c.p,{children:[`目的：`,m]}),`

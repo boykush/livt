@@ -1,4 +1,4 @@
-import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as f,P as e,b as d,n as c,o,s}from"./blocks-NQyNdv9L.js";import{a,i,n as l,o as u,r,t}from"./sticky-link.stories-BueEwrqP.js";var p,m;function h(){return(h=n((()=>{p=`同じボードにある関係するものへは、行き先を示す付箋を押して動ける`,m=`ボードを見ながら話しているときに、ボードを離れずに、関係するところへ話を移せるようにする。`})))()}function g(n){let f={a:`a`,h1:`h1`,h2:`h2`,h3:`h3`,li:`li`,p:`p`,ul:`ul`,...e(),...n.components};return v.jsxs(v.Fragment,{children:[v.jsx(o,{of:u}),`
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as f,P as e,b as d,n as c,o,s}from"./blocks-BKWMmd9w.js";import{a,i,n as l,o as u,r,t}from"./sticky-link.stories-BueEwrqP.js";var p,m;function h(){return(h=n((()=>{p=`同じボードにある関係するものへは、行き先を示す付箋を押して動ける`,m=`ボードを見ながら話しているときに、ボードを離れずに、関係するところへ話を移せるようにする。`})))()}function g(n){let f={a:`a`,h1:`h1`,h2:`h2`,h3:`h3`,li:`li`,p:`p`,ul:`ul`,...e(),...n.components};return v.jsxs(v.Fragment,{children:[v.jsx(o,{of:u}),`
 `,v.jsx(f.h1,{id:`sticky-link`,children:`Sticky link`}),`
 `,`
 `,v.jsxs(f.p,{children:[`目的：`,m]}),`
