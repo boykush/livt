@@ -39,6 +39,7 @@ func funcs(lang i18n.Lang) template.FuncMap {
 		"meter":             newMeterView,
 		"tasksAnchors":      tasksAnchors,
 		"designRulePage":    uri.DesignRulePage,
+		"domainRulePage":    uri.DomainRulePage,
 		"mappingPage":       uri.MappingPage,
 		"storyPage":         uri.StoryPage,
 		"storyMapPage":      uri.StoryMapPage,

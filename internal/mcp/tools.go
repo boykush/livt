@@ -44,7 +44,7 @@ func (s *Server) registerTools(srv *mcpsdk.Server) {
 	}, s.listTerms)
 	mcpsdk.AddTool(srv, &mcpsdk.Tool{
 		Name:        listDomainRulesTool,
-		Description: "List the domain rules — rules the domain code itself promises, each about a term of the ubiquitous language. They are not decided in the livt repository: each lives in an implementation repository, which names it on one line, and this lists what every repository's last report held. Look here before implementing something a rule elsewhere may already cover, including a rule written in another repository. Each entry carries the key, its names (one, unless no line names it yet or two lines disagree), the uri of the term it is about, in terms, and places: every line carrying the key, with repo, file, line and url. The place marked named is the source — read the rule there. To say your code follows a rule, write " + codification.Marker + " and the key on a comment line; the name is written only where the rule is named.",
+		Description: "List the domain rules — rules the domain code itself promises, each about a term of the ubiquitous language. They are not decided in the livt repository: each lives in an implementation repository, which names it on one line, and this lists what every repository's last report held. Look here before implementing something a rule elsewhere may already cover, including a rule written in another repository. Each entry carries the key, the uri of its domain rule resource (livt://domain-rule/{domain_rule_key}) to cite it by, its names (one, unless no line names it yet or two lines disagree), the uri of the term it is about, in terms, and places: every line carrying the key, with repo, file, line and url. The place marked named is the source — read the rule there. To say your code follows a rule, write " + codification.Marker + " and the key on a comment line; the name is written only where the rule is named.",
 	}, s.listDomainRules)
 	mcpsdk.AddTool(srv, &mcpsdk.Tool{
 		Name:        listDesignRulesTool,
@@ -540,17 +540,20 @@ func (c Config) domainRules() ([]domainRuleJSON, error) {
 	rules := reports.Codification().Rules()
 	out := make([]domainRuleJSON, 0, len(rules))
 	for _, r := range rules {
-		row := domainRuleJSON{Key: r.Key, Names: r.Names, Terms: r.Terms, Places: make([]domainRulePlaceJSON, 0, len(r.Places))}
-		if row.Names == nil {
-			row.Names = []string{}
-		}
-		for _, p := range r.Places {
-			row.Places = append(row.Places, domainRulePlaceJSON{
-				automationJSON: automationJSON{Repo: p.Repo, Rev: p.Rev, File: p.File, Line: p.Line, URL: p.URL},
-				Named:          p.Named,
-			})
-		}
-		out = append(out, row)
+		out = append(out, toDomainRuleJSON(r))
 	}
 	return out, nil
+}
+
+// domainRule finds one of them by key.
+func (c Config) domainRule(key string) (domain.DomainRule, error) {
+	reports, err := collect.Load(c.automationsDir())
+	if err != nil {
+		return domain.DomainRule{}, fmt.Errorf("read automations: %w", err)
+	}
+	rule, ok := reports.Codification().Rule(key)
+	if !ok {
+		return domain.DomainRule{}, notFound(fmt.Errorf("domain rule %q is in no collected report", key))
+	}
+	return rule, nil
 }

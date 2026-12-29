@@ -66,7 +66,7 @@ func (b *Builder) searchItems() ([]searchItem, error) {
 	for _, t := range terms {
 		definition, name := plainText(t.Definition), orKey(t.Name, t.Key)
 		body := strings.TrimSpace(definition + "\n\n" + plainText(t.Explanation))
-		termNames[uri.Term(t.Ctx, t.Key)] = name
+		termNames[uri.TermRef(t.Ctx, t.Key)] = name
 		add(searchItem{Kind: searchTerm, Name: name, In: t.Ctx, Line: firstLine(definition), Body: body, URL: uri.TermPage(t.Ctx, t.Key)})
 	}
 
@@ -85,15 +85,8 @@ func (b *Builder) searchItems() ([]searchItem, error) {
 	}
 	for _, r := range reports.Codification().Rules() {
 		// A domain rule is read on the page of its term, and has no page without one.
-		for _, term := range r.Terms {
-			p, ok := uri.Parse(term)
-			name, held := termNames[term]
-			if !ok || !held {
-				continue
-			}
-			add(searchItem{Kind: searchDomainRule, Name: orKey(strings.Join(r.Names, " / "), r.Key), In: msg("search.of-term") + name,
-				URL: uri.TermPage(p.TermCtx, p.TermKey) + "#" + domainRuleAnchor(r.Key)})
-			break
+		if place, term, ok := b.domainRulePlace(r); ok {
+			add(searchItem{Kind: searchDomainRule, Name: orKey(strings.Join(r.Names, " / "), r.Key), In: msg("search.of-term") + termNames[term], URL: place})
 		}
 	}
 

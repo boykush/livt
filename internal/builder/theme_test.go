@@ -57,10 +57,6 @@ func TestEveryKindHasATextLinkColour(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	// A domain rule has no livt URI, but its name is link text all the same.
-	if !strings.Contains(string(theme), ".text-link-domain-rule {") {
-		t.Error("a link to a domain rule has no colour")
-	}
 	for _, shape := range uri.Shapes {
 		kind, ok := textLinkKinds[shape.Kind]
 		if !ok || !strings.Contains(string(theme), ".text-link-"+kind+" {") {

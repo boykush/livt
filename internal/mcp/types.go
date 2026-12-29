@@ -219,10 +219,12 @@ type listDomainRulesOutput struct {
 
 // domainRuleJSON is one rule the implementation repositories hold, joined
 // by key across them. It is read from their reports and never decided in the
-// livt repository, so it carries no uri: the key is what another line writes
-// to point at it, and the places are where to read it.
+// livt repository: the key is what another line writes to point at it, and the
+// places are where to read it.
 type domainRuleJSON struct {
 	Key string `json:"key"`
+	// URI is the rule's own resource, livt://domain-rule/{domain_rule_key}.
+	URI string `json:"uri"`
 	// Names are the names its naming lines give it. One is the ordinary
 	// case. None means every line only points at the rule, and more than one
 	// means two lines disagree; a consumer sees what the lines say.
@@ -241,7 +243,27 @@ type domainRulePlaceJSON struct {
 	Named bool `json:"named"`
 }
 
+func toDomainRuleJSON(r domain.DomainRule) domainRuleJSON {
+	out := domainRuleJSON{Key: r.Key, URI: uri.DomainRule(r.Key), Names: r.Names, Terms: r.Terms, Places: make([]domainRulePlaceJSON, 0, len(r.Places))}
+	if out.Names == nil {
+		out.Names = []string{}
+	}
+	for _, p := range r.Places {
+		out.Places = append(out.Places, domainRulePlaceJSON{
+			automationJSON: automationJSON{Repo: p.Repo, Rev: p.Rev, File: p.File, Line: p.Line, URL: p.URL},
+			Named:          p.Named,
+		})
+	}
+	return out
+}
+
 // --- resource payloads ---
+
+// domainRuleResult is the body of the livt://domain-rule/{domain_rule_key} resource.
+type domainRuleResult struct {
+	versioned
+	DomainRule domainRuleJSON `json:"domain_rule"`
+}
 
 // exampleMappingResult is the body of the livt://mapping/{story_key} resource.
 type exampleMappingResult struct {
@@ -569,6 +591,7 @@ type opportunityRefJSON struct {
 // no report holds the key yet.
 type ruleDomainRuleJSON struct {
 	Key   string   `json:"key"`
+	URI   string   `json:"uri"`
 	Names []string `json:"names"`
 }
 
@@ -582,7 +605,7 @@ func toRuleDomainRulesJSON(refs []domain.DomainRuleRef) []ruleDomainRuleJSON {
 		if names == nil {
 			names = []string{}
 		}
-		out = append(out, ruleDomainRuleJSON{Key: ref.Key, Names: names})
+		out = append(out, ruleDomainRuleJSON{Key: ref.Key, URI: uri.DomainRule(ref.Key), Names: names})
 	}
 	return out
 }
