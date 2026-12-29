@@ -97,6 +97,9 @@ rules:
           - livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-08/example/EX-06
       - id: EX-05
         name: 差分ページのリンクは、差分の印が付く1件だけのページに着く
+        retired: true
+        superseded_by:
+          - livt://mapping/review-diff-between-revisions/rule/R-12/example/EX-03
       - id: EX-06
         name: コピーしたURLは、どのボードに載っていても変わらない、そのリソース自身のURLになる
   - id: R-09
