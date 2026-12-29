@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";var t,e;function r(){return(r=n((()=>{t=`MDファイルで管理されるlivtリソースの本文には、livtリソースへのリンクを書ける`,e=`Markdownのリンクテキストの機能をそのまま使って、livt URIでlivtリソースを指せるようにする。`})))()}var i,a;function o(){return(o=n((()=>{i=`MDファイルで管理されるlivtリソースの本文にある Mermaid は、図で見せる`,a=`ユビキタス言語の概念などの説明を、円滑に行えるようにする。`})))()}export{t as a,r as i,i as n,e as o,a as r,o as t};
