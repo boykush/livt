@@ -2,6 +2,7 @@ package builder
 
 import (
 	"bytes"
+	"errors"
 	"html/template"
 	"strings"
 
@@ -334,12 +335,18 @@ func pageLinkStates() []ComponentState {
 		}),
 		{Component: "page-link", State: "pointed-at-and-focused", render: func(set *template.Template, _ i18n.Catalog) (template.HTML, error) {
 			var buf bytes.Buffer
-			buf.WriteString(`<div class="flex gap-8 w-[180px] bg-sticky-story sticky-corner sticky-shadow px-3.5 py-3">`)
+			buf.WriteString(`<div class="flex flex-wrap items-start gap-4">`)
 			link := newPageLink("#story", sampleStory)
-			for _, dot := range []pageLink{link, link.as("hover:"), link.as("focus-visible:")} {
-				if err := set.ExecuteTemplate(&buf, "page-link", dot); err != nil {
+			// A sticky makes its own link, so the look is held in what it wrote.
+			for _, held := range []pageLink{link, link.as("hover:"), link.as("focus-visible:")} {
+				var card bytes.Buffer
+				if err := set.ExecuteTemplate(&card, "story-card", storyMapViewStory{Name: link.Name, Key: sampleStoryKey, Path: link.Href}); err != nil {
 					return "", err
 				}
+				if !strings.Contains(card.String(), link.Face) {
+					return "", errors.New("the story card has no page link to hold")
+				}
+				buf.WriteString(`<div class="w-[180px]">` + strings.Replace(card.String(), link.Face, held.Face, 1) + `</div>`)
 			}
 			buf.WriteString(`</div>`)
 			if err := set.ExecuteTemplate(&buf, "copy-url-script", nil); err != nil {
