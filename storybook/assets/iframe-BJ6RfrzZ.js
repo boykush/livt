@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-Djru-vq0.js";e();
