@@ -83,20 +83,36 @@ rules:
       - id: EX-03
         name: どのルールも参照していないドメインルールには、何も足されない
   - id: R-09
+    status: retired
+    superseded_by:
+      - livt://mapping/point-at-domain-rules-from-example-mappings/rule/R-10
     name: ドメインルールは、キーで決まるlivt URIを持つ
     examples:
       - id: EX-01
         name: closed-rule-is-not-unfinished は livt://domain-rule/closed-rule-is-not-unfinished で指せる
+        retired: true
       - id: EX-02
         name: サイトでは、用語のページの、そのドメインルールの場所に着く
+        retired: true
       - id: EX-03
         name: 実装で別の用語を指すように変えても、livt URIは変わらない
+        retired: true
       - id: EX-04
         name: MCPで読むと、キーと名前、指している用語、書かれている場所が返る
+        retired: true
       - id: EX-05
         name: 用語の定義からlivt URIで指すと、そのドメインルールの名前がリンクになる
+        retired: true
       - id: EX-06
         name: どのレポートにもないキーを指しても、リンクにならずに文字のまま残り、ビルドは落ちない
+        retired: true
+  - id: R-10
+    name: ドメインルールは、livt URIを持たない
+    examples:
+      - id: EX-01
+        name: livt://domain-rule/closed-rule-is-not-unfinished は、livt URIとして読めない
+      - id: EX-02
+        name: MCPのドメインルールの一覧には、キーは載るが、livt URIは載らない
 questions:
   - id: Q-01
     text: domain_rules というフィールドの名前でよいか（参照はIDで書くか、livt URIで書くかを含む）
