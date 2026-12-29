@@ -39,7 +39,7 @@ func TestBuildMappingShowsTheDomainRulesARuleNamesUnderIt(t *testing.T) {
 
 	// The mapping wrote the key; the board shows the implementation's name,
 	// leading to the rule's place on its term's page.
-	if !strings.Contains(list, `href="../term/rule.html#domain-rule-closed-rule-is-not-unfinished"`) || !strings.Contains(list, "却下されたルールと退役したルールは、もう未完了に数えない&nbsp;<svg") {
+	if !strings.Contains(list, `href="../term/rule.html#domain-rule-closed-rule-is-not-unfinished"`) || !strings.Contains(list, "却下されたルールと退役したルールは、もう未完了に数えない</a>") {
 		t.Errorf("want the name linked to the term's page, got %s", list)
 	}
 	// No report holds the second key: it stays on the board as written.

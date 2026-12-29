@@ -1192,7 +1192,7 @@ func TestRuleNamesWhatItRestsOnWhereNoArrowIsDrawn(t *testing.T) {
 		`<li class="design-rule-ref `,
 		`href="../design-rules.html#lists-narrow-by-opportunity">Lists narrow by opportunity</a>`,
 		`<span class="design-rule-unknown font-mono text-gray-600" title="This design rule is not written yet">not-written</span>`,
-		`href="../term/rule.html#domain-rule-closed-is-done">A closed rule is done&nbsp;<svg`,
+		`href="../term/rule.html#domain-rule-closed-is-done">A closed rule is done</a>`,
 	} {
 		if !strings.Contains(html, want) {
 			t.Errorf("the board lacks %q", want)

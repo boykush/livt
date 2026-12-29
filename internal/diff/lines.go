@@ -44,6 +44,31 @@ func mappingLines(path, mappingURI string) map[string]int {
 	return lines
 }
 
+// domainRuleLines is the line each domain rule's name is on in a report, by the
+// rule's key: the first that names it, or the first that holds it when none does.
+// JSON is read as the YAML it also is, for the lines.
+func domainRuleLines(path string) map[string]int {
+	lines := make(map[string]int)
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return lines
+	}
+	var doc yaml.Node
+	if yaml.Unmarshal(data, &doc) != nil || len(doc.Content) == 0 {
+		return lines
+	}
+	named := make(map[string]bool)
+	for _, mark := range items(valueOf(doc.Content[0], "domain_rules")) {
+		key := scalar(valueOf(mark, "key"))
+		names := scalar(valueOf(mark, "name")) != ""
+		if _, held := lines[key]; !held || names && !named[key] {
+			lines[key] = lineOf(mark, "name")
+			named[key] = names
+		}
+	}
+	return lines
+}
+
 func valueOf(m *yaml.Node, key string) *yaml.Node {
 	if m == nil || m.Kind != yaml.MappingNode {
 		return nil
@@ -134,7 +159,7 @@ func inChangedFile(c Change, base, head *Snapshot) Change {
 		c.Path, c.Line = "", 0
 		return c
 	}
-	if c.Status == StatusModified && c.Parent == "" && c.Kind != uri.KindMapping {
+	if c.Status == StatusModified && c.Parent == "" && c.Kind != uri.KindMapping && c.Kind != uri.KindDomainRule {
 		c.Line = firstChangedLine(before, after)
 	}
 	return c

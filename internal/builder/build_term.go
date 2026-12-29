@@ -65,7 +65,7 @@ func (b *Builder) buildTerm(t *domain.Term, rules []domain.DomainRule, standing 
 		Definition:  b.markdown(t.Definition, filepath.Join(b.UbiquitousDir, t.Ctx), prefix),
 		Explanation: b.markdown(t.Explanation, filepath.Join(b.UbiquitousDir, t.Ctx), prefix),
 		Diff:        b.diffMark(prefix, termURI),
-		Rules:       domainRuleRows(rules, standing, prefix),
+		Rules:       b.domainRuleRows(rules, standing, prefix),
 		Boards:      b.termBoardGroups(boards, prefix),
 	}); err != nil {
 		return err
@@ -183,6 +183,27 @@ func (b *Builder) termBoardGroups(boards []uri.Parsed, prefix string) []termBoar
 	return groups
 }
 
+// buildDomainRules writes, for each domain rule, the page its livt URI lands on,
+// which leads to its place on the page of its term. A rule with no place there
+// gets none.
+func (b *Builder) buildDomainRules() error {
+	reports, err := b.collected()
+	if err != nil {
+		return err
+	}
+	for _, rule := range reports.Codification().Rules() {
+		place, _, ok := b.domainRulePlace(rule)
+		if !ok {
+			continue
+		}
+		view := movedView{To: "../" + place}
+		if err := b.writePage(uri.DomainRulePage(rule.Key), func(f *os.File) error { return renderMoved(f, b.Lang, view) }); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
 // domainRulePlace is where a domain rule is written up, from the output root: its
 // place on the page of the term it is about. ok is false for a rule about no
 // term the livt repository defines. term is the reference of that term.
@@ -200,6 +221,21 @@ func (b *Builder) domainRulePlace(rule domain.DomainRule) (place, term string, o
 	return "", "", false
 }
 
+// place is where a reader is taken for a point of the livt repository, past the
+// page that would only lead there.
+func (b *Builder) place(p uri.Parsed) string {
+	if p.Kind == uri.KindDomainRule {
+		if reports, err := b.collected(); err == nil {
+			if rule, ok := reports.Codification().Rule(p.DomainRuleKey); ok {
+				if place, _, ok := b.domainRulePlace(rule); ok {
+					return place
+				}
+			}
+		}
+	}
+	return b.onBoard(p)
+}
+
 // domainRuleAnchor is a rule's place on its term's page, for a
 // link that means this one rule. The prefix keeps it apart from the page's own
 // ids, which a rule's key could otherwise repeat.
@@ -209,10 +245,10 @@ func domainRuleAnchor(key string) string {
 
 // domainRuleRows lays out the rules that point at a term, each with the rules of
 // the example mappings that stand on it.
-func domainRuleRows(rules []domain.DomainRule, standing map[string][]standingRule, prefix string) []domainRuleRow {
+func (b *Builder) domainRuleRows(rules []domain.DomainRule, standing map[string][]standingRule, prefix string) []domainRuleRow {
 	var rows []domainRuleRow
 	for _, r := range rules {
-		row := domainRuleRow{Anchor: domainRuleAnchor(r.Key), Key: r.Key, Names: r.Names, Prefix: prefix, Standing: standing[r.Key]}
+		row := domainRuleRow{Anchor: domainRuleAnchor(r.Key), Key: r.Key, Names: r.Names, Prefix: prefix, Standing: standing[r.Key], Diff: b.diffMark(prefix, uri.DomainRule(r.Key))}
 		for _, p := range r.Places {
 			row.Places = append(row.Places, domainRulePlaceView{Label: p.Label(), Line: p.Line, URL: p.URL, Named: p.Named})
 		}

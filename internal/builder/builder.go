@@ -13,6 +13,7 @@ import (
 	"github.com/boykush/livt/internal/domain"
 	"github.com/boykush/livt/internal/i18n"
 	"github.com/boykush/livt/internal/parser"
+	"github.com/boykush/livt/internal/uri"
 )
 
 type Builder struct {
@@ -215,7 +216,7 @@ func (b *Builder) sidebar(active, prefix string) (Sidebar, error) {
 
 // generatedDirs are the output subdirectories holding one page per resource.
 // Build owns their contents end to end, so it empties them on every run.
-var generatedDirs = []string{"board", "other-board", "story", "mapping", "story-map", "opportunity", "opportunity-canvas", "opportunity-progress", "term"}
+var generatedDirs = []string{"board", "other-board", "story", "mapping", "story-map", "opportunity", "opportunity-canvas", "opportunity-progress", "term", "domain-rule"}
 
 // resetGeneratedDirs empties the per-resource output subdirectories, so a page
 // for a renamed or deleted resource cannot outlive its source and keep being
@@ -343,6 +344,9 @@ func (b *Builder) Build() error {
 	if err := b.buildTerms(); err != nil {
 		return err
 	}
+	if err := b.buildDomainRules(); err != nil {
+		return err
+	}
 	if err := b.buildDesignRules(); err != nil {
 		return err
 	}
@@ -398,6 +402,17 @@ func (b *Builder) computeDiff() error {
 	result, err := b.Diff.Compute(b.root(), b.diffDirs())
 	if err != nil {
 		return err
+	}
+	for i, c := range result.Changes {
+		if c.Kind != uri.KindDomainRule || c.Page == "" {
+			continue
+		}
+		// Only this package knows whether its term has a page to show it on.
+		p, _ := uri.Parse(c.URI)
+		result.Changes[i].Page = ""
+		if _, onPage := b.linkName(p); onPage {
+			result.Changes[i].Page = b.place(p)
+		}
 	}
 	b.diffResult = result
 	b.diffByURI = make(map[string]diff.Became, len(result.Changes))

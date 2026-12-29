@@ -39,6 +39,7 @@ func funcs(lang i18n.Lang) template.FuncMap {
 		"meter":             newMeterView,
 		"tasksAnchors":      tasksAnchors,
 		"designRulePage":    uri.DesignRulePage,
+		"domainRulePage":    uri.DomainRulePage,
 		"mappingPage":       uri.MappingPage,
 		"storyPage":         uri.StoryPage,
 		"storyMapPage":      uri.StoryMapPage,
@@ -636,6 +637,7 @@ type domainRuleRow struct {
 	// pages are written from the root of the site, and Prefix leads there.
 	Standing []standingRule
 	Prefix   string
+	Diff     *diffMarkView
 }
 
 // standingRule is one rule of an example mapping that stands on a domain rule.

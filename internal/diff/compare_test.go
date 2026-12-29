@@ -156,6 +156,7 @@ func TestCompareCoversEveryURIKind(t *testing.T) {
 	write(t, filepath.Join(dirs.Mappings, "checkout.yaml"), oneRule+"questions:\n  - id: Q-01\n    text: a question\n")
 	write(t, filepath.Join(dirs.Ubiquitous, "cart.md"), "---\nname: Cart\n---\n\nwhat a cart is\n")
 	write(t, filepath.Join(dirs.DesignRules, "confirm.yaml"), "interfaces: [gui]\nname: Confirm\n")
+	writeReport(t, dirs.Automations, holding("acme/api", "aaaaaaa", taxIncluded))
 	head, err := Scan(dirs)
 	if err != nil {
 		t.Fatal(err)

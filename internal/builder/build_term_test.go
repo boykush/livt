@@ -194,7 +194,7 @@ func TestBuildGlossaryNamesTheDomainRulesOfATerm(t *testing.T) {
 	html := readPage(t, b, "ubiquitous.html")
 	price, page := rowOf(t, html, `id="price"`), termHTML(t, b, "price")
 	for key, name := range map[string]string{"price-includes-tax": "価格は税込みで持つ", "price-is-never-negative": "価格は負にならない"} {
-		if !strings.Contains(price, `href="term/price.html#domain-rule-`+key+`"`) || !strings.Contains(price, ">"+name+"&nbsp;<svg") {
+		if !strings.Contains(price, `href="term/price.html#domain-rule-`+key+`"`) || !strings.Contains(price, ">"+name+"</a>") {
 			t.Errorf("the row does not lead to %s by its name:\n%s", key, price)
 		}
 		if !strings.Contains(page, `id="domain-rule-`+key+`"`) {
@@ -220,7 +220,7 @@ func TestBuildGlossaryShowsAnUnnamedOrTwiceNamedDomainRuleAsItIs(t *testing.T) {
 	)
 
 	price := rowOf(t, readPage(t, b, "ubiquitous.html"), `id="price"`)
-	for _, want := range []string{">pointed-at-only</span>", ">価格は税込みで持つ / 価格は税を含めて持つ&nbsp;<svg"} {
+	for _, want := range []string{">pointed-at-only</span>", ">価格は税込みで持つ / 価格は税を含めて持つ</a>"} {
 		if !strings.Contains(price, want) {
 			t.Errorf("the row is missing %q:\n%s", want, price)
 		}

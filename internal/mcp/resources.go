@@ -93,6 +93,11 @@ var resourceWords = map[string]resourceWording{
 		Title:       "Design rule",
 		Description: "A design rule: a rule kept at an interface the product is used through, addressed by key. interfaces are the ones it is kept at, one or more. name is the rule's statement, purpose says why in one sentence, and behaviors, where it has them, are the finer things the rule lets a user do. references are the places in implementation repositories that point at the rule with the livt:design-rule mark: where to look for how it is applied, not a claim that it is kept.",
 	},
+	uri.DomainRuleTemplate: {
+		Name:        "domain-rule",
+		Title:       "Domain rule",
+		Description: "A domain rule: a rule the domain code itself promises, about a term of the ubiquitous language, addressed by key. It is written in an implementation repository and read from what each last reported, so a key marked since then is not found yet. names holds its name (one, unless no line names it yet or two lines disagree), terms the uri of the term it is about, and places every line carrying the key; the place marked named is the source to read it in.",
+	},
 	uri.ScopedTermTemplate: {
 		Name:        "ubiquitous-term-in-context",
 		Title:       "Ubiquitous language term in a context",
