@@ -1,4 +1,4 @@
-import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as t,P as e,b as r,o,s}from"./blocks-DEzICcCl.js";import{n as i,t as a}from"./sample-F7WU5SFE.js";function c(n){let t={a:`a`,h1:`h1`,h2:`h2`,li:`li`,p:`p`,strong:`strong`,ul:`ul`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Colour`}),`
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as t,P as e,b as r,o,s}from"./blocks-CXPz_mAc.js";import{n as i,t as a}from"./sample-CRODBiB5.js";function c(n){let t={a:`a`,h1:`h1`,h2:`h2`,li:`li`,p:`p`,strong:`strong`,ul:`ul`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Colour`}),`
 `,`
 `,u.jsx(t.h1,{id:`colour`,children:`Colour`}),`
 `,u.jsx(t.h2,{id:`livtリソースの色`,children:`livtリソースの色`}),`
@@ -16,7 +16,7 @@ import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as t,P as e,b as r,o,s}fr
 `,u.jsxs(t.p,{children:[u.jsx(t.strong,{children:`目的`}),`：livt は Git をベースにしたツールなので、差分を Git の見せ方に近づけ、親しみを持って読めるようにする。`]}),`
 `,u.jsx(a,{html:d([[`追加`,`green-300`,`green-100`],[`廃止`,`red-300`,`red-100`],[`変更`,`amber-100`]])}),`
 `,u.jsx(t.p,{children:`緑は具体例、赤は疑問点の色でもある。差分では、Git と同じ意味で使う。`}),`
-`,u.jsxs(t.p,{children:[`使っている部品：`,u.jsx(t.a,{href:`?path=/docs/components-body-text-diff--docs`,children:`Body text diff`})]}),`
+`,u.jsxs(t.p,{children:[`使っている部品：`,u.jsx(t.a,{href:`?path=/docs/diff-components-body-text-diff--docs`,children:`Body text diff`})]}),`
 `,u.jsx(t.h2,{id:`自動化の色`,children:`自動化の色`}),`
 `,u.jsxs(t.p,{children:[u.jsx(t.strong,{children:`目的`}),`：自動化は main に入ったテストで示すので、GitHub のマージ済みの紫に近づけ、親しみを持って読めるようにする。`]}),`
 `,u.jsx(a,{html:d([[`自動化`,`violet-700`]])})]})}function l(n={}){let{wrapper:t}={...e(),...n.components};return t?u.jsx(t,{...n,children:u.jsx(c,{...n})}):c(n)}var u,d;function f(){return(f=n((()=>{u=r(),t(),s(),i(),d=n=>`

@@ -1,4 +1,4 @@
-import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t}from"./iframe-DLfBnzlu.js";import{F as e}from"./blocks-DEzICcCl.js";var r;function i(){return(i=n((()=>{r=`<script>
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t}from"./iframe-CBeQ4OC1.js";import{F as e}from"./blocks-CXPz_mAc.js";var r;function i(){return(i=n((()=>{r=`<script>
   tailwind.config = {
     theme: {
       extend: {

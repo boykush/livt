@@ -1,4 +1,4 @@
-import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as t,P as e,b as r,o,s}from"./blocks-DEzICcCl.js";import{n as i,t as a}from"./sample-F7WU5SFE.js";function c(n){let t={a:`a`,h1:`h1`,h2:`h2`,li:`li`,p:`p`,strong:`strong`,ul:`ul`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Icons`}),`
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as t,P as e,b as r,o,s}from"./blocks-CXPz_mAc.js";import{n as i,t as a}from"./sample-CRODBiB5.js";function c(n){let t={a:`a`,h1:`h1`,h2:`h2`,li:`li`,p:`p`,strong:`strong`,ul:`ul`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Icons`}),`
 `,`
 `,`
 `,u.jsx(t.h1,{id:`icons`,children:`Icons`}),`
