@@ -92,7 +92,7 @@ opportunity chips stay their own links (anchors cannot nest). Accent is the
 sticky colour the item carries on that board.
 */}}
 <div data-filter-values="{{opportunityValues .Opportunities}}" class="relative bg-white rounded-lg border border-gray-200 border-l-4 {{if eq .Kind "question"}}border-l-red-400 hover:border-l-red-500{{else if eq .Kind "proposed-rule"}}border-l-sky-300 hover:border-l-sky-400{{else}}border-l-blue-400 hover:border-l-blue-500{{end}} px-5 py-4 mb-3 hover:shadow-sm transition">
-  <a href="{{.BoardPath}}" class="absolute inset-0 z-10 rounded-lg" aria-label="{{.Text}}"></a>
+  {{with .BoardPath}}<a href="{{.}}" class="absolute inset-0 z-10 rounded-lg" aria-label="{{$.Text}}"></a>{{end}}
   <span class="text-base text-gray-900 break-words">{{.Text}}</span>
   <div class="flex items-center gap-2 mt-2 flex-wrap">
     {{if .ID}}{{template "copy-url" (copyURL .Page .ID "text-xs text-gray-500")}}{{end}}

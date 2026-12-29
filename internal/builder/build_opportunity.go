@@ -41,7 +41,7 @@ func (b *Builder) mapOpportunity(sm *domain.StoryMap, index map[string]*domain.O
 	if o, ok := index[sm.OpportunityKey.Value]; ok {
 		return opportunityRef{Key: sm.OpportunityKey, Name: o.DisplayName(), Path: "../" + uri.OpportunityPage(o.Key.Value)}
 	}
-	return opportunityRef{Key: sm.OpportunityKey, Name: sm.DisplayName(), Path: "../" + b.onBoard(uri.Parsed{Kind: uri.KindStoryMap, OpportunityKey: sm.OpportunityKey.Value})}
+	return opportunityRef{Key: sm.OpportunityKey, Name: sm.DisplayName(), Path: b.linkTo("../", uri.Parsed{Kind: uri.KindStoryMap, OpportunityKey: sm.OpportunityKey.Value})}
 }
 
 // buildOpportunities builds a page per opportunity, and returns a tile
@@ -57,9 +57,9 @@ func (b *Builder) buildOpportunities(mapByKey map[string]storyMapRef, storiesByK
 
 	var tiles []opportunityTile
 	for _, o := range opportunities {
-		canvasPath := ""
+		var canvas *canvasRef
 		if b.hasOpportunityCanvas(o.Key) {
-			canvasPath = "../" + b.onBoard(uri.Parsed{Kind: uri.KindOpportunityCanvas, OpportunityKey: o.Key.Value})
+			canvas = &canvasRef{Path: b.linkTo("../", uri.Parsed{Kind: uri.KindOpportunityCanvas, OpportunityKey: o.Key.Value})}
 		}
 
 		progress := b.progressOf(o, storiesByKey[o.Key.Value], tallies)
@@ -79,26 +79,26 @@ func (b *Builder) buildOpportunities(mapByKey map[string]storyMapRef, storiesByK
 			storyMap = &ref
 		}
 		outPath := filepath.Join(b.OutDir, uri.OpportunityPage(o.Key.Value))
-		if err := b.renderOpportunityPage(outPath, o, canvasPath, progressPath, storyMap, progress); err != nil {
+		if err := b.renderOpportunityPage(outPath, o, canvas, progressPath, storyMap, progress); err != nil {
 			return nil, err
 		}
 		fmt.Printf("  %s\n", strings.TrimPrefix(outPath, b.OutDir+"/"))
 
 		tiles = append(tiles, opportunityTile{
-			Key:        o.Key.Value,
-			Name:       o.DisplayName(),
-			Statement:  b.markdown(o.Body, b.OpportunitiesDir, ""),
-			CanvasPath: strings.TrimPrefix(canvasPath, "../"),
-			StoryMap:   rootRelativeMap(storyMap),
-			Links:      urlMetaFieldViews(o.Meta),
-			Progress:   progress,
+			Key:       o.Key.Value,
+			Name:      o.DisplayName(),
+			Statement: b.markdown(o.Body, b.OpportunitiesDir, ""),
+			Canvas:    canvas.rootRelative(),
+			StoryMap:  rootRelativeMap(storyMap),
+			Links:     urlMetaFieldViews(o.Meta),
+			Progress:  progress,
 		})
 	}
 
 	return tiles, nil
 }
 
-func (b *Builder) renderOpportunityPage(path string, o *domain.Opportunity, canvasPath, progressPath string, storyMap *storyMapRef, progress opportunityProgress) error {
+func (b *Builder) renderOpportunityPage(path string, o *domain.Opportunity, canvas *canvasRef, progressPath string, storyMap *storyMapRef, progress opportunityProgress) error {
 	f, err := os.Create(path)
 	if err != nil {
 		return err
@@ -109,7 +109,7 @@ func (b *Builder) renderOpportunityPage(path string, o *domain.Opportunity, canv
 		Opportunity:  o,
 		Body:         b.markdown(o.Body, b.OpportunitiesDir, "../"),
 		Meta:         metaFieldViews(o.Meta),
-		CanvasPath:   canvasPath,
+		Canvas:       canvas,
 		ProgressPath: progressPath,
 		StoryMap:     storyMap,
 		Progress:     progress,
@@ -223,10 +223,12 @@ func (b *Builder) progressOf(o *domain.Opportunity, slices []opportunityReleaseS
 	p := opportunityProgress{
 		AutomationKnown: b.automationKnown,
 		StoriesPath:     "../stories.html" + narrow,
-		BoardPath:       "../" + uri.BoardPage(o.Key.Value),
 		QuestionsPath:   tasks + tasksQuestionsAnchor,
 		ProposedPath:    tasks + tasksProposedAnchor,
 		UnautomatedPath: tasks + tasksRulesAnchor,
+	}
+	if b.drawsBoards() {
+		p.BoardPath = "../" + uri.BoardPage(o.Key.Value)
 	}
 	for _, slice := range slices {
 		row := opportunityReleaseRow{ID: slice.ID, Name: slice.Name, AutomationKnown: b.automationKnown}
@@ -244,7 +246,7 @@ func (b *Builder) progressOf(o *domain.Opportunity, slices []opportunityReleaseS
 			switch {
 			case mapped:
 				story.Name = t.Name
-				story.Path = "../" + b.onBoard(mappingPoint(key))
+				story.Path = b.linkTo("../", mappingPoint(key))
 				row.MappedStories++
 				row.Proposed += t.Proposed
 				row.ToAutomate += t.ToAutomate
@@ -287,7 +289,6 @@ func (b *Builder) buildOpportunityCanvases(opportunities map[string]*domain.Oppo
 		if err != nil {
 			return nil, err
 		}
-		view.Diff = nil
 		views[canvas.OpportunityKey.Value] = view
 	}
 	return views, nil
@@ -300,7 +301,6 @@ func (b *Builder) buildOpportunityCanvases(opportunities map[string]*domain.Oppo
 func (b *Builder) buildOpportunityCanvas(canvas *domain.OpportunityCanvas, o *domain.Opportunity) (opportunityCanvasView, error) {
 	key := canvas.OpportunityKey.Value
 	view := opportunityCanvasView{
-		Diff:            b.diffMark("../", uri.OpportunityCanvas(key)),
 		OpportunityKey:  key,
 		OpportunityName: key,
 		Panels:          canvas.Panels(),
@@ -311,19 +311,5 @@ func (b *Builder) buildOpportunityCanvas(canvas *domain.OpportunityCanvas, o *do
 		view.OpportunityPath = "../" + uri.OpportunityPage(key)
 	}
 
-	if moved, err := b.moveToBoard(uri.Parsed{Kind: uri.KindOpportunityCanvas, OpportunityKey: key}); moved || err != nil {
-		return view, err
-	}
-
-	outPath := filepath.Join(b.OutDir, uri.OpportunityCanvasPage(key))
-	f, err := os.Create(outPath)
-	if err != nil {
-		return view, err
-	}
-	defer f.Close()
-	if err := renderOpportunityCanvas(f, b.Lang, view); err != nil {
-		return view, err
-	}
-	fmt.Printf("  %s\n", strings.TrimPrefix(outPath, b.OutDir+"/"))
-	return view, nil
+	return view, b.leadOn(uri.Parsed{Kind: uri.KindOpportunityCanvas, OpportunityKey: key})
 }

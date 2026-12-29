@@ -8,21 +8,6 @@
 <div class="ml-auto shrink-0">{{template "search-button" "bar"}}</div>
 {{end}}
 
-{{define "board-bar"}}
-{{/*
-The bar over a board. Its dot (.) is a backLink. It is as wide as the board, and
-what it says stays at the left of the window while the board moves sideways.
-*/}}
-<header class="bg-white border-b border-gray-200">
-  <div class="sticky left-0 w-max max-w-[100vw] px-6 py-4 flex items-center gap-3">
-    {{template "back-link" .}}
-    <span class="text-gray-300">|</span>
-    <span class="text-xl font-bold text-gray-900 tracking-tight">livt</span>
-    {{template "bar-search"}}
-  </div>
-</header>
-{{end}}
-
 {{define "board-frame-style"}}
 {{/*
 A board lies on a surface, in a frame that holds every sticky of it. The surface
@@ -44,7 +29,6 @@ what a board puts beside it.
 <div class="board-title sticky left-6 w-max max-w-[calc(100vw-3rem)] sm:max-w-[calc(100vw-16rem)] flex flex-wrap items-center gap-x-3 gap-y-1">
   <h1 class="min-w-0 text-sm font-semibold text-gray-700">{{.Name}}</h1>
   {{template "copy-url" .CopyURL}}
-  {{with .Diff}}{{template "diff-mark" .}}{{end}}
 </div>
 {{end}}
 

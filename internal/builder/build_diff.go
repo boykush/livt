@@ -267,7 +267,8 @@ func (b *Builder) diffItem(c diff.Change) diffItemView {
 		Summary: diffSummary(c.Lines),
 		Status:  string(c.Became),
 		URI:     c.URI,
-		Path:    c.Page,
+		Path:    b.diffPath(c),
+		Gone:    c.Page == "",
 		Before:  []diffCardView{before},
 		After:   []diffCardView{after},
 	}
@@ -282,7 +283,7 @@ func (b *Builder) diffContextItem(ruleURI string, rule diff.Entry) *diffItemView
 	}
 	page := ""
 	if parsed, ok := uri.Parse(ruleURI); ok {
-		page = parsed.Page()
+		page = b.onBoard(parsed)
 	}
 	card := diffCardView{Title: rule.Title, URI: ruleURI, Path: page, Tone: diffTone[uri.KindRule], Lines: lines}
 	after := card
@@ -298,6 +299,16 @@ func (b *Builder) diffContextItem(ruleURI string, rule diff.Entry) *diffItemView
 	}
 }
 
+// diffPath is where a changed URI is read on the site: empty for one the repository no
+// longer holds, and for one the site shows nowhere but here.
+func (b *Builder) diffPath(c diff.Change) string {
+	parsed, ok := uri.Parse(c.URI)
+	if c.Page == "" || !ok {
+		return ""
+	}
+	return b.onBoard(parsed)
+}
+
 func contextLines(fields []diff.Field) []diff.Line {
 	lines := make([]diff.Line, 0, len(fields))
 	for _, f := range fields {
@@ -311,7 +322,7 @@ func contextLines(fields []diff.Field) []diff.Line {
 // words struck through, with what replaced it beside them; its before side is
 // those words as they stood.
 func (b *Builder) diffCards(c diff.Change, kind uri.Kind) (before, after diffCardView) {
-	base := diffCardView{Title: c.Title, Status: string(c.Became), URI: c.URI, Path: c.Page, Tone: diffTone[kind]}
+	base := diffCardView{Title: c.Title, Status: string(c.Became), URI: c.URI, Path: b.diffPath(c), Tone: diffTone[kind]}
 	before, after = base, base
 	after.Anchor = diffAnchor(c.URI)
 	var beforeLines, afterLines []diff.Line

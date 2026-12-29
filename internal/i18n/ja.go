@@ -11,7 +11,6 @@ var ja = Catalog{
 
 	// The way back from a page: to a list, which says it is one, or to the
 	// opportunity a board belongs to, whose name follows.
-	"back.board":         "ボード：",
 	"back.boards":        "ボード一覧",
 	"back.stories":       "ストーリー一覧",
 	"back.opportunities": "オポチュニティ一覧",
@@ -22,7 +21,6 @@ var ja = Catalog{
 	"nav.boards":      "ボード",
 	"label.board":     "ボード",
 	"board.other":     "その他のボード",
-	"board.own-page":  "このフレームだけのページ",
 	"board.open-page": "ページを開く",
 	"board.legend":    "凡例",
 	"board.tools":     "ボードの表示",

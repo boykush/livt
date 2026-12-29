@@ -50,7 +50,7 @@ stickies side by side needs the width the sidebar would take.
     {{/*
     The list is the way through the diff, one change at a time, the way a
     visual review tool walks its snapshots. Every item is on the page all
-    along — the script only shows one — so a link from a board's mark lands on
+    along — the script only shows one — so a link from a mark lands on
     its own sticky, and a page without scripts still reads top to bottom.
     */}}
     <nav aria-label="{{t "diff.changes"}}" class="md:w-80 shrink-0 bg-white border-b md:border-b-0 md:border-r border-gray-200 py-4 text-sm md:sticky md:top-0 md:self-start md:max-h-screen md:overflow-y-auto">
@@ -142,7 +142,7 @@ stickies side by side needs the width the sidebar would take.
       <a href="{{.Path}}" class="mt-1 inline-block text-sm font-mono text-violet-700 underline underline-offset-2 hover:text-violet-900 break-all">{{.URI}}&nbsp;{{template "icon-page" 12}}</a>
       {{else}}
       <span class="mt-1 block text-sm font-mono text-gray-500 break-all">{{.URI}}</span>
-      <span class="block text-xs text-gray-500">{{t "diff.no-page"}}</span>
+      {{if .Gone}}<span class="block text-xs text-gray-500">{{t "diff.no-page"}}</span>{{end}}
       {{end}}
     </div>
   </div>

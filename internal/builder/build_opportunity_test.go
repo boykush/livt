@@ -26,14 +26,10 @@ func TestRenderOpportunityCanvasLaysOutTheThreeZones(t *testing.T) {
 	writeFile(t, filepath.Join(b.OpportunitiesDir, "demo.md"), "---\nname: デモ\n---\n\n一文\n")
 	writeFile(t, filepath.Join(b.CanvasesDir, "demo.yaml"), demoCanvasYAML)
 
-	canvas, err := parser.ParseOpportunityCanvas(filepath.Join(b.CanvasesDir, "demo.yaml"))
-	if err != nil {
+	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := b.buildOpportunityCanvas(canvas, &domain.Opportunity{Key: domain.OpportunityKey{Value: "demo"}, Name: "デモ"}); err != nil {
-		t.Fatal(err)
-	}
-	html := readFile(t, filepath.Join(b.OutDir, "opportunity-canvas", "demo.html"))
+	html := readFrame(t, b, "opportunity-canvas/demo.html")
 
 	// All ten boxes are on the sheet, unanswered ones included: a blank box is
 	// the record of a question the opportunity has not answered.
@@ -63,45 +59,39 @@ func TestRenderOpportunityCanvasLaysOutTheThreeZones(t *testing.T) {
 }
 
 // A canvas stands without an opportunity file, the way a mapping stands without
-// a story card: the build renders it, called by its key, and it leads back to
-// the list, since there is no opportunity page to lead to.
+// a story card: the build renders it, called by its key.
 func TestCanvasWithNoOpportunityFileStillRenders(t *testing.T) {
 	b := emptyDirsBuilder(t)
 	writeFile(t, filepath.Join(b.CanvasesDir, "unframed.yaml"), demoCanvasYAML)
-	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
 
-	html := readFile(t, filepath.Join(b.OutDir, "opportunity-canvas", "unframed.html"))
-	if !strings.Contains(html, " unframed</h1>") {
+	html := readFrame(t, b, "opportunity-canvas/unframed.html")
+	if !strings.Contains(html, ">unframed</h2>") {
 		t.Error("the sheet is not called by its key")
 	}
 	if strings.Contains(html, "opportunity/unframed.html") {
 		t.Error("the sheet links an opportunity page the build never wrote")
 	}
-	if !strings.Contains(html, `href="../opportunities.html"`) {
-		t.Error("the sheet has no way back once there is no opportunity to lead to")
-	}
 }
 
-// With an opportunity file beside it, the sheet takes the opportunity's name and
-// leads back to its page.
-func TestCanvasLeadsBackToItsOpportunity(t *testing.T) {
+// With an opportunity file beside it, the sheet names the opportunity and leads to
+// its page.
+func TestCanvasLeadsToItsOpportunity(t *testing.T) {
 	b := emptyDirsBuilder(t)
 	writeFile(t, filepath.Join(b.OpportunitiesDir, "demo.md"), "---\nname: デモ\n---\n\n一文\n")
 	writeFile(t, filepath.Join(b.CanvasesDir, "demo.yaml"), demoCanvasYAML)
-	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
 
-	html := readFile(t, filepath.Join(b.OutDir, "opportunity-canvas", "demo.html"))
-	if text, _ := linkText(html, "../opportunity/demo.html"); !strings.Contains(text, "デモ") {
-		t.Errorf("the sheet leads back to its opportunity as %q, want its name", text)
+	html := readFrame(t, b, "opportunity-canvas/demo.html")
+	if _, ok := linkText(html, "../opportunity/demo.html"); !ok || !strings.Contains(html, "</span>デモ") {
+		t.Error("the sheet does not name its opportunity and lead to its page")
 	}
-	if want := i18n.Of(i18n.En).Msg("label.opportunity-canvas") + "</h1>"; !strings.Contains(html, want) {
-		t.Error("the bar does not say the sheet is a canvas")
+	if want := i18n.Of(i18n.En).Msg("label.opportunity-canvas") + "</h2>"; !strings.Contains(html, want) {
+		t.Error("the frame does not say the sheet is a canvas")
 	}
 }
 
@@ -114,7 +104,7 @@ func TestRenderOpportunityLinksItsCanvasAndStoryMap(t *testing.T) {
 	storyMap := &storyMapRef{Name: "デモマップ", Path: "../story-map/demo.html"}
 
 	out := filepath.Join(b.OutDir, "opportunity", "demo.html")
-	if err := b.renderOpportunityPage(out, o, "../opportunity-canvas/demo.html", "", storyMap, opportunityProgress{}); err != nil {
+	if err := b.renderOpportunityPage(out, o, &canvasRef{Path: "../opportunity-canvas/demo.html"}, "", storyMap, opportunityProgress{}); err != nil {
 		t.Fatal(err)
 	}
 	html := readFile(t, out)
@@ -135,7 +125,6 @@ func TestOpportunityAndStoryMapLinkEachOtherByKindAndName(t *testing.T) {
 	writeFile(t, filepath.Join(b.OpportunitiesDir, "demo.md"), "---\nname: デモ\n---\n\n一文\n")
 	writeFile(t, filepath.Join(b.USMDir, "demo.yaml"),
 		"name: デモ\nactivities:\n  - key: a\n    name: A\n    steps:\n      - key: s\n        name: S\n")
-	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
@@ -155,7 +144,7 @@ func TestOpportunityAndStoryMapLinkEachOtherByKindAndName(t *testing.T) {
 		}
 	}
 	// On the map the opportunity is a sticky, which reads both, and the link is a mark on it.
-	storyMap := readFile(t, filepath.Join(b.OutDir, "story-map", "demo.html"))
+	storyMap := readFrame(t, b, "story-map/demo.html")
 	_, sticky, _ := strings.Cut(storyMap, `<div class="resource-sticky `)
 	sticky, _, _ = strings.Cut(sticky, "</div>")
 	for _, want := range []string{`href="../opportunity/demo.html"`, "<span>" + en.Msg("label.opportunity") + "</span>", "</span>デモ"} {
@@ -208,7 +197,7 @@ func TestRenderOpportunityWithoutCanvasLinksNone(t *testing.T) {
 	o := &domain.Opportunity{Key: domain.OpportunityKey{Value: "demo"}, Name: "デモ"}
 
 	out := filepath.Join(b.OutDir, "opportunity", "demo.html")
-	if err := b.renderOpportunityPage(out, o, "", "", nil, opportunityProgress{}); err != nil {
+	if err := b.renderOpportunityPage(out, o, nil, "", nil, opportunityProgress{}); err != nil {
 		t.Fatal(err)
 	}
 	if html := readFile(t, out); strings.Contains(html, "opportunity-canvas/") {

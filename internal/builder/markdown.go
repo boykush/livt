@@ -2,6 +2,7 @@ package builder
 
 import (
 	"bytes"
+	"cmp"
 	"html/template"
 
 	"github.com/yuin/goldmark"
@@ -79,8 +80,12 @@ func (b *Builder) resolveLink(l *ast.Link, sourceDir, prefix string) {
 	if ok {
 		name, held = b.linkName(p)
 	}
-	if held && p.Page() != "" {
-		l.Destination = []byte(prefix + b.place(p))
+	place := ""
+	if held {
+		place = b.place(p)
+	}
+	if place != "" {
+		l.Destination = []byte(prefix + place)
 		l.SetAttributeString("class", []byte("text-link text-link-"+textLinkKinds[p.Kind]))
 		if l.ChildCount() == 0 {
 			l.AppendChild(l, ast.NewString([]byte(name)))
@@ -90,7 +95,7 @@ func (b *Builder) resolveLink(l *ast.Link, sourceDir, prefix string) {
 
 	parent := l.Parent()
 	if l.ChildCount() == 0 {
-		parent.InsertBefore(parent, l, ast.NewString([]byte(dest)))
+		parent.InsertBefore(parent, l, ast.NewString([]byte(cmp.Or(name, dest))))
 	}
 	for c := l.FirstChild(); c != nil; {
 		next := c.NextSibling()

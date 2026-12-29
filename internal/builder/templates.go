@@ -53,7 +53,7 @@ func funcs(lang i18n.Lang) template.FuncMap {
 		"pageLink":          newPageLink,
 		"storyCardSticky":   newStoryCardSticky,
 		"backLink":          newBackLink,
-		"boardTitle":        newBoardTitle,
+		"mappingAnchor":     func() string { return mappingAnchor },
 		"pageSubject":       newPageSubject,
 		"searchKinds":       searchKinds,
 		"searchWindow":      newSearchWindow,
@@ -420,16 +420,29 @@ func rootRelativeMap(ref *storyMapRef) *storyMapRef {
 	return &storyMapRef{Name: ref.Name, Path: strings.TrimPrefix(ref.Path, "../")}
 }
 
+// canvasRef leads to an opportunity canvas, with no Path on a site that shows it
+// nowhere.
+type canvasRef struct {
+	Path string
+}
+
+func (r *canvasRef) rootRelative() *canvasRef {
+	if r == nil {
+		return nil
+	}
+	return &canvasRef{Path: strings.TrimPrefix(r.Path, "../")}
+}
+
 // opportunityTile is one card on the Opportunities hub. Statement is the
 // opportunity's own body — the one thing a reader scanning the list needs —
-// and CanvasPath is empty where no canvas session has been held for it yet.
+// and Canvas is nil where no canvas session has been held for it yet.
 type opportunityTile struct {
-	Key        string
-	Name       string
-	Statement  template.HTML
-	CanvasPath string
-	StoryMap   *storyMapRef
-	Links      []metaFieldView
+	Key       string
+	Name      string
+	Statement template.HTML
+	Canvas    *canvasRef
+	StoryMap  *storyMapRef
+	Links     []metaFieldView
 	// Progress is the same reading the opportunity's own page leads with, so a
 	// reader scanning the hub sees which opportunity is moving without opening
 	// each one. Its paths are written for that page and are not followed here.
@@ -442,16 +455,16 @@ type opportunitiesIndexView struct {
 	Opportunities []opportunityTile
 }
 
-// opportunityView is one opportunity's own page. CanvasPath is empty when no
+// opportunityView is one opportunity's own page. Canvas is nil when no
 // canvas has been filled in for it, the same way storyView.MappingPath is.
 type opportunityView struct {
 	Diff        *diffMarkView
 	Opportunity *domain.Opportunity
 	Body        template.HTML
 	Meta        []metaFieldView
-	CanvasPath  string
+	Canvas      *canvasRef
 	// ProgressPath is empty when the opportunity has taken on no story, the
-	// same way CanvasPath is empty when no canvas has been filled in.
+	// same way Canvas is nil when no canvas has been filled in.
 	ProgressPath string
 	// StoryMap is nil when no map has been drawn for the opportunity.
 	StoryMap *storyMapRef
@@ -470,7 +483,6 @@ type opportunityProgressView struct {
 // opportunityCanvasView is the sheet. Panels are its three columns, since the
 // canvas is laid out by zone rather than by the order its boxes are filled in.
 type opportunityCanvasView struct {
-	Diff            *diffMarkView
 	OpportunityKey  string
 	OpportunityName string
 	// OpportunityPath is empty when no opportunity file shares the key, the same
@@ -540,7 +552,7 @@ type storiesIndexView struct {
 // page. It carries no status derived from an issue: the build may not ask GitHub
 // (livt://mapping/show-automation-status-per-rule/rule/R-02). Kind ("question",
 // "proposed-rule" or "rule") picks the sticky colour it wears on its board;
-// BoardPath leads to that sticky on the opportunity's board, Page is the sticky's own
+// BoardPath leads to that sticky, empty where the site shows it nowhere, Page is the sticky's own
 // URL to copy, and StoryPath is empty with no page.
 type taskItem struct {
 	Kind     string
@@ -700,12 +712,15 @@ type diffGroupView struct {
 // rule with the examples that changed under it, or anything else on its own.
 // Anchor is the head card's, which is what a link to the item lands on.
 type diffItemView struct {
-	Anchor   string
-	Title    string
-	Summary  string
-	Status   string
-	URI      string
+	Anchor  string
+	Title   string
+	Summary string
+	Status  string
+	URI     string
+	// Path is where the URI is read on the site, with none for one the site shows
+	// only here. Gone says the repository no longer holds it.
 	Path     string
+	Gone     bool
 	Examples int
 	Before   []diffCardView
 	After    []diffCardView
@@ -778,13 +793,13 @@ type termCard struct {
 }
 
 type mappingView struct {
-	// Back leads to the mapping's frame on its board. Page is the mapping's own
-	// page, set only where it is drawn as such a frame.
-	Back backLink
+	// Page is the mapping's own page, which the URL of a sticky is copied as.
 	Page string
-	// List says the mapping is drawn as the list on its story's page. A link to a
-	// sticky lands on the board, so nothing in the list has an id to land on.
-	List bool
+	// List says the mapping is drawn as the list on its story's page. Landing says a
+	// link to a sticky lands there, as on a site with no boards. Otherwise it lands
+	// on the board, and nothing in the list has an id to land on.
+	List    bool
+	Landing bool
 	// OnMap leads to the story's card on the story map beside this frame, with no
 	// Path when it has none.
 	OnMap storyMapRef
@@ -795,16 +810,14 @@ type mappingView struct {
 	Mapping    *domain.ExampleMapping
 	Ubiquitous []termCard
 	Diff       *diffMarkView
-	// Ghosts marks the stickies the board is only showing because they were
+	// Ghosts marks the stickies the list is only showing because they were
 	// withdrawn in this diff. What became of them is on their own mark; this
 	// only says to draw them as no longer agreed.
 	Ghosts map[string]bool
-	// DiffMarks is every changed URI on this board, keyed by URI: the stickies
+	// DiffMarks is every changed URI of the build, keyed by URI: the stickies
 	// are rendered straight off the domain types, so the mark is looked up
 	// beside each rather than carried on it.
 	DiffMarks map[string]*diffMarkView
-	// Fade steps back every sticky without a mark, on a board where one changed.
-	Fade bool
 	// AutomationKnown says whether the automation axis is drawn at all.
 	AutomationKnown bool
 	// DomainRuleHrefs leads from a domain rule a rule names to where it is
@@ -857,10 +870,6 @@ func renderOpportunityProgress(w io.Writer, lang i18n.Lang, view opportunityProg
 	return templates(lang).ExecuteTemplate(w, "opportunity_progress.html", view)
 }
 
-func renderOpportunityCanvas(w io.Writer, lang i18n.Lang, view opportunityCanvasView) error {
-	return templates(lang).ExecuteTemplate(w, "opportunity_canvas.html", view)
-}
-
 func renderStoriesIndex(w io.Writer, lang i18n.Lang, view storiesIndexView) error {
 	return templates(lang).ExecuteTemplate(w, "stories.html", view)
 }
@@ -878,41 +887,30 @@ func renderStory(w io.Writer, lang i18n.Lang, story *domain.Story, body template
 	})
 }
 
-// renderMapping draws the board from the mapping's active view: a retired
-// sticky is off the wall, whichever kind it is, so the board shows what the
-// team has agreed today.
-func renderMapping(w io.Writer, lang i18n.Lang, bd board, name, storyPath string, ubiquitous []termCard, diff *diffMarkView, marks map[string]*diffMarkView) error {
-	return templates(lang).ExecuteTemplate(w, "mapping.html", newMappingView(bd, name, storyPath, ubiquitous, diff, marks))
-}
-
 // Issued says whether any rule has an issue, which the legend then explains.
 func (v mappingView) Issued() bool {
 	return v.Mapping != nil && slices.ContainsFunc(v.Mapping.Rules, func(r domain.Rule) bool { return len(r.Issues) > 0 })
 }
 
-// StickyID is a sticky's id where the mapping is drawn: its anchor on the mapping's
-// own page, and within the mapping's frame on a board.
+// StickyID is a sticky's id where the mapping is drawn: its anchor in the list that
+// links land in, and within the mapping's frame on a board.
 func (v mappingView) StickyID(anchor string) string {
 	if v.List {
+		if v.Landing {
+			return anchor
+		}
 		return ""
-	}
-	if v.Page == "" {
-		return anchor
 	}
 	return uri.FrameAnchor(uri.KindMapping, v.Mapping.StoryKey.Value) + "-" + anchor
 }
 
 func newMappingView(bd board, name, storyPath string, ubiquitous []termCard, diff *diffMarkView, marks map[string]*diffMarkView) mappingView {
 	return mappingView{
-		Back: bd.Back, Name: name, StoryPath: storyPath, Mapping: bd.Mapping,
-		Ubiquitous: ubiquitous, Diff: diff, Ghosts: bd.Ghosts, DiffMarks: marks, Fade: bd.Fade,
+		Name: name, StoryPath: storyPath, Mapping: bd.Mapping,
+		Ubiquitous: ubiquitous, Diff: diff, Ghosts: bd.Ghosts, DiffMarks: marks,
 		AutomationKnown: bd.AutomationKnown, DomainRuleHrefs: bd.DomainRuleHrefs,
 		DomainRuleTerms: bd.DomainRuleTerms, Links: linkBoard(bd.Mapping, bd.DomainRuleHrefs, bd.DomainRuleTerms),
 	}
-}
-
-func renderStoryMap(w io.Writer, lang i18n.Lang, view storyMapView) error {
-	return templates(lang).ExecuteTemplate(w, "story_map.html", view)
 }
 
 func renderGlossary(w io.Writer, lang i18n.Lang, view glossaryView) error {

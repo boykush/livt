@@ -27,7 +27,6 @@ leads to it.
   <div class="frame-title">
     <h2 class="truncate text-sm font-semibold text-gray-700">{{.Name}}</h2>
     {{template "copy-url" (copyURL .Page .Key "text-xs text-gray-500")}}
-    {{if .OwnPage}}<a href="{{.Page}}" class="text-xs text-gray-500 hover:text-gray-700 hover:underline">{{t "board.own-page"}}&nbsp;{{template "icon-page" 11}}</a>{{end}}
   </div>
   <div class="board-frame">
     {{with .Canvas}}{{template "canvas-wall" .}}{{end}}

@@ -1,6 +1,8 @@
 package builder
 
 import (
+	"cmp"
+	"fmt"
 	"os"
 	"path/filepath"
 	"slices"
@@ -13,12 +15,10 @@ import (
 )
 
 // boardIndex is the site's boards and where each thing on them lies. A board
-// holds as frames what also has a page of its own, and every such page leads
-// back to its frame.
+// holds as frames what a page of its own leads to.
 type boardIndex struct {
 	boards []domain.Board
 	names  []string
-	frames map[string]backLink
 	// pages is the board each frame lies on, by the frame's anchor.
 	pages map[string]string
 }
@@ -57,7 +57,6 @@ func (b *Builder) deriveBoards() (*boardIndex, error) {
 	order := domain.NewOpportunityOrder(opportunities)
 	index := &boardIndex{
 		boards: domain.DeriveBoards(opportunities, canvasKeys, storyMaps, mappingKeys, stories, order),
-		frames: map[string]backLink{},
 		pages:  map[string]string{},
 	}
 	for _, bd := range index.boards {
@@ -66,12 +65,10 @@ func (b *Builder) deriveBoards() (*boardIndex, error) {
 			name = i18n.Of(b.Lang).Msg("board.other")
 		}
 		index.names = append(index.names, name)
-		text := i18n.Of(b.Lang).Msg("back.board") + name
 		lead := func(kind uri.Kind, key string) {
 			anchor := uri.FrameAnchor(kind, key)
-			if _, seen := index.frames[anchor]; !seen {
+			if _, seen := index.pages[anchor]; !seen {
 				index.pages[anchor] = boardPage(bd)
-				index.frames[anchor] = backLink{Href: "../" + boardPage(bd) + "#" + anchor, Text: text}
 			}
 		}
 		for _, g := range bd.Groups {
@@ -89,22 +86,15 @@ func (b *Builder) deriveBoards() (*boardIndex, error) {
 	return index, nil
 }
 
-// backToFrame is the way back from a page to its frame on a board. The list of
-// boards stands in where the page is built with no board derived.
-func (b *Builder) backToFrame(kind uri.Kind, key string) backLink {
-	if b.boards != nil {
-		if back, ok := b.boards.frames[uri.FrameAnchor(kind, key)]; ok {
-			return back
-		}
-	}
-	return backLink{Href: "../index.html", Text: i18n.Of(b.Lang).Msg("back.boards")}
-}
-
 // onBoard is where the site leads for a point of the livt repository, from the
 // output root: its place on the board that frames it, so a reader arrives with what
 // is around it in sight. A point on no board has its own page, which is also what a
-// copied URL and a livt URI resolve to.
+// copied URL and a livt URI resolve to. Without boards it is where the rest of the
+// site shows the point, empty when nothing does.
 func (b *Builder) onBoard(p uri.Parsed) string {
+	if !b.drawsBoards() {
+		return b.offBoard(p)
+	}
 	frame := uri.BoardAnchor(p)
 	switch p.Kind {
 	case uri.KindRule, uri.KindExample, uri.KindQuestion:
@@ -118,22 +108,64 @@ func (b *Builder) onBoard(p uri.Parsed) string {
 	return p.Page()
 }
 
-// moveToBoard writes, at the page of a single canvas, map or mapping, one that leads
-// to its frame, so that every link shared to it keeps working. A diff build draws
-// the page itself, because a board carries no marks: there it reports false.
-func (b *Builder) moveToBoard(p uri.Parsed) (bool, error) {
-	if b.boards == nil || b.singlePages {
-		return false, nil
+// drawsBoards says whether the site has boards. A diff build has none: it is read one
+// change at a time, on the diff page.
+func (b *Builder) drawsBoards() bool { return b.diffResult == nil }
+
+// mappingAnchor is where a story's page lists its example mapping.
+const mappingAnchor = "example-mapping"
+
+// offBoard is where a site with no boards shows a point of the livt repository. An
+// example mapping is listed on its story's page. A canvas and a story map are
+// shown nowhere else, and neither is a mapping with no story.
+func (b *Builder) offBoard(p uri.Parsed) string {
+	switch p.Kind {
+	case uri.KindOpportunityCanvas, uri.KindStoryMap:
+		return ""
+	case uri.KindMapping, uri.KindRule, uri.KindExample, uri.KindQuestion:
+		if !b.hasStoryPage(domain.StoryKey{Value: p.StoryKey}) {
+			return ""
+		}
+		_, anchor, _ := strings.Cut(p.Page(), "#")
+		return uri.StoryPage(p.StoryKey) + "#" + cmp.Or(anchor, mappingAnchor)
 	}
-	view := movedView{To: "../" + b.onBoard(p)}
-	if p.Kind == uri.KindMapping {
-		view.On = uri.BoardAnchor(p) + "-"
-	}
-	return true, b.writePage(p.Page(), func(f *os.File) error { return renderMoved(f, b.Lang, view) })
+	return p.Page()
 }
 
-// cardOnBoard is where a story's card lies on the board that frames its map.
+// linkTo is a link to a point of the livt repository from a page that prefix leads
+// back to the output root from, empty when the site shows the point nowhere.
+func (b *Builder) linkTo(prefix string, p uri.Parsed) string {
+	if at := b.onBoard(p); at != "" {
+		return prefix + at
+	}
+	return ""
+}
+
+// leadOn writes, at the page of a single canvas, map or mapping, one that leads to
+// where the site shows it, so that every link shared to it keeps working. One shown
+// nowhere gets no page.
+func (b *Builder) leadOn(p uri.Parsed) error {
+	to := b.linkTo("../", p)
+	if to == "" {
+		return nil
+	}
+	view := movedView{To: to}
+	if p.Kind == uri.KindMapping && b.drawsBoards() {
+		view.On = uri.BoardAnchor(p) + "-"
+	}
+	if err := b.writePage(p.Page(), func(f *os.File) error { return renderMoved(f, b.Lang, view) }); err != nil {
+		return err
+	}
+	fmt.Printf("  %s\n", p.Page())
+	return nil
+}
+
+// cardOnBoard is where a story's card lies on the board that frames its map, empty
+// on a site with no boards.
 func (b *Builder) cardOnBoard(opportunityKey, storyKey string) string {
+	if !b.drawsBoards() {
+		return ""
+	}
 	page := uri.StoryMapPage(opportunityKey)
 	if b.boards != nil {
 		if board, ok := b.boards.pages[uri.FrameAnchor(uri.KindStoryMap, opportunityKey)]; ok {
@@ -207,16 +239,13 @@ type boardFrame struct {
 	Name   string
 	Key    string
 	// Page is the page the frame's URL is copied as.
-	Page string
-	// OwnPage says the page draws the frame by itself, as a diff build's does.
-	OwnPage  bool
+	Page     string
 	Canvas   *opportunityCanvasView
 	StoryMap *storyMapView
 	Mapping  *mappingView
 }
 
-// framed is what the pages of single resources were drawn from, kept to be
-// drawn again as frames.
+// framed is every canvas, map and mapping as its frame draws it.
 type framed struct {
 	canvases map[string]opportunityCanvasView
 	maps     map[string]storyMapView
@@ -245,9 +274,6 @@ func (b *Builder) toBoardView(bd domain.Board, name string, from framed) boardVi
 	addRow := func(row boardRow) {
 		if len(row.Frames) == 0 {
 			return
-		}
-		for i := range row.Frames {
-			row.Frames[i].OwnPage = b.singlePages
 		}
 		view.Rows = append(view.Rows, row)
 	}
@@ -384,26 +410,28 @@ type boardTile struct {
 }
 
 type boardsIndexView struct {
-	// DiffGone is what the diff took off the boards, one per kind of frame.
-	DiffGone []*diffGoneView
-	Sidebar  Sidebar
-	Boards   []boardTile
+	Sidebar Sidebar
+	Boards  []boardTile
 }
 
 // buildBoardsIndex renders index.html: the list of boards and the site's landing
 // page. The list of story maps it took the place of had a page of its own, which
-// now leads here, so that a link to it keeps working.
+// now leads here, so that a link to it keeps working. A site with no boards lands
+// on its diff.
 func (b *Builder) buildBoardsIndex() error {
+	if !b.drawsBoards() {
+		for _, page := range []string{"index.html", "story-maps.html"} {
+			if err := b.writePage(page, func(f *os.File) error { return renderMoved(f, b.Lang, movedView{To: diffPage}) }); err != nil {
+				return err
+			}
+		}
+		return nil
+	}
 	sb, err := b.sidebar("board", "")
 	if err != nil {
 		return err
 	}
 	view := boardsIndexView{Sidebar: sb}
-	for _, kind := range []uri.Kind{uri.KindStoryMap, uri.KindMapping} {
-		if gone := b.diffGoneFromList(kind); gone != nil {
-			view.DiffGone = append(view.DiffGone, gone)
-		}
-	}
 	for i, bd := range b.boards.boards {
 		view.Boards = append(view.Boards, boardTile{Name: b.boards.names[i], Page: boardPage(bd)})
 	}

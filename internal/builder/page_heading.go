@@ -20,17 +20,10 @@ func newBackLink(href, text string) backLink { return backLink{Href: href, Text:
 type boardTitle struct {
 	Name    string
 	CopyURL copyURL
-	Diff    *diffMarkView
 }
 
-// newBoardTitle takes the board's mark last, and none for a board that carries it
-// on a sticky.
-func newBoardTitle(name, href, key string, diff ...*diffMarkView) boardTitle {
-	title := boardTitle{Name: name, CopyURL: newCopyPageURL(href, key)}
-	if len(diff) > 0 {
-		title.Diff = diff[0]
-	}
-	return title
+func newBoardTitle(name, href, key string) boardTitle {
+	return boardTitle{Name: name, CopyURL: newCopyPageURL(href, key)}
 }
 
 // pageSubject is the one resource a page is about, at the head of the page in

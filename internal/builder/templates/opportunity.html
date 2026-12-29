@@ -52,12 +52,12 @@
   figure that moves weekly above a statement that has not moved since the
   opportunity was framed.
   */}}
-  {{if or .CanvasPath .ProgressPath .StoryMap}}
+  {{if or .Canvas .ProgressPath .StoryMap}}
   <section class="mt-7">
     <h2 class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-3">{{t "story.related"}}</h2>
     <div class="flex gap-3 flex-wrap">
     {{/* The canvas and the dashboard are this opportunity's own, with no name but their kind. */}}
-    {{with .CanvasPath}}{{template "resource-button" (resourceLink "opportunity canvas" (t "label.opportunity-canvas") "" .)}}{{end}}
+    {{with .Canvas}}{{template "resource-button" (resourceLink "opportunity canvas" (t "label.opportunity-canvas") "" .Path)}}{{end}}
     {{with .ProgressPath}}{{template "resource-button" (resourceLink "opportunity" (t "label.opportunity-progress") "" .)}}{{end}}
     {{with .StoryMap}}{{template "resource-button" (resourceLink "story map" (t "label.story-map") .Name .Path)}}{{end}}
     </div>
