@@ -1,4 +1,4 @@
-import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as u,P as e,b as l,n as a,o,s}from"./blocks-xN7N4v58.js";import{i,n as c,r,t}from"./copy-url.stories-DImA5i0s.js";var d,f;function p(){return(p=n((()=>{d=`livtリソースは、そのURLをクリップボードにコピーできる`,f=`会話やIssueから、その1件を直接指せるようにする。`})))()}function m(n){let u={a:`a`,h1:`h1`,h2:`h2`,h3:`h3`,li:`li`,p:`p`,ul:`ul`,...e(),...n.components};return g.jsxs(g.Fragment,{children:[g.jsx(o,{of:r}),`
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as u,P as e,b as l,n as a,o,s}from"./blocks-Bw-GDZ4K.js";import{i,n as c,r,t}from"./copy-url.stories-DImA5i0s.js";var d,f;function p(){return(p=n((()=>{d=`livtリソースは、そのURLをクリップボードにコピーできる`,f=`会話やIssueから、その1件を直接指せるようにする。`})))()}function m(n){let u={a:`a`,h1:`h1`,h2:`h2`,h3:`h3`,li:`li`,p:`p`,ul:`ul`,...e(),...n.components};return g.jsxs(g.Fragment,{children:[g.jsx(o,{of:r}),`
 `,g.jsx(u.h1,{id:`copy-url`,children:`Copy URL`}),`
 `,`
 `,g.jsxs(u.p,{children:[`目的：`,f]}),`

@@ -1,4 +1,4 @@
-import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as d,P as e,b as u,n as c,o,s}from"./blocks-xN7N4v58.js";import{a,i,n as l,r,t}from"./page-link.stories-CohE4JrL.js";var f,p;function m(){return(m=n((()=>{f=`ボードに書いていない詳しいことは、付箋からそのページを開いて読める`,p=`ボードを見ながら話していて気になったことを、元の情報で確かめられるようにする。`})))()}function h(n){let d={a:`a`,h1:`h1`,h2:`h2`,h3:`h3`,li:`li`,p:`p`,ul:`ul`,...e(),...n.components};return _.jsxs(_.Fragment,{children:[_.jsx(o,{of:a}),`
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as d,P as e,b as u,n as c,o,s}from"./blocks-Bw-GDZ4K.js";import{a,i,n as l,r,t}from"./page-link.stories-CohE4JrL.js";var f,p;function m(){return(m=n((()=>{f=`ボードに書いていない詳しいことは、付箋からそのページを開いて読める`,p=`ボードを見ながら話していて気になったことを、元の情報で確かめられるようにする。`})))()}function h(n){let d={a:`a`,h1:`h1`,h2:`h2`,h3:`h3`,li:`li`,p:`p`,ul:`ul`,...e(),...n.components};return _.jsxs(_.Fragment,{children:[_.jsx(o,{of:a}),`
 `,_.jsx(d.h1,{id:`page-link`,children:`Page link`}),`
 `,`
 `,_.jsxs(d.p,{children:[`目的：`,p]}),`

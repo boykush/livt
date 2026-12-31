@@ -42,6 +42,19 @@
     content: ""; position: absolute; z-index: -1; right: 5px; bottom: 5px; width: 38px; height: 10px;
     box-shadow: 0 5px 3px rgb(0 0 0 / 0.24); transform: rotate(4deg);
   }
+  body:not([data-board]) .opened-by-url:target, .frame .reached, .frame.reached .board-frame {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 calc(5px / var(--zoom, 1)) var(--opened, #6b7280);
+  }
+  body:not([data-board]) .opened-by-url:target { animation: opened-by-url 1.1s ease-out 1; }
+  @keyframes opened-by-url {
+    0%       { box-shadow: 0 0 0 2px #fff, 0 0 0 4px transparent; }
+    30%, 65% { box-shadow: 0 0 0 2px #fff, 0 0 0 9px var(--opened, #6b7280); }
+  }
+  .opened-story { --opened: #ca8a04; }
+  .opened-rule { --opened: #2563eb; }
+  .opened-provisional-rule { --opened: #0284c7; }
+  .opened-example { --opened: #16a34a; }
+  .opened-question { --opened: #dc2626; }
   a.text-link { text-decoration: underline 1.5px var(--kind); text-underline-offset: 4px; }
   a.text-link:hover { text-decoration-thickness: 2.5px; }
   .text-link-opportunity { --kind: #fb923c; }
@@ -58,17 +71,6 @@
 
 
 <style>
-  
-  body:not([data-board]) :is(.rule-card, .example-card, .question-card):target {
-    box-shadow: 0 0 0 2px #fff, 0 0 0 5px #7c3aed;
-    animation: ruleFlash 1.1s ease-out 1;
-  }
-  @keyframes ruleFlash {
-    0%       { box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(124, 58, 237, 0); }
-    30%, 65% { box-shadow: 0 0 0 2px #fff, 0 0 0 9px rgba(124, 58, 237, 0.9); }
-    100%     { box-shadow: 0 0 0 2px #fff, 0 0 0 5px #7c3aed; }
-  }
-
   .mapping { display: grid; grid-template-rows: auto 1fr; grid-auto-flow: column; grid-auto-columns: 180px; gap: 0.5rem 1rem; min-width: max-content; }
   .rule-group, .question-group { display: contents; }
   .rule-card { grid-row: 1; }
@@ -184,7 +186,6 @@
   .frame-name:focus-visible { outline: calc(3px / var(--zoom)) solid #7c3aed; }
   [data-far] .frame-name { display: flex; }
   [data-far] .frame-title { visibility: hidden; }
-  .frame.reached .board-frame, .frame .reached { box-shadow: 0 0 0 2px #fff, 0 0 0 calc(5px / var(--zoom)) #7c3aed; }
   @media (prefers-reduced-motion: no-preference) { .frame .board-frame { transition: box-shadow 0.4s; } }
   [data-picture] { overflow: hidden; --name: 20px; }
   [data-picture] :is(header, #board-tools) { display: none; }
@@ -708,7 +709,7 @@
       
 
 
-<div id="story-automate-from-master-in-impl-repos" class="story-card relative scroll-mt-24">
+<div id="story-automate-from-master-in-impl-repos" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -785,7 +786,7 @@
       
 
 
-<div id="story-file-story-issues-to-impl-repos" class="story-card relative scroll-mt-24">
+<div id="story-file-story-issues-to-impl-repos" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -819,7 +820,7 @@
       
 
 
-<div id="story-file-automation-issues-to-impl-repos" class="story-card relative scroll-mt-24">
+<div id="story-file-automation-issues-to-impl-repos" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -932,7 +933,7 @@
       
 
 
-<div id="story-show-automation-status-per-rule" class="story-card relative scroll-mt-24">
+<div id="story-show-automation-status-per-rule" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -966,7 +967,7 @@
       
 
 
-<div id="story-trace-rule-to-tests" class="story-card relative scroll-mt-24">
+<div id="story-trace-rule-to-tests" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -1000,7 +1001,7 @@
       
 
 
-<div id="story-trace-test-to-rule" class="story-card relative scroll-mt-24">
+<div id="story-trace-test-to-rule" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -1073,7 +1074,7 @@
       
 
 
-<div id="story-collect-automations" class="story-card relative scroll-mt-24">
+<div id="story-collect-automations" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -1107,7 +1108,7 @@
       
 
 
-<div id="story-derive-automation-status" class="story-card relative scroll-mt-24">
+<div id="story-derive-automation-status" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -1169,7 +1170,7 @@
       
 
 
-<div id="story-overview-unautomated-rules" class="story-card relative scroll-mt-24">
+<div id="story-overview-unautomated-rules" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -1243,7 +1244,7 @@
       
 
 
-<div id="story-show-opportunity-progress" class="story-card relative scroll-mt-24">
+<div id="story-show-opportunity-progress" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -1398,7 +1399,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-overview-unautomated-rules-rule-R-01" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-overview-unautomated-rules-rule-R-01" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -1433,7 +1434,7 @@
 
 
 
-<div id="frame-mapping-overview-unautomated-rules-rule-R-01-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-overview-unautomated-rules-rule-R-01-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1457,7 +1458,7 @@
 
 
 
-<div id="frame-mapping-overview-unautomated-rules-rule-R-01-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-overview-unautomated-rules-rule-R-01-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1481,7 +1482,7 @@
 
 
 
-<div id="frame-mapping-overview-unautomated-rules-rule-R-01-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-overview-unautomated-rules-rule-R-01-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1511,7 +1512,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-overview-unautomated-rules-rule-R-02" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-overview-unautomated-rules-rule-R-02" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -1546,7 +1547,7 @@
 
 
 
-<div id="frame-mapping-overview-unautomated-rules-rule-R-02-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-overview-unautomated-rules-rule-R-02-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1570,7 +1571,7 @@
 
 
 
-<div id="frame-mapping-overview-unautomated-rules-rule-R-02-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-overview-unautomated-rules-rule-R-02-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1600,7 +1601,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-overview-unautomated-rules-rule-R-03" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-overview-unautomated-rules-rule-R-03" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -1649,7 +1650,7 @@
 
 
 
-<div id="frame-mapping-overview-unautomated-rules-rule-R-03-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-overview-unautomated-rules-rule-R-03-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1673,7 +1674,7 @@
 
 
 
-<div id="frame-mapping-overview-unautomated-rules-rule-R-03-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-overview-unautomated-rules-rule-R-03-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1697,7 +1698,7 @@
 
 
 
-<div id="frame-mapping-overview-unautomated-rules-rule-R-03-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-overview-unautomated-rules-rule-R-03-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1727,7 +1728,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-overview-unautomated-rules-rule-R-04" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-overview-unautomated-rules-rule-R-04" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -1762,7 +1763,7 @@
 
 
 
-<div id="frame-mapping-overview-unautomated-rules-rule-R-04-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-overview-unautomated-rules-rule-R-04-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1964,7 +1965,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-file-automation-issues-to-impl-repos-rule-R-08" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-file-automation-issues-to-impl-repos-rule-R-08" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -1999,7 +2000,7 @@
 
 
 
-<div id="frame-mapping-file-automation-issues-to-impl-repos-rule-R-08-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-file-automation-issues-to-impl-repos-rule-R-08-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -2023,7 +2024,7 @@
 
 
 
-<div id="frame-mapping-file-automation-issues-to-impl-repos-rule-R-08-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-file-automation-issues-to-impl-repos-rule-R-08-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -2156,7 +2157,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-01" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-01" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -2191,7 +2192,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-01-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-01-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -2215,7 +2216,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-01-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-01-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -2245,7 +2246,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-02" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-02" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -2280,7 +2281,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-02-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-02-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -2304,7 +2305,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-02-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-02-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -2328,7 +2329,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-02-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-02-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -2358,7 +2359,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-03" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-03" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -2393,7 +2394,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-03-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-03-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -2417,7 +2418,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-03-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-03-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -2447,7 +2448,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-04" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-04" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -2482,7 +2483,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-04-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-04-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -2506,7 +2507,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-04-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-04-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -2530,7 +2531,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-04-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-04-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -2560,7 +2561,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-05" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-05" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -2595,7 +2596,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-05-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-05-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -2619,7 +2620,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-05-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-05-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -2649,7 +2650,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-06" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-06" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -2684,7 +2685,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-06-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-06-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -2708,7 +2709,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-06-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-06-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -2738,7 +2739,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-07" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-07" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -2773,7 +2774,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-07-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-07-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -2797,7 +2798,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-07-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-07-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -2821,7 +2822,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-07-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-07-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -2851,7 +2852,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-08" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-08" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -2886,7 +2887,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-08-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-08-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -2910,7 +2911,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-08-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-08-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -2934,7 +2935,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-08-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-08-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -2964,7 +2965,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-09" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-09" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -3012,7 +3013,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-09-example-EX-05" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-09-example-EX-05" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -3043,7 +3044,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-09-example-EX-06" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-09-example-EX-06" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -3074,7 +3075,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-09-example-EX-07" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-09-example-EX-07" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -3108,7 +3109,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-09-example-EX-08" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-09-example-EX-08" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -3145,7 +3146,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-10" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-10" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -3180,7 +3181,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-10-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-10-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -3204,7 +3205,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-10-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-10-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -3228,7 +3229,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-10-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-10-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -3252,7 +3253,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-10-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-10-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -3282,7 +3283,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-11" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-11" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -3317,7 +3318,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-11-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-11-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -3341,7 +3342,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-11-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-11-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -3365,7 +3366,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-11-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-11-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -3389,7 +3390,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-11-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-11-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -3413,7 +3414,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-11-example-EX-05" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-11-example-EX-05" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -3450,7 +3451,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-12" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-12" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -3485,7 +3486,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-12-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-12-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -3509,7 +3510,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-12-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-12-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -3533,7 +3534,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-12-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-12-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -3563,7 +3564,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-13" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-13" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -3612,7 +3613,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-13-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-13-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -3643,7 +3644,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-13-example-EX-05" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-13-example-EX-05" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -3674,7 +3675,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-13-example-EX-06" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-13-example-EX-06" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -3705,7 +3706,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-13-example-EX-08" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-13-example-EX-08" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -3736,7 +3737,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-13-example-EX-09" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-13-example-EX-09" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -3776,7 +3777,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-14" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-14" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -3811,7 +3812,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-14-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-14-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -3842,7 +3843,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-14-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-14-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -3866,7 +3867,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-14-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-14-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -3890,7 +3891,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-14-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-14-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -3914,7 +3915,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-14-example-EX-05" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-14-example-EX-05" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -3951,7 +3952,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-15" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-15" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -3986,7 +3987,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-15-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-15-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -4010,7 +4011,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-15-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-15-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -4034,7 +4035,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-15-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-15-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -4058,7 +4059,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-15-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-15-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -4088,7 +4089,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-16" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-16" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -4123,7 +4124,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-16-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-16-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -4147,7 +4148,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-16-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-16-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -4171,7 +4172,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-16-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-16-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -4195,7 +4196,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-16-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-16-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -4219,7 +4220,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-16-example-EX-05" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-16-example-EX-05" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -4250,7 +4251,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-16-example-EX-06" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-16-example-EX-06" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -4287,7 +4288,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-17" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-17" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -4322,7 +4323,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-17-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-17-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -4353,7 +4354,7 @@
 
 
 
-<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-17-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-automate-from-master-in-impl-repos-rule-R-17-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -4493,7 +4494,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-collect-automations-rule-R-01" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-collect-automations-rule-R-01" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -4535,7 +4536,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-01-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-01-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -4566,7 +4567,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-01-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-01-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -4597,7 +4598,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-01-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-01-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -4628,7 +4629,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-01-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-01-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -4659,7 +4660,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-01-example-EX-05" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-01-example-EX-05" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -4683,7 +4684,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-01-example-EX-06" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-01-example-EX-06" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -4713,7 +4714,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-collect-automations-rule-R-02" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-collect-automations-rule-R-02" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -4748,7 +4749,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-02-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-02-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -4779,7 +4780,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-02-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-02-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -4803,7 +4804,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-02-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-02-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -4834,7 +4835,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-02-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-02-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -4864,7 +4865,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-collect-automations-rule-R-03" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-collect-automations-rule-R-03" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -4899,7 +4900,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-03-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-03-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -4923,7 +4924,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-03-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-03-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -4947,7 +4948,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-03-example-EX-08" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-03-example-EX-08" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -4971,7 +4972,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-03-example-EX-09" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-03-example-EX-09" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -4995,7 +4996,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-03-example-EX-10" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-03-example-EX-10" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5019,7 +5020,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-03-example-EX-11" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-03-example-EX-11" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5043,7 +5044,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-03-example-EX-12" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-03-example-EX-12" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5073,7 +5074,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-collect-automations-rule-R-04" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-collect-automations-rule-R-04" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -5108,7 +5109,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-04-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-04-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5132,7 +5133,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-04-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-04-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5156,7 +5157,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-04-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-04-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5180,7 +5181,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-04-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-04-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5217,7 +5218,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-collect-automations-rule-R-05" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-collect-automations-rule-R-05" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -5252,7 +5253,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-05-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-05-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5276,7 +5277,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-05-example-EX-06" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-05-example-EX-06" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5310,7 +5311,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-05-example-EX-07" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-05-example-EX-07" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5334,7 +5335,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-05-example-EX-08" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-05-example-EX-08" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5358,7 +5359,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-05-example-EX-10" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-05-example-EX-10" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5382,7 +5383,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-05-example-EX-11" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-05-example-EX-11" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5406,7 +5407,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-05-example-EX-13" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-05-example-EX-13" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5430,7 +5431,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-05-example-EX-14" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-05-example-EX-14" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5460,7 +5461,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-collect-automations-rule-R-06" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-collect-automations-rule-R-06" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -5505,7 +5506,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-06-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-06-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5536,7 +5537,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-06-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-06-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5567,7 +5568,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-06-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-06-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5598,7 +5599,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-06-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-06-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5635,7 +5636,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-collect-automations-rule-R-07" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-collect-automations-rule-R-07" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -5670,7 +5671,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-07-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-07-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5701,7 +5702,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-07-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-07-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5732,7 +5733,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-07-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-07-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5763,7 +5764,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-07-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-07-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5787,7 +5788,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-07-example-EX-05" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-07-example-EX-05" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5818,7 +5819,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-07-example-EX-06" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-07-example-EX-06" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5842,7 +5843,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-07-example-EX-07" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-07-example-EX-07" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5872,7 +5873,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-collect-automations-rule-R-08" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-collect-automations-rule-R-08" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -5907,7 +5908,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-08-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-08-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5931,7 +5932,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-08-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-08-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5955,7 +5956,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-08-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-08-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -5979,7 +5980,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-08-example-EX-07" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-08-example-EX-07" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -6003,7 +6004,7 @@
 
 
 
-<div id="frame-mapping-collect-automations-rule-R-08-example-EX-08" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-collect-automations-rule-R-08-example-EX-08" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -6136,7 +6137,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-derive-automation-status-rule-R-01" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-derive-automation-status-rule-R-01" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -6171,7 +6172,7 @@
 
 
 
-<div id="frame-mapping-derive-automation-status-rule-R-01-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-derive-automation-status-rule-R-01-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -6211,7 +6212,7 @@
 
 
 
-<div id="frame-mapping-derive-automation-status-rule-R-01-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-derive-automation-status-rule-R-01-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -6235,7 +6236,7 @@
 
 
 
-<div id="frame-mapping-derive-automation-status-rule-R-01-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-derive-automation-status-rule-R-01-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -6265,7 +6266,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-derive-automation-status-rule-R-02" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-derive-automation-status-rule-R-02" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -6300,7 +6301,7 @@
 
 
 
-<div id="frame-mapping-derive-automation-status-rule-R-02-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-derive-automation-status-rule-R-02-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -6324,7 +6325,7 @@
 
 
 
-<div id="frame-mapping-derive-automation-status-rule-R-02-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-derive-automation-status-rule-R-02-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -6348,7 +6349,7 @@
 
 
 
-<div id="frame-mapping-derive-automation-status-rule-R-02-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-derive-automation-status-rule-R-02-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -6372,7 +6373,7 @@
 
 
 
-<div id="frame-mapping-derive-automation-status-rule-R-02-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-derive-automation-status-rule-R-02-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -6409,7 +6410,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-derive-automation-status-rule-R-03" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-derive-automation-status-rule-R-03" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -6444,7 +6445,7 @@
 
 
 
-<div id="frame-mapping-derive-automation-status-rule-R-03-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-derive-automation-status-rule-R-03-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -6475,7 +6476,7 @@
 
 
 
-<div id="frame-mapping-derive-automation-status-rule-R-03-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-derive-automation-status-rule-R-03-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -6506,7 +6507,7 @@
 
 
 
-<div id="frame-mapping-derive-automation-status-rule-R-03-example-EX-05" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-derive-automation-status-rule-R-03-example-EX-05" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -6530,7 +6531,7 @@
 
 
 
-<div id="frame-mapping-derive-automation-status-rule-R-03-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-derive-automation-status-rule-R-03-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -6560,7 +6561,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-derive-automation-status-rule-R-04" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-derive-automation-status-rule-R-04" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -6595,7 +6596,7 @@
 
 
 
-<div id="frame-mapping-derive-automation-status-rule-R-04-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-derive-automation-status-rule-R-04-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -6619,7 +6620,7 @@
 
 
 
-<div id="frame-mapping-derive-automation-status-rule-R-04-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-derive-automation-status-rule-R-04-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -6643,7 +6644,7 @@
 
 
 
-<div id="frame-mapping-derive-automation-status-rule-R-04-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-derive-automation-status-rule-R-04-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -6673,7 +6674,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-derive-automation-status-rule-R-05" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-derive-automation-status-rule-R-05" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -6708,7 +6709,7 @@
 
 
 
-<div id="frame-mapping-derive-automation-status-rule-R-05-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-derive-automation-status-rule-R-05-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -6732,7 +6733,7 @@
 
 
 
-<div id="frame-mapping-derive-automation-status-rule-R-05-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-derive-automation-status-rule-R-05-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -6756,7 +6757,7 @@
 
 
 
-<div id="frame-mapping-derive-automation-status-rule-R-05-example-EX-07" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-derive-automation-status-rule-R-05-example-EX-07" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -6780,7 +6781,7 @@
 
 
 
-<div id="frame-mapping-derive-automation-status-rule-R-05-example-EX-08" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-derive-automation-status-rule-R-05-example-EX-08" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -6820,7 +6821,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-derive-automation-status-rule-R-06" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-derive-automation-status-rule-R-06" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -6855,7 +6856,7 @@
 
 
 
-<div id="frame-mapping-derive-automation-status-rule-R-06-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-derive-automation-status-rule-R-06-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -6879,7 +6880,7 @@
 
 
 
-<div id="frame-mapping-derive-automation-status-rule-R-06-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-derive-automation-status-rule-R-06-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -6903,7 +6904,7 @@
 
 
 
-<div id="frame-mapping-derive-automation-status-rule-R-06-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-derive-automation-status-rule-R-06-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -6927,7 +6928,7 @@
 
 
 
-<div id="frame-mapping-derive-automation-status-rule-R-06-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-derive-automation-status-rule-R-06-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -6957,7 +6958,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-derive-automation-status-rule-R-08" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-derive-automation-status-rule-R-08" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -6992,7 +6993,7 @@
 
 
 
-<div id="frame-mapping-derive-automation-status-rule-R-08-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-derive-automation-status-rule-R-08-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -7016,7 +7017,7 @@
 
 
 
-<div id="frame-mapping-derive-automation-status-rule-R-08-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-derive-automation-status-rule-R-08-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -7040,7 +7041,7 @@
 
 
 
-<div id="frame-mapping-derive-automation-status-rule-R-08-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-derive-automation-status-rule-R-08-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -7064,7 +7065,7 @@
 
 
 
-<div id="frame-mapping-derive-automation-status-rule-R-08-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-derive-automation-status-rule-R-08-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -7088,7 +7089,7 @@
 
 
 
-<div id="frame-mapping-derive-automation-status-rule-R-08-example-EX-05" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-derive-automation-status-rule-R-08-example-EX-05" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -7207,7 +7208,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-show-automation-status-per-rule-rule-R-01" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-show-automation-status-per-rule-rule-R-01" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -7242,7 +7243,7 @@
 
 
 
-<div id="frame-mapping-show-automation-status-per-rule-rule-R-01-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-automation-status-per-rule-rule-R-01-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -7266,7 +7267,7 @@
 
 
 
-<div id="frame-mapping-show-automation-status-per-rule-rule-R-01-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-automation-status-per-rule-rule-R-01-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -7297,7 +7298,7 @@
 
 
 
-<div id="frame-mapping-show-automation-status-per-rule-rule-R-01-example-EX-06" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-automation-status-per-rule-rule-R-01-example-EX-06" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -7321,7 +7322,7 @@
 
 
 
-<div id="frame-mapping-show-automation-status-per-rule-rule-R-01-example-EX-07" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-automation-status-per-rule-rule-R-01-example-EX-07" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -7355,7 +7356,7 @@
 
 
 
-<div id="frame-mapping-show-automation-status-per-rule-rule-R-01-example-EX-09" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-automation-status-per-rule-rule-R-01-example-EX-09" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -7386,7 +7387,7 @@
 
 
 
-<div id="frame-mapping-show-automation-status-per-rule-rule-R-01-example-EX-10" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-automation-status-per-rule-rule-R-01-example-EX-10" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -7417,7 +7418,7 @@
 
 
 
-<div id="frame-mapping-show-automation-status-per-rule-rule-R-01-example-EX-11" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-automation-status-per-rule-rule-R-01-example-EX-11" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -7454,7 +7455,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-show-automation-status-per-rule-rule-R-02" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-show-automation-status-per-rule-rule-R-02" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -7489,7 +7490,7 @@
 
 
 
-<div id="frame-mapping-show-automation-status-per-rule-rule-R-02-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-automation-status-per-rule-rule-R-02-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -7608,7 +7609,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-trace-rule-to-tests-rule-R-01" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-trace-rule-to-tests-rule-R-01" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -7643,7 +7644,7 @@
 
 
 
-<div id="frame-mapping-trace-rule-to-tests-rule-R-01-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-rule-to-tests-rule-R-01-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -7667,7 +7668,7 @@
 
 
 
-<div id="frame-mapping-trace-rule-to-tests-rule-R-01-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-rule-to-tests-rule-R-01-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -7691,7 +7692,7 @@
 
 
 
-<div id="frame-mapping-trace-rule-to-tests-rule-R-01-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-rule-to-tests-rule-R-01-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -7721,7 +7722,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-trace-rule-to-tests-rule-R-02" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-trace-rule-to-tests-rule-R-02" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -7756,7 +7757,7 @@
 
 
 
-<div id="frame-mapping-trace-rule-to-tests-rule-R-02-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-rule-to-tests-rule-R-02-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -7907,7 +7908,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-trace-test-to-rule-rule-R-01" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-trace-test-to-rule-rule-R-01" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -7958,7 +7959,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-01-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-01-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -7992,7 +7993,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-01-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-01-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -8038,7 +8039,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-01-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-01-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -8078,7 +8079,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-01-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-01-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -8115,7 +8116,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-trace-test-to-rule-rule-R-02" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-trace-test-to-rule-rule-R-02" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -8150,7 +8151,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-02-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-02-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -8184,7 +8185,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-02-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-02-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -8218,7 +8219,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-02-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-02-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -8248,7 +8249,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-trace-test-to-rule-rule-R-03" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-trace-test-to-rule-rule-R-03" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -8307,7 +8308,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-03-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-03-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -8341,7 +8342,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-03-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-03-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -8372,7 +8373,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-03-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-03-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -8412,7 +8413,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-trace-test-to-rule-rule-R-04" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-trace-test-to-rule-rule-R-04" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -8460,7 +8461,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-04-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-04-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -8497,7 +8498,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-04-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-04-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -8528,7 +8529,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-04-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-04-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -8565,7 +8566,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-trace-test-to-rule-rule-R-05" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-trace-test-to-rule-rule-R-05" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -8607,7 +8608,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-05-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-05-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -8641,7 +8642,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-05-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-05-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -8681,7 +8682,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-05-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-05-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -8712,7 +8713,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-05-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-05-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -8749,7 +8750,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-trace-test-to-rule-rule-R-06" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-trace-test-to-rule-rule-R-06" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -8784,7 +8785,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-06-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-06-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -8808,7 +8809,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-06-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-06-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -8838,7 +8839,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-trace-test-to-rule-rule-R-07" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-trace-test-to-rule-rule-R-07" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -8873,7 +8874,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-07-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-07-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -8897,7 +8898,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-07-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-07-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -8921,7 +8922,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-07-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-07-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -8951,7 +8952,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-trace-test-to-rule-rule-R-08" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-trace-test-to-rule-rule-R-08" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -8986,7 +8987,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-08-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-08-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -9010,7 +9011,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-08-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-08-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -9034,7 +9035,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-08-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-08-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -9064,7 +9065,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-trace-test-to-rule-rule-R-09" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-trace-test-to-rule-rule-R-09" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -9099,7 +9100,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-09-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-09-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -9133,7 +9134,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-09-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-09-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -9164,7 +9165,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-09-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-09-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -9198,7 +9199,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-09-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-09-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -9229,7 +9230,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-09-example-EX-05" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-09-example-EX-05" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -9253,7 +9254,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-09-example-EX-06" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-09-example-EX-06" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -9290,7 +9291,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-trace-test-to-rule-rule-R-10" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-trace-test-to-rule-rule-R-10" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -9325,7 +9326,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-10-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-10-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -9349,7 +9350,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-10-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-10-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -9373,7 +9374,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-10-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-10-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -9397,7 +9398,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-10-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-10-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -9421,7 +9422,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-10-example-EX-05" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-10-example-EX-05" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -9451,7 +9452,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-trace-test-to-rule-rule-R-11" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-trace-test-to-rule-rule-R-11" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -9493,7 +9494,7 @@
 
 
 
-<div id="frame-mapping-trace-test-to-rule-rule-R-11-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-trace-test-to-rule-rule-R-11-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -9612,7 +9613,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-show-opportunity-progress-rule-R-01" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-show-opportunity-progress-rule-R-01" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -9660,7 +9661,7 @@
 
 
 
-<div id="frame-mapping-show-opportunity-progress-rule-R-01-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-opportunity-progress-rule-R-01-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -9684,7 +9685,7 @@
 
 
 
-<div id="frame-mapping-show-opportunity-progress-rule-R-01-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-opportunity-progress-rule-R-01-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -9708,7 +9709,7 @@
 
 
 
-<div id="frame-mapping-show-opportunity-progress-rule-R-01-example-EX-05" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-opportunity-progress-rule-R-01-example-EX-05" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -9732,7 +9733,7 @@
 
 
 
-<div id="frame-mapping-show-opportunity-progress-rule-R-01-example-EX-06" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-opportunity-progress-rule-R-01-example-EX-06" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -9756,7 +9757,7 @@
 
 
 
-<div id="frame-mapping-show-opportunity-progress-rule-R-01-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-opportunity-progress-rule-R-01-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -9780,7 +9781,7 @@
 
 
 
-<div id="frame-mapping-show-opportunity-progress-rule-R-01-example-EX-07" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-opportunity-progress-rule-R-01-example-EX-07" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -9817,7 +9818,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-show-opportunity-progress-rule-R-02" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-show-opportunity-progress-rule-R-02" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -9865,7 +9866,7 @@
 
 
 
-<div id="frame-mapping-show-opportunity-progress-rule-R-02-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-opportunity-progress-rule-R-02-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -9889,7 +9890,7 @@
 
 
 
-<div id="frame-mapping-show-opportunity-progress-rule-R-02-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-opportunity-progress-rule-R-02-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -9913,7 +9914,7 @@
 
 
 
-<div id="frame-mapping-show-opportunity-progress-rule-R-02-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-opportunity-progress-rule-R-02-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -9937,7 +9938,7 @@
 
 
 
-<div id="frame-mapping-show-opportunity-progress-rule-R-02-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-opportunity-progress-rule-R-02-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -9961,7 +9962,7 @@
 
 
 
-<div id="frame-mapping-show-opportunity-progress-rule-R-02-example-EX-05" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-opportunity-progress-rule-R-02-example-EX-05" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -9985,7 +9986,7 @@
 
 
 
-<div id="frame-mapping-show-opportunity-progress-rule-R-02-example-EX-06" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-opportunity-progress-rule-R-02-example-EX-06" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -10016,7 +10017,7 @@
 
 
 
-<div id="frame-mapping-show-opportunity-progress-rule-R-02-example-EX-07" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-opportunity-progress-rule-R-02-example-EX-07" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -10047,7 +10048,7 @@
 
 
 
-<div id="frame-mapping-show-opportunity-progress-rule-R-02-example-EX-08" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-opportunity-progress-rule-R-02-example-EX-08" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -10078,7 +10079,7 @@
 
 
 
-<div id="frame-mapping-show-opportunity-progress-rule-R-02-example-EX-09" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-opportunity-progress-rule-R-02-example-EX-09" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -10115,7 +10116,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-show-opportunity-progress-rule-R-03" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-show-opportunity-progress-rule-R-03" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -10157,7 +10158,7 @@
 
 
 
-<div id="frame-mapping-show-opportunity-progress-rule-R-03-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-opportunity-progress-rule-R-03-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -10181,7 +10182,7 @@
 
 
 
-<div id="frame-mapping-show-opportunity-progress-rule-R-03-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-opportunity-progress-rule-R-03-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -10205,7 +10206,7 @@
 
 
 
-<div id="frame-mapping-show-opportunity-progress-rule-R-03-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-opportunity-progress-rule-R-03-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -10229,7 +10230,7 @@
 
 
 
-<div id="frame-mapping-show-opportunity-progress-rule-R-03-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-opportunity-progress-rule-R-03-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -10253,7 +10254,7 @@
 
 
 
-<div id="frame-mapping-show-opportunity-progress-rule-R-03-example-EX-05" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-opportunity-progress-rule-R-03-example-EX-05" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -10277,7 +10278,7 @@
 
 
 
-<div id="frame-mapping-show-opportunity-progress-rule-R-03-example-EX-07" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-opportunity-progress-rule-R-03-example-EX-07" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -10307,7 +10308,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="frame-mapping-show-opportunity-progress-rule-R-04" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="frame-mapping-show-opportunity-progress-rule-R-04" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     
     
@@ -10349,7 +10350,7 @@
 
 
 
-<div id="frame-mapping-show-opportunity-progress-rule-R-04-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="frame-mapping-show-opportunity-progress-rule-R-04-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 

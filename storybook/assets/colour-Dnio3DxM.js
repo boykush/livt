@@ -1,4 +1,4 @@
-import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as t,P as e,b as r,o,s}from"./blocks-xN7N4v58.js";import{n as i,t as a}from"./sample-BPhJyNQq.js";function c(n){let t={a:`a`,h1:`h1`,h2:`h2`,li:`li`,p:`p`,strong:`strong`,ul:`ul`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Colour`}),`
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{N as t,P as e,b as r,o,s}from"./blocks-Bw-GDZ4K.js";import{n as i,t as a}from"./sample-Dr_wuDlb.js";function c(n){let t={a:`a`,h1:`h1`,h2:`h2`,li:`li`,p:`p`,strong:`strong`,ul:`ul`,...e(),...n.components};return u.jsxs(u.Fragment,{children:[u.jsx(o,{title:`Foundations/Colour`}),`
 `,`
 `,u.jsx(t.h1,{id:`colour`,children:`Colour`}),`
 `,u.jsx(t.h2,{id:`livtリソースの色`,children:`livtリソースの色`}),`
