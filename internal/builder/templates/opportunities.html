@@ -53,7 +53,7 @@
       {{end}}
       <div class="px-4 pb-3 flex items-center gap-2 flex-wrap">
         {{template "copy-url" (copyURL (opportunityPage .Key) .Key "text-xs text-gray-500")}}
-        {{with .CanvasPath}}{{template "resource-chip" (resourceLink "opportunity canvas" (t "label.opportunity-canvas") "" .)}}{{end}}
+        {{with .Canvas}}{{template "resource-chip" (resourceLink "opportunity canvas" (t "label.opportunity-canvas") "" .Path)}}{{end}}
         {{with .StoryMap}}{{template "resource-chip" (resourceLink "story map" (t "label.story-map") .Name .Path)}}{{end}}
         {{range .Links}}<a href="{{.Href}}" class="text-xs text-gray-600 bg-white border border-gray-200 rounded-full px-2 py-0.5 hover:bg-gray-50 transition">{{.Key}} <span aria-hidden="true">&#8599;</span></a>{{end}}
       </div>

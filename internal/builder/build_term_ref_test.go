@@ -136,7 +136,6 @@ func TestEveryBoardSharesItsFrameAndItsTermsSticky(t *testing.T) {
 		"activities:\n  - key: buy\n    name: 買う\n    steps:\n      - key: pay\n        name: 払う\n")
 	writeFile(t, filepath.Join(b.MappingsDir, "checkout.yaml"), terms+
 		"rules:\n  - id: R-01\n    name: 在庫があれば買える\n    examples: []\nquestions: []\n")
-	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
@@ -146,11 +145,11 @@ func TestEveryBoardSharesItsFrameAndItsTermsSticky(t *testing.T) {
 		"story-map/demo.html":          "買う",
 		"mapping/checkout.html":        `<div class="board-wall"`,
 	} {
-		html := readFile(t, filepath.Join(b.OutDir, page))
+		html := readFrame(t, b, page)
 		if frame := strings.Index(html, `<div class="board-frame">`); frame < 0 || frame > strings.Index(html, body) {
 			t.Errorf("%s: the board is not in a frame", page)
 		}
-		if !strings.Contains(html, `root.classList.add("dragging")`) {
+		if to, _ := follow(t, b, page, ""); !strings.Contains(readPage(t, b, to), `root.classList.add("dragging")`) {
 			t.Errorf("%s: the board cannot be moved by dragging", page)
 		}
 		if got := strings.Count(html, `<div class="board-terms `); got != 1 {

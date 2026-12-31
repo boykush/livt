@@ -15,7 +15,8 @@ may look the same and lead nowhere.
 {{end}}
 
 {{define "resource-button"}}
-<a href="{{.Href}}" class="inline-flex items-center gap-1.5 text-sm font-medium px-4 py-2 rounded-lg border {{.Face}}"><span>{{template "resource-link-text" .}}</span>{{template "icon-page" 14}}</a>
+{{if .Href}}<a href="{{.Href}}" class="inline-flex items-center gap-1.5 text-sm font-medium px-4 py-2 rounded-lg border {{.Face}}"><span>{{template "resource-link-text" .}}</span>{{template "icon-page" 14}}</a>
+{{- else}}<span class="inline-flex items-center text-sm font-medium px-4 py-2 rounded-lg border {{.Face}}">{{template "resource-link-text" .}}</span>{{end}}
 {{end}}
 
 {{define "resource-sticky"}}

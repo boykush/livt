@@ -20,7 +20,6 @@
     <h2 class="text-lg font-semibold text-gray-800">{{t "nav.boards"}}</h2>
   </header>
   <main class="px-4 md:px-8 py-6 md:py-8">
-  {{range .DiffGone}}<div class="mb-4">{{template "diff-gone" .}}</div>{{end}}
   <div class="boards max-w-[1500px]">
   {{range .Boards}}{{template "board-tile" .}}
   {{else}}

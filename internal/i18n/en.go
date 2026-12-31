@@ -8,7 +8,6 @@ var en = Catalog{
 
 	// The way back from a page: to a list, which says it is one, or to the
 	// opportunity a board belongs to, whose name follows.
-	"back.board":         "Board: ",
 	"back.boards":        "All boards",
 	"back.stories":       "All stories",
 	"back.opportunities": "All opportunities",
@@ -19,7 +18,6 @@ var en = Catalog{
 	"nav.boards":      "Boards",
 	"label.board":     "Board",
 	"board.other":     "Other board",
-	"board.own-page":  "On its own page",
 	"board.open-page": "Open its page",
 	"board.legend":    "Legend",
 	"board.tools":     "Board tools",

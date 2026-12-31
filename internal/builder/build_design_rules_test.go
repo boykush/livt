@@ -113,12 +113,11 @@ func TestBoardNamesTheDesignRuleARulePointsAtAndTheDesignRuleListsItBack(t *test
 	writeFile(t, filepath.Join(b.MappingsDir, "checkout.yaml"),
 		"rules:\n  - id: R-01\n    name: 注文は絞り込める\n    design_rules:\n      - lists-narrow\n    examples:\n      - id: EX-01\n        name: 選ぶと絞り込まれる\n"+
 			"  - id: R-02\n    name: まだ書かれていないものを指す\n    design_rules:\n      - not-written\n")
-	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
 
-	board := readPage(t, b, "mapping/checkout.html")
+	board := readFrame(t, b, "mapping/checkout.html")
 	for _, want := range []string{
 		"注文は絞り込める",
 		"一覧は絞り込みできる",

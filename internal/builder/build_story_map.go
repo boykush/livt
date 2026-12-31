@@ -1,12 +1,8 @@
 package builder
 
 import (
-	"fmt"
 	"maps"
-	"os"
-	"path/filepath"
 	"slices"
-	"strings"
 
 	"github.com/boykush/livt/internal/domain"
 	"github.com/boykush/livt/internal/parser"
@@ -62,23 +58,14 @@ func (b *Builder) buildStoryMaps(opportunities map[string]*domain.Opportunity, s
 		var own *opportunityRef
 		if _, ok := opportunities[key]; ok {
 			own = &ref
-			out.MapByOpportunity[key] = storyMapRef{Name: sm.DisplayName(), Path: "../" + b.onBoard(uri.Parsed{Kind: uri.KindStoryMap, OpportunityKey: key})}
+			out.MapByOpportunity[key] = storyMapRef{Name: sm.DisplayName(), Path: b.linkTo("../", uri.Parsed{Kind: uri.KindStoryMap, OpportunityKey: key})}
 		}
 
 		view := b.toStoryMapView(sm, own)
 		out.Views[key] = view
-		view.Diff = b.diffMark("../", uri.StoryMap(key))
-		outPath := filepath.Join(b.OutDir, uri.StoryMapPage(key))
-		moved, err := b.moveToBoard(uri.Parsed{Kind: uri.KindStoryMap, OpportunityKey: key})
-		if err != nil {
+		if err := b.leadOn(uri.Parsed{Kind: uri.KindStoryMap, OpportunityKey: key}); err != nil {
 			return storyMapBuild{}, err
 		}
-		if !moved {
-			if err := b.buildStoryMap(outPath, view); err != nil {
-				return storyMapBuild{}, err
-			}
-		}
-		fmt.Printf("  %s\n", strings.TrimPrefix(outPath, b.OutDir+"/"))
 
 		// A key can recur across steps/releases within one map; link its card once.
 		seen := make(map[string]bool)
@@ -89,9 +76,13 @@ func (b *Builder) buildStoryMaps(opportunities map[string]*domain.Opportunity, s
 						continue
 					}
 					seen[sc.Key.Value] = true
+					card := b.cardOnBoard(key, sc.Key.Value)
+					if card != "" {
+						card = "../" + card
+					}
 					out.StoryCards[sc.Key.Value] = append(out.StoryCards[sc.Key.Value], storyMapRef{
 						Name: sm.DisplayName(),
-						Path: "../" + b.cardOnBoard(key, sc.Key.Value),
+						Path: card,
 					})
 				}
 			}
@@ -247,9 +238,7 @@ type storyMapViewData struct {
 }
 
 type storyMapView struct {
-	Back     backLink
 	StoryMap storyMapViewData
-	Diff     *diffMarkView
 }
 
 func (b *Builder) toStoryMapView(sm *domain.StoryMap, opportunity *opportunityRef) storyMapView {
@@ -277,7 +266,6 @@ func (b *Builder) toStoryMapView(sm *domain.StoryMap, opportunity *opportunityRe
 	releaseRows, unscopedStories := b.buildReleaseRows(sm.Activities, sm.Releases, releaseIndexByID)
 
 	return storyMapView{
-		Back: b.backToFrame(uri.KindStoryMap, sm.OpportunityKey.Value),
 		StoryMap: storyMapViewData{
 			Key:             sm.OpportunityKey.Value,
 			Name:            sm.DisplayName(),
@@ -382,16 +370,7 @@ func (b *Builder) storyCardPath(sc domain.StoryCard) string {
 	case b.hasStoryPage(sc.Key):
 		return "../" + uri.StoryPage(sc.Key.Value)
 	case b.hasExampleMapping(sc.Key):
-		return "../" + b.onBoard(mappingPoint(sc.Key.Value))
+		return b.linkTo("../", mappingPoint(sc.Key.Value))
 	}
 	return ""
-}
-
-func (b *Builder) buildStoryMap(path string, view storyMapView) error {
-	f, err := os.Create(path)
-	if err != nil {
-		return err
-	}
-	defer f.Close()
-	return renderStoryMap(f, b.Lang, view)
 }

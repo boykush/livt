@@ -34,10 +34,17 @@ func (b *Builder) buildSearch() error {
 func (b *Builder) searchItems() ([]searchItem, error) {
 	msg := i18n.Of(b.Lang).Msg
 	items := []searchItem{}
-	add := func(item searchItem) { items = append(items, item) }
+	add := func(item searchItem) {
+		// What the site shows nowhere is not found either.
+		if item.URL != "" {
+			items = append(items, item)
+		}
+	}
 
-	for i, bd := range b.boards.boards {
-		add(searchItem{Kind: searchBoard, Name: b.boards.names[i], URL: boardPage(bd)})
+	if b.drawsBoards() {
+		for i, bd := range b.boards.boards {
+			add(searchItem{Kind: searchBoard, Name: b.boards.names[i], URL: boardPage(bd)})
+		}
 	}
 
 	opportunities, err := parser.ParseAllOpportunities(b.OpportunitiesDir)

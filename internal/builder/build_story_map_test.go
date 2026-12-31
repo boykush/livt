@@ -305,34 +305,6 @@ func TestRenderStoryMapKeylessCardHasNoCopyLink(t *testing.T) {
 	}
 }
 
-func TestStoryMapHeaderLinksBackToTheBoards(t *testing.T) {
-	b := Builder{}
-	view := b.toStoryMapView(&domain.StoryMap{
-		Name: "discovery",
-		Activities: []domain.Activity{
-			{
-				Key:   "activity",
-				Name:  "Activity",
-				Steps: []domain.Step{{Key: "step", Name: "Step"}},
-			},
-		},
-	}, nil)
-
-	var buf bytes.Buffer
-	if err := renderStoryMap(&buf, i18n.En, view); err != nil {
-		t.Fatal(err)
-	}
-	if !strings.Contains(buf.String(), `href="../index.html"`) {
-		t.Fatal("expected board header to link back to the boards")
-	}
-	if text, _ := linkText(buf.String(), "../index.html"); !strings.Contains(text, i18n.Of(i18n.En).Msg("back.boards")) {
-		t.Errorf("the way back reads %q, want it to say it is a list", text)
-	}
-	if name := ">discovery</h1>"; !strings.Contains(buf.String(), name) || strings.Count(buf.String(), "discovery") != 2 {
-		t.Error("the bar, and nothing on the board, should say the map's name")
-	}
-}
-
 // The legend keys what the board is made of, and an opportunity is no part of a
 // story map: it is a file of its own that the board links to, and that link says
 // what it leads to. A board serving no opportunity mentions none, and one serving
@@ -428,12 +400,11 @@ func TestBuildStoryMapsPointsEachStoryAtItsCard(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(usmDir, "map-a.yaml"), []byte(mapYAML), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	outDir := t.TempDir()
-	if err := os.MkdirAll(filepath.Join(outDir, "story-map"), 0o755); err != nil {
+	b := emptyDirsBuilder(t)
+	b.USMDir = usmDir
+	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
-	b := Builder{USMDir: usmDir, OutDir: outDir}
-
 	built, err := b.buildStoryMaps(nil, nil)
 	if err != nil {
 		t.Fatal(err)
@@ -444,14 +415,14 @@ func TestBuildStoryMapsPointsEachStoryAtItsCard(t *testing.T) {
 		t.Fatalf("got cards %+v, want one on Map A", cards)
 	}
 	page, anchor, _ := strings.Cut(cards[0].Path, "#")
-	if page != "../story-map/map-a.html" {
-		t.Fatalf("got page %q, want the story's map", page)
+	if page != "../"+sharedBoard {
+		t.Fatalf("got page %q, want the board of the story's map", page)
 	}
-	html := readFile(t, filepath.Join(outDir, "story-map", "map-a.html"))
+	html := readPage(t, b, sharedBoard)
 	if anchor == "" || !strings.Contains(html, `id="`+anchor+`"`) {
 		t.Fatalf("expected the link's anchor %q to be a card's id on the board", anchor)
 	}
-	if !strings.Contains(html, ".opened-by-url:target") {
+	if !strings.Contains(html, ".frame .reached") {
 		t.Fatal("expected the board to ring the card a link lands on")
 	}
 }
@@ -499,15 +470,14 @@ func TestStoryMapPageIsFiledUnderItsKey(t *testing.T) {
 	b := emptyDirsBuilder(t)
 	writeFile(t, filepath.Join(b.USMDir, "discovery.yaml"), "name: 協働ディスカバリー\nactivities: []\n")
 	writeFile(t, filepath.Join(b.USMDir, "nameless.yaml"), "activities: []\n")
-	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
 
-	if html := readFile(t, filepath.Join(b.OutDir, "story-map", "discovery.html")); !strings.Contains(html, "協働ディスカバリー") {
+	if html := readFrame(t, b, "story-map/discovery.html"); !strings.Contains(html, "協働ディスカバリー") {
 		t.Error("the board filed under its key does not carry the map's name")
 	}
-	if html := readFile(t, filepath.Join(b.OutDir, "story-map", "nameless.html")); !strings.Contains(html, "<title>nameless - livt</title>") {
+	if html := readFrame(t, b, "story-map/nameless.html"); !strings.Contains(html, ">nameless</h2>") {
 		t.Error("a map with no name is not called by its key")
 	}
 	if _, err := os.Stat(filepath.Join(b.OutDir, "story-map", ".html")); !os.IsNotExist(err) {
@@ -526,12 +496,11 @@ func TestKeyWithOnlyAMappingLeadsToIt(t *testing.T) {
 			"          - key: fix-login-with-full-width-space\n            name: 全角スペースでログインできない\n")
 	writeFile(t, filepath.Join(b.MappingsDir, "fix-login-with-full-width-space.yaml"),
 		"name: 全角スペースを含むパスワードでログインできる\nrules:\n  - id: R-01\n    name: パスワードは入力どおりに比較する\n")
-	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
 
-	if html := readFile(t, filepath.Join(b.OutDir, "story-map", "fixes.html")); !strings.Contains(html, `href="../board/fixes.html#frame-mapping-fix-login-with-full-width-space"`) {
+	if html := readFrame(t, b, "story-map/fixes.html"); !strings.Contains(html, `href="../board/fixes.html#frame-mapping-fix-login-with-full-width-space"`) {
 		t.Error("the card does not lead to the mapping filed under its key")
 	}
 	progress := readFile(t, filepath.Join(b.OutDir, "opportunity-progress", "fixes.html"))

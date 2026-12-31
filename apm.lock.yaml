@@ -89,11 +89,11 @@ dependencies:
   - .claude/skills/preview-changes
   - .claude/skills/preview-changes/SKILL.md
   deployed_file_hashes:
-    .agents/skills/preview-changes/SKILL.md: sha256:dcd0f06d199a401c9fe12cf8d951c4111d7d0f1c5a7e4d516d6db1ffb337d33c
-    .claude/skills/preview-changes/SKILL.md: sha256:dcd0f06d199a401c9fe12cf8d951c4111d7d0f1c5a7e4d516d6db1ffb337d33c
+    .agents/skills/preview-changes/SKILL.md: sha256:4176e4388a0d2e177a9f989aac81ece65aa4f0e9453aafe4ee8c357ea029c87f
+    .claude/skills/preview-changes/SKILL.md: sha256:4176e4388a0d2e177a9f989aac81ece65aa4f0e9453aafe4ee8c357ea029c87f
   source: local
   local_path: ./plugins/livt-repository/skills/common/preview-changes
-  content_hash: sha256:779be38ed98e3e340f530b763d38dc60a4092af10eef23b397f5413cb3e4dcec
+  content_hash: sha256:f39ba377665a7c938f46e417b2b3389628a3eaabaeb596e35224ac0e1561b4d3
 - repo_url: _local/record-example-mapping
   name: record-example-mapping
   version: unknown
@@ -441,7 +441,7 @@ deployments:
   owners:
   - ./plugins/livt-repository/skills/common/preview-changes
   active_owner: ./plugins/livt-repository/skills/common/preview-changes
-  content_hash: sha256:dcd0f06d199a401c9fe12cf8d951c4111d7d0f1c5a7e4d516d6db1ffb337d33c
+  content_hash: sha256:4176e4388a0d2e177a9f989aac81ece65aa4f0e9453aafe4ee8c357ea029c87f
 - kind: project-relative
   target: claude
   value: .claude/skills/record-example-mapping
@@ -765,7 +765,7 @@ deployments:
   owners:
   - ./plugins/livt-repository/skills/common/preview-changes
   active_owner: ./plugins/livt-repository/skills/common/preview-changes
-  content_hash: sha256:dcd0f06d199a401c9fe12cf8d951c4111d7d0f1c5a7e4d516d6db1ffb337d33c
+  content_hash: sha256:4176e4388a0d2e177a9f989aac81ece65aa4f0e9453aafe4ee8c357ea029c87f
 - kind: project-relative
   target: codex
   value: .agents/skills/record-example-mapping

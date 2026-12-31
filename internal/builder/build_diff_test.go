@@ -92,55 +92,6 @@ func TestBuildDiffTakesNoSidebarEntry(t *testing.T) {
 	}
 }
 
-// livt:automates livt://mapping/review-diff-between-revisions/rule/R-05/example/EX-03
-// The way into the diff is the thing that changed. Reading a board, you want
-// to know whether this rule is new — and from there, what it used to say.
-func TestAChangedRuleIsMarkedOnItsBoardAndLeadsIntoTheDiff(t *testing.T) {
-	b := emptyDirsBuilder(t)
-	if err := b.resetGeneratedDirs(); err != nil {
-		t.Fatal(err)
-	}
-	writeFile(t, filepath.Join(b.MappingsDir, "checkout.yaml"), "rules:\n  - id: R-01\n    name: changed\n  - id: R-02\n    name: untouched\n")
-	b.diffByURI = map[string]diff.Became{"livt://mapping/checkout/rule/R-01": diff.BecameChanged}
-
-	if _, _, _, err := b.buildMappings(); err != nil {
-		t.Fatal(err)
-	}
-	out, err := os.ReadFile(filepath.Join(b.OutDir, "mapping", "checkout.html"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	page := string(out)
-
-	if !strings.Contains(page, `href="../diff.html#mapping/checkout/rule/R-01"`) {
-		t.Error("the changed rule's sticky does not lead into the diff")
-	}
-	if strings.Contains(page, "mapping/checkout/rule/R-02") {
-		t.Error("an unchanged rule is marked as though it had changed")
-	}
-}
-
-// A build given no revisions marks nothing. Every page renders the mark through
-// {{with}}, so this is the same absence that keeps the boards unchanged.
-func TestABoardCarriesNoMarksWithoutADiff(t *testing.T) {
-	b := emptyDirsBuilder(t)
-	if err := b.resetGeneratedDirs(); err != nil {
-		t.Fatal(err)
-	}
-	writeFile(t, filepath.Join(b.MappingsDir, "checkout.yaml"), "rules:\n  - id: R-01\n    name: a rule\n")
-
-	if _, _, _, err := b.buildMappings(); err != nil {
-		t.Fatal(err)
-	}
-	out, err := os.ReadFile(filepath.Join(b.OutDir, "mapping", "checkout.html"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if strings.Contains(string(out), diffPage) {
-		t.Error("a board built without revisions points at a diff")
-	}
-}
-
 // livt:automates livt://mapping/review-diff-between-revisions/rule/R-02/example/EX-05
 // livt:automates livt://mapping/review-diff-between-revisions/rule/R-08/example/EX-01
 // Rules, examples and questions gather under the mapping they hang off. A
@@ -247,80 +198,6 @@ func TestTheDiffReadsOnlyReportsTheRepositoryHolds(t *testing.T) {
 	}
 }
 
-// livt:automates livt://mapping/review-diff-between-revisions/rule/R-05/example/EX-05
-// What left the board goes back on it, in the language the board already has
-// for a sticky that is not agreed. A count says something went and nothing
-// about what it said, which is the reviewer's actual question.
-func TestABoardPutsBackWhatLeftItInThisDiff(t *testing.T) {
-	b := emptyDirsBuilder(t)
-	if err := b.resetGeneratedDirs(); err != nil {
-		t.Fatal(err)
-	}
-	writeFile(t, filepath.Join(b.MappingsDir, "checkout.yaml"),
-		"rules:\n  - id: R-01\n    name: still spec\n  - id: R-02\n    name: no longer spec\n    status: retired\n"+
-			"  - id: R-03\n    name: closed long ago\n    status: retired\n")
-	// R-02 was retired in this range and R-04 deleted outright; R-03 closed
-	// before it and is no business of this diff.
-	b.diffResult = &diff.Result{Changes: []diff.Change{
-		{URI: "livt://mapping/checkout/rule/R-02", Parent: "livt://mapping/checkout", Kind: uri.KindRule, Status: diff.StatusModified, Became: diff.BecameWithdrawn},
-		{URI: "livt://mapping/checkout/rule/R-04", Parent: "livt://mapping/checkout", Kind: uri.KindRule, Status: diff.StatusRemoved, Became: diff.BecameWithdrawn,
-			Lines: []diff.Line{{Op: diff.OpDel, Field: diff.Field{Value: "deleted outright"}}}},
-	}}
-	b.diffByURI = map[string]diff.Became{
-		"livt://mapping/checkout/rule/R-02": diff.BecameWithdrawn,
-		"livt://mapping/checkout/rule/R-04": diff.BecameWithdrawn,
-	}
-
-	if _, _, _, err := b.buildMappings(); err != nil {
-		t.Fatal(err)
-	}
-	out, err := os.ReadFile(filepath.Join(b.OutDir, "mapping", "checkout.html"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	page := string(out)
-
-	for _, want := range []string{"no longer spec", "deleted outright"} {
-		if !strings.Contains(page, want) {
-			t.Errorf("the board does not put back %q", want)
-		}
-	}
-	if strings.Contains(page, "closed long ago") {
-		t.Error("a rule closed before this range was put back; it left before the diff did")
-	}
-	// One sticky, one word. Retiring a rule is a modified record, so the old
-	// cut wore both "Changed" and a second stamp saying it was retired — one
-	// thing said twice, and the reader left to pick which is the answer.
-	if got := strings.Count(page, ">Withdrawn</a>"); got != 2 {
-		t.Errorf("%d stickies read as withdrawn, want the two this range lost", got)
-	}
-	if strings.Contains(page, ">Changed</a>") {
-		t.Error("a withdrawn sticky also reads as changed")
-	}
-}
-
-// A build given no revisions draws the active view and nothing else: the board
-// says what the team has agreed today, and a retired rule is not part of that.
-func TestABoardWithoutADiffPutsNothingBack(t *testing.T) {
-	b := emptyDirsBuilder(t)
-	if err := b.resetGeneratedDirs(); err != nil {
-		t.Fatal(err)
-	}
-	writeFile(t, filepath.Join(b.MappingsDir, "checkout.yaml"),
-		"rules:\n  - id: R-01\n    name: still spec\n  - id: R-02\n    name: no longer spec\n    status: retired\n")
-
-	if _, _, _, err := b.buildMappings(); err != nil {
-		t.Fatal(err)
-	}
-	out, err := os.ReadFile(filepath.Join(b.OutDir, "mapping", "checkout.html"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if strings.Contains(string(out), "no longer spec") {
-		t.Error("a board built without revisions shows a retired rule")
-	}
-}
-
 // livt:automates livt://mapping/review-diff-between-revisions/rule/R-03/example/EX-10
 // The entry's colour comes from its lines, because its lines now follow the
 // decision too. Nothing is painted on top of them.
@@ -334,62 +211,6 @@ func TestAWithdrawnEntryReadsRedFromItsOwnLines(t *testing.T) {
 	}
 	if strings.Contains(page, "entry-withdrawn") || strings.Contains(page, "own-text") {
 		t.Error("the entry is painted over its lines rather than read from them")
-	}
-}
-
-func renderedBoard(t *testing.T, b *Builder) string {
-	t.Helper()
-	if _, _, _, err := b.buildMappings(); err != nil {
-		t.Fatal(err)
-	}
-	out, err := os.ReadFile(filepath.Join(b.OutDir, "mapping", "checkout.html"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	return string(out)
-}
-
-// livt:automates livt://mapping/review-diff-between-revisions/rule/R-09/example/EX-01
-// What changed keeps its weight and what did not steps back, so the board says
-// where the change sits before a reader has found a single mark.
-func TestADiffBoardFadesWhatDidNotChange(t *testing.T) {
-	b := emptyDirsBuilder(t)
-	if err := b.resetGeneratedDirs(); err != nil {
-		t.Fatal(err)
-	}
-	writeFile(t, filepath.Join(b.MappingsDir, "checkout.yaml"), "rules:\n  - id: R-01\n    name: changed\n    examples:\n      - id: EX-01\n        name: untouched example\n  - id: R-02\n    name: untouched\nquestions:\n  - id: Q-01\n    text: untouched question\n")
-	b.diffByURI = map[string]diff.Became{"livt://mapping/checkout/rule/R-01": diff.BecameChanged}
-
-	page := renderedBoard(t, &b)
-
-	if strings.Contains(page, `id="rule-R-01" class="rule-card opened-by-url relative unchanged`) {
-		t.Error("the changed rule is faded with the stickies that did not change")
-	}
-	for _, want := range []string{
-		`id="rule-R-02" class="rule-card opened-by-url relative unchanged`,
-		`class="example-card opened-by-url relative unchanged`,
-		`class="question-card opened-by-url relative unchanged`,
-	} {
-		if !strings.Contains(page, want) {
-			t.Errorf("an unchanged sticky is not faded: no %q", want)
-		}
-	}
-}
-
-// livt:automates livt://mapping/review-diff-between-revisions/rule/R-09/example/EX-02
-// Fading is something said about a diff. A board built without one has nothing
-// to step back from, so every sticky keeps its weight.
-func TestABoardWithoutADiffFadesNothing(t *testing.T) {
-	b := emptyDirsBuilder(t)
-	if err := b.resetGeneratedDirs(); err != nil {
-		t.Fatal(err)
-	}
-	writeFile(t, filepath.Join(b.MappingsDir, "checkout.yaml"), "rules:\n  - id: R-01\n    name: a rule\n")
-
-	page := renderedBoard(t, &b)
-
-	if strings.Contains(page, "relative unchanged") || strings.Contains(page, `class="unchanged `) {
-		t.Error("a board built without a diff fades a sticky")
 	}
 }
 
@@ -430,7 +251,7 @@ func TestBuildDiffSetsAChangedStickyBesideWhatItWas(t *testing.T) {
 }
 
 // livt:automates livt://mapping/review-diff-between-revisions/rule/R-08/example/EX-02
-// livt:automates livt://mapping/review-diff-between-revisions/rule/R-08/example/EX-05
+// livt:automates livt://mapping/review-diff-between-revisions/rule/R-08/example/EX-07
 // An example is no row of its own: it is read under its rule. It still lands
 // where a link to it points and says what became of it, so the list misses
 // none of the URIs the diff counts.
@@ -447,7 +268,7 @@ func TestBuildDiffReadsAnExampleUnderItsRule(t *testing.T) {
 	if !strings.Contains(page, `id="mapping/checkout/rule/R-01/example/EX-01"`) {
 		t.Error("a link to the example has nowhere to land")
 	}
-	if !strings.Contains(page, `>livt://mapping/checkout/rule/R-01/example/EX-01&nbsp;<svg`) {
+	if !strings.Contains(page, `>livt://mapping/checkout/rule/R-01/example/EX-01<`) {
 		t.Error("the example does not carry its own URI")
 	}
 	if got := strings.Count(page, `data-item="`); got != 1 {
@@ -519,24 +340,6 @@ func TestBuildDiffListsNoItemForAMappingWithNothingOfItsOwn(t *testing.T) {
 				t.Error("the mapping's heading does not say what became of it")
 			}
 		})
-	}
-}
-
-// livt:automates livt://mapping/review-diff-between-revisions/rule/R-09/example/EX-03
-// A board nothing on which changed keeps every sticky. Faded all over, it would
-// point at nothing, and read as though the whole board were being withdrawn.
-func TestADiffBoardWithNothingChangedFadesNothing(t *testing.T) {
-	b := emptyDirsBuilder(t)
-	if err := b.resetGeneratedDirs(); err != nil {
-		t.Fatal(err)
-	}
-	writeFile(t, filepath.Join(b.MappingsDir, "checkout.yaml"), "rules:\n  - id: R-01\n    name: a rule\n")
-	b.diffByURI = map[string]diff.Became{"livt://mapping/checkout-v2/rule/R-01": diff.BecameChanged}
-
-	page := renderedBoard(t, &b)
-
-	if strings.Contains(page, "relative unchanged") || strings.Contains(page, `class="unchanged `) {
-		t.Error("a board nothing on which changed is faded")
 	}
 }
 

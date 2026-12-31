@@ -271,27 +271,6 @@ func TestBoardRepeatsNoAnchor(t *testing.T) {
 	}
 }
 
-// livt:automates livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-09/example/EX-04
-// livt:automates livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-09/example/EX-05
-// A diff build keeps the single pages, for the marks they carry.
-func TestSinglePagesLeadBackToTheirBoard(t *testing.T) {
-	b := boardsBuilder(t)
-	b.singlePages = true
-	if err := b.Build(); err != nil {
-		t.Fatal(err)
-	}
-	for page, back := range map[string]string{
-		"mapping/z-first.html":         "../board/demo.html#frame-mapping-z-first",
-		"mapping/loose.html":           "../" + sharedBoard + "#frame-mapping-loose",
-		"story-map/demo.html":          "../board/demo.html#frame-map-demo",
-		"opportunity-canvas/demo.html": "../opportunity/demo.html",
-	} {
-		if _, ok := linkText(readPage(t, b, page), back); !ok {
-			t.Errorf("%s does not lead back to %s", page, back)
-		}
-	}
-}
-
 var movedTo = regexp.MustCompile(`var to = "([^"#]+)#([^"]+)", on = "([^"]*)"`)
 
 // follow is where a link to a page and a place on it ends up, as the script of
@@ -312,27 +291,24 @@ func follow(t *testing.T, b Builder, page, anchor string) (string, string) {
 // livt:automates livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-09/example/EX-01
 // livt:automates livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-09/example/EX-02
 // livt:automates livt://mapping/see-canvas-to-mappings-on-one-board/rule/R-09/example/EX-03
-// Every place on a single page that a livt resource's URL can name is walked
-// from the pages as they were drawn, so none that was shared leads nowhere.
+// Every URL that can be copied off a board is walked, so none that was shared leads
+// nowhere.
 func TestEverySharedURLLandsOnTheBoard(t *testing.T) {
-	drawn := filledBuilder(t)
-	drawn.singlePages = true
-	if err := drawn.Build(); err != nil {
-		t.Fatal(err)
-	}
-	b := drawn
-	b.singlePages, b.OutDir = false, t.TempDir()
+	b := filledBuilder(t)
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
 
-	place := regexp.MustCompile(` id="((?:rule|question|story)-[^"]+)"`)
+	copied := regexp.MustCompile(` href="\.\./([^"#]+)#((?:rule|question|story)-[^"]+)" data-copy-link`).FindAllStringSubmatch(readPage(t, b, "board/shopping.html"), -1)
 	kinds := map[string]bool{}
 	for _, page := range []string{"mapping/checkout.html", "story-map/shopping.html", "opportunity-canvas/shopping.html"} {
 		anchors := []string{""}
-		for _, m := range place.FindAllStringSubmatch(readPage(t, drawn, page), -1) {
-			anchors = append(anchors, m[1])
-			kind, _, _ := strings.Cut(m[1], "-")
+		for _, m := range copied {
+			if m[1] != page {
+				continue
+			}
+			anchors = append(anchors, m[2])
+			kind, _, _ := strings.Cut(m[2], "-")
 			kinds[kind] = true
 		}
 		for _, anchor := range anchors {

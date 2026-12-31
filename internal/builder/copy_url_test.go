@@ -17,7 +17,6 @@ func TestEveryLivtResourceCanHaveItsURLCopied(t *testing.T) {
 	writeFile(t, filepath.Join(b.DesignRulesDir, "lists-narrow.yaml"), "interfaces: [gui]\nname: 一覧は絞り込める\n")
 	writeFile(t, filepath.Join(b.AutomationsDir, "domain.json"), `{"repo": "acme/domain", "citations": [], "domain_rules": [
   {"key": "cart-is-not-an-order", "name": "カートは注文ではない", "terms": ["livt://ubiquitous/cart"], "file": "cart.go", "line": 1}]}`)
-	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
@@ -27,22 +26,17 @@ func TestEveryLivtResourceCanHaveItsURLCopied(t *testing.T) {
 		page, href string
 	}{
 		{uri.KindMapping, "board/shopping.html", "../mapping/checkout.html"},
-		{uri.KindMapping, "mapping/checkout.html", "../mapping/checkout.html"},
-		{uri.KindRule, "mapping/checkout.html", "#rule-R-01"},
 		{uri.KindRule, "board/shopping.html", "../mapping/checkout.html#rule-R-01"},
 		{uri.KindRule, "tasks.html", "mapping/checkout.html#rule-R-03"},
-		{uri.KindExample, "mapping/checkout.html", "#rule-R-01-example-EX-01"},
-		{uri.KindQuestion, "mapping/checkout.html", "#question-Q-01"},
+		{uri.KindExample, "board/shopping.html", "../mapping/checkout.html#rule-R-01-example-EX-01"},
+		{uri.KindQuestion, "board/shopping.html", "../mapping/checkout.html#question-Q-01"},
 		{uri.KindQuestion, "tasks.html", "mapping/checkout.html#question-Q-01"},
 		{uri.KindStoryMap, "board/shopping.html", "../story-map/shopping.html"},
-		{uri.KindStoryMap, "story-map/shopping.html", "../story-map/shopping.html"},
 		{uri.KindOpportunity, "opportunities.html", "opportunity/shopping.html"},
 		{uri.KindOpportunity, "opportunity/shopping.html", "../opportunity/shopping.html"},
 		{uri.KindOpportunityCanvas, "board/shopping.html", "../opportunity-canvas/shopping.html"},
-		{uri.KindOpportunityCanvas, "opportunity-canvas/shopping.html", "../opportunity-canvas/shopping.html"},
 		{uri.KindStory, "stories.html", "story/checkout.html"},
 		{uri.KindStory, "story/checkout.html", "../story/checkout.html"},
-		{uri.KindStory, "story-map/shopping.html", "#story-checkout"},
 		{uri.KindStory, "board/shopping.html", "../story-map/shopping.html#story-checkout"},
 		{uri.KindTerm, "ubiquitous.html", "term/order/cart.html"},
 		{uri.KindTerm, "term/cart.html", "../term/cart.html"},

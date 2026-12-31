@@ -203,7 +203,7 @@ func TestBuildLeavesAutomationOffWhenNothingWasCollected(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if html := readRendered(t, filepath.Join(b.OutDir, "mapping", "checkout.html")); strings.Contains(html, "Automated by a test") {
+	if html := readFrame(t, b, "mapping/checkout.html"); strings.Contains(html, "Automated by a test") {
 		t.Fatal("the board explains an automated mark with no report behind it")
 	}
 	if html := readRendered(t, filepath.Join(b.OutDir, "tasks.html")); strings.Contains(html, "Un-automated Rules") {
@@ -226,12 +226,11 @@ func TestBuildReadsNoAutomationOffTheRetiredFlag(t *testing.T) {
 			"    automated: true\n")
 	writeAutomations(t, b, "livt://mapping/checkout/rule/R-01")
 
-	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
 
-	html := readRendered(t, filepath.Join(b.OutDir, "mapping", "checkout.html"))
+	html := readFrame(t, b, "mapping/checkout.html")
 	if got := strings.Count(html, `class="test-chip `); got != 1 {
 		t.Fatalf("test chips rendered %d times, want once: the flag alone marks nothing", got)
 	}
@@ -780,7 +779,7 @@ func renderFoldedList(t *testing.T) string {
 	em.StoryKey = domain.StoryKey{Value: "checkout"}
 	views := map[string]mappingView{"checkout": newMappingView(board{Mapping: em.Active()}, "Story", "", nil, nil, nil)}
 	var buf bytes.Buffer
-	if err := renderStory(&buf, i18n.En, &domain.Story{Key: em.StoryKey, Name: "Story"}, "", "", nil, nil, asList(views, "checkout"), nil); err != nil {
+	if err := renderStory(&buf, i18n.En, &domain.Story{Key: em.StoryKey, Name: "Story"}, "", "", nil, nil, (&Builder{}).asList(views, "checkout"), nil); err != nil {
 		t.Fatal(err)
 	}
 	return buf.String()
@@ -931,7 +930,6 @@ func TestBuildNamesABoardByItsOwnNameThenItsStorysThenItsKey(t *testing.T) {
 	writeFile(t, filepath.Join(b.StoriesDir, "storied.md"), "---\nname: ストーリーの名前\n---\n")
 	writeFile(t, filepath.Join(b.MappingsDir, "bare.yaml"), "rules: []\n")
 
-	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
@@ -942,8 +940,8 @@ func TestBuildNamesABoardByItsOwnNameThenItsStorysThenItsKey(t *testing.T) {
 		"storied": "ストーリーの名前",
 		"bare":    "bare",
 	} {
-		html := readRendered(t, filepath.Join(b.OutDir, "mapping", key+".html"))
-		if !strings.Contains(html, "<title>"+want+" - livt</title>") {
+		html := readFrame(t, b, "mapping/"+key+".html")
+		if !strings.Contains(html, ">"+want+"</h2>") {
 			t.Errorf("mapping %s is not titled %q", key, want)
 		}
 		if sticky := storySticky(t, html); !strings.Contains(sticky, want) {
@@ -968,12 +966,11 @@ func TestBuildCallsAStorylessMappingByItsNameEverywhere(t *testing.T) {
 			"  - id: R-01\n"+
 			"    name: パスワードの前後の空白は取り除かない\n")
 
-	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
 
-	board := readRendered(t, filepath.Join(b.OutDir, "mapping", "fix-login.html"))
+	board := readFrame(t, b, "mapping/fix-login.html")
 	if sticky := storySticky(t, board); !strings.HasPrefix(sticky, "<div") || !strings.Contains(sticky, name) {
 		t.Errorf("yellow sticky = %q, want an unlinked sticky reading %q", sticky, name)
 	}
@@ -996,12 +993,11 @@ func TestBuildKeepsAMappingsNameApartFromItsStorys(t *testing.T) {
 	writeFile(t, filepath.Join(b.MappingsDir, "checkout.yaml"), "name: 決済の境界\nrules: []\n")
 	writeFile(t, filepath.Join(b.StoriesDir, "checkout.md"), "---\nname: 決済する\n---\n")
 
-	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
 
-	sticky := storySticky(t, readRendered(t, filepath.Join(b.OutDir, "mapping", "checkout.html")))
+	sticky := storySticky(t, readFrame(t, b, "mapping/checkout.html"))
 	if !strings.Contains(sticky, `<a href="../story/checkout.html"`) || !strings.Contains(sticky, "決済の境界") {
 		t.Errorf("yellow sticky = %q, want the board's own name linking to the story page", sticky)
 	}

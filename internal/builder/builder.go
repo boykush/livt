@@ -56,10 +56,6 @@ type Builder struct {
 	// Every page that is also a frame leads back through it, so it is derived
 	// before the pages are written.
 	boards *boardIndex
-	// singlePages draws each canvas, map and mapping on a page of its own beside
-	// its board. Only a diff build does, for the marks a board does not carry;
-	// any other leaves at that page one that leads to the frame.
-	singlePages bool
 	// reports are the run's collected reports. `livt serve` rebuilds on every
 	// edit, so they are reloaded per build rather than held across them.
 	reports *collect.Reports
@@ -134,9 +130,13 @@ type sidebarCounts struct {
 // computeCounts tallies every resource type so the shared sidebar can show
 // per-type counts on each hub page.
 func (b *Builder) computeCounts() (sidebarCounts, error) {
-	boards, err := b.deriveBoards()
-	if err != nil {
-		return sidebarCounts{}, err
+	boards := 0
+	if b.drawsBoards() {
+		index, err := b.deriveBoards()
+		if err != nil {
+			return sidebarCounts{}, err
+		}
+		boards = len(index.boards)
 	}
 	stories, err := parser.ParseAllStories(b.StoriesDir)
 	if err != nil {
@@ -184,7 +184,7 @@ func (b *Builder) computeCounts() (sidebarCounts, error) {
 	return sidebarCounts{
 		opportunities: len(opportunities),
 		tasks:         tasks,
-		boards:        len(boards.boards),
+		boards:        boards,
 		stories:       len(stories),
 		terms:         len(terms),
 		designRules:   len(designRules),
@@ -289,22 +289,23 @@ func (b *Builder) Build() error {
 	for _, story := range stories {
 		mappingPath := ""
 		if b.hasExampleMapping(story.Key) {
-			mappingPath = "../" + b.onBoard(mappingPoint(story.Key.Value))
+			mappingPath = b.linkTo("../", mappingPoint(story.Key.Value))
 		}
 
 		// Story-page links resolve from the story/ directory ("../board/..").
 		opportunities := storyToMaps[story.Key.Value]
 
 		storyOutPath := filepath.Join(b.OutDir, "story", story.Key.Value+".html")
-		if err := b.buildStory(storyOutPath, story, mappingPath, opportunities, maps.StoryCards[story.Key.Value], asList(mappingViews, story.Key.Value)); err != nil {
+		if err := b.buildStory(storyOutPath, story, mappingPath, opportunities, maps.StoryCards[story.Key.Value], b.asList(mappingViews, story.Key.Value)); err != nil {
 			return err
 		}
 		fmt.Printf("  %s\n", strings.TrimPrefix(storyOutPath, b.OutDir+"/"))
 
 		// List links resolve from the output root, not the story/ directory.
-		listMappingPath := ""
-		if mappingPath != "" {
-			listMappingPath = b.onBoard(mappingPoint(story.Key.Value))
+		listMappingPath := strings.TrimPrefix(mappingPath, "../")
+		if !b.drawsBoards() {
+			// The mapping is on the story's own page, below.
+			mappingPath = ""
 		}
 		listOpportunities := rootRelativeOpportunities(opportunities)
 		storyOpportunitySets = append(storyOpportunitySets, listOpportunities)
@@ -324,8 +325,10 @@ func (b *Builder) Build() error {
 	if err != nil {
 		return err
 	}
-	if err := b.buildBoards(framed{canvases: canvasViews, maps: maps.Views, mappings: mappingViews}); err != nil {
-		return err
+	if b.drawsBoards() {
+		if err := b.buildBoards(framed{canvases: canvasViews, maps: maps.Views, mappings: mappingViews}); err != nil {
+			return err
+		}
 	}
 
 	// Unfinished items inherit their story's opportunities (mapping → story →
@@ -352,7 +355,7 @@ func (b *Builder) Build() error {
 	}
 
 	// Hub pages share the sidebar; index.html is the list of boards and the
-	// site's landing page.
+	// site's landing page, or leads to the diff on a site with no boards.
 	if err := b.buildSearch(); err != nil {
 		return err
 	}
@@ -395,7 +398,6 @@ func (b *Builder) Build() error {
 // asked one for.
 func (b *Builder) computeDiff() error {
 	b.diffResult, b.diffByURI = nil, nil
-	b.singlePages = b.singlePages || b.Diff != nil
 	if b.Diff == nil {
 		return nil
 	}

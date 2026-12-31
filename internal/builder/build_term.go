@@ -174,7 +174,7 @@ func (b *Builder) termBoardGroups(boards []uri.Parsed, prefix string) []termBoar
 				continue
 			}
 			name, _ := b.linkName(board)
-			group.Boards = append(group.Boards, termBoardLink{Name: name, Href: prefix + b.onBoard(board)})
+			group.Boards = append(group.Boards, termBoardLink{Name: name, Href: b.linkTo(prefix, board)})
 		}
 		if len(group.Boards) > 0 {
 			groups = append(groups, group)

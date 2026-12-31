@@ -2,7 +2,6 @@ package builder
 
 import (
 	"fmt"
-	"os"
 	"path/filepath"
 	"strings"
 
@@ -75,18 +74,15 @@ func (b *Builder) buildMappings() (map[string]mappingView, taskSet, map[string]m
 
 		ubiquitous := b.resolveTermCards(em.Ubiquitous, "../")
 
-		outPath := filepath.Join(b.OutDir, "mapping", em.StoryKey.Value+".html")
 		hrefs, terms := b.domainRuleHrefs(em, domainRules, "../")
-		if err := b.buildMapping(outPath, em, name, storyPath, ubiquitous, b.automationKnown, hrefs, terms); err != nil {
+		if err := b.leadOn(mappingPoint(em.StoryKey.Value)); err != nil {
 			return nil, taskSet{}, nil, err
 		}
-		fmt.Printf("  %s\n", strings.TrimPrefix(outPath, b.OutDir+"/"))
 
-		// A board draws what is agreed today. What a diff marks is read on the
-		// mapping's own page.
-		views[em.StoryKey.Value] = newMappingView(board{
-			Mapping: em.Active(), AutomationKnown: b.automationKnown, DomainRuleHrefs: hrefs, DomainRuleTerms: terms,
-		}, name, storyPath, ubiquitous, nil, nil)
+		bd := b.boardFor(em, b.automationKnown)
+		bd.DomainRuleHrefs, bd.DomainRuleTerms = hrefs, terms
+		views[em.StoryKey.Value] = newMappingView(bd, name, storyPath, ubiquitous,
+			b.diffMark("../", uri.Mapping(em.StoryKey.Value)), b.diffMarks("../"))
 		// The Tasks page renders at the output root, so its links resolve from
 		// there, not from the mapping/ directory.
 		open.add(b.collectTasks(em, name, strings.TrimPrefix(storyPath, "../")))
@@ -189,12 +185,13 @@ func (b *Builder) collectTasks(em *domain.ExampleMapping, mappingName, storyPath
 }
 
 // asList is a story's example mapping as its page lists it, nil when it has none.
-func asList(views map[string]mappingView, storyKey string) *mappingView {
+// On a site with no boards a link to a sticky lands in the list.
+func (b *Builder) asList(views map[string]mappingView, storyKey string) *mappingView {
 	view, ok := views[storyKey]
 	if !ok {
 		return nil
 	}
-	view.List, view.Page = true, "../"+uri.MappingPage(storyKey)
+	view.List, view.Landing, view.Page = true, !b.drawsBoards(), "../"+uri.MappingPage(storyKey)
 	return &view
 }
 
@@ -222,22 +219,4 @@ func (b *Builder) domainRuleHrefs(em *domain.ExampleMapping, rules *codification
 		}
 	}
 	return hrefs, terms
-}
-
-func (b *Builder) buildMapping(path string, em *domain.ExampleMapping, name, storyPath string, ubiquitous []termCard, known bool, domainRuleHrefs, domainRuleTerms map[string]string) error {
-	if moved, err := b.moveToBoard(uri.Parsed{Kind: uri.KindMapping, StoryKey: em.StoryKey.Value}); moved || err != nil {
-		return err
-	}
-	f, err := os.Create(path)
-	if err != nil {
-		return err
-	}
-	defer f.Close()
-	// The board is one level down, so the diff it points back to is too.
-	bd := b.boardFor(em, known)
-	bd.Back = b.backToFrame(uri.KindMapping, em.StoryKey.Value)
-	bd.DomainRuleHrefs = domainRuleHrefs
-	bd.DomainRuleTerms = domainRuleTerms
-	return renderMapping(f, b.Lang, bd, name, storyPath, ubiquitous,
-		b.diffMark("../", uri.Mapping(em.StoryKey.Value)), b.diffMarks("../"))
 }

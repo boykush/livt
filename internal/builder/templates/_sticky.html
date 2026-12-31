@@ -54,17 +54,10 @@ the list on a story's page, inside an element that says data-view="list".
   {{/* A withdrawn sticky keeps its dashed edge here, on the accent the row has room for. */}}
   [data-view="list"] .ghost { border-style: solid solid solid dashed; }
   {{/*
-  A sticky the board is only showing because it left: struck through, so that it
+  A sticky that is only shown because it left: struck through, so that it
   reads as no longer agreed without resting on its gray alone. Gray, because pale blue is a provisional rule.
   */}}
   .ghost .sticky-text { text-decoration: line-through; text-decoration-color: #9ca3af; }
-  {{/*
-  On a board built with a diff, what did not change steps back, so the marked
-  stickies say where the change sits without a reader hunting for the marks.
-  */}}
-  .unchanged { opacity: 0.4; }
-  {{/* Fading lifts a sticky's shadow from under it, so a faded one has none. */}}
-  .unchanged::after { content: none; }
   [data-view="list"] :is(.rule-card, .question-card) { color: #111827; }
   [data-view="list"] .question-card { font-size: 1rem; }
   [data-view="list"] .example-card { padding: 0.625rem 1.25rem; }
@@ -83,8 +76,7 @@ the list on a story's page, inside an element that says data-view="list".
 
 {{define "mapping-wall"}}
 {{/*
-An example mapping as it lies in its frame, on its own page and on a board of
-several. Its dot (.) is a mappingView.
+An example mapping as it lies in its frame on a board. Its dot (.) is a mappingView.
 */}}
 {{/*
 The story and the terms it speaks in stand together in the first row: both are
@@ -92,9 +84,8 @@ known before the conversation starts. The terms are one sticky, so the row
 stays one row however many there are.
 */}}
 <div class="story-row flex flex-wrap items-start gap-4 mb-6">
-<div class="{{if and .Fade (not .Diff)}}unchanged {{end}}w-[180px]">
+<div class="w-[180px]">
 {{template "resource-sticky" (headSticky "story" (and .StoryPath (t "label.story")) .Name .StoryPath)}}
-{{with .Diff}}<div class="mt-2">{{template "diff-mark" .}}</div>{{end}}
 </div>
 {{with .OnMap}}{{template "sticky-link" (stickyLink "story map" (t "label.story-map") .Name .Path)}}{{end}}
 {{template "terms-sticky" .Ubiquitous}}
@@ -138,7 +129,7 @@ the board's grid lines the rules back up into one row. Its dot (.) is a mappingV
 <div class="list-head items-baseline gap-2">
   <span class="w-2.5 h-2.5 rounded-sm bg-blue-400"></span>
   <h2 class="text-sm font-semibold text-gray-800">{{t "label.rules"}}</h2>
-  <span class="text-xs text-gray-400">{{len .Mapping.Rules}}</span>
+  <span class="text-xs text-gray-400">{{len .Mapping.Active.Rules}}</span>
 </div>
 {{end}}
 {{range $i, $rule := .Mapping.Rules}}
@@ -149,7 +140,7 @@ the board's grid lines the rules back up into one row. Its dot (.) is a mappingV
     <div class="list-head items-baseline gap-2">
       <span class="w-2.5 h-2.5 rounded-sm bg-red-400"></span>
       <h2 class="text-sm font-semibold text-gray-800">{{t "label.questions"}}</h2>
-      <span class="text-xs text-gray-400">{{len .Mapping.Questions}}</span>
+      <span class="text-xs text-gray-400">{{len .Mapping.Active.Questions}}</span>
     </div>
     <div class="question-stack" role="group" aria-label="{{t "label.questions"}}">
     {{range .Mapping.Questions}}
@@ -167,15 +158,15 @@ A rule of an example mapping with its examples under it: a blue sticky on the
 board, and in the list a row that folds. Its dot (.) is a ruleGroup.
 */}}
 {{$i := .Index}}{{$rule := .Rule}}
-<div class="rule-group" data-rule-group{{if $rule.Examples}} data-foldable{{end}}>
+<div class="rule-group" data-rule-group{{if $rule.Examples}} data-foldable{{if .Open}} data-open{{end}}{{end}}>
   {{/* A provisional rule wears a paler blue than an agreed one: it is a rule, and
   the shade says it is not agreed yet. The stamp says so in words, so telling the
   two apart never rests on colour alone. */}}
   {{$ruleGhost := index $.Ghosts (ruleURI $.Mapping.StoryKey.Value $rule.ID)}}
-  <div{{if $rule.ID}}{{with $.StickyID (ruleAnchor $rule.ID)}} id="{{.}}"{{end}}{{end}} class="rule-card opened-by-url relative {{if and $.Fade (not (index $.DiffMarks (ruleURI $.Mapping.StoryKey.Value $rule.ID)))}}unchanged {{end}}{{if $ruleGhost}}ghost bg-gray-50 border border-gray-400 border-dashed text-gray-500{{else if $rule.Proposed}}opened-provisional-rule bg-sticky-provisional-rule border-sky-300 sticky-shadow text-gray-800{{else}}opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800{{end}} px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div{{if $rule.ID}}{{with $.StickyID (ruleAnchor $rule.ID)}} id="{{.}}"{{end}}{{end}} class="rule-card opened-by-url relative {{if $ruleGhost}}ghost bg-gray-50 border border-gray-400 border-dashed text-gray-500{{else if $rule.Proposed}}opened-provisional-rule bg-sticky-provisional-rule border-sky-300 sticky-shadow text-gray-800{{else}}opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800{{end}} px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     {{if not $.List}}
     {{else if $rule.Examples}}
-    <button type="button" data-fold aria-expanded="false" aria-controls="examples-{{$i}}" aria-label="{{t "label.examples"}}" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
+    <button type="button" data-fold aria-expanded="{{.Open}}" aria-controls="examples-{{$i}}" aria-label="{{t "label.examples"}}" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     {{else}}
     <span class="rule-fold w-4 shrink-0" aria-hidden="true"></span>
     {{end}}
@@ -265,7 +256,7 @@ to stay unique on the board while the badge keeps showing the local id. The
 two reading differently costs nothing: what a click copies is the URL.
 */}}
 {{$exGhost := index $.Ghosts (exampleURI $.Mapping.StoryKey.Value $rule.ID .ID)}}
-<div{{if and $rule.ID .ID}}{{with $.StickyID (exampleAnchor $rule.ID .ID)}} id="{{.}}"{{end}}{{end}} class="example-card opened-by-url relative {{if and $.Fade (not (index $.DiffMarks (exampleURI $.Mapping.StoryKey.Value $rule.ID .ID)))}}unchanged {{end}}{{if $exGhost}}ghost bg-gray-50 border border-gray-400 border-dashed text-gray-500{{else}}opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700{{end}} px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div{{if and $rule.ID .ID}}{{with $.StickyID (exampleAnchor $rule.ID .ID)}} id="{{.}}"{{end}}{{end}} class="example-card opened-by-url relative {{if $exGhost}}ghost bg-gray-50 border border-gray-400 border-dashed text-gray-500{{else}}opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700{{end}} px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   {{if and $rule.ID .ID}}{{template "id-badge" exampleBadge $.Page $rule.ID .ID}}{{end}}
   <div class="example-body min-w-0">
   <span class="sticky-text">{{.Name}}</span>
@@ -291,7 +282,7 @@ An open question, as a red sticky. Its dot (.) is a questionSticky.
 {{with .Question}}
 {{/* Keyed questions get an anchor so the Tasks page can link to the sticky. */}}
 {{$qGhost := index $.Ghosts (questionURI $.Mapping.StoryKey.Value .ID)}}
-<div{{if .ID}}{{with $.StickyID (questionAnchor .ID)}} id="{{.}}"{{end}}{{end}} class="question-card opened-by-url relative {{if and $.Fade (not (index $.DiffMarks (questionURI $.Mapping.StoryKey.Value .ID)))}}unchanged {{end}}{{if $qGhost}}ghost bg-gray-50 border border-gray-400 border-dashed text-gray-500{{else}}opened-question bg-sticky-question border-red-400 sticky-shadow text-gray-700{{end}} px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div{{if .ID}}{{with $.StickyID (questionAnchor .ID)}} id="{{.}}"{{end}}{{end}} class="question-card opened-by-url relative {{if $qGhost}}ghost bg-gray-50 border border-gray-400 border-dashed text-gray-500{{else}}opened-question bg-sticky-question border-red-400 sticky-shadow text-gray-700{{end}} px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   {{if .ID}}{{template "id-badge" questionBadge $.Page .ID}}{{end}}
   <span class="sticky-text">{{.Text}}</span>
   {{with index $.DiffMarks (questionURI $.Mapping.StoryKey.Value .ID)}}{{template "diff-mark" .}}{{end}}
@@ -331,6 +322,20 @@ or, for a key nothing holds, a dashed one showing the key as written.
       fold(group, !group.hasAttribute("data-open"));
     });
   });
+
+  // A link to an example lands on it, so its rule unfolds.
+  function land() {
+    var id = location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch (e) {}
+    var example = id && document.getElementById(id);
+    if (!example || !example.classList.contains("example-card")) return;
+    var group = example.closest('[data-view="list"] [data-foldable]');
+    if (!group || group.hasAttribute("data-open")) return;
+    fold(group, true);
+    example.scrollIntoView();
+  }
+  addEventListener("hashchange", land);
+  land();
 })();
 </script>
 {{end}}

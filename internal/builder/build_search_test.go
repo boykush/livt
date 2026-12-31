@@ -99,15 +99,14 @@ func TestSearchOfAnEmptyRepositoryIsAnEmptyList(t *testing.T) {
 
 func TestEveryPageCanSearch(t *testing.T) {
 	b := filledBuilder(t)
-	b.singlePages = true
 	if err := b.Build(); err != nil {
 		t.Fatal(err)
 	}
 	for _, page := range pages {
-		if page == "story-maps.html" {
+		html := readPage(t, b, page)
+		if strings.Contains(html, "location.replace(") {
 			continue // Only leads elsewhere.
 		}
-		html := readPage(t, b, page)
 		prefix := strings.Repeat("../", strings.Count(filepath.ToSlash(page), "/"))
 		for _, want := range []string{
 			`<dialog id="search-window"`,
