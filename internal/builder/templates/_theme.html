@@ -10,6 +10,11 @@ lies under the sticky and over what it is stuck on, so that surface isolates.
 Link text that points at a livt resource, wherever it stands, is
 underlined in the colour of the kind. The underline says enough, so it has no
 chevron.
+
+The sticky a URL leads to has a frame around it. The frame is black, a colour
+no livt resource, no diff and no automation has, so it stands out alike on all of
+them. A board of several frames says itself which sticky was reached, because a move
+inside it changes the address without changing :target.
 */}}
 <script>
   tailwind.config = {
@@ -41,6 +46,14 @@ chevron.
   .sticky-shadow::after {
     content: ""; position: absolute; z-index: -1; right: 5px; bottom: 5px; width: 38px; height: 10px;
     box-shadow: 0 5px 3px rgb(0 0 0 / 0.24); transform: rotate(4deg);
+  }
+  body:not([data-board]) .opened-by-url:target, .frame .reached, .frame.reached .board-frame {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 calc(5px / var(--zoom, 1)) #111827;
+  }
+  body:not([data-board]) .opened-by-url:target { animation: opened-by-url 1.1s ease-out 1; }
+  @keyframes opened-by-url {
+    0%       { box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgb(17 24 39 / 0); }
+    30%, 65% { box-shadow: 0 0 0 2px #fff, 0 0 0 9px rgb(17 24 39 / 0.9); }
   }
   a.text-link { text-decoration: underline 1.5px var(--kind); text-underline-offset: 4px; }
   a.text-link:hover { text-decoration-thickness: 2.5px; }

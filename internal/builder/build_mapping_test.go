@@ -90,10 +90,10 @@ func TestRenderMappingFlashesEveryLinkableStickyKind(t *testing.T) {
 	html := buf.String()
 
 	for _, kind := range []string{"rule-card", "example-card", "question-card"} {
-		if !strings.Contains(html, "."+kind) || !strings.Contains(html, "-card):target {") {
+		if !strings.Contains(html, ".opened-by-url:target {") {
 			t.Errorf("expected a %s to flash when a deep link lands on it", kind)
 		}
-		if !strings.Contains(html, `class="`+kind+` relative`) {
+		if !strings.Contains(html, `class="`+kind+` opened-by-url relative`) {
 			t.Errorf("expected the %s markup to carry the class the flash keys on", kind)
 		}
 	}

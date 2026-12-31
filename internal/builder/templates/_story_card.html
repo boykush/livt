@@ -7,7 +7,7 @@ story's page. On a board of several frames, a story whose example
 mapping is one of them has a sticky under its card that leads to it.
 */}}
 {{if .Key}}
-<div id="{{storyCardAnchor .Key}}" class="story-card relative scroll-mt-24">
+<div id="{{storyCardAnchor .Key}}" class="story-card opened-by-url relative scroll-mt-24">
   {{template "resource-sticky" (storyCardSticky .)}}
   {{template "id-badge" storyBadge .Page .Key}}
 </div>
