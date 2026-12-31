@@ -265,7 +265,7 @@ func TestRenderStoryMapKeyedCardCarriesIDAnchorAndCopyLink(t *testing.T) {
 	if strings.Contains(html, "🔗") {
 		t.Fatal("expected the copy-link badge to carry no emoji")
 	}
-	if !strings.Contains(html, `class="story-card opened-by-url relative scroll-mt-24"`) {
+	if !strings.Contains(html, `class="story-card opened-by-url opened-story relative scroll-mt-24"`) {
 		t.Fatal("expected anchored story cards to keep a scroll margin so deep links land on the card")
 	}
 }
