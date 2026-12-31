@@ -217,6 +217,20 @@ func TestAStorysListMarksWhatChangedAndPutsBackWhatLeft(t *testing.T) {
 	}
 }
 
+// A link that led to a sticky on a board leads into this list, so what it opens is
+// framed here as it was there.
+func TestAStickyOpenedInAStorysListIsFramed(t *testing.T) {
+	page := readPage(t, diffSite(t), "story/checkout.html")
+	if !strings.Contains(page, ".opened-by-url:target {") {
+		t.Error("the page has no frame for what its URL opens")
+	}
+	for _, id := range []string{`id="rule-R-01" class="rule-card`, `id="rule-R-01-example-EX-01" class="example-card`, `id="question-Q-01" class="question-card`} {
+		if !strings.Contains(page, id+" opened-by-url ") {
+			t.Errorf("no frame for %s", id)
+		}
+	}
+}
+
 // A build given no revisions says what the team has agreed today and nothing else.
 func TestAStorysListCarriesNothingOfADiffWithoutOne(t *testing.T) {
 	b := emptyDirsBuilder(t)
