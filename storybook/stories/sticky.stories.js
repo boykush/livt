@@ -11,3 +11,4 @@ export const Example = { name: "具体例", args: { page: "sticky/example.html" 
 export const Question = { name: "疑問点", args: { page: "sticky/question.html" } };
 export const Terms = { name: "用語", args: { page: "sticky/terms.html" } };
 export const UndefinedTerm = { name: "用語集にない用語", args: { page: "sticky/undefined-term.html" } };
+export const OpenedByURL = { name: "URLで直接開いた", args: { page: "sticky/opened-by-url.html#rule-R-01" } };

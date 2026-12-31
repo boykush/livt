@@ -26,7 +26,7 @@ func readFrame(t *testing.T, b Builder, page string) string {
 // the board's legend. Its stickies have the ids they have there, less the frame's.
 func renderMapping(w io.Writer, lang i18n.Lang, bd board, name, storyPath string, ubiquitous []termCard, diff *diffMarkView, marks map[string]*diffMarkView) error {
 	var html strings.Builder
-	if err := renderParts(&html, lang, newMappingView(bd, name, storyPath, ubiquitous, diff, marks), "mapping-style", "mapping-legend", "mapping-wall"); err != nil {
+	if err := renderParts(&html, lang, newMappingView(bd, name, storyPath, ubiquitous, diff, marks), "theme", "mapping-style", "mapping-legend", "mapping-wall"); err != nil {
 		return err
 	}
 	frame := uri.FrameAnchor(uri.KindMapping, bd.Mapping.StoryKey.Value)

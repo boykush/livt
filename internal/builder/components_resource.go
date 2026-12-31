@@ -38,6 +38,8 @@ func stickyStates() []ComponentState {
 			{Name: sampleOtherTerm, Href: "../ubiquitous/customer.html"},
 		}),
 		sticky("undefined-term", "terms-sticky", []termCard{{Name: "shipping-fee"}}),
+		// The story opens this page at the sticky's own fragment.
+		sticky("opened-by-url", "rule-group", board.RuleGroup(0, alone)),
 	}
 }
 
