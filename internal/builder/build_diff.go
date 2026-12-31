@@ -467,6 +467,10 @@ func (b *Builder) diffLineView(l diff.Line) diffLineView {
 		Text:  diffText(label, value),
 		Parts: diffPartViews(l.Parts),
 	}
+	if l.Field.Label == diff.LabelStatus {
+		// Its breakdown is of the message key, not of the word the page shows.
+		view.Parts = nil
+	}
 	if isHTTPURL(value) {
 		view.Href = value
 	}

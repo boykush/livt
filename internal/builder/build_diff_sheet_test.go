@@ -118,3 +118,20 @@ func TestAProvisionalRuleIsPalerThanAnAgreedOne(t *testing.T) {
 		t.Errorf("a provisional rule that stood still is %q", item.After[0].Tone)
 	}
 }
+
+// livt:automates livt://mapping/review-diff-between-revisions/rule/R-06/example/EX-02
+func TestAStatusThatChangedReadsInTheSitesWords(t *testing.T) {
+	b := Builder{Lang: "ja"}
+	c := sampleAgreementDiff()
+	del, add := diff.Reworded(diff.StatusField(domain.RuleProposed), diff.StatusField(domain.RuleAccepted))
+	c.Lines = append(c.Lines[:1], del, add)
+	before, after := b.diffCards(c, uri.KindRule)
+	for _, tt := range []struct {
+		card diffCardView
+		want string
+	}{{before, "状態: 提案された"}, {after, "状態: 合意された"}} {
+		if l := tt.card.Lines[1]; l.Text != tt.want || l.Parts != nil {
+			t.Errorf("a changed status reads %q %v, want %q", l.Text, l.Parts, tt.want)
+		}
+	}
+}
