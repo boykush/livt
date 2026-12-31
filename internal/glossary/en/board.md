@@ -1,6 +1,6 @@
 ---
 name: Board
-translates: bd91d61b68fb
+translates: 3d339d24f527
 definition: |
-  One sheet for looking over the opportunity canvas, the user story map, and the example mappings.
+  The place for a practice that uses sticky notes, such as example mapping or a user story map.
 ---
