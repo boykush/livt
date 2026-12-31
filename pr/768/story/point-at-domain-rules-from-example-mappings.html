@@ -38,6 +38,19 @@
     content: ""; position: absolute; z-index: -1; right: 5px; bottom: 5px; width: 38px; height: 10px;
     box-shadow: 0 5px 3px rgb(0 0 0 / 0.24); transform: rotate(4deg);
   }
+  body:not([data-board]) .opened-by-url:target, .frame .reached, .frame.reached .board-frame {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 calc(5px / var(--zoom, 1)) var(--opened, #6b7280);
+  }
+  body:not([data-board]) .opened-by-url:target { animation: opened-by-url 1.1s ease-out 1; }
+  @keyframes opened-by-url {
+    0%       { box-shadow: 0 0 0 2px #fff, 0 0 0 4px transparent; }
+    30%, 65% { box-shadow: 0 0 0 2px #fff, 0 0 0 9px var(--opened, #6b7280); }
+  }
+  .opened-story { --opened: #ca8a04; }
+  .opened-rule { --opened: #2563eb; }
+  .opened-provisional-rule { --opened: #0284c7; }
+  .opened-example { --opened: #16a34a; }
+  .opened-question { --opened: #dc2626; }
   a.text-link { text-decoration: underline 1.5px var(--kind); text-underline-offset: 4px; }
   a.text-link:hover { text-decoration-thickness: 2.5px; }
   .text-link-opportunity { --kind: #fb923c; }
@@ -54,17 +67,6 @@
 
 
 <style>
-  
-  body:not([data-board]) :is(.rule-card, .example-card, .question-card):target {
-    box-shadow: 0 0 0 2px #fff, 0 0 0 5px #7c3aed;
-    animation: ruleFlash 1.1s ease-out 1;
-  }
-  @keyframes ruleFlash {
-    0%       { box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(124, 58, 237, 0); }
-    30%, 65% { box-shadow: 0 0 0 2px #fff, 0 0 0 9px rgba(124, 58, 237, 0.9); }
-    100%     { box-shadow: 0 0 0 2px #fff, 0 0 0 5px #7c3aed; }
-  }
-
   .mapping { display: grid; grid-template-rows: auto 1fr; grid-auto-flow: column; grid-auto-columns: 180px; gap: 0.5rem 1rem; min-width: max-content; }
   .rule-group, .question-group { display: contents; }
   .rule-card { grid-row: 1; }
@@ -228,7 +230,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="rule-R-01" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="rule-R-01" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     <button type="button" data-fold aria-expanded="false" aria-controls="examples-0" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
@@ -264,7 +266,7 @@
 
 
 
-<div id="rule-R-01-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-01-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -281,7 +283,7 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/internal/parser/example_mapping_test.go#L373" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: example_mapping_test.go:373</span></a>
+<a href="https://github.com/boykush/livt/blob/7333ccdbd17f102b967612afb51f877956b249df/internal/parser/example_mapping_test.go#L373" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: example_mapping_test.go:373</span></a>
 
   </div>
   
@@ -295,7 +297,7 @@
 
 
 
-<div id="rule-R-01-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-01-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -312,7 +314,7 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/internal/codification/index_test.go#L135" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: index_test.go:135</span></a>
+<a href="https://github.com/boykush/livt/blob/7333ccdbd17f102b967612afb51f877956b249df/internal/codification/index_test.go#L135" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: index_test.go:135</span></a>
 
   </div>
   
@@ -326,7 +328,7 @@
 
 
 
-<div id="rule-R-01-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-01-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -343,7 +345,7 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/internal/parser/example_mapping_test.go#L374" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: example_mapping_test.go:374</span></a>
+<a href="https://github.com/boykush/livt/blob/7333ccdbd17f102b967612afb51f877956b249df/internal/parser/example_mapping_test.go#L374" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: example_mapping_test.go:374</span></a>
 
   </div>
   
@@ -357,7 +359,7 @@
 
 
 
-<div id="rule-R-01-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-01-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -374,7 +376,7 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/internal/parser/example_mapping_test.go#L375" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: example_mapping_test.go:375</span></a>
+<a href="https://github.com/boykush/livt/blob/7333ccdbd17f102b967612afb51f877956b249df/internal/parser/example_mapping_test.go#L375" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: example_mapping_test.go:375</span></a>
 
   </div>
   
@@ -388,7 +390,7 @@
 
 
 
-<div id="rule-R-01-example-EX-05" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-01-example-EX-05" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -412,7 +414,7 @@
 
 
 
-<div id="rule-R-01-example-EX-06" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-01-example-EX-06" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -442,7 +444,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="rule-R-02" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="rule-R-02" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     <button type="button" data-fold aria-expanded="false" aria-controls="examples-1" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
@@ -478,7 +480,7 @@
 
 
 
-<div id="rule-R-02-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-02-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -502,7 +504,7 @@
 
 
 
-<div id="rule-R-02-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-02-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -526,7 +528,7 @@
 
 
 
-<div id="rule-R-02-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-02-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -556,7 +558,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="rule-R-04" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="rule-R-04" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     <button type="button" data-fold aria-expanded="false" aria-controls="examples-2" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
@@ -592,7 +594,7 @@
 
 
 
-<div id="rule-R-04-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-04-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -609,10 +611,10 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/internal/builder/build_mapping_domain_rule_test.go#L12" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: build_mapping_domain_rule_test.go:12</span></a>
+<a href="https://github.com/boykush/livt/blob/7333ccdbd17f102b967612afb51f877956b249df/internal/builder/build_mapping_domain_rule_test.go#L12" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: build_mapping_domain_rule_test.go:12</span></a>
 
 
-<a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/internal/codification/index_test.go#L136" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: index_test.go:136</span></a>
+<a href="https://github.com/boykush/livt/blob/7333ccdbd17f102b967612afb51f877956b249df/internal/codification/index_test.go#L136" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: index_test.go:136</span></a>
 
   </div>
   
@@ -626,7 +628,7 @@
 
 
 
-<div id="rule-R-04-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-04-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -656,7 +658,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="rule-R-05" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="rule-R-05" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     <button type="button" data-fold aria-expanded="false" aria-controls="examples-3" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
@@ -692,7 +694,7 @@
 
 
 
-<div id="rule-R-05-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-05-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -716,7 +718,7 @@
 
 
 
-<div id="rule-R-05-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-05-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -740,7 +742,7 @@
 
 
 
-<div id="rule-R-05-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-05-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -757,7 +759,7 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/internal/mcp/domain_rules_test.go#L109" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rules_test.go:109</span></a>
+<a href="https://github.com/boykush/livt/blob/7333ccdbd17f102b967612afb51f877956b249df/internal/mcp/domain_rules_test.go#L109" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rules_test.go:109</span></a>
 
   </div>
   
@@ -771,7 +773,7 @@
 
 
 
-<div id="rule-R-05-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-05-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -795,7 +797,7 @@
 
 
 
-<div id="rule-R-05-example-EX-05" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-05-example-EX-05" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -819,7 +821,7 @@
 
 
 
-<div id="rule-R-05-example-EX-06" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-05-example-EX-06" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -849,7 +851,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="rule-R-06" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="rule-R-06" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     <button type="button" data-fold aria-expanded="false" aria-controls="examples-4" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
@@ -885,7 +887,7 @@
 
 
 
-<div id="rule-R-06-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-06-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -902,7 +904,7 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/internal/mcp/rule_domain_rules_test.go#L10" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: rule_domain_rules_test.go:10</span></a>
+<a href="https://github.com/boykush/livt/blob/7333ccdbd17f102b967612afb51f877956b249df/internal/mcp/rule_domain_rules_test.go#L10" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: rule_domain_rules_test.go:10</span></a>
 
   </div>
   
@@ -916,7 +918,7 @@
 
 
 
-<div id="rule-R-06-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-06-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -933,7 +935,7 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/internal/mcp/rule_domain_rules_test.go#L11" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: rule_domain_rules_test.go:11</span></a>
+<a href="https://github.com/boykush/livt/blob/7333ccdbd17f102b967612afb51f877956b249df/internal/mcp/rule_domain_rules_test.go#L11" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: rule_domain_rules_test.go:11</span></a>
 
   </div>
   
@@ -953,7 +955,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="rule-R-07" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="rule-R-07" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     <button type="button" data-fold aria-expanded="false" aria-controls="examples-5" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
@@ -989,7 +991,7 @@
 
 
 
-<div id="rule-R-07-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-07-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1013,7 +1015,7 @@
 
 
 
-<div id="rule-R-07-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-07-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1037,7 +1039,7 @@
 
 
 
-<div id="rule-R-07-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-07-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1067,7 +1069,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="rule-R-08" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="rule-R-08" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     <button type="button" data-fold aria-expanded="false" aria-controls="examples-6" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
@@ -1091,7 +1093,7 @@
     <div class="rule-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
       
 
-<a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/internal/builder/build_term_standing_test.go#L11" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: build_term_standing_test.go:11</span></a>
+<a href="https://github.com/boykush/livt/blob/7333ccdbd17f102b967612afb51f877956b249df/internal/builder/build_term_standing_test.go#L11" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: build_term_standing_test.go:11</span></a>
 
     </div>
     
@@ -1110,7 +1112,7 @@
 
 
 
-<div id="rule-R-08-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-08-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1127,7 +1129,7 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/internal/builder/build_term_standing_test.go#L42" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: build_term_standing_test.go:42</span></a>
+<a href="https://github.com/boykush/livt/blob/7333ccdbd17f102b967612afb51f877956b249df/internal/builder/build_term_standing_test.go#L42" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: build_term_standing_test.go:42</span></a>
 
   </div>
   
@@ -1141,7 +1143,7 @@
 
 
 
-<div id="rule-R-08-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-08-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1158,7 +1160,7 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/internal/builder/build_term_standing_test.go#L53" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: build_term_standing_test.go:53</span></a>
+<a href="https://github.com/boykush/livt/blob/7333ccdbd17f102b967612afb51f877956b249df/internal/builder/build_term_standing_test.go#L53" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: build_term_standing_test.go:53</span></a>
 
   </div>
   
@@ -1172,7 +1174,7 @@
 
 
 
-<div id="rule-R-08-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-08-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1189,7 +1191,7 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/internal/builder/build_term_standing_test.go#L61" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: build_term_standing_test.go:61</span></a>
+<a href="https://github.com/boykush/livt/blob/7333ccdbd17f102b967612afb51f877956b249df/internal/builder/build_term_standing_test.go#L61" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: build_term_standing_test.go:61</span></a>
 
   </div>
   
@@ -1209,7 +1211,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div id="rule-R-11" class="rule-card relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div id="rule-R-11" class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     <button type="button" data-fold aria-expanded="false" aria-controls="examples-7" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
@@ -1245,7 +1247,7 @@
 
 
 
-<div id="rule-R-11-example-EX-01" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-11-example-EX-01" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1262,7 +1264,7 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/internal/uri/domain_rule_test.go#L5" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rule_test.go:5</span></a>
+<a href="https://github.com/boykush/livt/blob/7333ccdbd17f102b967612afb51f877956b249df/internal/uri/domain_rule_test.go#L5" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rule_test.go:5</span></a>
 
   </div>
   
@@ -1276,7 +1278,7 @@
 
 
 
-<div id="rule-R-11-example-EX-02" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-11-example-EX-02" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1293,7 +1295,7 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/internal/builder/build_domain_rule_test.go#L29" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: build_domain_rule_test.go:29</span></a>
+<a href="https://github.com/boykush/livt/blob/7333ccdbd17f102b967612afb51f877956b249df/internal/builder/build_domain_rule_test.go#L29" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: build_domain_rule_test.go:29</span></a>
 
   </div>
   
@@ -1307,7 +1309,7 @@
 
 
 
-<div id="rule-R-11-example-EX-03" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-11-example-EX-03" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1324,7 +1326,7 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/internal/builder/build_domain_rule_test.go#L33" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: build_domain_rule_test.go:33</span></a>
+<a href="https://github.com/boykush/livt/blob/7333ccdbd17f102b967612afb51f877956b249df/internal/builder/build_domain_rule_test.go#L33" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: build_domain_rule_test.go:33</span></a>
 
   </div>
   
@@ -1338,7 +1340,7 @@
 
 
 
-<div id="rule-R-11-example-EX-04" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-11-example-EX-04" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1355,7 +1357,7 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/internal/mcp/domain_rule_resource_test.go#L12" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rule_resource_test.go:12</span></a>
+<a href="https://github.com/boykush/livt/blob/7333ccdbd17f102b967612afb51f877956b249df/internal/mcp/domain_rule_resource_test.go#L12" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: domain_rule_resource_test.go:12</span></a>
 
   </div>
   
@@ -1369,7 +1371,7 @@
 
 
 
-<div id="rule-R-11-example-EX-05" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-11-example-EX-05" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1386,7 +1388,7 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/internal/builder/build_domain_rule_test.go#L45" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: build_domain_rule_test.go:45</span></a>
+<a href="https://github.com/boykush/livt/blob/7333ccdbd17f102b967612afb51f877956b249df/internal/builder/build_domain_rule_test.go#L45" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: build_domain_rule_test.go:45</span></a>
 
   </div>
   
@@ -1400,7 +1402,7 @@
 
 
 
-<div id="rule-R-11-example-EX-06" class="example-card relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="rule-R-11-example-EX-06" class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1417,7 +1419,7 @@
   <div class="example-automations mt-2 flex flex-wrap gap-1 font-mono text-[10px] font-normal">
     
 
-<a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/internal/builder/build_domain_rule_test.go#L46" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: build_domain_rule_test.go:46</span></a>
+<a href="https://github.com/boykush/livt/blob/7333ccdbd17f102b967612afb51f877956b249df/internal/builder/build_domain_rule_test.go#L46" target="_blank" rel="noopener" title="テストで自動化済み" class="test-chip inline-flex items-start gap-1 max-w-full font-semibold text-violet-700 hover:underline"><svg width="12" height="12" class="w-3 h-3 shrink-0 mt-px" aria-hidden="true"><use href="#icon-test"/></svg><span class="min-w-0 break-all">livt: build_domain_rule_test.go:46</span></a>
 
   </div>
   
@@ -1445,7 +1447,7 @@
 
 
 
-<div id="question-Q-01" class="question-card relative bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="question-Q-01" class="question-card opened-by-url relative opened-question bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1465,7 +1467,7 @@
 
 
 
-<div id="question-Q-03" class="question-card relative bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="question-Q-03" class="question-card opened-by-url relative opened-question bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1485,7 +1487,7 @@
 
 
 
-<div id="question-Q-04" class="question-card relative bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="question-Q-04" class="question-card opened-by-url relative opened-question bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1505,7 +1507,7 @@
 
 
 
-<div id="question-Q-06" class="question-card relative bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="question-Q-06" class="question-card opened-by-url relative opened-question bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1525,7 +1527,7 @@
 
 
 
-<div id="question-Q-07" class="question-card relative bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="question-Q-07" class="question-card opened-by-url relative opened-question bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1545,7 +1547,7 @@
 
 
 
-<div id="question-Q-08" class="question-card relative bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="question-Q-08" class="question-card opened-by-url relative opened-question bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1565,7 +1567,7 @@
 
 
 
-<div id="question-Q-09" class="question-card relative bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div id="question-Q-09" class="question-card opened-by-url relative opened-question bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
