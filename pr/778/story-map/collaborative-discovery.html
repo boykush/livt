@@ -39,13 +39,18 @@
     box-shadow: 0 5px 3px rgb(0 0 0 / 0.24); transform: rotate(4deg);
   }
   body:not([data-board]) .opened-by-url:target, .frame .reached, .frame.reached .board-frame {
-    box-shadow: 0 0 0 2px #fff, 0 0 0 calc(5px / var(--zoom, 1)) #111827;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 calc(5px / var(--zoom, 1)) var(--opened, #6b7280);
   }
   body:not([data-board]) .opened-by-url:target { animation: opened-by-url 1.1s ease-out 1; }
   @keyframes opened-by-url {
-    0%       { box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgb(17 24 39 / 0); }
-    30%, 65% { box-shadow: 0 0 0 2px #fff, 0 0 0 9px rgb(17 24 39 / 0.9); }
+    0%       { box-shadow: 0 0 0 2px #fff, 0 0 0 4px transparent; }
+    30%, 65% { box-shadow: 0 0 0 2px #fff, 0 0 0 9px var(--opened, #6b7280); }
   }
+  .opened-story { --opened: #ca8a04; }
+  .opened-rule { --opened: #2563eb; }
+  .opened-provisional-rule { --opened: #0284c7; }
+  .opened-example { --opened: #16a34a; }
+  .opened-question { --opened: #dc2626; }
   a.text-link { text-decoration: underline 1.5px var(--kind); text-underline-offset: 4px; }
   a.text-link:hover { text-decoration-thickness: 2.5px; }
   .text-link-opportunity { --kind: #fb923c; }
@@ -335,7 +340,7 @@
       
 
 
-<div id="story-transcribe-story-map-with-ai-agent" class="story-card opened-by-url relative scroll-mt-24">
+<div id="story-transcribe-story-map-with-ai-agent" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -359,7 +364,7 @@
       
 
 
-<div id="story-preview-story-map-in-browser" class="story-card opened-by-url relative scroll-mt-24">
+<div id="story-preview-story-map-in-browser" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -387,7 +392,7 @@
       
 
 
-<div id="story-refine-story-map-with-usm-expert" class="story-card opened-by-url relative scroll-mt-24">
+<div id="story-refine-story-map-with-usm-expert" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -415,7 +420,7 @@
       
 
 
-<div id="story-commit-story-candidates-for-detailed-discovery" class="story-card opened-by-url relative scroll-mt-24">
+<div id="story-commit-story-candidates-for-detailed-discovery" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -447,7 +452,7 @@
       
 
 
-<div id="story-filter-lists-by-opportunity" class="story-card opened-by-url relative scroll-mt-24">
+<div id="story-filter-lists-by-opportunity" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -471,7 +476,7 @@
       
 
 
-<div id="story-search-site-by-text" class="story-card opened-by-url relative scroll-mt-24">
+<div id="story-search-site-by-text" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -511,7 +516,7 @@
       
 
 
-<div id="story-look-up-terms-in-glossary" class="story-card opened-by-url relative scroll-mt-24">
+<div id="story-look-up-terms-in-glossary" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -535,7 +540,7 @@
       
 
 
-<div id="story-read-each-term-on-its-own-page" class="story-card opened-by-url relative scroll-mt-24">
+<div id="story-read-each-term-on-its-own-page" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -559,7 +564,7 @@
       
 
 
-<div id="story-scope-terms-by-context" class="story-card opened-by-url relative scroll-mt-24">
+<div id="story-scope-terms-by-context" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -583,7 +588,7 @@
       
 
 
-<div id="story-link-artifacts-from-body-text" class="story-card opened-by-url relative scroll-mt-24">
+<div id="story-link-artifacts-from-body-text" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -607,7 +612,7 @@
       
 
 
-<div id="story-warn-about-long-term-definitions" class="story-card opened-by-url relative scroll-mt-24">
+<div id="story-warn-about-long-term-definitions" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -639,7 +644,7 @@
       
 
 
-<div id="story-transcribe-example-mapping-from-board" class="story-card opened-by-url relative scroll-mt-24">
+<div id="story-transcribe-example-mapping-from-board" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -663,7 +668,7 @@
       
 
 
-<div id="story-preview-example-mapping-in-browser" class="story-card opened-by-url relative scroll-mt-24">
+<div id="story-preview-example-mapping-in-browser" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -695,7 +700,7 @@
       
 
 
-<div id="story-refine-example-mapping-with-bdd-expert" class="story-card opened-by-url relative scroll-mt-24">
+<div id="story-refine-example-mapping-with-bdd-expert" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -737,7 +742,7 @@
       
 
 
-<div id="story-propose-rule-before-agreement" class="story-card opened-by-url relative scroll-mt-24">
+<div id="story-propose-rule-before-agreement" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -765,7 +770,7 @@
       
 
 
-<div id="story-update-example-mapping-per-rule" class="story-card opened-by-url relative scroll-mt-24">
+<div id="story-update-example-mapping-per-rule" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -793,7 +798,7 @@
       
 
 
-<div id="story-overview-open-questions" class="story-card opened-by-url relative scroll-mt-24">
+<div id="story-overview-open-questions" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">

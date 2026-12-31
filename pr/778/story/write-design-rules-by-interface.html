@@ -39,13 +39,18 @@
     box-shadow: 0 5px 3px rgb(0 0 0 / 0.24); transform: rotate(4deg);
   }
   body:not([data-board]) .opened-by-url:target, .frame .reached, .frame.reached .board-frame {
-    box-shadow: 0 0 0 2px #fff, 0 0 0 calc(5px / var(--zoom, 1)) #111827;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 calc(5px / var(--zoom, 1)) var(--opened, #6b7280);
   }
   body:not([data-board]) .opened-by-url:target { animation: opened-by-url 1.1s ease-out 1; }
   @keyframes opened-by-url {
-    0%       { box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgb(17 24 39 / 0); }
-    30%, 65% { box-shadow: 0 0 0 2px #fff, 0 0 0 9px rgb(17 24 39 / 0.9); }
+    0%       { box-shadow: 0 0 0 2px #fff, 0 0 0 4px transparent; }
+    30%, 65% { box-shadow: 0 0 0 2px #fff, 0 0 0 9px var(--opened, #6b7280); }
   }
+  .opened-story { --opened: #ca8a04; }
+  .opened-rule { --opened: #2563eb; }
+  .opened-provisional-rule { --opened: #0284c7; }
+  .opened-example { --opened: #16a34a; }
+  .opened-question { --opened: #dc2626; }
   a.text-link { text-decoration: underline 1.5px var(--kind); text-underline-offset: 4px; }
   a.text-link:hover { text-decoration-thickness: 2.5px; }
   .text-link-opportunity { --kind: #fb923c; }
@@ -229,7 +234,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div class="rule-card opened-by-url relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     <button type="button" data-fold aria-expanded="false" aria-controls="examples-0" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
@@ -272,7 +277,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -296,7 +301,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -320,7 +325,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -344,7 +349,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -375,7 +380,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -406,7 +411,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -440,7 +445,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -470,7 +475,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div class="rule-card opened-by-url relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     <button type="button" data-fold aria-expanded="false" aria-controls="examples-1" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
@@ -506,7 +511,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -530,7 +535,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -560,7 +565,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div class="rule-card opened-by-url relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     <button type="button" data-fold aria-expanded="false" aria-controls="examples-2" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
@@ -596,7 +601,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -620,7 +625,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -644,7 +649,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -674,7 +679,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div class="rule-card opened-by-url relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     <button type="button" data-fold aria-expanded="false" aria-controls="examples-3" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
@@ -710,7 +715,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -744,7 +749,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -775,7 +780,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -806,7 +811,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -843,7 +848,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div class="rule-card opened-by-url relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     <button type="button" data-fold aria-expanded="false" aria-controls="examples-4" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
@@ -879,7 +884,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -910,7 +915,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -941,7 +946,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -972,7 +977,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1003,7 +1008,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1040,7 +1045,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div class="rule-card opened-by-url relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     <button type="button" data-fold aria-expanded="false" aria-controls="examples-5" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
@@ -1083,7 +1088,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1117,7 +1122,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1141,7 +1146,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1165,7 +1170,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1195,7 +1200,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div class="rule-card opened-by-url relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     <button type="button" data-fold aria-expanded="false" aria-controls="examples-6" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
@@ -1238,7 +1243,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1269,7 +1274,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1300,7 +1305,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1331,7 +1336,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1362,7 +1367,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1393,7 +1398,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1430,7 +1435,7 @@
 <div class="rule-group" data-rule-group data-foldable>
   
   
-  <div class="rule-card opened-by-url relative bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
+  <div class="rule-card opened-by-url relative opened-rule bg-sticky-rule border-blue-400 sticky-shadow text-gray-800 px-3.5 pt-3 pb-6 sticky-corner font-semibold scroll-mt-24">
     
     <button type="button" data-fold aria-expanded="false" aria-controls="examples-7" aria-label="具体例" class="rule-fold w-4 shrink-0 justify-center text-gray-400"><span class="chevron" aria-hidden="true">&#9656;</span></button>
     
@@ -1473,7 +1478,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1504,7 +1509,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1538,7 +1543,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1569,7 +1574,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1600,7 +1605,7 @@
 
 
 
-<div class="example-card opened-by-url relative bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="example-card opened-by-url relative opened-example bg-sticky-example border-green-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1645,7 +1650,7 @@
 
 
 
-<div class="question-card opened-by-url relative bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="question-card opened-by-url relative opened-question bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1665,7 +1670,7 @@
 
 
 
-<div class="question-card opened-by-url relative bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="question-card opened-by-url relative opened-question bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1685,7 +1690,7 @@
 
 
 
-<div class="question-card opened-by-url relative bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="question-card opened-by-url relative opened-question bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 
@@ -1705,7 +1710,7 @@
 
 
 
-<div class="question-card opened-by-url relative bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
+<div class="question-card opened-by-url relative opened-question bg-sticky-question border-red-400 sticky-shadow text-gray-700 px-3.5 pt-3 pb-6 sticky-corner text-sm scroll-mt-24">
   
 
 

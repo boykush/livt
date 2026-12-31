@@ -39,13 +39,18 @@
     box-shadow: 0 5px 3px rgb(0 0 0 / 0.24); transform: rotate(4deg);
   }
   body:not([data-board]) .opened-by-url:target, .frame .reached, .frame.reached .board-frame {
-    box-shadow: 0 0 0 2px #fff, 0 0 0 calc(5px / var(--zoom, 1)) #111827;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 calc(5px / var(--zoom, 1)) var(--opened, #6b7280);
   }
   body:not([data-board]) .opened-by-url:target { animation: opened-by-url 1.1s ease-out 1; }
   @keyframes opened-by-url {
-    0%       { box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgb(17 24 39 / 0); }
-    30%, 65% { box-shadow: 0 0 0 2px #fff, 0 0 0 9px rgb(17 24 39 / 0.9); }
+    0%       { box-shadow: 0 0 0 2px #fff, 0 0 0 4px transparent; }
+    30%, 65% { box-shadow: 0 0 0 2px #fff, 0 0 0 9px var(--opened, #6b7280); }
   }
+  .opened-story { --opened: #ca8a04; }
+  .opened-rule { --opened: #2563eb; }
+  .opened-provisional-rule { --opened: #0284c7; }
+  .opened-example { --opened: #16a34a; }
+  .opened-question { --opened: #dc2626; }
   a.text-link { text-decoration: underline 1.5px var(--kind); text-underline-offset: 4px; }
   a.text-link:hover { text-decoration-thickness: 2.5px; }
   .text-link-opportunity { --kind: #fb923c; }
@@ -307,7 +312,7 @@
       
 
 
-<div id="story-name-decision-makers-per-rule" class="story-card opened-by-url relative scroll-mt-24">
+<div id="story-name-decision-makers-per-rule" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -331,7 +336,7 @@
       
 
 
-<div id="story-carry-proposals-to-agreement-with-skill" class="story-card opened-by-url relative scroll-mt-24">
+<div id="story-carry-proposals-to-agreement-with-skill" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -371,7 +376,7 @@
       
 
 
-<div id="story-open-serve-in-browser-for-livt-work" class="story-card opened-by-url relative scroll-mt-24">
+<div id="story-open-serve-in-browser-for-livt-work" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">
@@ -411,7 +416,7 @@
       
 
 
-<div id="story-require-decision-makers-approval-to-accept" class="story-card opened-by-url relative scroll-mt-24">
+<div id="story-require-decision-makers-approval-to-accept" class="story-card opened-by-url opened-story relative scroll-mt-24">
   
 
 <div class="resource-sticky sticky-corner sticky-shadow px-3.5 pt-3 pb-6 text-sm text-gray-700 bg-sticky-story"><span class="float-right ml-2 inline-flex">

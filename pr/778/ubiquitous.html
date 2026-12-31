@@ -39,13 +39,18 @@
     box-shadow: 0 5px 3px rgb(0 0 0 / 0.24); transform: rotate(4deg);
   }
   body:not([data-board]) .opened-by-url:target, .frame .reached, .frame.reached .board-frame {
-    box-shadow: 0 0 0 2px #fff, 0 0 0 calc(5px / var(--zoom, 1)) #111827;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 calc(5px / var(--zoom, 1)) var(--opened, #6b7280);
   }
   body:not([data-board]) .opened-by-url:target { animation: opened-by-url 1.1s ease-out 1; }
   @keyframes opened-by-url {
-    0%       { box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgb(17 24 39 / 0); }
-    30%, 65% { box-shadow: 0 0 0 2px #fff, 0 0 0 9px rgb(17 24 39 / 0.9); }
+    0%       { box-shadow: 0 0 0 2px #fff, 0 0 0 4px transparent; }
+    30%, 65% { box-shadow: 0 0 0 2px #fff, 0 0 0 9px var(--opened, #6b7280); }
   }
+  .opened-story { --opened: #ca8a04; }
+  .opened-rule { --opened: #2563eb; }
+  .opened-provisional-rule { --opened: #0284c7; }
+  .opened-example { --opened: #16a34a; }
+  .opened-question { --opened: #dc2626; }
   a.text-link { text-decoration: underline 1.5px var(--kind); text-underline-offset: 4px; }
   a.text-link:hover { text-decoration-thickness: 2.5px; }
   .text-link-opportunity { --kind: #fb923c; }
@@ -117,9 +122,9 @@
       <div class="flex items-baseline gap-2 min-w-0">
         <span class="text-xs font-medium text-gray-600">livt</span>
         
-        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.29.1-0.20261231035502-7bbcd5194972">v0.29.1-0.20261231035502-7bbcd5194972</span>
+        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.29.1-0.20261231062151-2e646db4857c">v0.29.1-0.20261231062151-2e646db4857c</span>
       </div>
-      <div class="text-[11px] text-gray-400 font-mono md:mt-0.5 ml-auto shrink-0 whitespace-nowrap">7bbcd519 · 2026-12-31 03:56</div>
+      <div class="text-[11px] text-gray-400 font-mono md:mt-0.5 ml-auto shrink-0 whitespace-nowrap">2e646db4 · 2026-12-31 06:22</div>
     </a>
   </div>
 </aside>
