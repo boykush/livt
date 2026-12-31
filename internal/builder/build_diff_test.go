@@ -362,13 +362,13 @@ func TestADiffBoardFadesWhatDidNotChange(t *testing.T) {
 
 	page := renderedBoard(t, &b)
 
-	if strings.Contains(page, `id="rule-R-01" class="rule-card relative unchanged`) {
+	if strings.Contains(page, `id="rule-R-01" class="rule-card opened-by-url relative unchanged`) {
 		t.Error("the changed rule is faded with the stickies that did not change")
 	}
 	for _, want := range []string{
-		`id="rule-R-02" class="rule-card relative unchanged`,
-		`class="example-card relative unchanged`,
-		`class="question-card relative unchanged`,
+		`id="rule-R-02" class="rule-card opened-by-url relative unchanged`,
+		`class="example-card opened-by-url relative unchanged`,
+		`class="question-card opened-by-url relative unchanged`,
 	} {
 		if !strings.Contains(page, want) {
 			t.Errorf("an unchanged sticky is not faded: no %q", want)

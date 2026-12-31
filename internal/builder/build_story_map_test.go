@@ -265,7 +265,7 @@ func TestRenderStoryMapKeyedCardCarriesIDAnchorAndCopyLink(t *testing.T) {
 	if strings.Contains(html, "🔗") {
 		t.Fatal("expected the copy-link badge to carry no emoji")
 	}
-	if !strings.Contains(html, `class="story-card relative scroll-mt-24"`) {
+	if !strings.Contains(html, `class="story-card opened-by-url opened-story relative scroll-mt-24"`) {
 		t.Fatal("expected anchored story cards to keep a scroll margin so deep links land on the card")
 	}
 }
@@ -451,7 +451,7 @@ func TestBuildStoryMapsPointsEachStoryAtItsCard(t *testing.T) {
 	if anchor == "" || !strings.Contains(html, `id="`+anchor+`"`) {
 		t.Fatalf("expected the link's anchor %q to be a card's id on the board", anchor)
 	}
-	if !strings.Contains(html, ".story-card:target") {
+	if !strings.Contains(html, ".opened-by-url:target") {
 		t.Fatal("expected the board to ring the card a link lands on")
 	}
 }
