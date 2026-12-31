@@ -5,20 +5,12 @@ import * as BoardFrame from "./board-frame.stories.js";
 
 # Board frame
 
-どのボードも、1つの枠に入れる。ボードの名前は、枠の左上のすぐ外に出す。固有の名前を持たないボードは、種類で呼ぶ。
+オポチュニティキャンバス、ユーザーストーリーマップ、実例マッピングは、それぞれ1つのフレームに入れる。名前は、フレームの左上のすぐ外に出す。固有の名前を持たないものは、種類で呼ぶ。
 
-付箋も凡例も枠の中に収め、枠の外にはみ出させない。
+付箋も凡例もフレームの中に収め、外にはみ出させない。フレームを並べた面の動かし方は[Board](?path=/docs/components-board--docs)にある。
 
 ## 状態
 
-### {BoardFrame.FitsTheWindow.name}
+### {BoardFrame.OneFrame.name}
 
-<Canvas of={BoardFrame.FitsTheWindow} />
-
-### {BoardFrame.WiderThanTheWindow.name}
-
-枠もボードと同じ幅に広がり、横に送ると中身と一緒に動く。名前は画面の左に残る。
-
-付箋の上でも余白でも、マウスでつかんで動かせる。少しだけ動いたときはクリックとして扱い、リンクを開く。そのため、ボードの文字はなぞって選べない。ダブルクリックでは選べる。
-
-<Canvas of={BoardFrame.WiderThanTheWindow} />
+<Canvas of={BoardFrame.OneFrame} />

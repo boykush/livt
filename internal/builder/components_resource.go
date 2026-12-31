@@ -2,6 +2,7 @@ package builder
 
 import (
 	"bytes"
+	"errors"
 	"html/template"
 	"strings"
 
@@ -89,8 +90,7 @@ func pageHeadingStates() []ComponentState {
 		}}
 	}
 	return []ComponentState{
-		boardFrameState("fits-the-window", 3),
-		boardFrameState("wider-than-the-window", 12),
+		boardFrameState("one-frame"),
 		boardState("several-frames"),
 		subject("story", uri.KindStory, sampleStory, sampleStoryKey, ""),
 		subject("opportunity", uri.KindOpportunity, sampleOpportunity, "after-the-order", ""),
@@ -98,46 +98,44 @@ func pageHeadingStates() []ComponentState {
 	}
 }
 
-// boardFrameState is a board of so many steps in its frame, on the surface it lies on.
-func boardFrameState(state string, steps int) ComponentState {
-	return ComponentState{Component: "board-frame", State: state, render: func(set *template.Template, _ i18n.Catalog) (template.HTML, error) {
-		var style, drag bytes.Buffer
-		if err := set.ExecuteTemplate(&style, "board-frame-style", nil); err != nil {
-			return "", err
-		}
-		if err := set.ExecuteTemplate(&drag, "board-drag", nil); err != nil {
-			return "", err
-		}
-		title, err := withCopyScript(set, "board-title", newBoardTitle(sampleStoryMap, "#after-the-order", "after-the-order"))
+// boardFrameState is one frame of a board at its actual size, as the board draws it.
+func boardFrameState(state string) ComponentState {
+	return ComponentState{Component: "board-frame", State: state, render: func(set *template.Template, cat i18n.Catalog) (template.HTML, error) {
+		frame, err := sampleBoardFrame(cat, sampleStoryKey, 2)
 		if err != nil {
 			return "", err
 		}
-		step := `<div class="shrink-0 w-[180px] bg-sticky-user-task px-3.5 py-3 sticky-corner sticky-shadow text-sm font-semibold text-gray-800">` + sampleStory + `</div>`
-		return template.HTML(style.String() + `<div class="board-surface"><div class="px-6 py-4"><div class="mb-2">` + string(title) +
-			`</div><div class="board-frame"><div class="flex gap-2 w-max">` + strings.Repeat(step, steps) + `</div></div></div></div>` + drag.String()), nil
+		var buf bytes.Buffer
+		if err := writeBoardStyles(&buf, set); err != nil {
+			return "", err
+		}
+		// The board leaves room for the name above its frames, and its script sets the zoom.
+		buf.WriteString(`<div class="board-surface"><div class="board-row px-1 pt-8 pb-1" style="--zoom: 1">`)
+		if err := set.ExecuteTemplate(&buf, "board-frame-of-many", frame); err != nil {
+			return "", err
+		}
+		buf.WriteString(`</div></div>`)
+		if err := set.ExecuteTemplate(&buf, "copy-url-script", nil); err != nil {
+			return "", err
+		}
+		return template.HTML(buf.String()), nil
 	}}
 }
 
 // boardState is a board of several frames, zoomed out until the whole of it shows.
 func boardState(state string) ComponentState {
-	return ComponentState{Component: "board", State: state, render: func(set *template.Template, _ i18n.Catalog) (template.HTML, error) {
+	return ComponentState{Component: "board", State: state, render: func(set *template.Template, cat i18n.Catalog) (template.HTML, error) {
 		row := boardRow{Wraps: true}
-		for _, key := range []string{"cancel-order", "change-address", "reorder", "track-parcel"} {
-			mapping := sampleMapping()
-			mapping.Name, mapping.Page = sampleStory, "#"+key
-			for range 5 + 2*len(row.Frames) {
-				mapping.Mapping.Rules = append(mapping.Mapping.Rules, sampleRule())
-			}
-			row.Frames = append(row.Frames, boardFrame{
-				Anchor: uri.FrameAnchor(uri.KindMapping, key), Kind: i18n.Of(i18n.Ja).Msg("label.example-mapping"),
-				Name: sampleStory, Key: key, Page: mapping.Page, Mapping: &mapping,
-			})
-		}
-		var buf bytes.Buffer
-		for _, part := range []string{"mapping-style", "board-frame-style", "board-zoom-style"} {
-			if err := set.ExecuteTemplate(&buf, part, nil); err != nil {
+		for i, key := range []string{"cancel-order", "change-address", "reorder", "track-parcel"} {
+			frame, err := sampleBoardFrame(cat, key, 5+2*i)
+			if err != nil {
 				return "", err
 			}
+			row.Frames = append(row.Frames, frame)
+		}
+		var buf bytes.Buffer
+		if err := writeBoardStyles(&buf, set); err != nil {
+			return "", err
 		}
 		// The board takes the window, as the side menu does.
 		buf.WriteString(`<div data-board class="board-surface -mx-4 md:-mx-8 -my-6 md:-my-8">`)
@@ -147,6 +145,32 @@ func boardState(state string) ComponentState {
 		buf.WriteString(`</div>`)
 		return template.HTML(buf.String()), nil
 	}}
+}
+
+// sampleBoardFrame is the frame of an example mapping with so many rules.
+func sampleBoardFrame(cat i18n.Catalog, key string, rules int) (boardFrame, error) {
+	kind, err := cat.T("label.example-mapping")
+	if err != nil {
+		return boardFrame{}, err
+	}
+	mapping := sampleMapping()
+	mapping.Name, mapping.Page = sampleStory, "#"+key
+	for range rules {
+		mapping.Mapping.Rules = append(mapping.Mapping.Rules, sampleRule())
+	}
+	return boardFrame{
+		Anchor: uri.FrameAnchor(uri.KindMapping, key), Kind: kind,
+		Name: sampleStory, Key: key, Page: mapping.Page, Mapping: &mapping,
+	}, nil
+}
+
+func writeBoardStyles(buf *bytes.Buffer, set *template.Template) error {
+	for _, part := range []string{"mapping-style", "board-frame-style", "board-zoom-style"} {
+		if err := set.ExecuteTemplate(buf, part, nil); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func withCopyScript(set *template.Template, name string, dot any) (template.HTML, error) {
@@ -311,12 +335,18 @@ func pageLinkStates() []ComponentState {
 		}),
 		{Component: "page-link", State: "pointed-at-and-focused", render: func(set *template.Template, _ i18n.Catalog) (template.HTML, error) {
 			var buf bytes.Buffer
-			buf.WriteString(`<div class="flex gap-8 w-[180px] bg-sticky-story sticky-corner sticky-shadow px-3.5 py-3">`)
+			buf.WriteString(`<div class="flex flex-wrap items-start gap-4">`)
 			link := newPageLink("#story", sampleStory)
-			for _, dot := range []pageLink{link, link.as("hover:"), link.as("focus-visible:")} {
-				if err := set.ExecuteTemplate(&buf, "page-link", dot); err != nil {
+			// A sticky makes its own link, so the look is held in what it wrote.
+			for _, held := range []pageLink{link, link.as("hover:"), link.as("focus-visible:")} {
+				var card bytes.Buffer
+				if err := set.ExecuteTemplate(&card, "story-card", storyMapViewStory{Name: link.Name, Key: sampleStoryKey, Path: link.Href}); err != nil {
 					return "", err
 				}
+				if !strings.Contains(card.String(), link.Face) {
+					return "", errors.New("the story card has no page link to hold")
+				}
+				buf.WriteString(`<div class="w-[180px]">` + strings.Replace(card.String(), link.Face, held.Face, 1) + `</div>`)
 			}
 			buf.WriteString(`</div>`)
 			if err := set.ExecuteTemplate(&buf, "copy-url-script", nil); err != nil {

@@ -102,9 +102,9 @@ questions:
 	return b
 }
 
-// livt:automates livt://mapping/review-diff-between-revisions/rule/R-12
-// livt:automates livt://mapping/review-diff-between-revisions/rule/R-12/example/EX-01
-// livt:automates livt://mapping/review-diff-between-revisions/rule/R-12/example/EX-02
+// livt:automates livt://mapping/review-diff-between-revisions/rule/R-13
+// livt:automates livt://mapping/review-diff-between-revisions/rule/R-13/example/EX-01
+// livt:automates livt://mapping/review-diff-between-revisions/rule/R-13/example/EX-02
 func TestADiffSiteHasNoBoards(t *testing.T) {
 	b := diffSite(t)
 
@@ -132,8 +132,8 @@ func TestADiffSiteHasNoBoards(t *testing.T) {
 
 var internalLink = regexp.MustCompile(` href="([^"#:]*)(#[^"]*)?"`)
 
-// livt:automates livt://mapping/review-diff-between-revisions/rule/R-12/example/EX-03
-// livt:automates livt://mapping/review-diff-between-revisions/rule/R-12/example/EX-04
+// livt:automates livt://mapping/review-diff-between-revisions/rule/R-13/example/EX-03
+// livt:automates livt://mapping/review-diff-between-revisions/rule/R-13/example/EX-04
 // Every link of every page is walked, so that nothing leads to where a board was.
 func TestNoLinkOfADiffSiteLeadsNowhere(t *testing.T) {
 	b := diffSite(t)

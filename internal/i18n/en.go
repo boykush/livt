@@ -147,6 +147,8 @@ var en = Catalog{
 	"diff.field.superseded-by":  "Superseded by",
 	"diff.field.retired":        "Retired",
 	"diff.field.release":        "Release",
+	"diff.field.purpose":        "Purpose",
+	"diff.field.behavior":       "Behavior",
 
 	// A rule's status as a word. "accepted" is how the file spells it, not how
 	// the rule is read.

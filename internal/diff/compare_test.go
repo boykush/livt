@@ -31,6 +31,7 @@ func repoDirs(root string) Dirs {
 		USM:           filepath.Join(root, "discoveries", "usm"),
 		Ubiquitous:    filepath.Join(root, "ubiquitous"),
 		Automations:   filepath.Join(root, "automations"),
+		DesignRules:   filepath.Join(root, "design-rules"),
 	}
 }
 
@@ -144,7 +145,8 @@ func TestCompareLeavesUnchangedURIsOut(t *testing.T) {
 }
 
 // livt:automates livt://mapping/review-diff-between-revisions/rule/R-02/example/EX-03
-// Every kind of URI is diffed, not only the ones on an example mapping.
+// Every kind of URI is diffed, not only the ones on an example mapping. The
+// kinds are taken from uri.Shapes, so one added there and not read here fails.
 func TestCompareCoversEveryURIKind(t *testing.T) {
 	dirs := repoDirs(t.TempDir())
 	write(t, filepath.Join(dirs.Opportunities, "growth.md"), "---\nname: Growth\n---\n\nwhy it matters\n")
@@ -153,6 +155,8 @@ func TestCompareCoversEveryURIKind(t *testing.T) {
 	write(t, filepath.Join(dirs.Stories, "checkout.md"), "---\nname: Checkout\n---\n\nbody\n")
 	write(t, filepath.Join(dirs.Mappings, "checkout.yaml"), oneRule+"questions:\n  - id: Q-01\n    text: a question\n")
 	write(t, filepath.Join(dirs.Ubiquitous, "cart.md"), "---\nname: Cart\n---\n\nwhat a cart is\n")
+	write(t, filepath.Join(dirs.DesignRules, "confirm.yaml"), "interfaces: [gui]\nname: Confirm\n")
+	writeReport(t, dirs.Automations, holding("acme/api", "aaaaaaa", taxIncluded))
 	head, err := Scan(dirs)
 	if err != nil {
 		t.Fatal(err)
@@ -161,13 +165,14 @@ func TestCompareCoversEveryURIKind(t *testing.T) {
 	got := make(map[uri.Kind]bool)
 	for _, c := range Compare(&Snapshot{byURI: map[string]int{}}, head) {
 		got[c.Kind] = true
+		// Without its file and line, a review has no way from it to the pull request.
+		if c.Path == "" || c.Line == 0 {
+			t.Errorf("a change of %s does not say where it is written: %q line %d", c.Kind, c.Path, c.Line)
+		}
 	}
-	for _, kind := range []uri.Kind{
-		uri.KindOpportunity, uri.KindOpportunityCanvas, uri.KindStoryMap, uri.KindStory,
-		uri.KindMapping, uri.KindRule, uri.KindExample, uri.KindQuestion, uri.KindTerm,
-	} {
-		if !got[kind] {
-			t.Errorf("no change reported for %s", kind)
+	for _, shape := range uri.Shapes {
+		if !got[shape.Kind] {
+			t.Errorf("no change reported for %s", shape.Kind)
 		}
 	}
 }
@@ -700,5 +705,30 @@ func TestCompareReadsADomainRuleARuleNamesAsAChangeToTheRule(t *testing.T) {
 				t.Errorf("lines = %v, want %v", got, want)
 			}
 		})
+	}
+}
+
+// A design rule changes by what its file says, and its sticky is taken to the
+// line of its name.
+func TestCompareReadsWhatADesignRulesFileSays(t *testing.T) {
+	scan := func(content string) *Snapshot {
+		dirs := repoDirs(t.TempDir())
+		write(t, filepath.Join(dirs.DesignRules, "confirm.yaml"), content)
+		s, err := Scan(dirs)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return s
+	}
+	base := scan("interfaces: [gui]\nname: Confirm\npurpose: No surprises\n")
+	head := scan("interfaces: [gui, cli]\nname: Confirm\npurpose: No surprises\nbehaviors:\n  - Can go back\n")
+
+	change := only(t, Compare(base, head))
+	if change.URI != uri.DesignRule("confirm") || change.Became != BecameChanged || change.Line != 2 {
+		t.Errorf("got %s %s at line %d", change.URI, change.Became, change.Line)
+	}
+	want := []string{" Confirm", " " + LabelInterface + ": gui", "+" + LabelInterface + ": cli", " " + LabelPurpose + ": No surprises", "+" + LabelBehavior + ": Can go back"}
+	if got := lineTexts(change.Lines); !equal(got, want) {
+		t.Errorf("lines = %v, want %v", got, want)
 	}
 }

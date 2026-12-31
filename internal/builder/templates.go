@@ -131,18 +131,12 @@ type copyURL struct {
 	Href  string
 	Label string
 	Class string
-	// Page is the control of a whole page, in the bar at its top.
-	Page bool
 	// Sticky is the control of a sticky, placed in its corner.
 	Sticky bool
 }
 
 func newCopyURL(href, label, class string) copyURL {
 	return copyURL{Href: href, Label: label, Class: class}
-}
-
-func newCopyPageURL(href, label string) copyURL {
-	return copyURL{Href: href, Label: label, Class: "text-xs text-gray-500 max-sm:p-2 -ml-1.5", Page: true}
 }
 
 // idBadge is a sticky's own ID rendered bottom-right by the id-badge partial.
@@ -649,6 +643,7 @@ type domainRuleRow struct {
 	// pages are written from the root of the site, and Prefix leads there.
 	Standing []standingRule
 	Prefix   string
+	Diff     *diffMarkView
 }
 
 // standingRule is one rule of an example mapping that stands on a domain rule.
@@ -919,6 +914,7 @@ func renderGlossary(w io.Writer, lang i18n.Lang, view glossaryView) error {
 
 // designRulesView is the page every design rule is on.
 type designRulesView struct {
+	DiffGone   *diffGoneView
 	Sidebar    Sidebar
 	Interfaces []string
 	Rules      []designRuleCard
@@ -939,6 +935,7 @@ type designRuleCard struct {
 	// Rules are the rules of example mappings that take their name from this
 	// design rule: where the stories say it holds.
 	Rules []namedByDesignRule
+	Diff  *diffMarkView
 }
 
 // namedByDesignRule is one rule of an example mapping that points at a design

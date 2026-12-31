@@ -20,18 +20,6 @@ whole: a board scrolling inside its frame would have its stickies cut at the edg
 </style>
 {{end}}
 
-{{define "board-title"}}
-{{/*
-Its dot (.) is a boardTitle. It stands right before the frame, and stays at the left
-of the window while the frame moves sideways. The room it leaves at the right is for
-what a board puts beside it.
-*/}}
-<div class="board-title sticky left-6 w-max max-w-[calc(100vw-3rem)] sm:max-w-[calc(100vw-16rem)] flex flex-wrap items-center gap-x-3 gap-y-1">
-  <h1 class="min-w-0 text-sm font-semibold text-gray-700">{{.Name}}</h1>
-  {{template "copy-url" .CopyURL}}
-</div>
-{{end}}
-
 {{define "page-subject"}}
 {{/* Its dot (.) is a pageSubject. */}}
 <div class="page-subject border-l-4 rounded shadow px-5 py-4 {{.Face}}">

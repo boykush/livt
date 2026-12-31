@@ -80,7 +80,7 @@ export default {
     {
       order: [
         "Foundations",
-        ["Colour", "Icons", "Layout", "Corner", "Elevation", "Link text"],
+        ["Colour", "Icons", "Corner", "Elevation", "Link text"],
         "Components",
         "Diff components",
       ],

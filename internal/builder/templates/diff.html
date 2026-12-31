@@ -46,71 +46,11 @@ stickies side by side needs the width the sidebar would take.
     </div>
   </header>
   {{if .Sections}}
-  <div class="flex-1 flex flex-col md:flex-row min-h-0">
-    {{/*
-    The list is the way through the diff, one change at a time, the way a
-    visual review tool walks its snapshots. Every item is on the page all
-    along — the script only shows one — so a link from a mark lands on
-    its own sticky, and a page without scripts still reads top to bottom.
-    */}}
-    <nav aria-label="{{t "diff.changes"}}" class="md:w-80 shrink-0 bg-white border-b md:border-b-0 md:border-r border-gray-200 py-4 text-sm md:sticky md:top-0 md:self-start md:max-h-screen md:overflow-y-auto">
-      {{range .Sections}}
-      <div class="px-5 pt-3 pb-1 text-xs font-semibold uppercase tracking-wide text-gray-400">{{t .Label}}</div>
-      {{range .Groups}}
-      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
-        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
-        <span class="flex-1 min-w-0 truncate font-medium">{{.Title}}</span>
-        {{if .Status}}{{template "diff-status" .Status}}{{end}}
-      </div>
-      {{range .Items}}{{template "diff-nav-item" .}}{{end}}
-      {{end}}
-      {{range .Items}}{{template "diff-nav-item" .}}{{end}}
-      {{end}}
-    </nav>
-    <main class="flex-1 min-w-0 px-8 py-6">
-      {{/* Above the item and pinned there, so stepping through never chases a
-      button that moved with the height of the last item. */}}
-      <div class="sticky top-0 z-10 -mx-8 px-8 py-2 mb-4 bg-gray-50/95 border-b border-gray-200 flex items-center gap-4 text-sm" data-pager hidden>
-        <button type="button" data-step="-1" class="py-1.5 px-3 rounded border border-gray-300 bg-white text-gray-700 hover:bg-gray-100">&larr; {{t "diff.prev"}}</button>
-        <button type="button" data-step="1" class="py-1.5 px-3 rounded border border-gray-300 bg-white text-gray-700 hover:bg-gray-100">{{t "diff.next"}} &rarr;</button>
-        <span class="text-gray-500" data-position></span>
-      </div>
-      {{range .Sections}}{{range .Groups}}{{range .Items}}{{template "diff-item" .}}{{end}}{{end}}{{range .Items}}{{template "diff-item" .}}{{end}}{{end}}
-    </main>
-  </div>
+  {{template "resource-diff" .Sections}}
   {{else}}
   <p class="px-8 py-8 text-gray-400">{{t "diff.empty"}}</p>
   {{end}}
 </div>
-<script>
-  (function () {
-    var items = Array.prototype.slice.call(document.querySelectorAll("[data-item]"));
-    if (!items.length) return;
-    var links = document.querySelectorAll("[data-nav]");
-    var pager = document.querySelector("[data-pager]");
-    var position = document.querySelector("[data-position]");
-    var current = 0;
-    function show(id, scroll) {
-      var target = id && document.getElementById(id);
-      var item = target ? target.closest("[data-item]") : null;
-      current = Math.max(0, items.indexOf(item));
-      items.forEach(function (el, i) { el.hidden = i !== current; });
-      links.forEach(function (a) { a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + items[current].dataset.item)); });
-      pager.hidden = false;
-      position.textContent = (current + 1) + " / " + items.length;
-      if (target && target.id !== items[current].dataset.item) target.scrollIntoView({ block: "center" });
-      else if (scroll) window.scrollTo(0, 0);
-    }
-    pager.addEventListener("click", function (e) {
-      var step = e.target.closest("[data-step]");
-      if (!step) return;
-      var next = (current + Number(step.dataset.step) + items.length) % items.length;
-      location.hash = items[next].dataset.item;
-    });
-    window.addEventListener("hashchange", function () { show(decodeURIComponent(location.hash.slice(1)), true); });
-    show(decodeURIComponent(location.hash.slice(1)), false);
-  })();
-</script>
 {{template "mermaid-script"}}
 {{template "search-window" (searchWindow "")}}
 </body>
@@ -187,4 +127,72 @@ stickies side by side needs the width the sidebar would take.
   {{end}}
 </div>
 {{end}}
+{{end}}
+
+{{define "resource-diff"}}
+{{/*
+Every changed livt resource, one picked from the list and compared, before
+beside after. Its dot (.) is a list of diffSectionView.
+*/}}
+  <div class="flex-1 flex flex-col md:flex-row min-h-0">
+    {{/*
+    The list is the way through the diff, one change at a time, the way a
+    visual review tool walks its snapshots. Every item is on the page all
+    along — the script only shows one — so a link from a mark lands on
+    its own sticky, and a page without scripts still reads top to bottom.
+    */}}
+    <nav aria-label="{{t "diff.changes"}}" class="md:w-80 shrink-0 bg-white border-b md:border-b-0 md:border-r border-gray-200 py-4 text-sm md:sticky md:top-0 md:self-start md:max-h-screen md:overflow-y-auto">
+      {{range .}}
+      <div class="px-5 pt-3 pb-1 text-xs font-semibold uppercase tracking-wide text-gray-400">{{t .Label}}</div>
+      {{range .Groups}}
+      <div class="flex items-center gap-2 px-5 py-2 text-gray-700">
+        <span class="w-2.5 h-2.5 rounded-sm bg-yellow-300 shrink-0"></span>
+        <span class="flex-1 min-w-0 truncate font-medium">{{.Title}}</span>
+        {{if .Status}}{{template "diff-status" .Status}}{{end}}
+      </div>
+      {{range .Items}}{{template "diff-nav-item" .}}{{end}}
+      {{end}}
+      {{range .Items}}{{template "diff-nav-item" .}}{{end}}
+      {{end}}
+    </nav>
+    <main class="flex-1 min-w-0 px-8 py-6">
+      {{/* Above the item and pinned there, so stepping through never chases a
+      button that moved with the height of the last item. */}}
+      <div class="sticky top-0 z-10 -mx-8 px-8 py-2 mb-4 bg-gray-50/95 border-b border-gray-200 flex items-center gap-4 text-sm" data-pager hidden>
+        <button type="button" data-step="-1" class="py-1.5 px-3 rounded border border-gray-300 bg-white text-gray-700 hover:bg-gray-100">&larr; {{t "diff.prev"}}</button>
+        <button type="button" data-step="1" class="py-1.5 px-3 rounded border border-gray-300 bg-white text-gray-700 hover:bg-gray-100">{{t "diff.next"}} &rarr;</button>
+        <span class="text-gray-500" data-position></span>
+      </div>
+      {{range .}}{{range .Groups}}{{range .Items}}{{template "diff-item" .}}{{end}}{{end}}{{range .Items}}{{template "diff-item" .}}{{end}}{{end}}
+    </main>
+  </div>
+<script>
+  (function () {
+    var items = Array.prototype.slice.call(document.querySelectorAll("[data-item]"));
+    if (!items.length) return;
+    var links = document.querySelectorAll("[data-nav]");
+    var pager = document.querySelector("[data-pager]");
+    var position = document.querySelector("[data-position]");
+    var current = 0;
+    function show(id, scroll) {
+      var target = id && document.getElementById(id);
+      var item = target ? target.closest("[data-item]") : null;
+      current = Math.max(0, items.indexOf(item));
+      items.forEach(function (el, i) { el.hidden = i !== current; });
+      links.forEach(function (a) { a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + items[current].dataset.item)); });
+      pager.hidden = false;
+      position.textContent = (current + 1) + " / " + items.length;
+      if (target && target.id !== items[current].dataset.item) target.scrollIntoView({ block: "center" });
+      else if (scroll) window.scrollTo(0, 0);
+    }
+    pager.addEventListener("click", function (e) {
+      var step = e.target.closest("[data-step]");
+      if (!step) return;
+      var next = (current + Number(step.dataset.step) + items.length) % items.length;
+      location.hash = items[next].dataset.item;
+    });
+    window.addEventListener("hashchange", function () { show(decodeURIComponent(location.hash.slice(1)), true); });
+    show(decodeURIComponent(location.hash.slice(1)), false);
+  })();
+</script>
 {{end}}

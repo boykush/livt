@@ -88,6 +88,7 @@ func (r Range) Compute(root string, dirs Dirs) (*Result, error) {
 	result := &Result{Base: baseRev, Head: headRev, Changes: Compare(base, head)}
 	result.Context = unchangedRules(base, head, result.Changes)
 	for i, c := range result.Changes {
+		result.Changes[i] = inChangedFile(c, base, head)
 		result.Changes[i].Page = page(site, c.URI)
 		if parent, held := head.get(c.Parent); held {
 			result.Changes[i].ParentTitle = parent.Title

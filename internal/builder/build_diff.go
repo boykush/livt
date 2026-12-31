@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/boykush/livt/internal/diff"
@@ -32,6 +33,8 @@ var diffGroups = []struct {
 	{uri.KindStoryMap, "nav.story-maps"},
 	{uri.KindStory, "nav.stories"},
 	{uri.KindTerm, "nav.ubiquitous"},
+	{uri.KindDomainRule, "term.rules"},
+	{uri.KindDesignRule, "nav.design-rules"},
 }
 
 // diffKindGroup says which group a kind is listed under. A canvas goes with its
@@ -47,6 +50,8 @@ var diffKindGroup = map[uri.Kind]uri.Kind{
 	uri.KindStoryMap:          uri.KindStoryMap,
 	uri.KindStory:             uri.KindStory,
 	uri.KindTerm:              uri.KindTerm,
+	uri.KindDomainRule:        uri.KindDomainRule,
+	uri.KindDesignRule:        uri.KindDesignRule,
 }
 
 // diffMarkView is the note a resource's own page carries when that resource
@@ -105,15 +110,19 @@ type diffGoneView struct {
 	Href  string
 }
 
-// diffGoneFromList is what a hub list lost: resources of its kind the site no
-// longer holds at all, which is what an empty Page records.
-func (b *Builder) diffGoneFromList(kind uri.Kind) *diffGoneView {
+// diffGoneFromList is what a hub list lost: resources of its kinds the site no
+// longer holds at all, which is what an empty Page records. A domain rule has no
+// page either while its term is not defined, so for one its withdrawal is asked too.
+func (b *Builder) diffGoneFromList(kinds ...uri.Kind) *diffGoneView {
 	if b.diffResult == nil {
 		return nil
 	}
 	count := 0
 	for _, c := range b.diffResult.Changes {
-		if diffKindGroup[c.Kind] == kind && c.Page == "" {
+		if c.Kind == uri.KindDomainRule && c.Became != diff.BecameWithdrawn {
+			continue
+		}
+		if slices.Contains(kinds, diffKindGroup[c.Kind]) && c.Page == "" {
 			count++
 		}
 	}
@@ -306,7 +315,7 @@ func (b *Builder) diffPath(c diff.Change) string {
 	if c.Page == "" || !ok {
 		return ""
 	}
-	return b.onBoard(parsed)
+	return b.place(parsed)
 }
 
 func contextLines(fields []diff.Field) []diff.Line {
@@ -395,6 +404,8 @@ var diffTone = map[uri.Kind]string{
 	uri.KindStoryMap:          "bg-sticky-story-map border-purple-400",
 	uri.KindStory:             "bg-sticky-story border-yellow-400",
 	uri.KindTerm:              "bg-sticky-term border-pink-400",
+	uri.KindDomainRule:        "bg-sticky-domain-rule border-pink-300",
+	uri.KindDesignRule:        "bg-sticky-design-rule border-teal-400",
 }
 
 // diffLineViews draws a side's lines, a run of body lines as one rendered block.

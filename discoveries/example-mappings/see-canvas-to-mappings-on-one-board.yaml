@@ -99,7 +99,7 @@ rules:
         name: 差分ページのリンクは、差分の印が付く1件だけのページに着く
         retired: true
         superseded_by:
-          - livt://mapping/review-diff-between-revisions/rule/R-12/example/EX-03
+          - livt://mapping/review-diff-between-revisions/rule/R-13/example/EX-03
       - id: EX-06
         name: コピーしたURLは、どのボードに載っていても変わらない、そのリソース自身のURLになる
   - id: R-09
@@ -115,12 +115,12 @@ rules:
         name: 差分つきのサイトでは、差分の印が付く1件だけのページがそのまま開く
         retired: true
         superseded_by:
-          - livt://mapping/review-diff-between-revisions/rule/R-12/example/EX-03
+          - livt://mapping/review-diff-between-revisions/rule/R-13/example/EX-03
       - id: EX-05
         name: その1件だけのページのヘッダーから、フレームのあるボードへ戻れる（オポチュニティキャンバスなら属するオポチュニティへ）
         retired: true
         superseded_by:
-          - livt://mapping/review-diff-between-revisions/rule/R-12
+          - livt://mapping/review-diff-between-revisions/rule/R-13
   - id: R-10
     name: オポチュニティキャンバスとユーザーストーリーマップは、ボードの中で行き来できる
     examples:

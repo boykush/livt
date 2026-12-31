@@ -42,13 +42,15 @@ func ComponentStates() []ComponentState {
 		}),
 		// A list item, and a sticky whose key is too long for it.
 		copyURLState("in-a-list", newCopyURL("#cancel-an-order", "cancel-an-order", "text-xs text-gray-500")),
-		copyURLState("on-a-sticky", storyBadge("", "cancel-an-order-before-it-is-shipped").CopyURL()),
+		resourceState("copy-url", "on-a-sticky", `<div class="w-[180px]">`, `</div>`,
+			"story-card", storyMapViewStory{Name: sampleStory, Key: "cancel-an-order-before-it-is-shipped"}),
 		sideMenuState("every-kind", Sidebar{Boards: 4, Opportunities: 3, Stories: 31, Terms: 14, DesignRules: 2, Tasks: 8}),
 		sideMenuState("some-kinds", Sidebar{Boards: 1, Stories: 5}),
 		sideMenuState("nothing-yet", Sidebar{}),
 	}
 	states = append(states, bodyTextStates()...)
 	states = append(states, bodyTextDiffStates()...)
+	states = append(states, resourceDiffStates()...)
 	states = append(states, searchStates()...)
 	states = append(states, pageHeadingStates()...)
 	states = append(states, stickyLinkStates()...)
@@ -109,19 +111,15 @@ func filterState(state, param, label string, values []string) ComponentState {
 }
 
 // copyURLState shows the control that copies a livt resource's URL, with the
-// script that copies, in as much of a place as its look depends on.
+// script that copies.
 func copyURLState(state string, control copyURL) ComponentState {
-	before, after := `<div class="p-2">`, `</div>`
-	if control.Sticky {
-		before = `<div class="relative w-[180px] h-20 bg-sticky-story sticky-corner sticky-shadow">`
-	}
 	return ComponentState{Component: "copy-url", State: state, render: func(set *template.Template, _ i18n.Catalog) (template.HTML, error) {
 		var buf bytes.Buffer
-		buf.WriteString(before)
+		buf.WriteString(`<div class="p-2">`)
 		if err := set.ExecuteTemplate(&buf, "copy-url", control); err != nil {
 			return "", err
 		}
-		buf.WriteString(after)
+		buf.WriteString(`</div>`)
 		if err := set.ExecuteTemplate(&buf, "copy-url-script", nil); err != nil {
 			return "", err
 		}

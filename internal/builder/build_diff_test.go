@@ -441,3 +441,51 @@ func TestBuildDiffLinksAURLValue(t *testing.T) {
 		t.Error("a reworded URL loses its link or its moved part")
 	}
 }
+
+// livt:automates livt://mapping/review-diff-between-revisions/rule/R-02/example/EX-03
+// A kind with no group is left off the page without a word, and one with no
+// tone has no sticky to be drawn on.
+func TestTheDiffPageHasAPlaceForEveryKind(t *testing.T) {
+	groups := make(map[uri.Kind]bool)
+	for _, g := range diffGroups {
+		groups[g.kind] = true
+	}
+	for _, shape := range uri.Shapes {
+		if !groups[diffKindGroup[shape.Kind]] {
+			t.Errorf("a changed %s is under no group of the list", shape.Kind)
+		}
+		if diffTone[shape.Kind] == "" {
+			t.Errorf("a changed %s has no colour of its own", shape.Kind)
+		}
+	}
+}
+
+// livt:automates livt://mapping/review-diff-between-revisions/rule/R-05/example/EX-03
+// livt:automates livt://mapping/review-diff-between-revisions/rule/R-05/example/EX-06
+func TestTheDesignRulesPageMarksWhatChangedAndCountsWhatWent(t *testing.T) {
+	b := emptyDirsBuilder(t)
+	b.DesignRulesDir = t.TempDir()
+	if err := os.WriteFile(filepath.Join(b.DesignRulesDir, "confirm.yaml"), []byte("interfaces: [gui]\nname: Confirm\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	kept, gone := uri.DesignRule("confirm"), uri.DesignRule("gone")
+	b.diffResult = &diff.Result{Changes: []diff.Change{
+		{URI: kept, Kind: uri.KindDesignRule, Became: diff.BecameChanged, Page: "design-rules.html#confirm"},
+		{URI: gone, Kind: uri.KindDesignRule, Became: diff.BecameWithdrawn},
+	}}
+	b.diffByURI = map[string]diff.Became{kept: diff.BecameChanged, gone: diff.BecameWithdrawn}
+	if err := b.buildDesignRules(); err != nil {
+		t.Fatal(err)
+	}
+	out, err := os.ReadFile(filepath.Join(b.OutDir, uri.DesignRulesPage))
+	if err != nil {
+		t.Fatal(err)
+	}
+	page := string(out)
+	if !strings.Contains(page, `href="diff.html#design-rule/confirm"`) {
+		t.Error("the changed rule does not lead to its place in the diff")
+	}
+	if !strings.Contains(page, `<span class="font-semibold">1</span>`+i18n.Of(b.Lang).Msg("diff.gone")) {
+		t.Error("the page does not count the rule that went")
+	}
+}

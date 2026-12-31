@@ -13,6 +13,7 @@ import (
 	"github.com/boykush/livt/internal/domain"
 	"github.com/boykush/livt/internal/i18n"
 	"github.com/boykush/livt/internal/parser"
+	"github.com/boykush/livt/internal/uri"
 )
 
 type Builder struct {
@@ -403,6 +404,17 @@ func (b *Builder) computeDiff() error {
 	result, err := b.Diff.Compute(b.root(), b.diffDirs())
 	if err != nil {
 		return err
+	}
+	for i, c := range result.Changes {
+		if c.Kind != uri.KindDomainRule || c.Page == "" {
+			continue
+		}
+		// Only this package knows whether its term has a page to show it on.
+		p, _ := uri.Parse(c.URI)
+		result.Changes[i].Page = ""
+		if _, onPage := b.linkName(p); onPage {
+			result.Changes[i].Page = b.place(p)
+		}
 	}
 	b.diffResult = result
 	b.diffByURI = make(map[string]diff.Became, len(result.Changes))

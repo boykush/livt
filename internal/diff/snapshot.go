@@ -7,6 +7,7 @@ package diff
 
 import (
 	"cmp"
+	"os"
 	"path/filepath"
 	"slices"
 	"strconv"
@@ -34,8 +35,9 @@ type Dirs struct {
 	// Automations holds the collected reports. Empty reads none: a reports
 	// directory the repository does not hold has no revisions to read.
 	Automations string
-	// DesignRules holds the design rules, which a rule of a mapping may take
-	// its name from. Empty reads none, and such a rule goes by its key.
+	// DesignRules holds the design rules, which are resources of their own and
+	// which a rule of a mapping may take its name from. Empty reads none, and
+	// such a rule goes by its key.
 	DesignRules string
 }
 
@@ -96,6 +98,10 @@ const (
 	LabelSupersededBy  = "diff.field.superseded-by"
 	LabelRetired       = "diff.field.retired"
 	LabelRelease       = "diff.field.release"
+	LabelInterface     = "label.interface"
+	LabelPurpose       = "diff.field.purpose"
+	LabelBehavior      = "diff.field.behavior"
+	LabelRepository    = "build.repo"
 	LabelTerms         = "nav.ubiquitous"
 	LabelActivity      = "label.activity"
 	LabelStep          = "label.step"
@@ -137,18 +143,27 @@ type Entry struct {
 type Snapshot struct {
 	Entries []Entry
 	byURI   map[string]int
+	// texts is each entry's file as this revision holds it, by its path in the
+	// repository. Only rebase fills it in.
+	texts map[string]string
 }
 
 // rebase makes every entry's path relative to the root it was read under, so
 // a revision read from a temporary export names the file as the repository
-// does.
+// does. It keeps the file's text too, since the export is gone once it is read.
 func (s *Snapshot) rebase(root string) {
+	s.texts = make(map[string]string)
 	for i, e := range s.Entries {
 		if e.Path == "" {
 			continue
 		}
 		if rel, err := filepath.Rel(root, e.Path); err == nil {
 			s.Entries[i].Path = filepath.ToSlash(rel)
+			if _, held := s.texts[s.Entries[i].Path]; !held {
+				if text, err := os.ReadFile(e.Path); err == nil {
+					s.texts[s.Entries[i].Path] = string(text)
+				}
+			}
 		}
 	}
 }
@@ -184,6 +199,8 @@ func Scan(dirs Dirs) (*Snapshot, error) {
 		scanStoryMaps,
 		scanStories,
 		scanTerms,
+		scanDomainRules,
+		scanDesignRules,
 	} {
 		if err := scan(s, dirs); err != nil {
 			return nil, err
@@ -524,6 +541,81 @@ func scanTerms(s *Snapshot, dirs Dirs) error {
 			Live:   true,
 			Title:  t.Name,
 			Fields: slices.Concat([]Field{text(t.Name)}, bodyFields(t.Definition), bodyFields(t.Explanation)),
+			Path:   path,
+			Line:   nameLine(path),
+		})
+	}
+	return nil
+}
+
+// scanDomainRules carries what the reports say of a domain rule: its name, the
+// terms it is about, and the repositories holding it, each once. The file and line
+// it is written on are left out, since they move without the rule changing. The
+// file to open is the report that names it, the livt repository having no other.
+func scanDomainRules(s *Snapshot, dirs Dirs) error {
+	if dirs.Automations == "" {
+		return nil
+	}
+	reports, err := collect.Load(dirs.Automations)
+	if err != nil {
+		return err
+	}
+	lines := make(map[string]map[string]int)
+	for _, r := range reports.Codification().Rules() {
+		// The reports disagreeing on a name are read in no order of their own.
+		names := slices.Sorted(slices.Values(r.Names))
+		var fields []Field
+		for _, name := range names {
+			fields = append(fields, text(name))
+		}
+		for _, term := range r.Terms {
+			if ctx, key, ok := uri.ParseTerm(term); ok {
+				term = uri.TermRef(ctx, key)
+			}
+			fields = append(fields, labelled(LabelTerms, term))
+		}
+		var repos []string
+		for _, p := range r.Places {
+			repos = append(repos, p.Repo)
+		}
+		slices.Sort(repos)
+		// Places lead with the line that names the rule.
+		path := filepath.Join(dirs.Automations, filepath.FromSlash(r.Places[0].Repo)+".json")
+		if lines[path] == nil {
+			lines[path] = domainRuleLines(path)
+		}
+		s.add(Entry{
+			URI:    uri.DomainRule(r.Key),
+			Kind:   uri.KindDomainRule,
+			Live:   true,
+			Title:  cmp.Or(strings.Join(names, " / "), r.Key),
+			Fields: append(fields, listed(LabelRepository, slices.Compact(repos))...),
+			Path:   path,
+			Line:   lines[path][r.Key],
+		})
+	}
+	return nil
+}
+
+// scanDesignRules carries what a rule's file says and nothing of where the
+// implementation points at it, which is no part of what was decided.
+func scanDesignRules(s *Snapshot, dirs Dirs) error {
+	rules, err := parser.ParseAllDesignRules(dirs.DesignRules)
+	if err != nil {
+		return err
+	}
+	for _, r := range rules {
+		fields := append([]Field{text(r.Name)}, listed(LabelInterface, r.Interfaces)...)
+		if r.Purpose != "" {
+			fields = append(fields, labelled(LabelPurpose, r.Purpose))
+		}
+		path := filepath.Join(dirs.DesignRules, r.Key+".yaml")
+		s.add(Entry{
+			URI:    uri.DesignRule(r.Key),
+			Kind:   uri.KindDesignRule,
+			Live:   true,
+			Title:  cmp.Or(r.Name, r.Key),
+			Fields: append(fields, listed(LabelBehavior, r.Behaviors)...),
 			Path:   path,
 			Line:   nameLine(path),
 		})

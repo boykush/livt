@@ -159,6 +159,7 @@ func TestComputeFailsWhenThereIsNothingToRead(t *testing.T) {
 }
 
 // livt:automates livt://mapping/review-diff-between-revisions/rule/R-07
+// livt:automates livt://mapping/review-diff-between-revisions/rule/R-10/example/EX-05
 // Each revision is read with the reports it held, so the collect station's
 // pull request — a report committed and nothing else — reads as the rules it
 // automates rather than as a file rewritten top to bottom.
@@ -180,6 +181,10 @@ func TestComputeReadsTheReportsEachRevisionHeld(t *testing.T) {
 	change := only(t, result.Changes)
 	if change.URI != rule || result.Changed != 1 {
 		t.Errorf("got %s with %d changed, want the rule the report now cites", change.URI, result.Changed)
+	}
+	// The mapping is not among the files that changed, so there is no line to open.
+	if change.Path != "" || change.Line != 0 {
+		t.Errorf("the rule is placed at %s:%d, in a file that did not change", change.Path, change.Line)
 	}
 }
 
@@ -265,5 +270,48 @@ func TestComputePlacesAFileOfItsOwnOnItsName(t *testing.T) {
 		if c.Path != want.path || c.Line != want.line {
 			t.Errorf("%s at %s:%d, want %s:%d", u, c.Path, c.Line, want.path, want.line)
 		}
+	}
+}
+
+// livt:automates livt://mapping/review-diff-between-revisions/rule/R-10/example/EX-01
+// A file of its own is one sticky however long it is, so a change to it opens
+// where it changed and not at its name.
+func TestComputePlacesAChangedFileWhereItChanged(t *testing.T) {
+	canvas := filepath.Join(relDirs.Canvases, "pay.yaml")
+	storyMap := filepath.Join(relDirs.USM, "pay.yaml")
+	story := filepath.Join(relDirs.Stories, "checkout.md")
+	before := map[string]string{
+		canvas:   "canvas:\n  problems:\n    - slow\n    - costly\n  budget:\n    - a week\n",
+		storyMap: "name: pay map\nactivities:\n  - name: buy\n    steps:\n      - name: pay\n",
+		story:    "---\nname: checkout\n---\n\nfirst\n\nsecond\n",
+	}
+	for _, tc := range []struct {
+		name, uri, path, from, to string
+		line                      int
+	}{
+		{"a sticky reworded on a canvas", "livt://opportunity-canvas/pay", canvas, "a week", "a month", 6},
+		{"a sticky taken off a canvas", "livt://opportunity-canvas/pay", canvas, "    - costly\n", "", 4},
+		{"a step of a story map", "livt://story-map/pay", storyMap, "name: pay\n", "name: settle\n", 5},
+		{"a line far down a body", "livt://story/checkout", story, "second", "last", 7},
+		{"the last line of a body taken away", "livt://story/checkout", story, "\nsecond\n", "", 5},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			root := committedRepo(t)
+			for path, content := range before {
+				write(t, filepath.Join(root, path), content)
+			}
+			git(t, root, "add", ".")
+			git(t, root, "commit", "-m", "files")
+			write(t, filepath.Join(root, tc.path), strings.Replace(before[tc.path], tc.from, tc.to, 1))
+
+			result, err := Range{Base: "HEAD"}.Compute(root, relDirs)
+			if err != nil {
+				t.Fatal(err)
+			}
+			c := only(t, result.Changes)
+			if c.URI != tc.uri || c.Path != filepath.ToSlash(tc.path) || c.Line != tc.line {
+				t.Errorf("%s at %s:%d, want %s at %s:%d", c.URI, c.Path, c.Line, tc.uri, tc.path, tc.line)
+			}
+		})
 	}
 }

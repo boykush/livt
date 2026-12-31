@@ -15,17 +15,6 @@ type backLink struct {
 
 func newBackLink(href, text string) backLink { return backLink{Href: href, Text: text} }
 
-// boardTitle names a board just outside the top left corner of its frame, as a
-// whiteboard names a frame: on the board it would read as one more of its stickies.
-type boardTitle struct {
-	Name    string
-	CopyURL copyURL
-}
-
-func newBoardTitle(name, href, key string) boardTitle {
-	return boardTitle{Name: name, CopyURL: newCopyPageURL(href, key)}
-}
-
 // pageSubject is the one resource a page is about, at the head of the page in
 // the colour of its kind. Ctx is the context a term is scoped to.
 type pageSubject struct {

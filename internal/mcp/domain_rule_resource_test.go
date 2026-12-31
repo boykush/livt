@@ -9,7 +9,7 @@ import (
 	"github.com/boykush/livt/internal/uri"
 )
 
-// livt:automates livt://mapping/point-at-domain-rules-from-example-mappings/rule/R-09/example/EX-04
+// livt:automates livt://mapping/point-at-domain-rules-from-example-mappings/rule/R-11/example/EX-04
 func TestReadingADomainRuleReturnsWhatItsLinesSay(t *testing.T) {
 	s := newTestServer(t)
 	writeFile(t, filepath.Join(s.cfg.Root, "automations", "acme", "app.json"), `{

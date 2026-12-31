@@ -8,7 +8,7 @@ margin, gives a finger more to hit than the small text without moving anything
 around it, and z-20 keeps it above the link a card stretches over itself.
 */}}
 <a href="{{.Href}}" data-copy-link title="{{t "badge.copy-link"}}" aria-label="{{t "badge.copy-link"}}: {{.Label}}"
-   class="{{if not .Sticky}}relative {{end}}z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none {{.Class}}"><span data-copy-idle class="{{if .Page}}max-sm:hidden {{end}}{{if or .Page .Sticky}}truncate{{else}}break-all{{end}}">{{.Label}}</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+   class="{{if not .Sticky}}relative {{end}}z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none {{.Class}}"><span data-copy-idle class="{{if .Sticky}}truncate{{else}}break-all{{end}}">{{.Label}}</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 {{end}}
 
 {{define "id-badge"}}

@@ -30,7 +30,7 @@ func (b *Builder) buildDesignRules() error {
 		return err
 	}
 
-	view := designRulesView{}
+	view := designRulesView{DiffGone: b.diffGoneFromList(uri.KindDesignRule)}
 	for _, r := range rules {
 		view.Rules = append(view.Rules, designRuleCard{
 			Key:        r.Key,
@@ -41,6 +41,7 @@ func (b *Builder) buildDesignRules() error {
 			Behaviors:  r.Behaviors,
 			References: references.For(uri.DesignRule(r.Key)),
 			Rules:      named[r.Key],
+			Diff:       b.diffMark("", uri.DesignRule(r.Key)),
 		})
 		view.Interfaces = append(view.Interfaces, r.Interfaces...)
 	}

@@ -91,7 +91,8 @@ type Change struct {
 	Page   string
 	// Path and Line are where the change can be read in the repository, on the
 	// head's side — or, for an entry the head no longer holds at all, on the
-	// base's, which InBase says. Empty Path where livt does not track the file.
+	// base's, which InBase says. Empty Path where livt does not track the file, or
+	// where the file is the same in both and something else changed the entry.
 	Path   string
 	Line   int
 	InBase bool

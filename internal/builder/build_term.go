@@ -65,7 +65,7 @@ func (b *Builder) buildTerm(t *domain.Term, rules []domain.DomainRule, standing 
 		Definition:  b.markdown(t.Definition, filepath.Join(b.UbiquitousDir, t.Ctx), prefix),
 		Explanation: b.markdown(t.Explanation, filepath.Join(b.UbiquitousDir, t.Ctx), prefix),
 		Diff:        b.diffMark(prefix, termURI),
-		Rules:       domainRuleRows(rules, standing, prefix),
+		Rules:       b.domainRuleRows(rules, standing, prefix),
 		Boards:      b.termBoardGroups(boards, prefix),
 	}); err != nil {
 		return err
@@ -245,10 +245,10 @@ func domainRuleAnchor(key string) string {
 
 // domainRuleRows lays out the rules that point at a term, each with the rules of
 // the example mappings that stand on it.
-func domainRuleRows(rules []domain.DomainRule, standing map[string][]standingRule, prefix string) []domainRuleRow {
+func (b *Builder) domainRuleRows(rules []domain.DomainRule, standing map[string][]standingRule, prefix string) []domainRuleRow {
 	var rows []domainRuleRow
 	for _, r := range rules {
-		row := domainRuleRow{Anchor: domainRuleAnchor(r.Key), Key: r.Key, Names: r.Names, Prefix: prefix, Standing: standing[r.Key]}
+		row := domainRuleRow{Anchor: domainRuleAnchor(r.Key), Key: r.Key, Names: r.Names, Prefix: prefix, Standing: standing[r.Key], Diff: b.diffMark(prefix, uri.DomainRule(r.Key))}
 		for _, p := range r.Places {
 			row.Places = append(row.Places, domainRulePlaceView{Label: p.Label(), Line: p.Line, URL: p.URL, Named: p.Named})
 		}
