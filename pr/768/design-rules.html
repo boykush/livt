@@ -89,13 +89,13 @@
     
     
     <a href="design-rules.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg bg-teal-50 text-teal-900 font-medium">
-      <span class="w-2.5 h-2.5 rounded-sm bg-teal-400"></span>デザインルール<span class="ml-auto text-xs text-gray-400">10</span>
+      <span class="w-2.5 h-2.5 rounded-sm bg-teal-400"></span>デザインルール<span class="ml-auto text-xs text-gray-400">12</span>
     </a>
     
     
     <div data-nav-divider class="w-full md:w-auto border-t border-gray-200 my-1 md:mx-3 md:!my-3"></div>
     <a href="tasks.html" class="flex items-center gap-1.5 md:gap-2.5 px-2 md:px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-50">
-      タスク<span class="ml-auto text-xs text-gray-400">125</span>
+      タスク<span class="ml-auto text-xs text-gray-400">126</span>
     </a>
   </nav>
   
@@ -104,9 +104,9 @@
       <div class="flex items-baseline gap-2 min-w-0">
         <span class="text-xs font-medium text-gray-600">livt</span>
         
-        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.28.1-0.20261229131017-36f59ada2e92">v0.28.1-0.20261229131017-36f59ada2e92</span>
+        <span class="ml-auto min-w-0 text-[11px] font-mono text-gray-400 truncate" title="v0.29.1-0.20261231035033-5d0416711bf6">v0.29.1-0.20261231035033-5d0416711bf6</span>
       </div>
-      <div class="text-[11px] text-gray-400 font-mono md:mt-0.5 ml-auto shrink-0 whitespace-nowrap">36f59ada · 2026-12-29 13:11</div>
+      <div class="text-[11px] text-gray-400 font-mono md:mt-0.5 ml-auto shrink-0 whitespace-nowrap">5d041671 · 2026-12-31 03:51</div>
     </a>
   </div>
 </aside>
@@ -116,6 +116,7 @@
     <h2 class="text-lg font-semibold text-gray-800">デザインルール</h2>
   </header>
   <main class="px-4 md:px-8 py-6 md:py-8 max-w-4xl">
+  
   
 
 
@@ -148,6 +149,35 @@
   
     
 
+<li id="diff-stickies-open-their-line-for-a-comment" data-filter-values="[&#34;gui-diff&#34;]" class="design-rule scroll-mt-4 target:ring-2 target:ring-teal-400 bg-white rounded-lg border border-gray-200 border-l-4 border-l-teal-400 px-5 py-4">
+  <p class="font-medium text-gray-900">差分の付箋から、PRのその行をGitHubで開いてコメントできる</p>
+  <div class="mt-1 flex flex-wrap items-center gap-2">
+    <span class="design-rule-interface text-[11px] text-teal-700 bg-teal-50 border border-teal-200 rounded-full px-2 py-0.5">gui-diff</span>
+    
+
+<a href="design-rules.html#diff-stickies-open-their-line-for-a-comment" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: diff-stickies-open-their-line-for-a-comment"
+   class="relative z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none text-xs text-teal-700"><span data-copy-idle class="break-all">diff-stickies-open-their-line-for-a-comment</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+
+    
+  </div>
+  <p class="design-rule-purpose mt-3 text-sm text-gray-600">読んで気になったことを、そのままレビューに残せるようにする。</p>
+  
+  
+  
+  <div class="design-rule-references mt-3">
+    <p class="text-[11px] text-gray-500">参照している場所</p>
+    <div class="mt-1 flex flex-wrap gap-1 font-mono text-[10px]">
+      <a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/storybook/stories/resource-diff.mdx#L27" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: resource-diff.mdx:27 <span aria-hidden="true">&#8599;</span></span></a>
+    </div>
+  </div>
+  
+  
+  <p class="mt-3 text-[11px] font-mono text-gray-400 break-all select-all">livt://design-rule/diff-stickies-open-their-line-for-a-comment</p>
+</li>
+
+  
+    
+
 <li id="diffs-omit-unchanged-body-text" data-filter-values="[&#34;gui-diff&#34;]" class="design-rule scroll-mt-4 target:ring-2 target:ring-teal-400 bg-white rounded-lg border border-gray-200 border-l-4 border-l-teal-400 px-5 py-4">
   <p class="font-medium text-gray-900">MDファイルで管理されるlivtリソースの本文は、差分以外を省略する</p>
   <div class="mt-1 flex flex-wrap items-center gap-2">
@@ -157,6 +187,7 @@
 <a href="design-rules.html#diffs-omit-unchanged-body-text" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: diffs-omit-unchanged-body-text"
    class="relative z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none text-xs text-teal-700"><span data-copy-idle class="break-all">diffs-omit-unchanged-body-text</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
+    
   </div>
   <p class="design-rule-purpose mt-3 text-sm text-gray-600">本文が長くても、何が変わったかだけをすぐ確かめられるようにする。</p>
   
@@ -165,7 +196,7 @@
   <div class="design-rule-references mt-3">
     <p class="text-[11px] text-gray-500">参照している場所</p>
     <div class="mt-1 flex flex-wrap gap-1 font-mono text-[10px]">
-      <a href="https://github.com/boykush/livt/blob/fa5077e1032db21686c5e60a1fdab14ecdfd36d8/storybook/stories/body-text-diff.mdx#L12" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: body-text-diff.mdx:12 <span aria-hidden="true">&#8599;</span></span></a>
+      <a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/storybook/stories/body-text-diff.mdx#L12" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: body-text-diff.mdx:12 <span aria-hidden="true">&#8599;</span></span></a>
     </div>
   </div>
   
@@ -193,6 +224,7 @@
 <a href="design-rules.html#lists-narrow-by-opportunity" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: lists-narrow-by-opportunity"
    class="relative z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none text-xs text-teal-700"><span data-copy-idle class="break-all">lists-narrow-by-opportunity</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
+    
   </div>
   <p class="design-rule-purpose mt-3 text-sm text-gray-600">取り組んでいるオポチュニティの分だけを読めるようにする。</p>
   
@@ -205,7 +237,7 @@
   <div class="design-rule-references mt-3">
     <p class="text-[11px] text-gray-500">参照している場所</p>
     <div class="mt-1 flex flex-wrap gap-1 font-mono text-[10px]">
-      <a href="https://github.com/boykush/livt/blob/fa5077e1032db21686c5e60a1fdab14ecdfd36d8/storybook/stories/filter.mdx#L15" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: filter.mdx:15 <span aria-hidden="true">&#8599;</span></span></a>
+      <a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/storybook/stories/filter.mdx#L15" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: filter.mdx:15 <span aria-hidden="true">&#8599;</span></span></a>
     </div>
   </div>
   
@@ -224,6 +256,35 @@
   
     
 
+<li id="livt-resource-diffs-are-compared-one-at-a-time" data-filter-values="[&#34;gui-diff&#34;]" class="design-rule scroll-mt-4 target:ring-2 target:ring-teal-400 bg-white rounded-lg border border-gray-200 border-l-4 border-l-teal-400 px-5 py-4">
+  <p class="font-medium text-gray-900">livtリソースの差分は、1件ずつ選んで、変更前と変更後を並べて比べられる</p>
+  <div class="mt-1 flex flex-wrap items-center gap-2">
+    <span class="design-rule-interface text-[11px] text-teal-700 bg-teal-50 border border-teal-200 rounded-full px-2 py-0.5">gui-diff</span>
+    
+
+<a href="design-rules.html#livt-resource-diffs-are-compared-one-at-a-time" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: livt-resource-diffs-are-compared-one-at-a-time"
+   class="relative z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none text-xs text-teal-700"><span data-copy-idle class="break-all">livt-resource-diffs-are-compared-one-at-a-time</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
+
+    
+  </div>
+  <p class="design-rule-purpose mt-3 text-sm text-gray-600">何がどう変わったかを1件ずつ確かめ、合意できるかを決められるようにする。</p>
+  
+  
+  
+  <div class="design-rule-references mt-3">
+    <p class="text-[11px] text-gray-500">参照している場所</p>
+    <div class="mt-1 flex flex-wrap gap-1 font-mono text-[10px]">
+      <a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/storybook/stories/resource-diff.mdx#L11" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: resource-diff.mdx:11 <span aria-hidden="true">&#8599;</span></span></a>
+    </div>
+  </div>
+  
+  
+  <p class="mt-3 text-[11px] font-mono text-gray-400 break-all select-all">livt://design-rule/livt-resource-diffs-are-compared-one-at-a-time</p>
+</li>
+
+  
+    
+
 <li id="livt-resources-can-be-linked-from-body-text" data-filter-values="[&#34;gui&#34;,&#34;gui-diff&#34;]" class="design-rule scroll-mt-4 target:ring-2 target:ring-teal-400 bg-white rounded-lg border border-gray-200 border-l-4 border-l-teal-400 px-5 py-4">
   <p class="font-medium text-gray-900">MDファイルで管理されるlivtリソースの本文には、livtリソースへのリンクを書ける</p>
   <div class="mt-1 flex flex-wrap items-center gap-2">
@@ -233,6 +294,7 @@
 <a href="design-rules.html#livt-resources-can-be-linked-from-body-text" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: livt-resources-can-be-linked-from-body-text"
    class="relative z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none text-xs text-teal-700"><span data-copy-idle class="break-all">livt-resources-can-be-linked-from-body-text</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
+    
   </div>
   <p class="design-rule-purpose mt-3 text-sm text-gray-600">Markdownのリンクテキストの機能をそのまま使って、livt URIでlivtリソースを指せるようにする。</p>
   
@@ -241,7 +303,7 @@
   <div class="design-rule-references mt-3">
     <p class="text-[11px] text-gray-500">参照している場所</p>
     <div class="mt-1 flex flex-wrap gap-1 font-mono text-[10px]">
-      <a href="https://github.com/boykush/livt/blob/fa5077e1032db21686c5e60a1fdab14ecdfd36d8/storybook/stories/body-text-diff.mdx#L28" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: body-text-diff.mdx:28 <span aria-hidden="true">&#8599;</span></span></a><a href="https://github.com/boykush/livt/blob/fa5077e1032db21686c5e60a1fdab14ecdfd36d8/storybook/stories/body-text.mdx#L19" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: body-text.mdx:19 <span aria-hidden="true">&#8599;</span></span></a>
+      <a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/storybook/stories/body-text-diff.mdx#L28" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: body-text-diff.mdx:28 <span aria-hidden="true">&#8599;</span></span></a><a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/storybook/stories/body-text.mdx#L19" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: body-text.mdx:19 <span aria-hidden="true">&#8599;</span></span></a>
     </div>
   </div>
   
@@ -261,6 +323,7 @@
 <a href="design-rules.html#mermaid-is-shown-as-a-diagram" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: mermaid-is-shown-as-a-diagram"
    class="relative z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none text-xs text-teal-700"><span data-copy-idle class="break-all">mermaid-is-shown-as-a-diagram</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
+    
   </div>
   <p class="design-rule-purpose mt-3 text-sm text-gray-600">ユビキタス言語の概念などの説明を、円滑に行えるようにする。</p>
   
@@ -269,7 +332,7 @@
   <div class="design-rule-references mt-3">
     <p class="text-[11px] text-gray-500">参照している場所</p>
     <div class="mt-1 flex flex-wrap gap-1 font-mono text-[10px]">
-      <a href="https://github.com/boykush/livt/blob/fa5077e1032db21686c5e60a1fdab14ecdfd36d8/storybook/stories/body-text-diff.mdx#L38" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: body-text-diff.mdx:38 <span aria-hidden="true">&#8599;</span></span></a><a href="https://github.com/boykush/livt/blob/fa5077e1032db21686c5e60a1fdab14ecdfd36d8/storybook/stories/body-text.mdx#L31" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: body-text.mdx:31 <span aria-hidden="true">&#8599;</span></span></a>
+      <a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/storybook/stories/body-text-diff.mdx#L38" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: body-text-diff.mdx:38 <span aria-hidden="true">&#8599;</span></span></a><a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/storybook/stories/body-text.mdx#L31" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: body-text.mdx:31 <span aria-hidden="true">&#8599;</span></span></a>
     </div>
   </div>
   
@@ -289,6 +352,7 @@
 <a href="design-rules.html#opportunities-newest-first" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: opportunities-newest-first"
    class="relative z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none text-xs text-teal-700"><span data-copy-idle class="break-all">opportunities-newest-first</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
+    
   </div>
   <p class="design-rule-purpose mt-3 text-sm text-gray-600">新しく加わったオポチュニティから先に読め、どこでも同じ順で探せるようにする。</p>
   
@@ -297,7 +361,7 @@
   <div class="design-rule-references mt-3">
     <p class="text-[11px] text-gray-500">参照している場所</p>
     <div class="mt-1 flex flex-wrap gap-1 font-mono text-[10px]">
-      <a href="https://github.com/boykush/livt/blob/fa5077e1032db21686c5e60a1fdab14ecdfd36d8/internal/domain/opportunity_order.go#L30" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: opportunity_order.go:30 <span aria-hidden="true">&#8599;</span></span></a><a href="https://github.com/boykush/livt/blob/fa5077e1032db21686c5e60a1fdab14ecdfd36d8/storybook/stories/filter.mdx#L23" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: filter.mdx:23 <span aria-hidden="true">&#8599;</span></span></a>
+      <a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/internal/domain/opportunity_order.go#L30" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: opportunity_order.go:30 <span aria-hidden="true">&#8599;</span></span></a><a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/storybook/stories/filter.mdx#L23" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: filter.mdx:23 <span aria-hidden="true">&#8599;</span></span></a>
     </div>
   </div>
   
@@ -317,6 +381,7 @@
 <a href="design-rules.html#related-things-are-a-move-within-the-board" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: related-things-are-a-move-within-the-board"
    class="relative z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none text-xs text-teal-700"><span data-copy-idle class="break-all">related-things-are-a-move-within-the-board</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
+    
   </div>
   <p class="design-rule-purpose mt-3 text-sm text-gray-600">ボードを見ながら話しているときに、ボードを離れずに、関係するところへ話を移せるようにする。</p>
   
@@ -325,7 +390,7 @@
   <div class="design-rule-references mt-3">
     <p class="text-[11px] text-gray-500">参照している場所</p>
     <div class="mt-1 flex flex-wrap gap-1 font-mono text-[10px]">
-      <a href="https://github.com/boykush/livt/blob/fa5077e1032db21686c5e60a1fdab14ecdfd36d8/storybook/stories/sticky-link.mdx#L10" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: sticky-link.mdx:10 <span aria-hidden="true">&#8599;</span></span></a>
+      <a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/storybook/stories/sticky-link.mdx#L10" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: sticky-link.mdx:10 <span aria-hidden="true">&#8599;</span></span></a>
     </div>
   </div>
   
@@ -345,6 +410,7 @@
 <a href="design-rules.html#resource-urls-can-be-copied" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: resource-urls-can-be-copied"
    class="relative z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none text-xs text-teal-700"><span data-copy-idle class="break-all">resource-urls-can-be-copied</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
+    
   </div>
   <p class="design-rule-purpose mt-3 text-sm text-gray-600">会話やIssueから、その1件を直接指せるようにする。</p>
   
@@ -353,7 +419,7 @@
   <div class="design-rule-references mt-3">
     <p class="text-[11px] text-gray-500">参照している場所</p>
     <div class="mt-1 flex flex-wrap gap-1 font-mono text-[10px]">
-      <a href="https://github.com/boykush/livt/blob/fa5077e1032db21686c5e60a1fdab14ecdfd36d8/storybook/stories/copy-url.mdx#L10" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: copy-url.mdx:10 <span aria-hidden="true">&#8599;</span></span></a>
+      <a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/storybook/stories/copy-url.mdx#L10" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: copy-url.mdx:10 <span aria-hidden="true">&#8599;</span></span></a>
     </div>
   </div>
   
@@ -381,6 +447,7 @@
 <a href="design-rules.html#side-menu-lists-only-what-exists" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: side-menu-lists-only-what-exists"
    class="relative z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none text-xs text-teal-700"><span data-copy-idle class="break-all">side-menu-lists-only-what-exists</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
+    
   </div>
   <p class="design-rule-purpose mt-3 text-sm text-gray-600">そのlivtリポジトリに何が残されているかが、メニューから分かるようにする。</p>
   
@@ -389,7 +456,7 @@
   <div class="design-rule-references mt-3">
     <p class="text-[11px] text-gray-500">参照している場所</p>
     <div class="mt-1 flex flex-wrap gap-1 font-mono text-[10px]">
-      <a href="https://github.com/boykush/livt/blob/fa5077e1032db21686c5e60a1fdab14ecdfd36d8/storybook/stories/side-menu.mdx#L18" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: side-menu.mdx:18 <span aria-hidden="true">&#8599;</span></span></a>
+      <a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/storybook/stories/side-menu.mdx#L18" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: side-menu.mdx:18 <span aria-hidden="true">&#8599;</span></span></a>
     </div>
   </div>
   
@@ -409,6 +476,7 @@
 <a href="design-rules.html#stickies-open-the-page-with-the-details" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: stickies-open-the-page-with-the-details"
    class="relative z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none text-xs text-teal-700"><span data-copy-idle class="break-all">stickies-open-the-page-with-the-details</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
+    
   </div>
   <p class="design-rule-purpose mt-3 text-sm text-gray-600">ボードを見ながら話していて気になったことを、元の情報で確かめられるようにする。</p>
   
@@ -417,7 +485,7 @@
   <div class="design-rule-references mt-3">
     <p class="text-[11px] text-gray-500">参照している場所</p>
     <div class="mt-1 flex flex-wrap gap-1 font-mono text-[10px]">
-      <a href="https://github.com/boykush/livt/blob/fa5077e1032db21686c5e60a1fdab14ecdfd36d8/storybook/stories/page-link.mdx#L10" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: page-link.mdx:10 <span aria-hidden="true">&#8599;</span></span></a>
+      <a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/storybook/stories/page-link.mdx#L10" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: page-link.mdx:10 <span aria-hidden="true">&#8599;</span></span></a>
     </div>
   </div>
   
@@ -437,6 +505,7 @@
 <a href="design-rules.html#sticky-labels-say-what-the-sticky-is" data-copy-link title="リンクをコピー" aria-label="リンクをコピー: sticky-labels-say-what-the-sticky-is"
    class="relative z-20 inline-flex items-center gap-1 p-1.5 -m-1.5 min-w-0 font-mono font-normal hover:underline cursor-pointer select-none text-xs text-teal-700"><span data-copy-idle class="break-all">sticky-labels-say-what-the-sticky-is</span><span data-copy-idle class="shrink-0"><svg width="11" height="11" aria-hidden="true"><use href="#icon-copy"/></svg></span></a>
 
+    
   </div>
   <p class="design-rule-purpose mt-3 text-sm text-gray-600">ボードを見ながら話すときに、いま指しているのが何かを、全員が同じように読めるようにする。</p>
   
@@ -445,7 +514,7 @@
   <div class="design-rule-references mt-3">
     <p class="text-[11px] text-gray-500">参照している場所</p>
     <div class="mt-1 flex flex-wrap gap-1 font-mono text-[10px]">
-      <a href="https://github.com/boykush/livt/blob/fa5077e1032db21686c5e60a1fdab14ecdfd36d8/storybook/stories/sticky.mdx#L20" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: sticky.mdx:20 <span aria-hidden="true">&#8599;</span></span></a>
+      <a href="https://github.com/boykush/livt/blob/e61bdfe1864f90b28e9cdf70203b672019713547/storybook/stories/sticky.mdx#L20" target="_blank" rel="noopener" class="design-rule-reference inline-flex max-w-full rounded-sm px-1 text-gray-600 ring-1 ring-inset ring-gray-300 hover:underline"><span class="min-w-0 break-all">livt: sticky.mdx:20 <span aria-hidden="true">&#8599;</span></span></a>
     </div>
   </div>
   
