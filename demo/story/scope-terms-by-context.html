@@ -108,10 +108,6 @@
   [data-view="list"] .ghost { border-style: solid solid solid dashed; }
   
   .ghost .sticky-text { text-decoration: line-through; text-decoration-color: #9ca3af; }
-  
-  .unchanged { opacity: 0.4; }
-  
-  .unchanged::after { content: none; }
   [data-view="list"] :is(.rule-card, .question-card) { color: #111827; }
   [data-view="list"] .question-card { font-size: 1rem; }
   [data-view="list"] .example-card { padding: 0.625rem 1.25rem; }
@@ -808,6 +804,20 @@
       fold(group, !group.hasAttribute("data-open"));
     });
   });
+
+  
+  function land() {
+    var id = location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch (e) {}
+    var example = id && document.getElementById(id);
+    if (!example || !example.classList.contains("example-card")) return;
+    var group = example.closest('[data-view="list"] [data-foldable]');
+    if (!group || group.hasAttribute("data-open")) return;
+    fold(group, true);
+    example.scrollIntoView();
+  }
+  addEventListener("hashchange", land);
+  land();
 })();
 </script>
 
