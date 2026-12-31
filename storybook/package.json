@@ -7,10 +7,10 @@
     "build": "node .storybook/render.js && storybook build"
   },
   "devDependencies": {
-    "@storybook/addon-docs": "11.1.0",
-    "@storybook/html": "11.1.0",
-    "@storybook/html-vite": "11.1.0",
-    "storybook": "11.1.0",
+    "@storybook/addon-docs": "11.1.2",
+    "@storybook/html": "11.1.2",
+    "@storybook/html-vite": "11.1.2",
+    "storybook": "11.1.2",
     "vite": "8.4.6"
   }
 }
