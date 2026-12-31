@@ -86,6 +86,7 @@ stickies side by side needs the width the sidebar would take.
       {{end}}
     </div>
   </div>
+  {{if .Sheet}}{{template "diff-sheet" .Sheet}}{{else}}
   <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
     <div class="diff-before isolate bg-white border border-gray-200 rounded-lg p-4 flex flex-col gap-3">
       <div class="text-xs font-semibold text-gray-600">{{t "diff.before"}}</div>
@@ -96,7 +97,51 @@ stickies side by side needs the width the sidebar would take.
       {{range .After}}{{template "diff-card" .}}{{end}}
     </div>
   </div>
+  {{end}}
 </section>
+{{end}}
+
+{{define "diff-sheet"}}
+{{/*
+A canvas or a story map, before and after side by side, a part of it at a time. Its
+dot (.) is a diffSheetView. The columns hold in a narrow window too, since a row is
+read across.
+*/}}
+<div id="{{.Anchor}}" class="diff-sheet isolate bg-white border border-gray-200 rounded-lg scroll-mt-24">
+  <div class="grid grid-cols-2 gap-x-6 px-4 py-3 text-xs font-semibold text-gray-600">
+    <div>{{t "diff.before"}}{{if .Added}}<span class="ml-2 font-normal text-gray-500">{{t "diff.none"}}</span>{{end}}</div>
+    <div class="flex flex-wrap items-center gap-x-3">{{t "diff.after"}}{{template "diff-comment" .Comment}}</div>
+  </div>
+  {{range .Blocks}}
+  <section class="diff-block border-t border-gray-200 px-4 py-3 {{.Face}}"{{if .Changed}} data-changed{{end}}>
+    {{if .Heading}}<h3 class="mb-2 text-xs {{if .Changed}}font-semibold text-gray-900{{else}}text-gray-500{{end}}">{{with .Number}}<span class="mr-1.5 font-mono text-[10px] text-gray-500">{{.}}</span>{{end}}{{.Heading}}</h3>{{end}}
+    <div class="flex flex-col gap-2">
+      {{range .Rows}}
+      <div class="diff-row grid grid-cols-2 gap-x-6 items-start">
+        <div class="min-w-0">{{with .Before}}{{template "diff-note" .}}{{end}}</div>
+        <div class="min-w-0">{{with .After}}{{template "diff-note" .}}{{end}}</div>
+      </div>
+      {{end}}
+    </div>
+  </section>
+  {{end}}
+</div>
+{{end}}
+
+{{define "diff-note"}}
+<div class="diff-note {{.Tone}} {{if eq .Depth 1}}ml-4 {{else if eq .Depth 2}}ml-8 {{end}}sticky-corner px-3 py-1.5 text-[13px] leading-relaxed text-gray-800 {{if eq .Op " "}}opacity-60{{else}}sticky-shadow{{end}}">
+  {{with .Kind}}<span class="mr-1.5 text-[10px] font-normal text-gray-600">{{.}}</span>{{end}}
+  <span class="whitespace-pre-line break-words{{if eq .Op "+"}} diff-add{{else if eq .Op "-"}} diff-del{{end}}{{if .Parts}} reworded{{end}}">{{if .Parts}}{{range .Parts}}{{if .Changed}}<span class="moved">{{.Text}}</span>{{else}}{{.Text}}{{end}}{{end}}{{else}}{{.Text}}{{end}}</span>
+</div>
+{{end}}
+
+{{define "diff-comment"}}
+{{/*
+Its dot (.) is the line's address, empty for none. The same tab: a reviewer came from
+the pull request in it, and going back returns to the change picked here, which the
+URL's fragment keeps.
+*/}}
+{{if .}}<a href="{{.}}" class="inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>{{t "diff.comment"}} &nearr;</a>{{end}}
 {{end}}
 
 {{define "diff-card"}}
@@ -114,11 +159,7 @@ stickies side by side needs the width the sidebar would take.
   <div class="{{if .Label}}text-xs font-normal text-gray-600 mt-1{{end}}"><span class="whitespace-pre-wrap break-words{{if eq .Op "+"}} diff-add{{else if eq .Op "-"}} diff-del{{end}}{{if .Parts}} reworded{{end}}">{{if .Href}}{{if .Label}}{{.Label}}: {{end}}<a href="{{.Href}}" class="text-blue-800 underline underline-offset-2 hover:text-blue-900">{{if .Parts}}{{range .Parts}}{{if .Changed}}<span class="moved">{{.Text}}</span>{{else}}{{.Text}}{{end}}{{end}}{{else}}{{.Href}}{{end}} <span aria-hidden="true">&#8599;</span></a>{{else if .Parts}}{{if .Label}}{{.Label}}: {{end}}{{range .Parts}}{{if .Changed}}<span class="moved">{{.Text}}</span>{{else}}{{.Text}}{{end}}{{end}}{{else}}{{.Text}}{{end}}</span></div>
   {{end}}
   {{end}}
-  {{if .Comment}}
-  {{/* The same tab: a reviewer came from the pull request in it, and going back
-  returns to the change picked here, which the URL's fragment keeps. */}}
-  <a href="{{.Comment}}" class="mt-2 inline-flex items-center gap-1 text-xs font-normal text-gray-700 hover:text-gray-900 underline underline-offset-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>{{t "diff.comment"}} &nearr;</a>
-  {{end}}
+  {{if .Comment}}<div class="mt-2">{{template "diff-comment" .Comment}}</div>{{end}}
   {{if and .Nested .Status}}
   <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
     {{template "diff-status" .Status}}

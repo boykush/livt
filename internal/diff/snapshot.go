@@ -85,6 +85,20 @@ type Field struct {
 	// Prose marks a line of a markdown body, so a page can render the run of
 	// them as the markdown it is rather than as source.
 	Prose bool
+	// Key is the value's own key in the record, where it has one. It is no part of
+	// what the field says, so a key that was added or changed is no change.
+	Key string
+}
+
+// same says whether two fields read the same.
+func (f Field) same(g Field) bool {
+	f.Key, g.Key = "", ""
+	return f == g
+}
+
+func (f Field) keyed(key string) Field {
+	f.Key = key
+	return f
 }
 
 // Labels livt puts on its own fields. Where the site already has a word for
@@ -332,7 +346,7 @@ func idNumber(id string) int {
 // name is the implementation's, and carrying it here would show every rule that
 // names it as changed whenever the implementation reworded it.
 func ruleFields(r domain.Rule) []Field {
-	fields := []Field{text(r.Name), labelled(LabelStatus, statusPrefix+string(r.Status.OrDefault()))}
+	fields := []Field{text(r.Name), StatusField(r.Status.OrDefault())}
 	fields = append(fields, listed(LabelDecisionMaker, r.DecisionMakers)...)
 	for _, ref := range r.DomainRules {
 		fields = append(fields, labelled(LabelDomainRule, ref.Key))
@@ -486,11 +500,11 @@ func storyMapFields(m *domain.StoryMap) []Field {
 		fields = append(fields, labelled(LabelRelease, r.DisplayName(0)))
 	}
 	for _, a := range m.Activities {
-		fields = append(fields, labelled(LabelActivity, a.Name))
+		fields = append(fields, labelled(LabelActivity, a.Name).keyed(a.Key))
 		for _, step := range a.Steps {
-			fields = append(fields, labelled(LabelStep, step.Name))
+			fields = append(fields, labelled(LabelStep, step.Name).keyed(step.Key))
 			for _, card := range step.Stories {
-				fields = append(fields, labelled(LabelStory, card.Name+releaseSuffix(card)))
+				fields = append(fields, labelled(LabelStory, card.Name+releaseSuffix(card)).keyed(card.Key.Value))
 			}
 		}
 	}

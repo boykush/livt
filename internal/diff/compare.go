@@ -2,6 +2,8 @@ package diff
 
 import (
 	"sort"
+	"strings"
+	"unicode/utf8"
 
 	"github.com/boykush/livt/internal/uri"
 )
@@ -88,7 +90,11 @@ type Change struct {
 	// that it was withdrawn.
 	Became Became
 	Lines  []Line
-	Page   string
+	// ProvisionalBefore and ProvisionalAfter say whether a rule stood as one not
+	// agreed yet, on each side it was on file.
+	ProvisionalBefore bool
+	ProvisionalAfter  bool
+	Page              string
 	// Path and Line are where the change can be read in the repository, on the
 	// head's side — or, for an entry the head no longer holds at all, on the
 	// base's, which InBase says. Empty Path where livt does not track the file, or
@@ -109,7 +115,7 @@ func Compare(base, head *Snapshot) []Change {
 			placed = append(placed, placedChange{anchor: i, change: change(e, StatusAdded, became(false, e.Live), added(e.Fields))})
 		case !sameFields(before.Fields, e.Fields):
 			b := became(before.Live, e.Live)
-			placed = append(placed, placedChange{anchor: i, change: change(e, StatusModified, b, lines(b, before, e))})
+			placed = append(placed, placedChange{anchor: i, change: modified(before, e, b)})
 		}
 	}
 	placed = append(placed, removals(base, head)...)
@@ -147,13 +153,20 @@ func removals(base, head *Snapshot) []placedChange {
 		after++
 		gone := change(e, StatusRemoved, BecameWithdrawn, withdrawn(e, Entry{}))
 		gone.InBase = true
+		gone.ProvisionalBefore, gone.ProvisionalAfter = provisional(e), false
 		placed = append(placed, placedChange{anchor: anchor, after: after, change: gone})
 	}
 	return placed
 }
 
 func change(e Entry, status Status, became Became, lines []Line) Change {
-	return Change{URI: e.URI, Kind: e.Kind, Parent: e.Parent, Title: e.Title, Status: status, Became: became, Lines: lines, Path: e.Path, Line: e.Line}
+	return Change{URI: e.URI, Kind: e.Kind, Parent: e.Parent, Title: e.Title, Status: status, Became: became, Lines: lines, ProvisionalAfter: provisional(e), Path: e.Path, Line: e.Line}
+}
+
+func modified(before, after Entry, became Became) Change {
+	c := change(after, StatusModified, became, lines(became, before, after))
+	c.ProvisionalBefore = provisional(before)
+	return c
 }
 
 // lines draws the change. A withdrawal is drawn as the removal it is, whichever
@@ -201,7 +214,7 @@ func sameFields(a, b []Field) bool {
 		return false
 	}
 	for i := range a {
-		if a[i] != b[i] {
+		if !a[i].same(b[i]) {
 			return false
 		}
 	}
@@ -213,12 +226,12 @@ func sameFields(a, b []Field) bool {
 // with each reworded pair then broken down further. An entry holds its own
 // fields and nothing else, so the quadratic table is over a handful of lines.
 func diffFields(a, b []Field) []Line {
-	lcs := lcsTable(len(a), len(b), func(i, j int) bool { return a[i] == b[j] })
+	lcs := lcsTable(len(a), len(b), func(i, j int) bool { return a[i].same(b[j]) })
 	var lines []Line
 	i, j := 0, 0
 	for i < len(a) && j < len(b) {
 		switch {
-		case a[i] == b[j]:
+		case a[i].same(b[j]):
 			lines = append(lines, Line{Op: OpContext, Field: a[i]})
 			i, j = i+1, j+1
 		case lcs[i+1][j] >= lcs[i][j+1]:
@@ -267,8 +280,7 @@ const similarEnough = 0.4
 func parts(before, after string) (delParts, addParts []Part, ok bool) {
 	a, b := []rune(before), []rune(after)
 	lcs := lcsTable(len(a), len(b), func(i, j int) bool { return a[i] == b[j] })
-	common := lcs[0][0]
-	if common == 0 || float64(common) < similarEnough*float64(max(len(a), len(b))) {
+	if share(lcs[0][0], a, b) < similarEnough && !grew(before, after) {
 		return nil, nil, false
 	}
 	var del, add []Part
@@ -293,6 +305,31 @@ func parts(before, after string) (delParts, addParts []Part, ok bool) {
 		add = appendPart(add, true, b[j])
 	}
 	return del, add, true
+}
+
+// longEnough is how many characters say that a sentence was kept, rather than a word
+// that both happen to use.
+const longEnough = 10
+
+// grew says whether one of two values is the other with more written around it. Little
+// of the longer one is shared then, but all of the shorter one is.
+func grew(before, after string) bool {
+	if len(before) > len(after) {
+		before, after = after, before
+	}
+	return utf8.RuneCountInString(before) >= longEnough && strings.Contains(after, before)
+}
+
+func similarity(a, b []rune) float64 {
+	return share(lcsTable(len(a), len(b), func(i, j int) bool { return a[i] == b[j] })[0][0], a, b)
+}
+
+// share is how much of the longer of two lines both of them hold.
+func share(common int, a, b []rune) float64 {
+	if common == 0 {
+		return 0
+	}
+	return float64(common) / float64(max(len(a), len(b)))
 }
 
 // appendPart grows the run being built rather than starting a new one, so a
