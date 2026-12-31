@@ -280,6 +280,7 @@ func (b *Builder) diffItem(c diff.Change) diffItemView {
 		Gone:    c.Page == "",
 		Before:  []diffCardView{before},
 		After:   []diffCardView{after},
+		Sheet:   b.diffSheet(c),
 	}
 }
 
@@ -294,7 +295,8 @@ func (b *Builder) diffContextItem(ruleURI string, rule diff.Entry) *diffItemView
 	if parsed, ok := uri.Parse(ruleURI); ok {
 		page = b.onBoard(parsed)
 	}
-	card := diffCardView{Title: rule.Title, URI: ruleURI, Path: page, Tone: diffTone[uri.KindRule], Lines: lines}
+	provisional := slices.ContainsFunc(rule.Fields, diff.Field.Provisional)
+	card := diffCardView{Title: rule.Title, URI: ruleURI, Path: page, Tone: diffToneOf(uri.KindRule, provisional), Lines: lines}
 	after := card
 	after.Anchor = diffAnchor(ruleURI)
 	return &diffItemView{
@@ -331,8 +333,13 @@ func contextLines(fields []diff.Field) []diff.Line {
 // words struck through, with what replaced it beside them; its before side is
 // those words as they stood.
 func (b *Builder) diffCards(c diff.Change, kind uri.Kind) (before, after diffCardView) {
-	base := diffCardView{Title: c.Title, Status: string(c.Became), URI: c.URI, Path: b.diffPath(c), Tone: diffTone[kind]}
+	base := diffCardView{Title: c.Title, Status: string(c.Became), URI: c.URI, Path: b.diffPath(c)}
 	before, after = base, base
+	before.Tone, after.Tone = diffToneOf(kind, c.ProvisionalBefore), diffToneOf(kind, c.ProvisionalAfter)
+	if c.Became == diff.BecameWithdrawn {
+		// Its last words, so in the colour they were in.
+		after.Tone = before.Tone
+	}
 	after.Anchor = diffAnchor(c.URI)
 	var beforeLines, afterLines []diff.Line
 	for _, l := range c.Lines {
@@ -408,6 +415,15 @@ var diffTone = map[uri.Kind]string{
 	uri.KindDesignRule:        "bg-sticky-design-rule border-teal-400",
 }
 
+// diffToneOf is a kind's sticky, a rule not agreed yet in the paler blue its board
+// gives it.
+func diffToneOf(kind uri.Kind, provisional bool) string {
+	if kind == uri.KindRule && provisional {
+		return "bg-sticky-provisional-rule border-sky-300 font-semibold"
+	}
+	return diffTone[kind]
+}
+
 // diffLineViews draws a side's lines, a run of body lines as one rendered block.
 // whole says that the item came or went, so that its body is all change.
 func (b *Builder) diffLineViews(lines []diff.Line, sourceDir string, whole bool) []diffLineView {
@@ -450,6 +466,10 @@ func (b *Builder) diffLineView(l diff.Line) diffLineView {
 		Label: label,
 		Text:  diffText(label, value),
 		Parts: diffPartViews(l.Parts),
+	}
+	if l.Field.Label == diff.LabelStatus {
+		// Its breakdown is of the message key, not of the word the page shows.
+		view.Parts = nil
 	}
 	if isHTTPURL(value) {
 		view.Href = value

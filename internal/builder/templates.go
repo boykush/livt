@@ -719,6 +719,8 @@ type diffItemView struct {
 	Examples int
 	Before   []diffCardView
 	After    []diffCardView
+	// Sheet stands in for the cards of a canvas and a story map.
+	Sheet *diffSheetView
 }
 
 // diffCardView is one sticky on one side of an item. Empty stands where the
