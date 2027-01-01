@@ -6,7 +6,8 @@ require (
 	github.com/caarlos0/env/v11 v11.4.2
 	github.com/modelcontextprotocol/go-sdk v1.9.1
 	github.com/spf13/cobra v1.10.2
-	github.com/yuin/goldmark v1.8.7
+	github.com/yuin/goldmark v1.8.8
+	github.com/yuin/goldmark/v2 v2.2.1
 	gopkg.in/yaml.v3 v3.0.1
 )
 
